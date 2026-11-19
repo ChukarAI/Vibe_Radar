@@ -1,5 +1,19 @@
 {
-  "generated_at": null,
+  "generated_at": 1795110620,
   "provider_models": [],
-  "keyless_endpoints": []
+  "keyless_endpoints": [
+    {
+      "name": "Pollinations Text",
+      "base_url": "https://text.pollinations.ai/openai",
+      "check_url": "https://text.pollinations.ai/models",
+      "models": [
+        "openai",
+        "mistral",
+        "llama"
+      ],
+      "notes": "OpenAI-compatible, no key required. Rate limited; community funded.",
+      "added_at": 1795110617,
+      "last_verified": 1795110620
+    }
+  ]
 }
