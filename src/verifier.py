@@ -1,0 +1,247 @@
+"""Live verification: minimal probes before publishing, plus catalog lifecycle.
+
+Probe outcomes:
+  ok        - HTTP 200, model is alive and free
+  dead      - hard failure (404 / 402 / model-not-found / now-paid): expire now
+  transient - 429 / 5xx / timeout: strike; expire after MAX_STRIKES runs
+  auth      - 401/403 on our key: inconclusive, never penalize the model
+"""
+import logging
+import time
+
+import requests
+
+from . import config
+
+log = logging.getLogger(__name__)
+
+_TOOL_DEF = [
+    {
+        "type": "function",
+        "function": {
+            "name": "get_time",
+            "description": "Return the current time",
+            "parameters": {"type": "object", "properties": {}},
+        },
+    }
+]
+
+
+def _headers(api_key: str) -> dict:
+    return {
+        "Authorization": f"Bearer {api_key}",
+        "Content-Type": "application/json",
+        "HTTP-Referer": "https://github.com/ChukarAI/Vibe_Radar",
+        "X-Title": "Vibe Radar",
+    }
+
+
+def _classify(status: int, body: str) -> str:
+    if status == 200:
+        return "ok"
+    if status in (401, 403):
+        return "auth"
+    if status in (404, 402):
+        return "dead"
+    if status == 400:
+        lowered = body.lower()
+        if "not found" in lowered or "no longer" in lowered or "paid" in lowered or "not a valid model" in lowered:
+            return "dead"
+        return "transient"
+    return "transient"
+
+
+def _response_outcome(resp: requests.Response) -> str:
+    """OpenRouter can return HTTP 200 with an {"error": ...} body (upstream
+    provider failures). A 200 alone is not proof of liveness."""
+    if resp.status_code != 200:
+        return _classify(resp.status_code, resp.text[:500])
+    try:
+        data = resp.json()
+    except ValueError:
+        return "transient"
+    if not isinstance(data, dict):
+        return "transient"
+    err = data.get("error")
+    if err and not data.get("choices"):
+        code = err.get("code") if isinstance(err, dict) else None
+        msg = err.get("message", "") if isinstance(err, dict) else str(err)
+        try:
+            code = int(code)
+        except (TypeError, ValueError, OverflowError):
+            code = 500
+        return _classify(code, str(msg))
+    if not data.get("choices"):
+        return "transient"
+    return "ok"
+
+
+def probe_model(openrouter_id: str, api_key: str) -> dict:
+    """Minimal liveness probe (max_tokens 5) + small tool-call check."""
+    result = {"outcome": "transient", "supports_tools": None}
+    try:
+        resp = requests.post(
+            config.OPENROUTER_CHAT_URL,
+            headers=_headers(api_key),
+            json={
+                "model": openrouter_id,
+                "max_tokens": 5,
+                "messages": [{"role": "user", "content": "ping"}],
+            },
+            timeout=config.HTTP_TIMEOUT,
+        )
+        result["outcome"] = _response_outcome(resp)
+        if result["outcome"] != "ok":
+            log.info("Probe %s -> %s (HTTP %d)", openrouter_id, result["outcome"], resp.status_code)
+            return result
+    except requests.RequestException as exc:
+        log.warning("Probe %s network error: %s", openrouter_id, exc)
+        return result
+
+    try:
+        resp = requests.post(
+            config.OPENROUTER_CHAT_URL,
+            headers=_headers(api_key),
+            json={
+                "model": openrouter_id,
+                "max_tokens": 32,
+                "messages": [{"role": "user", "content": "Call the get_time tool now."}],
+                "tools": _TOOL_DEF,
+                "tool_choice": "required",
+            },
+            timeout=config.HTTP_TIMEOUT,
+        )
+        if _response_outcome(resp) == "ok":
+            data = resp.json()
+            choice = data["choices"][0]
+            message = choice.get("message", {}) if isinstance(choice, dict) else {}
+            tool_calls = message.get("tool_calls") if isinstance(message, dict) else None
+            result["supports_tools"] = isinstance(tool_calls, list) and bool(tool_calls)
+        elif resp.status_code in (200, 400):
+            body = resp.text[:500].lower()
+            if "tool" in body or "function" in body:
+                result["supports_tools"] = False
+    except requests.RequestException:
+        pass  # liveness already confirmed; keep metadata fallback
+    return result
+
+
+def verify_new_deals(deals: list[dict], api_key: str) -> tuple[list[dict], list[dict]]:
+    """Return (publishable, retryable) deals.
+
+    Routable deals are publishable only after an `ok` live probe. Missing/auth
+    credentials and transient failures are retryable, never a reason to publish
+    unverified metadata. Dead probes are dropped until the source rediscovers
+    them in a later ingestion cycle.
+    """
+    verified, retryable = [], []
+    if not api_key:
+        for deal in deals:
+            if deal.get("routable") and deal.get("openrouter_id"):
+                retryable.append(deal)
+            else:
+                verified.append(deal)
+        if retryable:
+            log.warning("OPENROUTER_API_KEY missing; %d routable deals held for retry", len(retryable))
+        return verified, retryable
+
+    for deal in deals:
+        if not deal.get("routable") or not deal.get("openrouter_id"):
+            verified.append(deal)
+            continue
+        probe = probe_model(deal["openrouter_id"], api_key)
+        outcome = probe["outcome"]
+        if outcome in ("auth", "transient"):
+            log.info("Holding deal %s for retry (%s)", deal["openrouter_id"], outcome)
+            retryable.append(deal)
+            continue
+        if outcome != "ok":
+            log.info("Dropping dead deal %s", deal["openrouter_id"])
+            continue
+        if probe["supports_tools"] is not None:
+            deal["supports_tools"] = probe["supports_tools"]
+        deal["last_verified"] = int(time.time())
+        verified.append(deal)
+    return verified, retryable
+
+
+def _entry_from_deal(deal: dict) -> dict:
+    now = int(time.time())
+    return {
+        "id": deal["openrouter_id"],
+        "provider": deal["provider"],
+        "model_id": deal["model_id"],
+        "deal_type": deal["deal_type"],
+        "context_length": deal.get("context_length", 0),
+        "supports_tools": deal.get("supports_tools", False),
+        "claim_url": deal["claim_url"],
+        "summary": deal["summary"],
+        "added_at": now,
+        "last_verified": deal.get("last_verified", now),
+    }
+
+
+def reverify_catalog(catalog: dict, state: dict, api_key: str) -> tuple[dict, list[dict]]:
+    """Re-probe every catalog entry; return (updated_catalog, expired_entries)."""
+    expired = []
+    strikes = state["strikes"]
+
+    kept_models = []
+    for entry in catalog.get("provider_models", []):
+        if not api_key:
+            kept_models.append(entry)
+            continue
+        probe = probe_model(entry["id"], api_key)
+        outcome = probe["outcome"]
+        if outcome == "ok":
+            strikes.pop(entry["id"], None)
+            entry["last_verified"] = int(time.time())
+            if probe["supports_tools"] is not None:
+                entry["supports_tools"] = probe["supports_tools"]
+            kept_models.append(entry)
+        elif outcome == "dead":
+            strikes.pop(entry["id"], None)
+            expired.append({**entry, "status": "expired", "expired_at": int(time.time()), "reason": "probe_dead"})
+        elif outcome == "auth":
+            kept_models.append(entry)
+        else:
+            strikes[entry["id"]] = strikes.get(entry["id"], 0) + 1
+            if strikes[entry["id"]] >= config.MAX_STRIKES:
+                strikes.pop(entry["id"], None)
+                expired.append({**entry, "status": "expired", "expired_at": int(time.time()), "reason": "repeated_failures"})
+            else:
+                kept_models.append(entry)
+    catalog["provider_models"] = kept_models
+
+    kept_keyless = []
+    for endpoint in catalog.get("keyless_endpoints", []):
+        key = f"keyless:{endpoint['name']}"
+        try:
+            resp = requests.get(
+                endpoint["check_url"],
+                headers={"User-Agent": config.USER_AGENT},
+                timeout=config.HTTP_TIMEOUT,
+            )
+            alive = resp.status_code == 200
+        except requests.RequestException:
+            alive = False
+        if alive:
+            strikes.pop(key, None)
+            endpoint["last_verified"] = int(time.time())
+            kept_keyless.append(endpoint)
+        else:
+            strikes[key] = strikes.get(key, 0) + 1
+            if strikes[key] >= config.MAX_STRIKES:
+                strikes.pop(key, None)
+                expired.append({**endpoint, "status": "expired", "expired_at": int(time.time()), "reason": "endpoint_down"})
+            else:
+                kept_keyless.append(endpoint)
+    catalog["keyless_endpoints"] = kept_keyless
+
+    if expired:
+        log.info("Lifecycle: %d entries expired", len(expired))
+    return catalog, expired
+
+
+def deals_to_catalog_entries(deals: list[dict]) -> list[dict]:
+    return [_entry_from_deal(d) for d in deals if d.get("routable") and d.get("openrouter_id")]

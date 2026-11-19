@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vibe Radar — Free AI API Deals</title>
+  <meta name="description" content="Automated radar for free AI API tiers, credits, and promos. Verified every 3 hours.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230B0B0C'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23F5B800' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23F5B800'/%3E%3C/svg%3E">
+</head>
+<body>
+  <div class="hazard-top" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <h1>VIBE<span class="accent">RADAR</span></h1>
+    </div>
+    <p class="tagline">FREE AI API TIERS // CREDITS // PROMOS — LIVE-VERIFIED EVERY 3 HOURS</p>
+    <div class="status-bar">
+      <span id="status-updated">SCANNING…</span>
+      <span id="status-counts"></span>
+      <a class="gh-link" href="https://github.com/ChukarAI/Vibe_Radar" target="_blank" rel="noopener">GITHUB ↗</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="controls">
+      <input id="search" type="search" placeholder="SEARCH PROVIDER, MODEL, KEYWORD…" autocomplete="off" aria-label="Search deals">
+      <div class="filters" role="group" aria-label="Deal filters">
+        <button class="chip active" data-filter="all">ALL</button>
+        <button class="chip" data-filter="active">ACTIVE</button>
+        <button class="chip" data-filter="free_tier">FREE TIER</button>
+        <button class="chip" data-filter="credits">CREDITS</button>
+        <button class="chip" data-filter="routable">VIBE ROUTABLE</button>
+        <button class="chip" data-filter="expired">EXPIRED</button>
+      </div>
+    </section>
+
+    <section id="sponsored" class="sponsored-row" hidden></section>
+
+    <section id="deals" class="deal-grid" aria-live="polite"></section>
+    <p id="empty" class="empty-state" hidden>NO SIGNALS MATCH. ADJUST SEARCH OR FILTERS.</p>
+
+    <section id="keyless-section" hidden>
+      <h2 class="section-title">KEYLESS ENDPOINTS <span class="section-sub">// NO API KEY REQUIRED</span></h2>
+      <div id="keyless" class="deal-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="hazard-bottom" aria-hidden="true"></div>
+    <p>VIBE RADAR — APACHE-2.0 — PIPELINE RUNS ON GITHUB ACTIONS EVERY 3H. DEALS ARE AUTO-EXTRACTED; VERIFY TERMS BEFORE RELYING ON THEM.</p>
+  </footer>
+
+  <div id="toast" class="toast" role="status" hidden>COPIED</div>
+  <script src="app.js"></script>
+</body>
+</html>

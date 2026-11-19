@@ -1,0 +1,267 @@
+"""Fan-out: affiliate URLs, catalog/feed files, Telegram cards, X posts."""
+import asyncio
+import html
+import json
+import logging
+import time
+from urllib.parse import urlencode, urlparse, urlunparse, parse_qsl
+
+import requests
+
+from . import config
+from .extractor import cap_social, cap_text, entity_key
+
+log = logging.getLogger(__name__)
+
+FEED_HISTORY_LIMIT = 300
+X_POST_LIMIT = 280
+
+
+def load_affiliates() -> dict:
+    try:
+        with open(config.AFFILIATES_PATH, encoding="utf-8") as fh:
+            affiliates = json.load(fh)
+    except (OSError, ValueError):
+        affiliates = {}
+    if not isinstance(affiliates, dict):
+        affiliates = {}
+    params = affiliates.get("url_params")
+    sponsored = affiliates.get("sponsored")
+    return {
+        "url_params": params if isinstance(params, dict) else {},
+        "sponsored": [s for s in sponsored if isinstance(s, dict)] if isinstance(sponsored, list) else [],
+    }
+
+
+def apply_affiliate(url: str, affiliates: dict) -> str:
+    """Merge configured query params for the URL's domain (existing params win)."""
+    params_map = affiliates.get("url_params", {})
+    try:
+        parts = urlparse(url)
+        host = (parts.hostname or "").lower()
+    except ValueError:
+        return url
+    extra = {}
+    for domain, params in params_map.items():
+        if not isinstance(domain, str) or not isinstance(params, dict):
+            continue
+        if params and (host == domain or host.endswith("." + domain)):
+            extra.update(params)
+    if not extra:
+        return url
+    query = dict(parse_qsl(parts.query))
+    for k, v in extra.items():
+        query.setdefault(k, v)
+    return urlunparse(parts._replace(query=urlencode(query)))
+
+
+def _deal_record(deal: dict, affiliates: dict) -> dict:
+    url = apply_affiliate(deal["claim_url"], affiliates)
+    social = deal.get("social_post", "")
+    if url != deal["claim_url"]:
+        social = social.replace(deal["claim_url"], url)
+    social = cap_social(social)
+    now = int(time.time())
+    return {
+        "key": entity_key(deal),
+        "provider": deal["provider"],
+        "model_id": deal.get("model_id", ""),
+        "deal_type": deal["deal_type"],
+        "routable": bool(deal.get("routable")),
+        "openrouter_id": deal.get("openrouter_id", ""),
+        "context_length": deal.get("context_length", 0),
+        "supports_tools": bool(deal.get("supports_tools", False)),
+        "claim_url": url,
+        "summary": deal["summary"],
+        "social_post": social,
+        "source": deal.get("source", ""),
+        "status": "active",
+        "added_at": now,
+        "expired_at": None,
+    }
+
+
+def write_catalog(catalog: dict, affiliates: dict) -> None:
+    out = {
+        "generated_at": int(time.time()),
+        "provider_models": [
+            {**m, "claim_url": apply_affiliate(m.get("claim_url", ""), affiliates)}
+            for m in sorted(catalog.get("provider_models", []), key=lambda m: m["id"])
+        ],
+        "keyless_endpoints": catalog.get("keyless_endpoints", []),
+    }
+    config.DOCS_DIR.mkdir(parents=True, exist_ok=True)
+    tmp_path = config.CATALOG_PATH.with_suffix(".json.tmp")
+    with open(tmp_path, "w", encoding="utf-8") as fh:
+        json.dump(out, fh, indent=2)
+        fh.write("\n")
+    tmp_path.replace(config.CATALOG_PATH)
+    log.info("Wrote catalog: %d models, %d keyless endpoints",
+             len(out["provider_models"]), len(out["keyless_endpoints"]))
+
+
+def update_feed(new_deals: list[dict], expired_entries: list[dict], affiliates: dict) -> dict:
+    try:
+        with open(config.FEED_PATH, encoding="utf-8") as fh:
+            feed = json.load(fh)
+    except (OSError, ValueError):
+        feed = {}
+    if not isinstance(feed, dict):
+        feed = {}
+    raw_deals = feed.get("deals")
+    deals = [d for d in raw_deals if isinstance(d, dict)] if isinstance(raw_deals, list) else []
+    by_key = {d.get("key"): d for d in deals if d.get("key")}
+
+    now = int(time.time())
+    for entry in expired_entries:
+        is_keyless = bool(entry.get("base_url")) and not entry.get("id")
+        key = f"keyless:{entry.get('name', '')}" if is_keyless else entity_key(entry)
+        existing = by_key.get(key)
+        if existing:
+            existing["status"] = "expired"
+            existing["expired_at"] = entry.get("expired_at", now)
+            existing["reason"] = entry.get("reason", "expired")
+        else:
+            record = {
+                "key": key,
+                "provider": "keyless" if is_keyless else entry.get("provider", ""),
+                "model_id": entry.get("model_id", entry.get("name", "")),
+                "deal_type": entry.get("deal_type", "free_tier"),
+                "routable": bool(entry.get("id")),
+                "openrouter_id": entry.get("id", ""),
+                "claim_url": entry.get("claim_url", entry.get("base_url", "")),
+                "summary": entry.get("summary", entry.get("notes", "")),
+                "status": "expired",
+                "added_at": entry.get("added_at", now),
+                "expired_at": entry.get("expired_at", now),
+                "reason": entry.get("reason", "expired"),
+            }
+            deals.append(record)
+            by_key[key] = record
+
+    for deal in new_deals:
+        record = _deal_record(deal, affiliates)
+        existing = by_key.get(record["key"])
+        if existing:
+            existing.update(record)
+            existing.pop("reason", None)
+        else:
+            deals.append(record)
+            by_key[record["key"]] = record
+
+    deals.sort(key=lambda d: d.get("added_at", 0), reverse=True)
+    feed = {
+        "updated_at": now,
+        "deals": deals[:FEED_HISTORY_LIMIT],
+        "sponsored": affiliates.get("sponsored", []),
+    }
+    tmp_path = config.FEED_PATH.with_suffix(".json.tmp")
+    with open(tmp_path, "w", encoding="utf-8") as fh:
+        json.dump(feed, fh, indent=2)
+        fh.write("\n")
+    tmp_path.replace(config.FEED_PATH)
+    log.info("Wrote feed: %d deals", len(feed["deals"]))
+    return feed
+
+
+def _telegram_card(deal: dict) -> str:
+    label = {"free_tier": "FREE TIER", "credits": "FREE CREDITS", "promo": "PROMO"}[deal["deal_type"]]
+    title = deal["provider"] + (f"/{deal['model_id']}" if deal.get("model_id") else "")
+    lines = [f"<b>[{label}] {html.escape(title)}</b>", html.escape(deal["summary"])]
+    if deal.get("routable") and deal.get("openrouter_id"):
+        meta = []
+        if deal.get("context_length"):
+            meta.append(f"ctx {deal['context_length']:,}")
+        meta.append("tools: yes" if deal.get("supports_tools") else "tools: no")
+        lines.append(f"<code>{html.escape(deal['openrouter_id'])}</code> ({', '.join(meta)})")
+    lines.append(f'<a href="{html.escape(deal["claim_url"], quote=True)}">Claim deal</a>')
+    return "\n".join(lines)
+
+
+def _tg_send(token: str, payload: dict) -> bool:
+    url = f"https://api.telegram.org/bot{token}/sendMessage"
+    for attempt in range(2):
+        try:
+            resp = requests.post(url, json=payload, timeout=config.HTTP_TIMEOUT)
+        except requests.RequestException as exc:
+            log.warning("Telegram send error (non-fatal): %s", exc)
+            return False
+        if resp.status_code == 200:
+            return True
+        if resp.status_code == 429 and attempt == 0:
+            try:
+                retry_after = int(resp.json().get("parameters", {}).get("retry_after", 5))
+            except (ValueError, AttributeError):
+                retry_after = 5
+            log.warning("Telegram 429; retrying after %ds", retry_after)
+            time.sleep(min(retry_after, 60) + 1)
+            continue
+        log.warning("Telegram send failed (%d): %s", resp.status_code, resp.text[:200])
+        return False
+    return False
+
+
+def publish_telegram(deals: list[dict], affiliates: dict) -> None:
+    token = config.env("TELEGRAM_BOT_TOKEN")
+    chat_id = config.env("TELEGRAM_CHAT_ID")
+    if not (token and chat_id):
+        log.info("Telegram skipped: credentials not configured")
+        return
+    for i, deal in enumerate(deals):
+        if i:
+            time.sleep(1.1)  # stay under Telegram's ~1 msg/s per-chat flood limit
+        record = _deal_record(deal, affiliates)
+        _tg_send(
+            token,
+            {
+                "chat_id": chat_id,
+                "text": _telegram_card(record),
+                "parse_mode": "HTML",
+                "disable_web_page_preview": True,
+            },
+        )
+
+
+def _x_texts(deals: list[dict], affiliates: dict) -> list[str]:
+    records = [_deal_record(d, affiliates) for d in deals]
+    if len(records) > config.X_DIGEST_THRESHOLD:
+        lines = [f"Vibe Radar: {len(records)} new free AI deals"]
+        for r in records:
+            name = r["provider"] + (f"/{r['model_id']}" if r.get("model_id") else "")
+            lines.append(f"- {name} [{r['deal_type']}] {r['claim_url']}")
+        digest = "\n".join(lines)
+        if len(digest) <= X_POST_LIMIT:
+            return [digest]
+        # Trim to a short digest + portal link if the full list overflows.
+        short = f"Vibe Radar: {len(records)} new free AI API deals just verified. Full list: https://chukarai.github.io/Vibe_Radar/"
+        return [short[:X_POST_LIMIT]]
+    texts = []
+    for r in records:
+        text = r.get("social_post") or r["summary"]
+        texts.append(cap_text(text, X_POST_LIMIT))
+    return texts
+
+
+async def _post_x_async(texts: list[str], auth_token: str, ct0: str, proxy: str) -> None:
+    from twikit import Client
+
+    client = Client("en-US", proxy=proxy or None)
+    client.set_cookies({"auth_token": auth_token, "ct0": ct0})
+    for text in texts:
+        await client.create_tweet(text=text)
+
+
+def publish_x(deals: list[dict], affiliates: dict) -> None:
+    auth_token = config.env("TWITTER_AUTH_TOKEN")
+    ct0 = config.env("TWITTER_CT0")
+    if not (auth_token and ct0):
+        log.info("X publish skipped: credentials not configured")
+        return
+    if not deals:
+        return
+    texts = _x_texts(deals, affiliates)
+    try:
+        asyncio.run(_post_x_async(texts, auth_token, ct0, config.env("X_PROXY_URL")))
+        log.info("X: posted %d tweet(s)", len(texts))
+    except Exception as exc:  # noqa: BLE001 - X must never break the pipeline
+        log.warning("X publish failed (non-fatal): %s", exc)

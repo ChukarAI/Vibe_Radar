@@ -1,0 +1,1 @@
+"""Vibe Radar: automated AI free-tier and promo discovery pipeline."""

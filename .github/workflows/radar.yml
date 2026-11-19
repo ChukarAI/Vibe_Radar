@@ -1,0 +1,57 @@
+name: Vibe Radar Sweep
+
+on:
+  schedule:
+    - cron: "0 */3 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: vibe-radar
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  sweep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run radar pipeline
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TWITTER_AUTH_TOKEN: ${{ secrets.TWITTER_AUTH_TOKEN }}
+          TWITTER_CT0: ${{ secrets.TWITTER_CT0 }}
+          X_PROXY_URL: ${{ secrets.X_PROXY_URL }}
+          X_LIST_ID: ${{ secrets.X_LIST_ID }}
+        run: python -m src.main
+
+      - name: Commit and push radar state
+        run: |
+          git config user.name "vibe-radar[bot]"
+          git config user.email "actions@users.noreply.github.com"
+          git pull --rebase --autostash origin "${{ github.ref_name }}"
+          git add docs/catalog.json docs/feed.json state/seen.json
+          if git diff --cached --quiet; then
+            echo "No state changes this sweep."
+          else
+            git commit -m "radar: sweep $(date -u +%Y-%m-%dT%H:%MZ)"
+            git push
+          fi
