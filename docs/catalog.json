@@ -1,5 +1,5 @@
 {
-  "generated_at": 1795236182,
+  "generated_at": 1795269191,
   "provider_models": [],
   "keyless_endpoints": [
     {
@@ -13,7 +13,7 @@
       ],
       "notes": "OpenAI-compatible, no key required. Rate limited; community funded.",
       "added_at": 1795110617,
-      "last_verified": 1795236182
+      "last_verified": 1795269191
     }
   ]
 }
