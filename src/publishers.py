@@ -3,6 +3,7 @@ import asyncio
 import html
 import json
 import logging
+import re
 import time
 from urllib.parse import urlencode, urlparse, urlunparse, parse_qsl
 
@@ -81,6 +82,18 @@ def _deal_record(deal: dict, affiliates: dict) -> dict:
     }
 
 
+def _remote_model(model_id: str, context: int, supports_tools: bool = False) -> dict:
+    role_hint = "code" if any(
+        marker in model_id.lower() for marker in ("coder", "codestral", "dev")
+    ) else "chat"
+    return {
+        "id": model_id,
+        "context": context,
+        "supports_tools": supports_tools,
+        "role_hint": role_hint,
+    }
+
+
 def write_catalog(catalog: dict, affiliates: dict) -> None:
     generated_at = int(time.time())
     provider_models = [
@@ -96,15 +109,19 @@ def write_catalog(catalog: dict, affiliates: dict) -> None:
             "id": "openrouter",
             "base_url": config.OPENROUTER_CHAT_URL,
             "models": [
-                {"id": m["id"], "context": m.get("context_length", 0)}
+                _remote_model(m["id"], m.get("context_length", 0), bool(m.get("supports_tools")))
                 for m in provider_models
             ],
         })
     for ep in keyless:
+        slug = re.sub(r"[^a-z0-9]+", "-", ep.get("name", "").lower()).strip("-")
+        base_url = ep.get("base_url", "").rstrip("/")
+        if base_url and not base_url.endswith("/chat/completions"):
+            base_url += "/chat/completions"
         providers.append({
-            "id": f"keyless:{ep.get('name', '')}",
-            "base_url": ep.get("base_url", ""),
-            "models": [{"id": mid, "context": 0} for mid in ep.get("models", [])],
+            "id": f"keyless-{slug}",
+            "base_url": base_url,
+            "models": [_remote_model(mid, 0) for mid in ep.get("models", [])],
         })
 
     out = {
@@ -114,7 +131,7 @@ def write_catalog(catalog: dict, affiliates: dict) -> None:
         # Vibe Router RemoteCatalog compatibility
         "updated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(generated_at)),
         "providers": providers,
-        "daily_free_chain": [m["id"] for m in provider_models],
+        "daily_free_chain": [f"openrouter/{m['id']}" for m in provider_models],
     }
     config.DOCS_DIR.mkdir(parents=True, exist_ok=True)
     tmp_path = config.CATALOG_PATH.with_suffix(".json.tmp")

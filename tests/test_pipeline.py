@@ -226,28 +226,77 @@ class TestImportGuard(unittest.TestCase):
 
 class TestCatalogSchema(unittest.TestCase):
     def test_emits_remote_catalog_schema(self):
-        tmp = Path(tempfile.mkdtemp())
-        catalog = {"provider_models": [
+        provider_models = [
             {"id": "a/b:free", "provider": "a", "model_id": "b", "deal_type": "free_tier",
              "context_length": 8000, "supports_tools": True, "claim_url": "https://openrouter.ai/a/b:free",
              "summary": "s", "added_at": 1, "last_verified": 1},
-        ], "keyless_endpoints": [
-            {"name": "Pollinations", "base_url": "https://text.pollinations.ai/openai",
-             "check_url": "https://text.pollinations.ai/models", "models": ["openai"], "notes": "n"},
-        ]}
-        with mock.patch.object(config, "CATALOG_PATH", tmp / "catalog.json"), \
-             mock.patch.object(config, "DOCS_DIR", tmp):
-            publishers.write_catalog(catalog, {"url_params": {}, "sponsored": []})
-        out = json.loads((tmp / "catalog.json").read_text(encoding="utf-8"))
+            {"id": "deepseek/deepseek-chat:free", "provider": "deepseek", "model_id": "deepseek-chat",
+             "deal_type": "free_tier", "context_length": 64000, "supports_tools": False,
+             "claim_url": "https://openrouter.ai/deepseek/deepseek-chat:free", "summary": "s"},
+            {"id": "meta-llama/llama-3.3-70b-dev:free", "provider": "meta-llama", "model_id": "llama-3.3-70b-dev",
+             "deal_type": "free_tier", "context_length": 128000, "supports_tools": False,
+             "claim_url": "https://openrouter.ai/meta-llama/llama-3.3-70b-dev:free", "summary": "s"},
+            {"id": "mistralai/codestral-latest:free", "provider": "mistralai", "model_id": "codestral-latest",
+             "deal_type": "free_tier", "context_length": 32000, "supports_tools": True,
+             "claim_url": "https://openrouter.ai/mistralai/codestral-latest:free", "summary": "s"},
+            {"id": "qwen/qwen3-coder:free", "provider": "qwen", "model_id": "qwen3-coder",
+             "deal_type": "free_tier", "context_length": 256000, "supports_tools": True,
+             "claim_url": "https://openrouter.ai/qwen/qwen3-coder:free", "summary": "s"},
+        ]
+        keyless_endpoints = [
+            {"name": "Pollinations Text", "base_url": "https://text.pollinations.ai/openai",
+             "check_url": "https://text.pollinations.ai/models", "models": ["openai", "mistral"], "notes": "n"},
+            {"name": "Example V1!", "base_url": "https://example.test/v1/",
+             "check_url": "https://example.test/models", "models": ["qwen/qwen3-coder"], "notes": "n"},
+            {"name": "Ready API", "base_url": "https://ready.test/v1/chat/completions",
+             "check_url": "https://ready.test/models", "models": ["deepseek-chat"], "notes": "n"},
+        ]
+        catalog = {"provider_models": provider_models, "keyless_endpoints": keyless_endpoints}
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            tmp = Path(tmp_dir)
+            with mock.patch.object(config, "CATALOG_PATH", tmp / "catalog.json"), \
+                 mock.patch.object(config, "DOCS_DIR", tmp):
+                publishers.write_catalog(catalog, {"url_params": {}, "sponsored": []})
+            out = json.loads((tmp / "catalog.json").read_text(encoding="utf-8"))
+
         self.assertIn("updated_at", out)
         self.assertIn("providers", out)
-        self.assertIn("daily_free_chain", out)
-        self.assertIn("a/b:free", out["daily_free_chain"])
-        self.assertEqual(out["providers"][0]["id"], "openrouter")
-        self.assertEqual(out["providers"][0]["base_url"], config.OPENROUTER_CHAT_URL)
-        # Legacy fields preserved for portal
+        self.assertEqual(out["daily_free_chain"][0], "openrouter/a/b:free")
+        self.assertTrue(all(mid.startswith("openrouter/") for mid in out["daily_free_chain"]))
+        self.assertNotIn("a/b:free", out["daily_free_chain"])
+        self.assertEqual(len(out["daily_free_chain"]), len(provider_models))
+
+        providers = out["providers"]
+        self.assertEqual(providers[0]["id"], "openrouter")
+        self.assertTrue(all(p["base_url"].endswith("/chat/completions") for p in providers))
+        remote_models = {m["id"]: m for m in providers[0]["models"]}
+        self.assertEqual(remote_models["a/b:free"], {
+            "id": "a/b:free", "context": 8000, "supports_tools": True, "role_hint": "chat",
+        })
+        self.assertEqual(remote_models["deepseek/deepseek-chat:free"], {
+            "id": "deepseek/deepseek-chat:free", "context": 64000,
+            "supports_tools": False, "role_hint": "chat",
+        })
+        for model_id in ("meta-llama/llama-3.3-70b-dev:free", "mistralai/codestral-latest:free", "qwen/qwen3-coder:free"):
+            self.assertEqual(remote_models[model_id]["role_hint"], "code")
+            self.assertIsInstance(remote_models[model_id]["supports_tools"], bool)
+
+        self.assertEqual(providers[1]["id"], "keyless-pollinations-text")
+        self.assertEqual(providers[1]["base_url"], "https://text.pollinations.ai/openai/chat/completions")
+        self.assertEqual(providers[1]["models"][0], {
+            "id": "openai", "context": 0, "supports_tools": False, "role_hint": "chat",
+        })
+        self.assertEqual(providers[2]["id"], "keyless-example-v1")
+        self.assertEqual(providers[2]["base_url"], "https://example.test/v1/chat/completions")
+        self.assertEqual(providers[2]["models"][0]["role_hint"], "code")
+        self.assertEqual(providers[3]["id"], "keyless-ready-api")
+        self.assertEqual(providers[3]["base_url"], "https://ready.test/v1/chat/completions")
+
+        # Legacy fields and endpoint URLs remain unchanged for the portal.
         self.assertIn("provider_models", out)
-        self.assertIn("keyless_endpoints", out)
+        self.assertEqual(out["keyless_endpoints"], keyless_endpoints)
+        self.assertEqual(out["keyless_endpoints"][0]["base_url"], "https://text.pollinations.ai/openai")
+        self.assertEqual(out["keyless_endpoints"][1]["base_url"], "https://example.test/v1/")
 
 
 if __name__ == "__main__":
