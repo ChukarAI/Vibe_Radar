@@ -1,5 +1,5 @@
 {
-  "generated_at": 1795505461,
+  "generated_at": 1795549679,
   "provider_models": [],
   "keyless_endpoints": [
     {
@@ -13,26 +13,32 @@
       ],
       "notes": "OpenAI-compatible, no key required. Rate limited; community funded.",
       "added_at": 1795110617,
-      "last_verified": 1795505461
+      "last_verified": 1795549679
     }
   ],
-  "updated_at": "2026-11-24T07:31:01Z",
+  "updated_at": "2026-11-24T19:47:59Z",
   "providers": [
     {
-      "id": "keyless:Pollinations Text",
-      "base_url": "https://text.pollinations.ai/openai",
+      "id": "keyless-pollinations-text",
+      "base_url": "https://text.pollinations.ai/openai/chat/completions",
       "models": [
         {
           "id": "openai",
-          "context": 0
+          "context": 0,
+          "supports_tools": false,
+          "role_hint": "chat"
         },
         {
           "id": "mistral",
-          "context": 0
+          "context": 0,
+          "supports_tools": false,
+          "role_hint": "chat"
         },
         {
           "id": "llama",
-          "context": 0
+          "context": 0,
+          "supports_tools": false,
+          "role_hint": "chat"
         }
       ]
     }
