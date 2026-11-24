@@ -39,9 +39,11 @@ def _headers(api_key: str) -> dict:
 def _classify(status: int, body: str) -> str:
     if status == 200:
         return "ok"
-    if status in (401, 403):
+    if status in (401, 403, 402):
+        # 402 = account out of credits; like 401/403 it says nothing about the
+        # model itself. Non-destructive: keep entries, hold new deals.
         return "auth"
-    if status in (404, 402):
+    if status == 404:
         return "dead"
     if status == 400:
         lowered = body.lower()
@@ -53,7 +55,8 @@ def _classify(status: int, body: str) -> str:
 
 def _response_outcome(resp: requests.Response) -> str:
     """OpenRouter can return HTTP 200 with an {"error": ...} body (upstream
-    provider failures). A 200 alone is not proof of liveness."""
+    provider failures). A 200 alone is not proof of liveness; choices must be
+    a non-empty list of dicts."""
     if resp.status_code != 200:
         return _classify(resp.status_code, resp.text[:500])
     try:
@@ -63,7 +66,9 @@ def _response_outcome(resp: requests.Response) -> str:
     if not isinstance(data, dict):
         return "transient"
     err = data.get("error")
-    if err and not data.get("choices"):
+    choices = data.get("choices")
+    valid_choices = isinstance(choices, list) and bool(choices) and isinstance(choices[0], dict)
+    if err and not valid_choices:
         code = err.get("code") if isinstance(err, dict) else None
         msg = err.get("message", "") if isinstance(err, dict) else str(err)
         try:
@@ -71,9 +76,19 @@ def _response_outcome(resp: requests.Response) -> str:
         except (TypeError, ValueError, OverflowError):
             code = 500
         return _classify(code, str(msg))
-    if not data.get("choices"):
+    if not valid_choices:
         return "transient"
     return "ok"
+
+
+def _first_choice(resp: requests.Response) -> dict | None:
+    try:
+        choices = resp.json().get("choices")
+    except (ValueError, AttributeError):
+        return None
+    if isinstance(choices, list) and choices and isinstance(choices[0], dict):
+        return choices[0]
+    return None
 
 
 def probe_model(openrouter_id: str, api_key: str) -> dict:
@@ -88,7 +103,7 @@ def probe_model(openrouter_id: str, api_key: str) -> dict:
                 "max_tokens": 5,
                 "messages": [{"role": "user", "content": "ping"}],
             },
-            timeout=config.HTTP_TIMEOUT,
+            timeout=config.PROBE_TIMEOUT,
         )
         result["outcome"] = _response_outcome(resp)
         if result["outcome"] != "ok":
@@ -109,12 +124,11 @@ def probe_model(openrouter_id: str, api_key: str) -> dict:
                 "tools": _TOOL_DEF,
                 "tool_choice": "required",
             },
-            timeout=config.HTTP_TIMEOUT,
+            timeout=config.PROBE_TIMEOUT,
         )
         if _response_outcome(resp) == "ok":
-            data = resp.json()
-            choice = data["choices"][0]
-            message = choice.get("message", {}) if isinstance(choice, dict) else {}
+            choice = _first_choice(resp)
+            message = choice.get("message", {}) if choice else {}
             tool_calls = message.get("tool_calls") if isinstance(message, dict) else None
             result["supports_tools"] = isinstance(tool_calls, list) and bool(tool_calls)
         elif resp.status_code in (200, 400):
@@ -126,7 +140,7 @@ def probe_model(openrouter_id: str, api_key: str) -> dict:
     return result
 
 
-def verify_new_deals(deals: list[dict], api_key: str) -> tuple[list[dict], list[dict]]:
+def verify_new_deals(deals: list[dict], api_key: str, deadline: float | None = None) -> tuple[list[dict], list[dict]]:
     """Return (publishable, retryable) deals.
 
     Routable deals are publishable only after an `ok` live probe. Missing/auth
@@ -145,14 +159,25 @@ def verify_new_deals(deals: list[dict], api_key: str) -> tuple[list[dict], list[
             log.warning("OPENROUTER_API_KEY missing; %d routable deals held for retry", len(retryable))
         return verified, retryable
 
-    for deal in deals:
+    for index, deal in enumerate(deals):
         if not deal.get("routable") or not deal.get("openrouter_id"):
             verified.append(deal)
             continue
+        if deadline is not None and index < len(deals) - 1 and time.time() > deadline:
+            log.warning("Probe budget exhausted; holding remaining deals for retry")
+            retryable.extend(deals[index:])
+            break
         probe = probe_model(deal["openrouter_id"], api_key)
         outcome = probe["outcome"]
-        if outcome in ("auth", "transient"):
-            log.info("Holding deal %s for retry (%s)", deal["openrouter_id"], outcome)
+        if outcome == "auth":
+            # The credential itself is failing — no per-model signal at all.
+            # Abort the whole verification round rather than silently dropping
+            # or mis-publishing a subset.
+            log.error("OpenRouter auth failure on %s; aborting verification round", deal["openrouter_id"])
+            retryable.extend(deals[index:])
+            break
+        if outcome == "transient":
+            log.info("Holding deal %s for retry (transient)", deal["openrouter_id"])
             retryable.append(deal)
             continue
         if outcome != "ok":
@@ -181,16 +206,21 @@ def _entry_from_deal(deal: dict) -> dict:
     }
 
 
-def reverify_catalog(catalog: dict, state: dict, api_key: str) -> tuple[dict, list[dict]]:
+def reverify_catalog(catalog: dict, state: dict, api_key: str, deadline: float | None = None) -> tuple[dict, list[dict]]:
     """Re-probe every catalog entry; return (updated_catalog, expired_entries)."""
     expired = []
     strikes = state["strikes"]
+    auth_failed = False
 
     kept_models = []
-    for entry in catalog.get("provider_models", []):
+    for index, entry in enumerate(catalog.get("provider_models", [])):
         if not api_key:
             kept_models.append(entry)
             continue
+        if deadline is not None and index < len(catalog["provider_models"]) - 1 and time.time() > deadline:
+            log.warning("Reverification budget exhausted; keeping %d unverified entries", len(catalog["provider_models"]) - index)
+            kept_models.extend(catalog["provider_models"][index:])
+            break
         probe = probe_model(entry["id"], api_key)
         outcome = probe["outcome"]
         if outcome == "ok":
@@ -199,11 +229,15 @@ def reverify_catalog(catalog: dict, state: dict, api_key: str) -> tuple[dict, li
             if probe["supports_tools"] is not None:
                 entry["supports_tools"] = probe["supports_tools"]
             kept_models.append(entry)
+        elif outcome == "auth":
+            # Credential-level failure: never penalize or expire models for it.
+            # Keep everything already scanned and abort the sweep.
+            auth_failed = True
+            kept_models.extend(catalog["provider_models"][index:])
+            break
         elif outcome == "dead":
             strikes.pop(entry["id"], None)
             expired.append({**entry, "status": "expired", "expired_at": int(time.time()), "reason": "probe_dead"})
-        elif outcome == "auth":
-            kept_models.append(entry)
         else:
             strikes[entry["id"]] = strikes.get(entry["id"], 0) + 1
             if strikes[entry["id"]] >= config.MAX_STRIKES:
@@ -238,7 +272,9 @@ def reverify_catalog(catalog: dict, state: dict, api_key: str) -> tuple[dict, li
                 kept_keyless.append(endpoint)
     catalog["keyless_endpoints"] = kept_keyless
 
-    if expired:
+    if auth_failed:
+        log.warning("OpenRouter auth failure during reverification; catalog left unexpired")
+    elif expired:
         log.info("Lifecycle: %d entries expired", len(expired))
     return catalog, expired
 

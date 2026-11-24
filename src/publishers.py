@@ -82,13 +82,39 @@ def _deal_record(deal: dict, affiliates: dict) -> dict:
 
 
 def write_catalog(catalog: dict, affiliates: dict) -> None:
+    generated_at = int(time.time())
+    provider_models = [
+        {**m, "claim_url": apply_affiliate(m.get("claim_url", ""), affiliates)}
+        for m in sorted(catalog.get("provider_models", []), key=lambda m: m["id"])
+    ]
+    keyless = catalog.get("keyless_endpoints", [])
+
+    # Vibe Router RemoteCatalog schema (consumed by sync_remote_catalog).
+    providers = []
+    if provider_models:
+        providers.append({
+            "id": "openrouter",
+            "base_url": config.OPENROUTER_CHAT_URL,
+            "models": [
+                {"id": m["id"], "context": m.get("context_length", 0)}
+                for m in provider_models
+            ],
+        })
+    for ep in keyless:
+        providers.append({
+            "id": f"keyless:{ep.get('name', '')}",
+            "base_url": ep.get("base_url", ""),
+            "models": [{"id": mid, "context": 0} for mid in ep.get("models", [])],
+        })
+
     out = {
-        "generated_at": int(time.time()),
-        "provider_models": [
-            {**m, "claim_url": apply_affiliate(m.get("claim_url", ""), affiliates)}
-            for m in sorted(catalog.get("provider_models", []), key=lambda m: m["id"])
-        ],
-        "keyless_endpoints": catalog.get("keyless_endpoints", []),
+        "generated_at": generated_at,
+        "provider_models": provider_models,
+        "keyless_endpoints": keyless,
+        # Vibe Router RemoteCatalog compatibility
+        "updated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(generated_at)),
+        "providers": providers,
+        "daily_free_chain": [m["id"] for m in provider_models],
     }
     config.DOCS_DIR.mkdir(parents=True, exist_ok=True)
     tmp_path = config.CATALOG_PATH.with_suffix(".json.tmp")
@@ -96,8 +122,8 @@ def write_catalog(catalog: dict, affiliates: dict) -> None:
         json.dump(out, fh, indent=2)
         fh.write("\n")
     tmp_path.replace(config.CATALOG_PATH)
-    log.info("Wrote catalog: %d models, %d keyless endpoints",
-             len(out["provider_models"]), len(out["keyless_endpoints"]))
+    log.info("Wrote catalog: %d models, %d keyless endpoints, %d providers",
+             len(provider_models), len(keyless), len(providers))
 
 
 def update_feed(new_deals: list[dict], expired_entries: list[dict], affiliates: dict) -> dict:

@@ -107,8 +107,11 @@ def main() -> None:
             unique.append(deal)
     new_deals = unique
 
-    verified, retryable = verify_new_deals(new_deals, or_key)
-    baseline_verified, baseline_retryable = verify_new_deals(baseline_deals, or_key)
+    # Shared probe deadline so verification can never eat the whole job budget.
+    probe_deadline = time.time() + config.PROBE_TIME_BUDGET_SECS
+
+    verified, retryable = verify_new_deals(new_deals, or_key, probe_deadline)
+    baseline_verified, baseline_retryable = verify_new_deals(baseline_deals, or_key, probe_deadline)
 
     # If an LLM-routable deal could not be verified, leave its source posts
     # unseen so the next run retries it. Other published entities are protected
@@ -121,7 +124,7 @@ def main() -> None:
     if first_run and models and or_key and not baseline_retryable:
         state["baseline_complete"] = True
 
-    catalog, expired = reverify_catalog(catalog, state, or_key)
+    catalog, expired = reverify_catalog(catalog, state, or_key, probe_deadline)
 
     existing_ids = {m["id"] for m in catalog["provider_models"]}
     for entry in deals_to_catalog_entries(baseline_verified + verified):

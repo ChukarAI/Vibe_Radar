@@ -310,9 +310,12 @@ def extract_deals(posts: list[dict], state: dict) -> tuple[list[dict], list[dict
     if not api_key:
         log.warning("GEMINI_API_KEY missing; skipping LLM extraction (posts kept unseen)")
         return [], []
-
-    from google import genai
-    from google.genai import types
+    try:
+        from google import genai
+        from google.genai import types
+    except ImportError:
+        log.error("google-genai not installed; run pip install -r requirements.txt (posts kept unseen)")
+        return [], []
 
     client = genai.Client(api_key=api_key)
     deals, processed = [], []

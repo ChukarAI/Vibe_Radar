@@ -12,6 +12,10 @@ AFFILIATES_PATH = ROOT / "affiliates.json"
 
 USER_AGENT = "VibeRadar/1.0 (+https://github.com/ChukarAI/Vibe_Radar; free-tier discovery bot)"
 HTTP_TIMEOUT = 30
+# Probe budget: worst case must stay well under the 30-min job timeout even
+# with dozens of models (2 requests per model, sequential).
+PROBE_TIMEOUT = 10
+PROBE_TIME_BUDGET_SECS = 600
 
 OPENROUTER_MODELS_URL = "https://openrouter.ai/api/v1/models"
 OPENROUTER_CHAT_URL = "https://openrouter.ai/api/v1/chat/completions"
