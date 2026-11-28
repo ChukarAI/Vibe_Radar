@@ -3,7 +3,6 @@ import asyncio
 import html
 import json
 import logging
-import re
 import time
 from urllib.parse import urlencode, urlparse, urlunparse, parse_qsl
 
@@ -113,16 +112,10 @@ def write_catalog(catalog: dict, affiliates: dict) -> None:
                 for m in provider_models
             ],
         })
-    for ep in keyless:
-        slug = re.sub(r"[^a-z0-9]+", "-", ep.get("name", "").lower()).strip("-")
-        base_url = ep.get("base_url", "").rstrip("/")
-        if base_url and not base_url.endswith("/chat/completions"):
-            base_url += "/chat/completions"
-        providers.append({
-            "id": f"keyless-{slug}",
-            "base_url": base_url,
-            "models": [_remote_model(mid, 0) for mid in ep.get("models", [])],
-        })
+    # Keyless endpoints are emitted ONLY in keyless_endpoints[] (native
+    # schema). The legacy providers[] array is strictly for openrouter:
+    # emitting keyless-* providers here made Router register every keyless
+    # endpoint twice (legacy keyless-<slug> + native radar-<slug>).
 
     out = {
         "generated_at": generated_at,
@@ -308,3 +301,25 @@ def publish_x(deals: list[dict], affiliates: dict) -> None:
         log.info("X: posted %d tweet(s)", len(texts))
     except Exception as exc:  # noqa: BLE001 - X must never break the pipeline
         log.warning("X publish failed (non-fatal): %s", exc)
+
+
+def publish_baseline_summary(count: int, affiliates: dict) -> None:
+    """One single summary announcement for the first populated catalog.
+
+    Baseline models are otherwise silent (no per-model cards). This fires at
+    most once, when the verified catalog first transitions from 0 to >0, and
+    only on channels that are configured; it never fails the run.
+    """
+    text = f"Vibe Radar baseline live: {count} free models"
+    token = config.env("TELEGRAM_BOT_TOKEN")
+    chat_id = config.env("TELEGRAM_CHAT_ID")
+    if token and chat_id:
+        _tg_send(token, {"chat_id": chat_id, "text": text, "disable_web_page_preview": True})
+    auth_token = config.env("TWITTER_AUTH_TOKEN")
+    ct0 = config.env("TWITTER_CT0")
+    if auth_token and ct0:
+        try:
+            asyncio.run(_post_x_async([text], auth_token, ct0, config.env("X_PROXY_URL")))
+            log.info("X: posted baseline summary")
+        except Exception as exc:  # noqa: BLE001 - X must never break the pipeline
+            log.warning("X baseline summary failed (non-fatal): %s", exc)

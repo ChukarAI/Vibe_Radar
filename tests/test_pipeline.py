@@ -16,6 +16,7 @@ REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO))
 
 from src import config, extractor, publishers, verifier  # noqa: E402
+from src import main as radar_main  # noqa: E402
 
 
 def make_resp(status=200, payload=None, text=None):
@@ -267,8 +268,12 @@ class TestCatalogSchema(unittest.TestCase):
         self.assertEqual(len(out["daily_free_chain"]), len(provider_models))
 
         providers = out["providers"]
+        # Legacy providers[] is strictly openrouter now: keyless endpoints
+        # must NOT be duplicated here as keyless-* providers (P1-c dedupe).
+        self.assertEqual(len(providers), 1)
         self.assertEqual(providers[0]["id"], "openrouter")
         self.assertTrue(all(p["base_url"].endswith("/chat/completions") for p in providers))
+        self.assertTrue(all(not p["id"].startswith("keyless-") for p in providers))
         remote_models = {m["id"]: m for m in providers[0]["models"]}
         self.assertEqual(remote_models["a/b:free"], {
             "id": "a/b:free", "context": 8000, "supports_tools": True, "role_hint": "chat",
@@ -281,22 +286,128 @@ class TestCatalogSchema(unittest.TestCase):
             self.assertEqual(remote_models[model_id]["role_hint"], "code")
             self.assertIsInstance(remote_models[model_id]["supports_tools"], bool)
 
-        self.assertEqual(providers[1]["id"], "keyless-pollinations-text")
-        self.assertEqual(providers[1]["base_url"], "https://text.pollinations.ai/openai/chat/completions")
-        self.assertEqual(providers[1]["models"][0], {
-            "id": "openai", "context": 0, "supports_tools": False, "role_hint": "chat",
-        })
-        self.assertEqual(providers[2]["id"], "keyless-example-v1")
-        self.assertEqual(providers[2]["base_url"], "https://example.test/v1/chat/completions")
-        self.assertEqual(providers[2]["models"][0]["role_hint"], "code")
-        self.assertEqual(providers[3]["id"], "keyless-ready-api")
-        self.assertEqual(providers[3]["base_url"], "https://ready.test/v1/chat/completions")
-
         # Legacy fields and endpoint URLs remain unchanged for the portal.
         self.assertIn("provider_models", out)
         self.assertEqual(out["keyless_endpoints"], keyless_endpoints)
         self.assertEqual(out["keyless_endpoints"][0]["base_url"], "https://text.pollinations.ai/openai")
         self.assertEqual(out["keyless_endpoints"][1]["base_url"], "https://example.test/v1/")
+
+
+def _baseline_state(pending):
+    return {
+        "posts": {}, "entities": {}, "strikes": {},
+        "baseline_complete": False, "baseline_pending": sorted(pending),
+        "baseline_snapshot_taken": True, "baseline_announced": False,
+        "keyless_seeded": [],
+    }
+
+
+class TestSnapshotBaseline(unittest.TestCase):
+    def test_snapshot_records_initial_ids_once(self):
+        state = _baseline_state([])
+        state["baseline_snapshot_taken"] = False
+        models = [{"id": "a/b:free"}, {"id": "c/d:free"}]
+        radar_main._snapshot_baseline(state, models)
+        self.assertEqual(state["baseline_pending"], ["a/b:free", "c/d:free"])
+        self.assertTrue(state["baseline_snapshot_taken"])
+        # A later fetch must not re-snapshot or resurrect drained models.
+        radar_main._snapshot_baseline(state, [{"id": "e/f:free"}])
+        self.assertEqual(state["baseline_pending"], ["a/b:free", "c/d:free"])
+
+    def test_new_model_outside_snapshot_is_normal_deal(self):
+        # While the baseline is still draining, a model that is NOT in the
+        # snapshot must be partitioned as a normal (announced) new deal.
+        deals = [make_deal("a/b:free"), make_deal("new/model:free")]
+        baseline, new = radar_main._split_baseline_deals(deals, {"a/b:free"})
+        self.assertEqual([d["openrouter_id"] for d in baseline], ["a/b:free"])
+        self.assertEqual([d["openrouter_id"] for d in new], ["new/model:free"])
+
+    def test_verified_and_dead_exit_pending_and_complete(self):
+        state = _baseline_state(["a/b:free", "c/d:free", "e/f:free"])
+        verified = [dict(make_deal("a/b:free"), _probe_outcome="ok")]
+        # c/d:free is dead (in neither list); e/f:free verified too.
+        verified.append(dict(make_deal("e/f:free"), _probe_outcome="ok"))
+        radar_main._apply_baseline_outcomes(state, verified, [])
+        self.assertEqual(state["baseline_pending"], [])
+        self.assertTrue(state["baseline_complete"])
+
+    def test_transient_exits_after_three_strikes(self):
+        state = _baseline_state(["a/b:free"])
+        retryable = [dict(make_deal("a/b:free"), _probe_outcome="transient")]
+        for expected_strikes in (1, 2):
+            radar_main._apply_baseline_outcomes(state, [], retryable)
+            self.assertEqual(state["baseline_pending"], ["a/b:free"])
+            self.assertEqual(state["strikes"], {"a/b:free": expected_strikes})
+            self.assertFalse(state["baseline_complete"])
+        radar_main._apply_baseline_outcomes(state, [], retryable)
+        self.assertEqual(state["baseline_pending"], [])
+        self.assertEqual(state["strikes"], {})
+        self.assertTrue(state["baseline_complete"])
+
+    def test_auth_holds_without_strikes(self):
+        state = _baseline_state(["a/b:free", "c/d:free"])
+        retryable = [
+            dict(make_deal("a/b:free"), _probe_outcome="auth"),
+            make_deal("c/d:free"),  # unprobed tail of an aborted round
+        ]
+        radar_main._apply_baseline_outcomes(state, [], retryable)
+        self.assertEqual(state["baseline_pending"], ["a/b:free", "c/d:free"])
+        self.assertEqual(state["strikes"], {})
+        self.assertFalse(state["baseline_complete"])
+
+    def test_missing_key_holds_all_without_strikes(self):
+        state = _baseline_state(["a/b:free"])
+        retryable = [make_deal("a/b:free")]  # no probe outcome recorded
+        radar_main._apply_baseline_outcomes(state, [], retryable, hold_all=True)
+        self.assertEqual(state["baseline_pending"], ["a/b:free"])
+        self.assertEqual(state["strikes"], {})
+
+
+class TestReverifyAgeAware(unittest.TestCase):
+    def _catalog(self, last_verified):
+        return {"provider_models": [
+            {"id": "a/b:free", "provider": "a", "model_id": "b", "deal_type": "free_tier",
+             "context_length": 8000, "supports_tools": True, "claim_url": "https://openrouter.ai/a/b:free",
+             "summary": "s", "added_at": 1, "last_verified": last_verified},
+        ], "keyless_endpoints": []}
+
+    def _state(self):
+        return {"posts": {}, "entities": {}, "strikes": {}, "baseline_complete": True, "keyless_seeded": []}
+
+    def test_fresh_entry_skips_probe(self):
+        cat = self._catalog(int(time.time()))
+        with mock.patch.object(verifier, "probe_model") as probe:
+            updated, expired = verifier.reverify_catalog(cat, self._state(), "k")
+        probe.assert_not_called()
+        self.assertEqual(len(updated["provider_models"]), 1)
+        self.assertEqual(expired, [])
+
+    def test_stale_entry_is_probed(self):
+        cat = self._catalog(int(time.time()) - config.REVERIFY_INTERVAL_SECS - 60)
+        with mock.patch.object(verifier, "probe_model", return_value={"outcome": "ok", "supports_tools": None}) as probe:
+            updated, expired = verifier.reverify_catalog(cat, self._state(), "k")
+        probe.assert_called_once()
+        self.assertEqual(len(updated["provider_models"]), 1)
+
+
+class TestRefreshMetadata(unittest.TestCase):
+    def test_probe_verified_false_is_preserved(self):
+        catalog = {"provider_models": [
+            {"id": "a/b:free", "context_length": 1, "supports_tools": False},
+        ], "keyless_endpoints": []}
+        models = [{"id": "a/b:free", "context_length": 999, "supports_tools": True}]
+        radar_main._refresh_metadata(catalog, models)
+        entry = catalog["provider_models"][0]
+        self.assertFalse(entry["supports_tools"])
+        self.assertEqual(entry["context_length"], 999)
+
+    def test_none_supports_tools_filled_from_metadata(self):
+        catalog = {"provider_models": [
+            {"id": "a/b:free", "context_length": 1, "supports_tools": None},
+        ], "keyless_endpoints": []}
+        models = [{"id": "a/b:free", "context_length": 999, "supports_tools": True}]
+        radar_main._refresh_metadata(catalog, models)
+        self.assertTrue(catalog["provider_models"][0]["supports_tools"])
 
 
 if __name__ == "__main__":

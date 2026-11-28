@@ -2,9 +2,11 @@
 
 Probe outcomes:
   ok        - HTTP 200, model is alive and free
-  dead      - hard failure (404 / 402 / model-not-found / now-paid): expire now
+  dead      - hard failure (404 / model-not-found / now-paid): expire now
   transient - 429 / 5xx / timeout: strike; expire after MAX_STRIKES runs
-  auth      - 401/403 on our key: inconclusive, never penalize the model
+  auth      - 401/403/402 on our key (402 = account out of credits, a
+              credential-level failure, not a model signal): inconclusive,
+              never penalize the model
 """
 import logging
 import time
@@ -169,6 +171,7 @@ def verify_new_deals(deals: list[dict], api_key: str, deadline: float | None = N
             break
         probe = probe_model(deal["openrouter_id"], api_key)
         outcome = probe["outcome"]
+        deal["_probe_outcome"] = outcome
         if outcome == "auth":
             # The credential itself is failing — no per-model signal at all.
             # Abort the whole verification round rather than silently dropping
@@ -215,6 +218,16 @@ def reverify_catalog(catalog: dict, state: dict, api_key: str, deadline: float |
     kept_models = []
     for index, entry in enumerate(catalog.get("provider_models", [])):
         if not api_key:
+            kept_models.append(entry)
+            continue
+        last_verified = entry.get("last_verified")
+        if (
+            isinstance(last_verified, (int, float))
+            and last_verified
+            and int(time.time()) - int(last_verified) < config.REVERIFY_INTERVAL_SECS
+        ):
+            # Fresh enough: skip the probe pair entirely this run. Entries
+            # with no/zero last_verified are always probed.
             kept_models.append(entry)
             continue
         if deadline is not None and index < len(catalog["provider_models"]) - 1 and time.time() > deadline:

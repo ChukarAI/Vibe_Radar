@@ -16,6 +16,7 @@ from .extractor import (
 )
 from .publishers import (
     load_affiliates,
+    publish_baseline_summary,
     publish_telegram,
     publish_x,
     update_feed,
@@ -52,7 +53,76 @@ def _refresh_metadata(catalog: dict, models: list[dict]) -> None:
         m = live.get(entry["id"])
         if m:
             entry["context_length"] = m["context_length"]
-            entry.setdefault("supports_tools", m["supports_tools"])
+            # A probe-verified supports_tools boolean is authoritative; the
+            # /models metadata may only fill it when it was never probed.
+            if entry.get("supports_tools") is None:
+                entry["supports_tools"] = m["supports_tools"]
+
+
+def _snapshot_baseline(state: dict, models: list[dict]) -> None:
+    """On the first successful :free fetch, remember the initial ID set.
+
+    Models in this snapshot are the silent baseline; any :free model that
+    appears later is a genuine new deal and is announced normally, even
+    while the baseline is still draining.
+    """
+    if state["baseline_complete"] or state.get("baseline_snapshot_taken"):
+        return
+    if not models:
+        return
+    state["baseline_pending"] = sorted({m["id"] for m in models})
+    state["baseline_snapshot_taken"] = True
+    log.info("Baseline snapshot: %d models pending verification", len(state["baseline_pending"]))
+
+
+def _split_baseline_deals(deals: list[dict], pending_ids: set) -> tuple[list[dict], list[dict]]:
+    """Partition fresh OpenRouter deals into (silent baseline, normal new)."""
+    baseline = [d for d in deals if d.get("openrouter_id") in pending_ids]
+    new = [d for d in deals if d.get("openrouter_id") not in pending_ids]
+    return baseline, new
+
+
+def _apply_baseline_outcomes(
+    state: dict,
+    verified: list[dict],
+    retryable: list[dict],
+    hold_all: bool = False,
+) -> None:
+    """Drain baseline_pending per-model after a verification round.
+
+    - verified and dead (absent from both lists) exit immediately;
+    - transient/retryable exit once they reach MAX_STRIKES strikes;
+    - auth failures (and the missing-key case, hold_all) stay pending
+      without incrementing strikes, since they carry no per-model signal.
+    Sets baseline_complete once the snapshot has fully drained.
+    """
+    pending = set(state.get("baseline_pending", []))
+    if not pending:
+        return
+    auth_mode = hold_all or any(
+        d.get("_probe_outcome") == "auth" for d in retryable
+    )
+    keep: set = set()
+    for deal in retryable:
+        mid = deal.get("openrouter_id")
+        if mid not in pending:
+            continue
+        if auth_mode or deal.get("_probe_outcome") == "auth":
+            keep.add(mid)
+            continue
+        strikes = state["strikes"]
+        strikes[mid] = strikes.get(mid, 0) + 1
+        if strikes[mid] >= config.MAX_STRIKES:
+            strikes.pop(mid, None)
+            log.info("Baseline model %s exits pending after %d strikes", mid, config.MAX_STRIKES)
+        else:
+            keep.add(mid)
+    for deal in verified:
+        state["strikes"].pop(deal.get("openrouter_id"), None)
+    state["baseline_pending"] = sorted(pending & keep)
+    if state.get("baseline_snapshot_taken") and not state["baseline_pending"]:
+        state["baseline_complete"] = True
+        log.info("Baseline complete")
 
 
 def _seed_keyless(catalog: dict, state: dict) -> None:
@@ -74,17 +144,19 @@ def main() -> None:
     catalog = _load_catalog()
     affiliates = load_affiliates()
     or_key = config.env("OPENROUTER_API_KEY")
-    first_run = not state["baseline_complete"]
 
     models = fetch_openrouter_free_models()
     _seed_keyless(catalog, state)
+    _snapshot_baseline(state, models)
 
     baseline_deals = []
-    if first_run and models:
-        # Verify a silent baseline without announcing every pre-existing model.
-        baseline_deals = openrouter_deals(models, catalog, {"entities": {}})
-        new_deals = []
-        log.info("First run: %d baseline candidates", len(baseline_deals))
+    pending_ids = set(state.get("baseline_pending", []))
+    if pending_ids:
+        # Cooldown is bypassed for the snapshot partition; models outside
+        # the snapshot are normal new deals and are announced as usual.
+        all_deals = openrouter_deals(models, catalog, {"entities": {}})
+        baseline_deals, new_deals = _split_baseline_deals(all_deals, pending_ids)
+        log.info("Baseline: %d pending candidates, %d new models", len(baseline_deals), len(new_deals))
     else:
         new_deals = openrouter_deals(models, catalog, state)
 
@@ -121,9 +193,9 @@ def main() -> None:
     else:
         mark_posts_seen(processed, state)
 
-    if first_run and models and or_key and not baseline_retryable:
-        state["baseline_complete"] = True
+    _apply_baseline_outcomes(state, baseline_verified, baseline_retryable, hold_all=not or_key)
 
+    models_before = len(catalog["provider_models"])
     catalog, expired = reverify_catalog(catalog, state, or_key, probe_deadline)
 
     existing_ids = {m["id"] for m in catalog["provider_models"]}
@@ -141,6 +213,15 @@ def main() -> None:
 
     write_catalog(catalog, affiliates)
     update_feed(verified, expired, affiliates)
+
+    if (
+        models_before == 0
+        and catalog["provider_models"]
+        and not state.get("baseline_announced")
+    ):
+        # First populated catalog ever: one summary, never per-model cards.
+        state["baseline_announced"] = True
+        publish_baseline_summary(len(catalog["provider_models"]), affiliates)
 
     if verified:
         publish_telegram(verified, affiliates)

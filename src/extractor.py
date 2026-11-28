@@ -44,6 +44,14 @@ def load_state() -> dict:
         } if isinstance(raw, dict) else {}
     if not isinstance(state.get("baseline_complete"), bool):
         state["baseline_complete"] = False
+    if not isinstance(state.get("baseline_pending"), list):
+        state["baseline_pending"] = []
+    state["baseline_pending"] = sorted(
+        {name for name in state["baseline_pending"] if isinstance(name, str)}
+    )
+    for flag in ("baseline_snapshot_taken", "baseline_announced"):
+        if not isinstance(state.get(flag), bool):
+            state[flag] = False
     if not isinstance(state.get("keyless_seeded"), list):
         state["keyless_seeded"] = []
     state["keyless_seeded"] = sorted({name for name in state["keyless_seeded"] if isinstance(name, str)})
