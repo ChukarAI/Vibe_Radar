@@ -1,5 +1,5 @@
 {
-  "generated_at": 1795863931,
+  "generated_at": 1795893422,
   "provider_models": [],
   "keyless_endpoints": [
     {
@@ -13,10 +13,10 @@
       ],
       "notes": "OpenAI-compatible, no key required. Rate limited; community funded.",
       "added_at": 1795110617,
-      "last_verified": 1795863931
+      "last_verified": 1795893422
     }
   ],
-  "updated_at": "2026-11-28T11:05:31Z",
+  "updated_at": "2026-11-28T19:17:02Z",
   "providers": [
     {
       "id": "keyless-pollinations-text",
