@@ -28,10 +28,29 @@ GEMINI_MODEL_CHAIN = [
     "gemini-2.5-flash",
 ]
 
+# Extractor fallback layers 2 and 3 (OpenAI-compatible chat endpoints).
+NVIDIA_CHAT_URL = "https://integrate.api.nvidia.com/v1/chat/completions"
+NVIDIA_MODEL_CHAIN = [
+    "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "nvidia/nemotron-3.5-super-vl-120b-a12b",
+]
+MISTRAL_CHAT_URL = "https://api.mistral.ai/v1/chat/completions"
+MISTRAL_MODEL_CHAIN = [
+    "mistral-small-latest",
+]
+
 ENTITY_COOLDOWN_DAYS = 7
 POST_RETENTION_DAYS = 30
 MAX_STRIKES = 3
-REVERIFY_INTERVAL_SECS = 43200  # 12h: skip re-probing fresher catalog entries
+# 24h: comfortably under OpenRouter's 50 req/day free-account cap even
+# when the whole catalog is re-probed inside one day.
+REVERIFY_INTERVAL_SECS = 86400
+
+# Link enrichment (extractor): bounded, allowlisted page fetches so the
+# LLM reads real pricing/limit details instead of guessing.
+ENRICH_TIMEOUT = 8
+ENRICH_MAX_BYTES = 20480
+ENRICH_TEXT_CHARS = 3500
 MAX_SOCIAL_CHARS = 240
 X_DIGEST_THRESHOLD = 2
 LLM_BATCH_SIZE = 8
@@ -52,7 +71,8 @@ RSS_FEEDS = [
 ]
 
 # Hostnames an extracted claim_url must match (exact or subdomain) to survive
-# the prompt-injection gate. Anything else is dropped.
+# the prompt-injection gate. Anything else is dropped. ALLOWED_CLAIM_DOMAINS
+# is the same list under the name the enrichment code uses.
 DOMAIN_ALLOWLIST = [
     "openrouter.ai",
     "ai.google.dev",
@@ -82,6 +102,18 @@ DOMAIN_ALLOWLIST = [
     "x.com",
     "twitter.com",
 ]
+ALLOWED_CLAIM_DOMAINS = DOMAIN_ALLOWLIST
+
+# Aggregator/social hosts are valid claim targets in posts but useless (and
+# noisy) as enrichment fetches: their pages are link lists, not offer pages.
+ENRICH_SKIP_HOSTS = {
+    "news.ycombinator.com",
+    "reddit.com",
+    "www.reddit.com",
+    "old.reddit.com",
+    "x.com",
+    "twitter.com",
+}
 
 # Curated keyless (no API key) endpoints surfaced for Vibe Router.
 KEYLESS_ENDPOINTS = [
@@ -99,3 +131,15 @@ DEAL_TYPES = ("free_tier", "credits", "promo")
 
 def env(name: str, default: str = "") -> str:
     return os.environ.get(name, default).strip()
+
+
+def parse_api_keys(raw: str | None) -> list[str]:
+    """Split a possibly comma-separated secret into individual keys.
+
+    Backward-compatible: a single key with no commas yields a one-item
+    list; empty/None input yields an empty list. Whitespace around keys
+    is stripped and empty segments are dropped.
+    """
+    if not raw:
+        return []
+    return [part.strip() for part in str(raw).split(",") if part.strip()]

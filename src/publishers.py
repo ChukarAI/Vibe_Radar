@@ -9,7 +9,17 @@ from urllib.parse import urlencode, urlparse, urlunparse, parse_qsl
 import requests
 
 from . import config
-from .extractor import cap_social, cap_text, entity_key
+from .extractor import (
+    cap_social,
+    cap_text,
+    default_billing,
+    default_limits,
+    entity_key,
+    merge_measured_limits,
+    normalize_billing,
+    normalize_limits,
+    normalize_tiers,
+)
 
 log = logging.getLogger(__name__)
 
@@ -56,10 +66,14 @@ def apply_affiliate(url: str, affiliates: dict) -> str:
 
 
 def _deal_record(deal: dict, affiliates: dict) -> dict:
-    url = apply_affiliate(deal["claim_url"], affiliates)
+    # Transparent affiliates: claim_url keeps the affiliate-merged URL for
+    # backward compatibility, while direct_url is guaranteed to be the
+    # clean original and has_affiliate says plainly whether a ref was added.
+    direct_url = deal["claim_url"]
+    url = apply_affiliate(direct_url, affiliates)
     social = deal.get("social_post", "")
-    if url != deal["claim_url"]:
-        social = social.replace(deal["claim_url"], url)
+    if url != direct_url:
+        social = social.replace(direct_url, url)
     social = cap_social(social)
     now = int(time.time())
     return {
@@ -72,13 +86,66 @@ def _deal_record(deal: dict, affiliates: dict) -> dict:
         "context_length": deal.get("context_length", 0),
         "supports_tools": bool(deal.get("supports_tools", False)),
         "claim_url": url,
+        "direct_url": direct_url,
+        "has_affiliate": url != direct_url,
         "summary": deal["summary"],
         "social_post": social,
         "source": deal.get("source", ""),
         "status": "active",
         "added_at": now,
         "expired_at": None,
+        "billing": normalize_billing(deal.get("billing")),
+        "tiers": normalize_tiers(deal.get("tiers")),
+        "limits": merge_measured_limits(deal.get("limits"), deal.get("measured_limits")),
     }
+
+
+def billing_highlights(billing, tiers=None) -> list[str]:
+    """Compact human billing facts, skipping every null/unknown field."""
+    billing = billing if isinstance(billing, dict) else {}
+    out = []
+    if billing.get("requires_card") is True:
+        out.append("Card Required")
+    elif billing.get("requires_card") is False:
+        out.append("No Card")
+    if billing.get("requires_deposit") is True:
+        amount = billing.get("deposit_amount_usd")
+        out.append(f"Deposit ${amount:g}" if isinstance(amount, (int, float)) else "Deposit Required")
+    elif billing.get("requires_deposit") is False:
+        out.append("No Deposit")
+    if isinstance(billing.get("discount_percent"), (int, float)):
+        out.append(f"{billing['discount_percent']:g}% Off")
+    if billing.get("promo_code"):
+        out.append(f"Code: {billing['promo_code']}")
+    for tier in tiers or []:
+        if not isinstance(tier, dict) or not tier.get("condition"):
+            continue
+        bits = [str(tier["condition"])]
+        if isinstance(tier.get("credits_usd"), (int, float)):
+            bits.append(f"${tier['credits_usd']:g}")
+        if tier.get("rpd") is not None:
+            bits.append(f"{tier['rpd']} RPD")
+        if tier.get("rpm") is not None:
+            bits.append(f"{tier['rpm']} RPM")
+        out.append(" · ".join(bits))
+    return out
+
+
+def limits_highlights(limits) -> list[str]:
+    """Compact human limit facts (RPM/RPD/TPM/…), skipping nulls."""
+    limits = limits if isinstance(limits, dict) else {}
+    out = []
+    for field, label in (
+        ("rpm", "RPM"), ("rpd", "RPD"), ("rpw", "RPW"), ("rpmo", "RP/MO"),
+        ("tpm", "TPM"), ("tpd", "TPD"), ("tpw", "TPW"), ("tpmo", "TP/MO"),
+        ("concurrency", "CONC"),
+    ):
+        value = limits.get(field)
+        if isinstance(value, int) and not isinstance(value, bool):
+            out.append(f"{value} {label}")
+    if limits.get("reset_window"):
+        out.append(f"reset: {limits['reset_window']}")
+    return out
 
 
 def _remote_model(model_id: str, context: int, supports_tools: bool = False) -> dict:
@@ -95,10 +162,19 @@ def _remote_model(model_id: str, context: int, supports_tools: bool = False) -> 
 
 def write_catalog(catalog: dict, affiliates: dict) -> None:
     generated_at = int(time.time())
-    provider_models = [
-        {**m, "claim_url": apply_affiliate(m.get("claim_url", ""), affiliates)}
-        for m in sorted(catalog.get("provider_models", []), key=lambda m: m["id"])
-    ]
+    provider_models = []
+    for m in sorted(catalog.get("provider_models", []), key=lambda m: m["id"]):
+        original = m.get("claim_url", "")
+        merged = apply_affiliate(original, affiliates)
+        provider_models.append({
+            **m,
+            "claim_url": merged,
+            "direct_url": m.get("direct_url", original),
+            "has_affiliate": merged != original,
+            "billing": normalize_billing(m.get("billing")),
+            "tiers": normalize_tiers(m.get("tiers")),
+            "limits": normalize_limits(m.get("limits")),
+        })
     keyless = catalog.get("keyless_endpoints", [])
 
     # Vibe Router RemoteCatalog schema (consumed by sync_remote_catalog).
@@ -166,11 +242,16 @@ def update_feed(new_deals: list[dict], expired_entries: list[dict], affiliates: 
                 "routable": bool(entry.get("id")),
                 "openrouter_id": entry.get("id", ""),
                 "claim_url": entry.get("claim_url", entry.get("base_url", "")),
+                "direct_url": entry.get("direct_url", entry.get("claim_url", entry.get("base_url", ""))),
+                "has_affiliate": bool(entry.get("has_affiliate", False)),
                 "summary": entry.get("summary", entry.get("notes", "")),
                 "status": "expired",
                 "added_at": entry.get("added_at", now),
                 "expired_at": entry.get("expired_at", now),
                 "reason": entry.get("reason", "expired"),
+                "billing": normalize_billing(entry.get("billing")),
+                "tiers": normalize_tiers(entry.get("tiers")),
+                "limits": normalize_limits(entry.get("limits")),
             }
             deals.append(record)
             by_key[key] = record
@@ -210,7 +291,12 @@ def _telegram_card(deal: dict) -> str:
             meta.append(f"ctx {deal['context_length']:,}")
         meta.append("tools: yes" if deal.get("supports_tools") else "tools: no")
         lines.append(f"<code>{html.escape(deal['openrouter_id'])}</code> ({', '.join(meta)})")
+    facts = billing_highlights(deal.get("billing"), deal.get("tiers")) + limits_highlights(deal.get("limits"))
+    if facts:
+        lines.append(html.escape(" · ".join(facts)))
     lines.append(f'<a href="{html.escape(deal["claim_url"], quote=True)}">Claim deal</a>')
+    if deal.get("has_affiliate") and deal.get("direct_url"):
+        lines.append(f'<a href="{html.escape(deal["direct_url"], quote=True)}">Direct (no ref)</a>')
     return "\n".join(lines)
 
 
@@ -256,6 +342,61 @@ def publish_telegram(deals: list[dict], affiliates: dict) -> None:
                 "disable_web_page_preview": True,
             },
         )
+
+
+def _discord_embed(record: dict) -> dict:
+    label = {"free_tier": "FREE TIER", "credits": "FREE CREDITS", "promo": "PROMO"}[record["deal_type"]]
+    title = record["provider"] + (f"/{record['model_id']}" if record.get("model_id") else "")
+    fields = []
+    billing = billing_highlights(record.get("billing"), record.get("tiers"))
+    if billing:
+        fields.append({"name": "Billing", "value": "\n".join(f"• {b}" for b in billing)[:1024], "inline": False})
+    limits = limits_highlights(record.get("limits"))
+    if limits:
+        fields.append({"name": "Limits", "value": " · ".join(limits)[:1024], "inline": False})
+    claim = f"[Claim deal]({record['claim_url']})"
+    if record.get("has_affiliate") and record.get("direct_url"):
+        claim += f"\n[Direct link (no ref)]({record['direct_url']})"
+    fields.append({"name": "Claim", "value": claim, "inline": False})
+    return {
+        "title": f"[{label}] {title}"[:256],
+        "description": (record.get("summary") or "")[:2048],
+        "fields": fields,
+    }
+
+
+def _discord_send(webhook: str, payload: dict) -> bool:
+    for attempt in range(2):
+        try:
+            resp = requests.post(webhook, json=payload, timeout=config.HTTP_TIMEOUT)
+        except requests.RequestException as exc:
+            log.warning("Discord send error (non-fatal): %s", exc)
+            return False
+        if resp.status_code in (200, 204):
+            return True
+        if resp.status_code == 429 and attempt == 0:
+            try:
+                retry_after = float(resp.json().get("retry_after", 1))
+            except (ValueError, AttributeError, TypeError):
+                retry_after = 1.0
+            log.warning("Discord 429; retrying after %.1fs", retry_after)
+            time.sleep(min(retry_after, 60) + 0.1)
+            continue
+        log.warning("Discord send failed (%d): %s", resp.status_code, resp.text[:200])
+        return False
+    return False
+
+
+def publish_discord(deals: list[dict], affiliates: dict) -> None:
+    webhook = config.env("DISCORD_WEBHOOK_URL")
+    if not webhook:
+        log.info("Discord skipped: webhook not configured")
+        return
+    for i, deal in enumerate(deals):
+        if i:
+            time.sleep(1.1)  # stay polite with webhook rate limits
+        record = _deal_record(deal, affiliates)
+        _discord_send(webhook, {"embeds": [_discord_embed(record)]})
 
 
 def _x_texts(deals: list[dict], affiliates: dict) -> list[str]:
@@ -315,6 +456,9 @@ def publish_baseline_summary(count: int, affiliates: dict) -> None:
     chat_id = config.env("TELEGRAM_CHAT_ID")
     if token and chat_id:
         _tg_send(token, {"chat_id": chat_id, "text": text, "disable_web_page_preview": True})
+    webhook = config.env("DISCORD_WEBHOOK_URL")
+    if webhook:
+        _discord_send(webhook, {"embeds": [{"title": text}]})
     auth_token = config.env("TWITTER_AUTH_TOKEN")
     ct0 = config.env("TWITTER_CT0")
     if auth_token and ct0:

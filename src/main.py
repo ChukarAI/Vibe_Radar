@@ -17,6 +17,7 @@ from .extractor import (
 from .publishers import (
     load_affiliates,
     publish_baseline_summary,
+    publish_discord,
     publish_telegram,
     publish_x,
     update_feed,
@@ -225,6 +226,7 @@ def main() -> None:
 
     if verified:
         publish_telegram(verified, affiliates)
+        publish_discord(verified, affiliates)
         publish_x(verified, affiliates)
         mark_entities(verified, state)
     save_state(state)

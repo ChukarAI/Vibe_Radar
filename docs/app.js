@@ -2,7 +2,7 @@
 (function () {
   "use strict";
 
-  var state = { query: "", filter: "all", deals: [], catalog: null, sponsored: [] };
+  var state = { query: "", filter: "all", quick: "all", deals: [], catalog: null, sponsored: [] };
 
   var els = {
     search: document.getElementById("search"),
@@ -62,6 +62,18 @@
     }
   }
 
+  function matchesQuick(deal) {
+    var b = deal.billing || {};
+    switch (state.quick) {
+      case "no_card": return b.requires_card === false;
+      case "no_deposit": return b.requires_deposit === false;
+      case "free_credits": return b.offer_type === "free_credits" || deal.deal_type === "credits";
+      case "discounts": return b.offer_type === "discount" || typeof b.discount_percent === "number";
+      case "tools": return deal.supports_tools === true;
+      default: return true;
+    }
+  }
+
   function matches(deal) {
     var status = deal.status || "active";
     switch (state.filter) {
@@ -71,6 +83,7 @@
       case "routable": if (!deal.routable || status !== "active") return false; break;
       case "expired": if (status !== "expired") return false; break;
     }
+    if (!matchesQuick(deal)) return false;
     if (!state.query) return true;
     var hay = [deal.provider, deal.model_id, deal.openrouter_id, deal.summary, deal.deal_type]
       .join(" ").toLowerCase();
@@ -80,6 +93,38 @@
   function typeBadge(type) {
     var labels = { free_tier: "FREE TIER", credits: "CREDITS", promo: "PROMO" };
     return el("span", "badge type-" + (type || "free_tier"), labels[type] || "DEAL");
+  }
+
+  /* Compact factual badges from the rich schema. Null/unknown subfields are
+     never rendered — the portal shows only what the source actually stated. */
+  function factBadges(deal) {
+    var out = [];
+    var b = deal.billing || {};
+    if (b.requires_card === false) out.push("NO CARD");
+    if (b.requires_card === true) out.push("CARD REQUIRED");
+    if (b.requires_deposit === false) out.push("NO DEPOSIT");
+    if (typeof b.deposit_amount_usd === "number") out.push("DEPOSIT $" + b.deposit_amount_usd);
+    else if (b.requires_deposit === true) out.push("DEPOSIT REQUIRED");
+    if (typeof b.discount_percent === "number") out.push(b.discount_percent + "% OFF");
+    if (b.promo_code) out.push("CODE: " + b.promo_code);
+    var l = deal.limits || {};
+    [["rpm", "RPM"], ["rpd", "RPD"], ["rpw", "RPW"], ["rpmo", "RP/MO"],
+     ["tpm", "TPM"], ["tpd", "TPD"], ["concurrency", "CONC"]].forEach(function (pair) {
+      if (typeof l[pair[0]] === "number") out.push(l[pair[0]] + " " + pair[1]);
+    });
+    return out;
+  }
+
+  function tierLines(deal) {
+    if (!Array.isArray(deal.tiers)) return [];
+    return deal.tiers.filter(function (t) { return t && t.condition; }).map(function (t) {
+      var bits = [t.condition];
+      if (typeof t.credits_usd === "number") bits.push("$" + t.credits_usd);
+      if (typeof t.rpd === "number") bits.push(t.rpd + " RPD");
+      if (typeof t.rpm === "number") bits.push(t.rpm + " RPM");
+      if (t.notes) bits.push(t.notes);
+      return bits.join(" · ");
+    });
   }
 
   function dealCard(deal) {
@@ -99,6 +144,19 @@
     card.appendChild(head);
 
     if (deal.summary) card.appendChild(el("p", "card-summary", deal.summary));
+
+    var facts = factBadges(deal);
+    if (facts.length) {
+      var factRow = el("div", "badges fact-badges");
+      facts.forEach(function (f) { factRow.appendChild(el("span", "badge fact", f)); });
+      card.appendChild(factRow);
+    }
+    var tiers = tierLines(deal);
+    if (tiers.length) {
+      var tierBox = el("div", "deal-facts");
+      tiers.forEach(function (t) { tierBox.appendChild(el("div", "fact-line", "▸ " + t)); });
+      card.appendChild(tierBox);
+    }
 
     var meta = el("div", "card-meta");
     var ctx = fmtCtx(deal.context_length);
@@ -128,6 +186,16 @@
       link.target = "_blank";
       link.rel = "noopener noreferrer";
       actions.appendChild(link);
+      // Transparent affiliate UX: the clean link sits right beside Claim,
+      // only when an affiliate ref was actually added.
+      var direct = deal.has_affiliate ? safeUrl(deal.direct_url) : null;
+      if (direct) {
+        var dlink = el("a", "direct-link", "direct (no ref)");
+        dlink.href = direct;
+        dlink.target = "_blank";
+        dlink.rel = "noopener noreferrer";
+        actions.appendChild(dlink);
+      }
     }
     card.appendChild(actions);
 
@@ -237,6 +305,8 @@
         provider: m.provider, model_id: m.model_id, deal_type: m.deal_type || "free_tier",
         routable: true, openrouter_id: m.id, context_length: m.context_length,
         supports_tools: m.supports_tools, claim_url: m.claim_url, summary: m.summary,
+        direct_url: m.direct_url, has_affiliate: m.has_affiliate,
+        billing: m.billing, tiers: m.tiers, limits: m.limits,
         status: "active", added_at: m.added_at
       });
     });
@@ -245,6 +315,11 @@
       if (m && (d.status || "active") === "active") {
         d.context_length = d.context_length || m.context_length;
         if (d.supports_tools === undefined) d.supports_tools = m.supports_tools;
+        if (d.billing === undefined) d.billing = m.billing;
+        if (d.tiers === undefined) d.tiers = m.tiers;
+        if (d.limits === undefined) d.limits = m.limits;
+        if (d.direct_url === undefined) d.direct_url = m.direct_url;
+        if (d.has_affiliate === undefined) d.has_affiliate = m.has_affiliate;
       }
       return d;
     });
@@ -261,11 +336,19 @@
       state.query = els.search.value.trim().toLowerCase();
       render();
     });
-    Array.prototype.forEach.call(document.querySelectorAll(".chip"), function (chip) {
+    Array.prototype.forEach.call(document.querySelectorAll(".chip[data-filter]"), function (chip) {
       chip.addEventListener("click", function () {
-        document.querySelectorAll(".chip").forEach(function (c) { c.classList.remove("active"); });
+        document.querySelectorAll(".chip[data-filter]").forEach(function (c) { c.classList.remove("active"); });
         chip.classList.add("active");
         state.filter = chip.getAttribute("data-filter");
+        render();
+      });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll(".chip[data-quick]"), function (chip) {
+      chip.addEventListener("click", function () {
+        document.querySelectorAll(".chip[data-quick]").forEach(function (c) { c.classList.remove("active"); });
+        chip.classList.add("active");
+        state.quick = chip.getAttribute("data-quick");
         render();
       });
     });

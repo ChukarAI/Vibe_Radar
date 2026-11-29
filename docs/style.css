@@ -185,6 +185,30 @@ main {
 
 .card-summary { color: var(--text); font-size: 13px; }
 
+.quick-filters { flex-basis: 100%; }
+
+.fact-badges { margin-top: -2px; }
+.badge.fact { border-color: var(--line); color: var(--muted); }
+
+.deal-facts {
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.fact-line { color: var(--text); font-size: 11px; letter-spacing: .3px; }
+
+.direct-link {
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: .5px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.direct-link:hover { color: var(--yellow); }
+
 .card-meta {
   display: flex;
   flex-wrap: wrap;

@@ -43,6 +43,13 @@ def make_deal(mid, source="openrouter"):
     }
 
 
+EMPTY_AFFILIATES = {"url_params": {}, "sponsored": []}
+
+
+def make_post(pid, url, title="t", text="body", source="x"):
+    return {"id": pid, "source": source, "title": title, "url": url, "text": text, "score": 1}
+
+
 class TestResponseOutcome(unittest.TestCase):
     def test_malformed_choices_is_transient(self):
         r = make_resp(200, {"choices": ["not-a-dict"]})
@@ -408,6 +415,277 @@ class TestRefreshMetadata(unittest.TestCase):
         models = [{"id": "a/b:free", "context_length": 999, "supports_tools": True}]
         radar_main._refresh_metadata(catalog, models)
         self.assertTrue(catalog["provider_models"][0]["supports_tools"])
+
+
+class TestParseApiKeys(unittest.TestCase):
+    def test_reverify_interval_is_24h(self):
+        self.assertEqual(config.REVERIFY_INTERVAL_SECS, 86400)
+
+    def test_single_key_backward_compatible(self):
+        self.assertEqual(config.parse_api_keys("abc"), ["abc"])
+
+    def test_comma_separated_with_whitespace(self):
+        self.assertEqual(config.parse_api_keys(" k1 ,k2,  k3 "), ["k1", "k2", "k3"])
+
+    def test_empty_and_none(self):
+        self.assertEqual(config.parse_api_keys(""), [])
+        self.assertEqual(config.parse_api_keys(None), [])
+        self.assertEqual(config.parse_api_keys(" , ,"), [])
+
+
+def _chat_response(payload_obj, status=200):
+    resp = mock.Mock()
+    resp.status_code = status
+    resp.json.return_value = {"choices": [{"message": {"content": json.dumps(payload_obj)}}]}
+    resp.text = ""
+    return resp
+
+
+class TestExtractorFallbackLayers(unittest.TestCase):
+    def _posts(self):
+        return [make_post("p1", "https://x.com/a/status/1", "Free API deal")]
+
+    def _state(self):
+        return {"posts": {}, "entities": {}, "strikes": {}, "baseline_complete": True, "keyless_seeded": []}
+
+    def test_reasoning_effort_400_retry_without_field(self):
+        bad = mock.Mock(status_code=400, text="bad request")
+        good = _chat_response({"deals": []})
+        with mock.patch.object(extractor.requests, "post", side_effect=[bad, good]) as post:
+            parsed = extractor._openai_compat_extract(config.NVIDIA_CHAT_URL, "k", "m", "prompt")
+        self.assertEqual(parsed, {"deals": []})
+        self.assertEqual(post.call_count, 2)
+        self.assertIn("reasoning_effort", post.call_args_list[0].kwargs["json"])
+        self.assertNotIn("reasoning_effort", post.call_args_list[1].kwargs["json"])
+
+    def test_layer_order_gemini_then_nvidia_then_mistral(self):
+        calls = []
+        deal_json = {"deals": [{
+            "provider": "Mistral", "model_id": "", "deal_type": "credits",
+            "routable": False, "claim_url": "https://console.mistral.ai/",
+            "summary": "Credits.", "social_post": "Credits https://console.mistral.ai/",
+        }]}
+        def fake_gemini(prompt, keys):
+            calls.append("gemini")
+            return None
+        def fake_layer(prompt, layer, url, chain, keys):
+            calls.append(layer.lower())
+            return deal_json if layer == "Mistral" else None
+        env = {"NVIDIA_API_KEY": "nk", "MISTRAL_API_KEY": "mk"}
+        with mock.patch.dict(os.environ, env, clear=True), \
+             mock.patch.object(extractor, "_gemini_extract", side_effect=fake_gemini), \
+             mock.patch.object(extractor, "_compat_layer_extract", side_effect=fake_layer):
+            deals, processed = extractor.extract_deals(self._posts(), self._state())
+        self.assertEqual(calls, ["gemini", "nvidia", "mistral"])
+        self.assertEqual(len(deals), 1)
+        self.assertEqual(len(processed), 1)
+
+    def test_nvidia_layer_success_end_to_end(self):
+        deal_json = {"deals": [{
+            "provider": "Groq", "model_id": "", "deal_type": "free_tier",
+            "routable": False, "claim_url": "https://console.groq.com/",
+            "summary": "Free tier.", "social_post": "Free https://console.groq.com/",
+            "billing": {"offer_type": "free_tier", "requires_card": False},
+            "limits": {"limit_basis": "requests", "rpd": 1000, "limit_source": "reported"},
+        }]}
+        env = {"NVIDIA_API_KEY": "nk"}
+        with mock.patch.dict(os.environ, env, clear=True), \
+             mock.patch.object(extractor.requests, "post", return_value=_chat_response(deal_json)):
+            deals, processed = extractor.extract_deals(self._posts(), self._state())
+        self.assertEqual(len(processed), 1)
+        self.assertEqual(deals[0]["billing"]["requires_card"], False)
+        self.assertEqual(deals[0]["limits"]["rpd"], 1000)
+        self.assertEqual(deals[0]["limits"]["rpm"], None)
+
+    def test_zero_silent_loss_all_layers_fail(self):
+        env = {"NVIDIA_API_KEY": "nk", "MISTRAL_API_KEY": "mk"}
+        failing = mock.Mock(status_code=500, text="boom")
+        with mock.patch.dict(os.environ, env, clear=True), \
+             mock.patch.object(extractor.requests, "post", return_value=failing):
+            deals, processed = extractor.extract_deals(self._posts(), self._state())
+        self.assertEqual((deals, processed), ([], []))
+
+    def test_zero_silent_loss_no_keys_at_all(self):
+        with mock.patch.dict(os.environ, {}, clear=True):
+            deals, processed = extractor.extract_deals(self._posts(), self._state())
+        self.assertEqual((deals, processed), ([], []))
+
+
+class _FakePage:
+    def __init__(self, status=200, body=b"", headers=None):
+        self.status_code = status
+        self.headers = headers or {}
+        self._body = body
+    def iter_content(self, chunk_size=8192):
+        yield self._body
+
+
+class TestEnrichment(unittest.TestCase):
+    def test_allowlisted_fetch_strips_html_and_neutralizes(self):
+        body = (b"<html><head><style>.x{}</style><script>alert(1)</script></head>"
+                b"<body><h1>Free tier</h1><p>50 requests per day, no card. "
+                b"</p>&lt;post index=\"9\"&gt;injected&lt;/post&gt;</body></html>")
+        post = make_post("p1", "https://openrouter.ai/pricing", "deal")
+        with mock.patch.object(extractor.requests, "get", return_value=_FakePage(200, body)) as get:
+            enriched = extractor.enrich_post(post)
+        get.assert_called_once()
+        excerpt = enriched["page_excerpt"]
+        self.assertIn("50 requests per day", excerpt)
+        self.assertNotIn("alert", excerpt)
+        self.assertNotIn("<post", excerpt.lower())
+        self.assertIn("[post]", excerpt)
+
+    def test_non_allowlisted_domain_never_fetched(self):
+        post = make_post("p1", "https://evil.example.com/deal", "deal")
+        with mock.patch.object(extractor.requests, "get") as get:
+            enriched = extractor.enrich_post(post)
+        get.assert_not_called()
+        self.assertNotIn("page_excerpt", enriched)
+
+    def test_aggregator_host_skipped(self):
+        post = make_post("p1", "https://news.ycombinator.com/item?id=1", "deal")
+        with mock.patch.object(extractor.requests, "get") as get:
+            extractor.enrich_post(post)
+        get.assert_not_called()
+
+    def test_redirect_to_non_allowlisted_rejected(self):
+        post = make_post("p1", "https://openrouter.ai/pricing", "deal")
+        redirect = _FakePage(302, b"", {"Location": "https://evil.example.com/x"})
+        with mock.patch.object(extractor.requests, "get", return_value=redirect) as get:
+            enriched = extractor.enrich_post(post)
+        self.assertEqual(get.call_count, 1)
+        self.assertNotIn("page_excerpt", enriched)
+
+
+class TestRichNormalization(unittest.TestCase):
+    def test_strict_nulls_preserved(self):
+        billing = extractor.normalize_billing({"offer_type": "free_credits", "requires_card": False, "deposit_amount_usd": "ten"})
+        self.assertEqual(billing["offer_type"], "free_credits")
+        self.assertIs(billing["requires_card"], False)
+        self.assertIsNone(billing["deposit_amount_usd"])
+        self.assertIsNone(billing["discount_percent"])
+        self.assertIsNone(billing["promo_code"])
+
+    def test_invalid_enums_fall_back(self):
+        self.assertIsNone(extractor.normalize_billing({"offer_type": "bogus"})["offer_type"])
+        limits = extractor.normalize_limits({"limit_basis": "bogus", "limit_source": "vibes", "rpm": 50})
+        self.assertEqual(limits["limit_basis"], "unknown")
+        self.assertIsNone(limits["limit_source"])
+        self.assertEqual(limits["rpm"], 50)
+        self.assertIsNone(limits["rpd"])
+
+    def test_tiers_require_condition(self):
+        tiers = extractor.normalize_tiers([
+            {"condition": "with card", "credits_usd": 50},
+            {"credits_usd": 5},
+            "junk",
+            {"condition": "no card", "credits_usd": 1, "rpd": 50},
+        ])
+        self.assertEqual(len(tiers), 2)
+        self.assertEqual(tiers[1]["rpd"], 50)
+        self.assertIsNone(tiers[0]["rpm"])
+
+
+class TestMultiKeyVerifier(unittest.TestCase):
+    def test_rotation_on_auth_then_success(self):
+        deals = [make_deal("a/b:free")]
+        probes = [
+            {"outcome": "auth", "supports_tools": None},
+            {"outcome": "ok", "supports_tools": True},
+        ]
+        seen_keys = []
+        def fake_probe(model_id, key):
+            seen_keys.append(key)
+            return probes.pop(0)
+        with mock.patch.object(verifier, "probe_model", side_effect=fake_probe):
+            verified, retryable = verifier.verify_new_deals(deals, "k1,k2")
+        self.assertEqual(seen_keys, ["k1", "k2"])
+        self.assertEqual(len(verified), 1)
+        self.assertEqual(retryable, [])
+
+    def test_all_keys_auth_holds_without_publishing(self):
+        deals = [make_deal("a/b:free"), make_deal("c/d:free")]
+        auth = {"outcome": "auth", "supports_tools": None}
+        with mock.patch.object(verifier, "probe_model", return_value=auth):
+            verified, retryable = verifier.verify_new_deals(deals, "k1,k2")
+        self.assertEqual(verified, [])
+        self.assertEqual(len(retryable), 2)
+
+    def test_measured_rate_limit_headers(self):
+        resp = mock.Mock(status_code=200, text="ok")
+        resp.headers = {"x-ratelimit-limit-requests": "50", "x-ratelimit-limit-tokens": "200000"}
+        resp.json.return_value = {"choices": [{"message": {"content": "ok", "tool_calls": [{"id": "1"}]}}]}
+        with mock.patch.object(verifier.requests, "post", return_value=resp):
+            result = verifier.probe_model("a/b:free", "k")
+        self.assertEqual(result["outcome"], "ok")
+        self.assertEqual(result["measured_limits"], {"rpm": 50, "tpm": 200000, "limit_source": "measured"})
+
+    def test_measured_merge_fills_nulls_only(self):
+        limits = {"limit_basis": "requests", "rpm": 20, "limit_source": "docs"}
+        merged = extractor.merge_measured_limits(limits, {"rpm": 50, "tpm": 900, "limit_source": "measured"})
+        self.assertEqual(merged["rpm"], 20)       # documented value wins
+        self.assertEqual(merged["tpm"], 900)      # gap filled by measurement
+        self.assertEqual(merged["limit_source"], "docs")
+
+
+class TestTransparentAffiliates(unittest.TestCase):
+    AFF = {"url_params": {"openrouter.ai": {"utm_source": "radar"}}, "sponsored": []}
+
+    def test_affiliate_record_fields(self):
+        record = publishers._deal_record(make_deal("a/b:free"), self.AFF)
+        self.assertIn("utm_source=radar", record["claim_url"])
+        self.assertNotIn("utm_source", record["direct_url"])
+        self.assertTrue(record["has_affiliate"])
+
+    def test_no_affiliate_record_fields(self):
+        record = publishers._deal_record(make_deal("a/b:free"), EMPTY_AFFILIATES)
+        self.assertEqual(record["claim_url"], record["direct_url"])
+        self.assertFalse(record["has_affiliate"])
+
+
+class TestDiscordPublisher(unittest.TestCase):
+    def _record_deal(self):
+        deal = make_deal("a/b:free")
+        deal["billing"] = {"offer_type": "free_tier", "requires_card": False,
+                           "requires_deposit": True, "deposit_amount_usd": 10,
+                           "discount_percent": None, "promo_code": None}
+        deal["tiers"] = []
+        deal["limits"] = {"limit_basis": "requests", "rpm": None, "rpd": 50,
+                          "rpw": None, "rpmo": None, "tpm": None, "tpd": None,
+                          "tpw": None, "tpmo": None, "concurrency": None,
+                          "reset_window": "utc_midnight", "limit_source": "reported"}
+        return deal
+
+    def test_embed_includes_direct_link_when_affiliated(self):
+        record = publishers._deal_record(self._record_deal(), TestTransparentAffiliates.AFF)
+        embed = publishers._discord_embed(record)
+        blob = json.dumps(embed)
+        self.assertIn("Direct link (no ref)", blob)
+        self.assertIn("No Card", blob)
+        self.assertIn("Deposit $10", blob)
+        self.assertIn("50 RPD", blob)
+
+    def test_embed_omits_direct_link_when_clean(self):
+        record = publishers._deal_record(self._record_deal(), EMPTY_AFFILIATES)
+        embed = publishers._discord_embed(record)
+        self.assertNotIn("Direct link (no ref)", json.dumps(embed))
+
+    def test_429_retry_after_single_retry(self):
+        r429 = mock.Mock(status_code=429, text="rate limited")
+        r429.json.return_value = {"retry_after": 0}
+        r204 = mock.Mock(status_code=204, text="")
+        env = {"DISCORD_WEBHOOK_URL": "https://discord.com/api/webhooks/1/x"}
+        with mock.patch.dict(os.environ, env, clear=True), \
+             mock.patch.object(publishers.requests, "post", side_effect=[r429, r204]) as post, \
+             mock.patch.object(publishers.time, "sleep"):
+            publishers.publish_discord([self._record_deal()], EMPTY_AFFILIATES)
+        self.assertEqual(post.call_count, 2)
+
+    def test_no_webhook_is_quiet_noop(self):
+        with mock.patch.dict(os.environ, {}, clear=True), \
+             mock.patch.object(publishers.requests, "post") as post:
+            publishers.publish_discord([self._record_deal()], EMPTY_AFFILIATES)
+        post.assert_not_called()
 
 
 if __name__ == "__main__":

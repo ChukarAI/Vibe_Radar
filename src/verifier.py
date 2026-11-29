@@ -14,6 +14,11 @@ import time
 import requests
 
 from . import config
+from .extractor import (
+    merge_measured_limits,
+    normalize_billing,
+    normalize_tiers,
+)
 
 log = logging.getLogger(__name__)
 
@@ -93,9 +98,45 @@ def _first_choice(resp: requests.Response) -> dict | None:
     return None
 
 
+def _header_int(headers, name: str) -> int | None:
+    if headers is None or not hasattr(headers, "get"):
+        return None
+    try:
+        return int(headers.get(name))
+    except (TypeError, ValueError, OverflowError):
+        return None
+
+
+def _measured_limits(resp: requests.Response) -> dict:
+    """Real rate-limit ceilings from response headers, when present."""
+    headers = getattr(resp, "headers", None)
+    out = {}
+    rpm = _header_int(headers, "x-ratelimit-limit-requests")
+    tpm = _header_int(headers, "x-ratelimit-limit-tokens")
+    if rpm is not None:
+        out["rpm"] = rpm
+    if tpm is not None:
+        out["tpm"] = tpm
+    if out:
+        out["limit_source"] = "measured"
+    return out
+
+
+def _is_account_quota(resp: requests.Response) -> bool:
+    """A 429 that is the ACCOUNT's daily quota, not per-model throttling."""
+    headers = getattr(resp, "headers", None)
+    remaining = None
+    if headers is not None and hasattr(headers, "get"):
+        remaining = headers.get("x-ratelimit-remaining-requests")
+    if str(remaining) == "0":
+        return True
+    body = (getattr(resp, "text", "") or "")[:500].lower()
+    return "daily" in body or "per day" in body
+
+
 def probe_model(openrouter_id: str, api_key: str) -> dict:
     """Minimal liveness probe (max_tokens 5) + small tool-call check."""
-    result = {"outcome": "transient", "supports_tools": None}
+    result = {"outcome": "transient", "supports_tools": None, "measured_limits": {}, "quota": False}
     try:
         resp = requests.post(
             config.OPENROUTER_CHAT_URL,
@@ -108,6 +149,9 @@ def probe_model(openrouter_id: str, api_key: str) -> dict:
             timeout=config.PROBE_TIMEOUT,
         )
         result["outcome"] = _response_outcome(resp)
+        result["measured_limits"] = _measured_limits(resp)
+        if resp.status_code == 429:
+            result["quota"] = _is_account_quota(resp)
         if result["outcome"] != "ok":
             log.info("Probe %s -> %s (HTTP %d)", openrouter_id, result["outcome"], resp.status_code)
             return result
@@ -142,16 +186,30 @@ def probe_model(openrouter_id: str, api_key: str) -> dict:
     return result
 
 
-def verify_new_deals(deals: list[dict], api_key: str, deadline: float | None = None) -> tuple[list[dict], list[dict]]:
+def _normalize_keys(api_key) -> list[str]:
+    """Accept a comma-separated secret string or an explicit key list."""
+    if isinstance(api_key, (list, tuple)):
+        return [k.strip() for k in api_key if isinstance(k, str) and k.strip()]
+    return config.parse_api_keys(api_key if isinstance(api_key, str) else "")
+
+
+def verify_new_deals(deals: list[dict], api_key, deadline: float | None = None) -> tuple[list[dict], list[dict]]:
     """Return (publishable, retryable) deals.
 
     Routable deals are publishable only after an `ok` live probe. Missing/auth
     credentials and transient failures are retryable, never a reason to publish
     unverified metadata. Dead probes are dropped until the source rediscovers
     them in a later ingestion cycle.
+
+    Multi-key failover: when the active key hits `auth` (401/402/403) or its
+    account-level daily quota (429), the SAME deal is re-probed with the next
+    configured key (key indexes logged, never key values). Only when every
+    key fails auth does the round abort with the existing non-destructive
+    hold behaviour.
     """
     verified, retryable = [], []
-    if not api_key:
+    keys = _normalize_keys(api_key)
+    if not keys:
         for deal in deals:
             if deal.get("routable") and deal.get("openrouter_id"):
                 retryable.append(deal)
@@ -161,35 +219,51 @@ def verify_new_deals(deals: list[dict], api_key: str, deadline: float | None = N
             log.warning("OPENROUTER_API_KEY missing; %d routable deals held for retry", len(retryable))
         return verified, retryable
 
-    for index, deal in enumerate(deals):
+    key_idx = 0
+    index = 0
+    while index < len(deals):
+        deal = deals[index]
         if not deal.get("routable") or not deal.get("openrouter_id"):
             verified.append(deal)
+            index += 1
             continue
         if deadline is not None and index < len(deals) - 1 and time.time() > deadline:
             log.warning("Probe budget exhausted; holding remaining deals for retry")
             retryable.extend(deals[index:])
             break
-        probe = probe_model(deal["openrouter_id"], api_key)
-        outcome = probe["outcome"]
-        deal["_probe_outcome"] = outcome
-        if outcome == "auth":
-            # The credential itself is failing — no per-model signal at all.
-            # Abort the whole verification round rather than silently dropping
-            # or mis-publishing a subset.
-            log.error("OpenRouter auth failure on %s; aborting verification round", deal["openrouter_id"])
-            retryable.extend(deals[index:])
+        while True:
+            probe = probe_model(deal["openrouter_id"], keys[key_idx])
+            outcome = probe["outcome"]
+            deal["_probe_outcome"] = outcome
+            if probe.get("measured_limits"):
+                deal["measured_limits"] = probe["measured_limits"]
+            if outcome == "auth" or (outcome == "transient" and probe.get("quota")):
+                if key_idx + 1 < len(keys):
+                    reason = "auth failure" if outcome == "auth" else "daily quota exhausted"
+                    log.warning(
+                        "OpenRouter key #%d hit %s on %s; rotating to key #%d",
+                        key_idx + 1, reason, deal["openrouter_id"], key_idx + 2,
+                    )
+                    key_idx += 1
+                    continue
+                if outcome == "auth":
+                    # Every credential is failing — no per-model signal at
+                    # all. Abort the round rather than mis-publishing.
+                    log.error("OpenRouter auth failure on %s; aborting verification round", deal["openrouter_id"])
+                    retryable.extend(deals[index:])
+                    return verified, retryable
             break
         if outcome == "transient":
             log.info("Holding deal %s for retry (transient)", deal["openrouter_id"])
             retryable.append(deal)
-            continue
-        if outcome != "ok":
+        elif outcome == "ok":
+            if probe["supports_tools"] is not None:
+                deal["supports_tools"] = probe["supports_tools"]
+            deal["last_verified"] = int(time.time())
+            verified.append(deal)
+        else:
             log.info("Dropping dead deal %s", deal["openrouter_id"])
-            continue
-        if probe["supports_tools"] is not None:
-            deal["supports_tools"] = probe["supports_tools"]
-        deal["last_verified"] = int(time.time())
-        verified.append(deal)
+        index += 1
     return verified, retryable
 
 
@@ -206,18 +280,28 @@ def _entry_from_deal(deal: dict) -> dict:
         "summary": deal["summary"],
         "added_at": now,
         "last_verified": deal.get("last_verified", now),
+        "billing": normalize_billing(deal.get("billing")),
+        "tiers": normalize_tiers(deal.get("tiers")),
+        "limits": merge_measured_limits(deal.get("limits"), deal.get("measured_limits")),
     }
 
 
-def reverify_catalog(catalog: dict, state: dict, api_key: str, deadline: float | None = None) -> tuple[dict, list[dict]]:
-    """Re-probe every catalog entry; return (updated_catalog, expired_entries)."""
+def reverify_catalog(catalog: dict, state: dict, api_key, deadline: float | None = None) -> tuple[dict, list[dict]]:
+    """Re-probe every catalog entry; return (updated_catalog, expired_entries).
+
+    Multi-key: an `auth` outcome rotates to the next configured key and
+    re-probes the same entry; only when all keys fail auth does the sweep
+    keep the catalog unexpired, as before.
+    """
     expired = []
     strikes = state["strikes"]
     auth_failed = False
+    keys = _normalize_keys(api_key)
+    key_idx = 0
 
     kept_models = []
     for index, entry in enumerate(catalog.get("provider_models", [])):
-        if not api_key:
+        if not keys:
             kept_models.append(entry)
             continue
         last_verified = entry.get("last_verified")
@@ -234,13 +318,24 @@ def reverify_catalog(catalog: dict, state: dict, api_key: str, deadline: float |
             log.warning("Reverification budget exhausted; keeping %d unverified entries", len(catalog["provider_models"]) - index)
             kept_models.extend(catalog["provider_models"][index:])
             break
-        probe = probe_model(entry["id"], api_key)
-        outcome = probe["outcome"]
+        while True:
+            probe = probe_model(entry["id"], keys[key_idx])
+            outcome = probe["outcome"]
+            if outcome == "auth" and key_idx + 1 < len(keys):
+                log.warning(
+                    "OpenRouter key #%d hit auth failure on %s; rotating to key #%d",
+                    key_idx + 1, entry["id"], key_idx + 2,
+                )
+                key_idx += 1
+                continue
+            break
         if outcome == "ok":
             strikes.pop(entry["id"], None)
             entry["last_verified"] = int(time.time())
             if probe["supports_tools"] is not None:
                 entry["supports_tools"] = probe["supports_tools"]
+            if probe.get("measured_limits"):
+                entry["limits"] = merge_measured_limits(entry.get("limits"), probe["measured_limits"])
             kept_models.append(entry)
         elif outcome == "auth":
             # Credential-level failure: never penalize or expire models for it.

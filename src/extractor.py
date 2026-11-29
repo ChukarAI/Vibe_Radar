@@ -4,11 +4,14 @@ LLM output is treated as untrusted: every claim_url is checked against a
 domain allowlist before it can reach a publisher, and social posts are
 hard-capped at MAX_SOCIAL_CHARS.
 """
+import html as _html
 import json
 import logging
 import re
 import time
-from urllib.parse import urlparse
+from urllib.parse import urljoin, urlparse
+
+import requests
 
 from . import config
 
@@ -166,6 +169,236 @@ def cap_social(text: str) -> str:
     return cap_text(text, config.MAX_SOCIAL_CHARS)
 
 
+# ---------------------------------------------------------------------------
+# Rich structured deal fields. STRICT NULL discipline: a subfield the source
+# does not state is null (or [] for tiers) — never guessed, never defaulted
+# to a plausible-looking value.
+# ---------------------------------------------------------------------------
+
+_OFFER_TYPES = ("free_tier", "free_credits", "discount", "trial")
+_LIMIT_BASES = ("requests", "tokens", "both", "credits", "unknown")
+_LIMIT_SOURCES = ("docs", "reported", "measured")
+_LIMIT_INT_FIELDS = ("rpm", "rpd", "rpw", "rpmo", "tpm", "tpd", "tpw", "tpmo", "concurrency")
+
+
+def default_billing() -> dict:
+    return {
+        "offer_type": None,
+        "requires_card": None,
+        "requires_deposit": None,
+        "deposit_amount_usd": None,
+        "discount_percent": None,
+        "promo_code": None,
+    }
+
+
+def default_limits() -> dict:
+    limits = {"limit_basis": "unknown"}
+    for field in _LIMIT_INT_FIELDS:
+        limits[field] = None
+    limits["reset_window"] = None
+    limits["limit_source"] = None
+    return limits
+
+
+def _bool_or_none(value):
+    return value if isinstance(value, bool) else None
+
+
+def _num_or_none(value):
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return None
+    return value
+
+
+def _int_or_none(value):
+    if isinstance(value, bool):
+        return None
+    if isinstance(value, int):
+        return value
+    if isinstance(value, float) and value.is_integer():
+        return int(value)
+    return None
+
+
+def _str_or_none(value, limit: int = 120):
+    if isinstance(value, str) and value.strip():
+        return value.strip()[:limit]
+    return None
+
+
+def normalize_billing(raw) -> dict:
+    billing = default_billing()
+    if not isinstance(raw, dict):
+        return billing
+    if raw.get("offer_type") in _OFFER_TYPES:
+        billing["offer_type"] = raw["offer_type"]
+    billing["requires_card"] = _bool_or_none(raw.get("requires_card"))
+    billing["requires_deposit"] = _bool_or_none(raw.get("requires_deposit"))
+    billing["deposit_amount_usd"] = _num_or_none(raw.get("deposit_amount_usd"))
+    billing["discount_percent"] = _num_or_none(raw.get("discount_percent"))
+    billing["promo_code"] = _str_or_none(raw.get("promo_code"), 80)
+    return billing
+
+
+def normalize_tiers(raw) -> list:
+    if not isinstance(raw, list):
+        return []
+    tiers = []
+    for item in raw[:10]:
+        if not isinstance(item, dict):
+            continue
+        condition = _str_or_none(item.get("condition"), 200)
+        if not condition:
+            continue
+        tiers.append({
+            "condition": condition,
+            "credits_usd": _num_or_none(item.get("credits_usd")),
+            "rpm": _int_or_none(item.get("rpm")),
+            "rpd": _int_or_none(item.get("rpd")),
+            "notes": _str_or_none(item.get("notes"), 300),
+        })
+    return tiers
+
+
+def merge_measured_limits(limits, measured) -> dict:
+    """Fill null limit fields from probe-measured headers.
+
+    Measured values never overwrite a non-null field: documentation or a
+    report stays authoritative where it exists, measurement fills gaps.
+    """
+    merged = normalize_limits(limits)
+    if not isinstance(measured, dict):
+        return merged
+    for field in _LIMIT_INT_FIELDS:
+        value = _int_or_none(measured.get(field))
+        if value is not None and merged[field] is None:
+            merged[field] = value
+    if measured.get("limit_source") == "measured" and merged["limit_source"] is None:
+        merged["limit_source"] = "measured"
+    return merged
+
+
+def normalize_limits(raw) -> dict:
+    limits = default_limits()
+    if not isinstance(raw, dict):
+        return limits
+    if raw.get("limit_basis") in _LIMIT_BASES:
+        limits["limit_basis"] = raw["limit_basis"]
+    for field in _LIMIT_INT_FIELDS:
+        limits[field] = _int_or_none(raw.get(field))
+    limits["reset_window"] = _str_or_none(raw.get("reset_window"), 60)
+    if raw.get("limit_source") in _LIMIT_SOURCES:
+        limits["limit_source"] = raw["limit_source"]
+    return limits
+
+
+# ---------------------------------------------------------------------------
+# Safe allowlisted link enrichment. A candidate post's own page is fetched
+# (bounded, https-only, every redirect hop re-validated against
+# ALLOWED_CLAIM_DOMAINS) and reduced to plain text so the extractor LLM can
+# read real pricing/limit details. Aggregator/social hosts are skipped —
+# their pages are link lists, not offer pages. Fully non-fatal.
+# ---------------------------------------------------------------------------
+
+_SCRIPT_STYLE_RE = re.compile(r"<(script|style)\b[^>]*>.*?</\1>", re.IGNORECASE | re.DOTALL)
+_ANY_TAG_RE = re.compile(r"<[^>]+>")
+
+
+def _enrich_candidate_url(post: dict) -> str | None:
+    candidates = []
+    url = post.get("url")
+    if isinstance(url, str) and url:
+        candidates.append(url)
+    candidates.extend(URL_RE.findall(post.get("text", "") or ""))
+    for cand in candidates:
+        try:
+            parts = urlparse(cand)
+        except ValueError:
+            continue
+        host = (parts.hostname or "").lower()
+        if parts.scheme != "https" or not host:
+            continue
+        if host in config.ENRICH_SKIP_HOSTS:
+            continue
+        if domain_allowed(cand):
+            return cand
+    return None
+
+
+def _fetch_excerpt(url: str) -> str:
+    current = url
+    for _hop in range(4):
+        resp = requests.get(
+            current,
+            headers={"User-Agent": config.USER_AGENT},
+            timeout=config.ENRICH_TIMEOUT,
+            stream=True,
+            allow_redirects=False,
+        )
+        if resp.status_code in (301, 302, 303, 307, 308):
+            location = resp.headers.get("Location") if getattr(resp, "headers", None) else None
+            if not location:
+                return ""
+            nxt = urljoin(current, location)
+            try:
+                parts = urlparse(nxt)
+            except ValueError:
+                return ""
+            host = (parts.hostname or "").lower()
+            if (
+                parts.scheme != "https"
+                or host in config.ENRICH_SKIP_HOSTS
+                or not domain_allowed(nxt)
+            ):
+                log.info("Enrichment redirect rejected: %s", nxt)
+                return ""
+            current = nxt
+            continue
+        if resp.status_code != 200:
+            return ""
+        chunks, total = [], 0
+        body_iter = (
+            resp.iter_content(chunk_size=8192)
+            if hasattr(resp, "iter_content")
+            else [getattr(resp, "content", b"")]
+        )
+        for chunk in body_iter:
+            if not chunk:
+                continue
+            if isinstance(chunk, str):
+                chunk = chunk.encode("utf-8", "ignore")
+            chunks.append(chunk)
+            total += len(chunk)
+            if total >= config.ENRICH_MAX_BYTES:
+                break
+        text = b"".join(chunks)[: config.ENRICH_MAX_BYTES].decode("utf-8", "ignore")
+        text = _SCRIPT_STYLE_RE.sub(" ", text)
+        text = _ANY_TAG_RE.sub(" ", text)
+        text = _html.unescape(text)
+        text = re.sub(r"\s+", " ", text).strip()
+        return _neutralize(text)[: config.ENRICH_TEXT_CHARS]
+    return ""
+
+
+def enrich_post(post: dict) -> dict:
+    url = _enrich_candidate_url(post)
+    if not url:
+        return post
+    try:
+        excerpt = _fetch_excerpt(url)
+    except Exception as exc:  # noqa: BLE001 - enrichment must never break extraction
+        log.warning("Enrichment failed for %s (non-fatal): %s", url, exc)
+        return post
+    if excerpt:
+        return {**post, "page_excerpt": excerpt, "page_excerpt_url": url}
+    return post
+
+
+def enrich_posts(posts: list[dict]) -> list[dict]:
+    return [enrich_post(post) for post in posts]
+
+
 def openrouter_deals(models: list[dict], catalog: dict, state: dict) -> list[dict]:
     """New :free models become deals directly from factual API metadata."""
     known = {m["id"] for m in catalog.get("provider_models", [])}
@@ -190,6 +423,11 @@ def openrouter_deals(models: list[dict], catalog: dict, state: dict) -> list[dic
                 f"https://openrouter.ai/{m['id']}"
             ),
             "source": "openrouter",
+            # Factual from the API listing: it IS a free tier; everything
+            # else is unstated, hence strict nulls.
+            "billing": {**default_billing(), "offer_type": "free_tier"},
+            "tiers": [],
+            "limits": default_limits(),
         }
         if m["id"] in known or entity_in_cooldown(deal, state):
             continue
@@ -219,8 +457,63 @@ _SYSTEM = (
     "ending in :free; then set openrouter_id to that exact id, else empty string.\n"
     "- summary: one factual sentence, no hype.\n"
     "- social_post: a concise announcement under 240 characters including the "
-    "claim_url. No hashtags spam, at most one."
+    "claim_url. No hashtags spam, at most one.\n"
+    "STRUCTURED FIELDS (billing, tiers, limits) — STRICT NULL DISCIPLINE:\n"
+    "- Fill a subfield ONLY when the post or its page excerpt states it "
+    "explicitly. If it is not stated, output null (or [] for tiers). NEVER "
+    "guess, infer, or use typical values.\n"
+    "- billing.offer_type: free_tier | free_credits | discount | trial | null. "
+    "billing.requires_card / requires_deposit: true/false only when stated. "
+    "deposit_amount_usd / discount_percent: numbers only when stated. "
+    "promo_code: the exact code string when one is given, else null.\n"
+    "- tiers: one entry per CONDITIONAL variant of the same offer (e.g. "
+    "'$1 credit without a card' vs '$50 with a card'; '50 requests/day free' "
+    "vs '1000/day with a $10 deposit'), each with a short condition label and "
+    "its stated credits_usd / rpm / rpd (null when unstated).\n"
+    "- limits: numeric rate limits only when stated — rpm, rpd, rpw (per "
+    "week), rpmo (per month), tpm, tpd, tpw, tpmo, concurrency. limit_basis: "
+    "requests | tokens | both | credits | unknown. reset_window: e.g. "
+    "rolling_24h, utc_midnight, monthly, or null. limit_source: docs when "
+    "taken from an official page excerpt, reported when stated in the post, "
+    "else null."
 )
+
+_NULLABLE_STR = {"type": "string", "nullable": True}
+_NULLABLE_NUM = {"type": "number", "nullable": True}
+_NULLABLE_INT = {"type": "integer", "nullable": True}
+_NULLABLE_BOOL = {"type": "boolean", "nullable": True}
+
+_BILLING_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "offer_type": {"type": "string", "nullable": True, "enum": [*_OFFER_TYPES, None]},
+        "requires_card": _NULLABLE_BOOL,
+        "requires_deposit": _NULLABLE_BOOL,
+        "deposit_amount_usd": _NULLABLE_NUM,
+        "discount_percent": _NULLABLE_NUM,
+        "promo_code": _NULLABLE_STR,
+    },
+}
+_TIER_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "condition": {"type": "string"},
+        "credits_usd": _NULLABLE_NUM,
+        "rpm": _NULLABLE_INT,
+        "rpd": _NULLABLE_INT,
+        "notes": _NULLABLE_STR,
+    },
+    "required": ["condition"],
+}
+_LIMITS_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "limit_basis": {"type": "string", "enum": list(_LIMIT_BASES)},
+        **{field: _NULLABLE_INT for field in _LIMIT_INT_FIELDS},
+        "reset_window": _NULLABLE_STR,
+        "limit_source": {"type": "string", "nullable": True, "enum": [*_LIMIT_SOURCES, None]},
+    },
+}
 
 _DEAL_ITEM_SCHEMA = {
     "type": "object",
@@ -233,6 +526,9 @@ _DEAL_ITEM_SCHEMA = {
         "claim_url": {"type": "string"},
         "summary": {"type": "string"},
         "social_post": {"type": "string"},
+        "billing": _BILLING_SCHEMA,
+        "tiers": {"type": "array", "items": _TIER_SCHEMA},
+        "limits": _LIMITS_SCHEMA,
     },
     "required": ["provider", "deal_type", "claim_url", "summary", "social_post"],
 }
@@ -243,25 +539,35 @@ _RESPONSE_SCHEMA = {
 }
 
 
-_WRAPPER_RE = re.compile(r"</?post\b", re.IGNORECASE)
+_WRAPPER_RE = re.compile(r"</?(post|page_excerpt)\b", re.IGNORECASE)
 
 
 def _neutralize(text: str) -> str:
     # Untrusted content must not be able to forge the wrapper tags that delimit
     # posts in the prompt (a prompt-injection vector).
-    return _WRAPPER_RE.sub("[post]", text or "")
+    return _WRAPPER_RE.sub(lambda m: f"[{m.group(1).lower()}]", text or "")
 
 
 def _render_batch(posts: list[dict]) -> str:
     blocks = []
     for i, post in enumerate(posts, 1):
-        blocks.append(
+        block = (
             f"<post index=\"{i}\" source=\"{post['source']}\">\n"
             f"TITLE: {_neutralize(post.get('title', ''))}\n"
             f"LINK: {_neutralize(post.get('url', ''))}\n"
             f"BODY: {_neutralize(post.get('text', '')[:1500])}\n"
-            f"</post>"
         )
+        excerpt = post.get("page_excerpt")
+        if isinstance(excerpt, str) and excerpt:
+            # Enriched page text is untrusted data, exactly like the post
+            # body: neutralized wrapper tags, clearly delimited.
+            block += (
+                f"<page_excerpt url=\"{_neutralize(post.get('page_excerpt_url', ''))}\">\n"
+                f"{_neutralize(excerpt)}\n"
+                f"</page_excerpt>\n"
+            )
+        block += "</post>"
+        blocks.append(block)
     return "Extract deals from these posts:\n\n" + "\n\n".join(blocks)
 
 
@@ -302,35 +608,30 @@ def _sanitize_deal(raw: dict, source: str) -> dict | None:
         "summary": summary,
         "social_post": social,
         "source": source,
+        "billing": normalize_billing(raw.get("billing")),
+        "tiers": normalize_tiers(raw.get("tiers")),
+        "limits": normalize_limits(raw.get("limits")),
     }
 
 
-def extract_deals(posts: list[dict], state: dict) -> tuple[list[dict], list[dict]]:
-    """Gemini extraction with per-model fallback.
+def _valid_parsed(data) -> dict | None:
+    if isinstance(data, dict) and isinstance(data.get("deals", []), list):
+        return data
+    return None
 
-    Returns (deals, processed_posts). Only posts from batches that actually
-    received a parsed LLM response are reported as processed, so a total LLM
-    outage (or a missing API key) never silently consumes posts.
-    """
-    if not posts:
-        return [], []
-    api_key = config.env("GEMINI_API_KEY")
-    if not api_key:
-        log.warning("GEMINI_API_KEY missing; skipping LLM extraction (posts kept unseen)")
-        return [], []
+
+def _gemini_extract(prompt: str, keys: list[str]) -> dict | None:
+    """Layer 1: Gemini, rotating keys (index logged, never the key)."""
+    if not keys:
+        return None
     try:
         from google import genai
         from google.genai import types
     except ImportError:
-        log.error("google-genai not installed; run pip install -r requirements.txt (posts kept unseen)")
-        return [], []
-
-    client = genai.Client(api_key=api_key)
-    deals, processed = [], []
-    for start in range(0, len(posts), config.LLM_BATCH_SIZE):
-        batch = posts[start : start + config.LLM_BATCH_SIZE]
-        prompt = _render_batch(batch)
-        parsed = None
+        log.error("google-genai not installed; run pip install -r requirements.txt")
+        return None
+    for key_idx, key in enumerate(keys):
+        client = genai.Client(api_key=key)
         for model in config.GEMINI_MODEL_CHAIN:
             try:
                 resp = client.models.generate_content(
@@ -343,16 +644,123 @@ def extract_deals(posts: list[dict], state: dict) -> tuple[list[dict], list[dict
                         temperature=0.1,
                     ),
                 )
-                data = json.loads(resp.text)
-                if not isinstance(data, dict) or not isinstance(data.get("deals", []), list):
+                parsed = _valid_parsed(json.loads(resp.text))
+                if parsed is None:
                     raise ValueError("unexpected response shape")
-                parsed = data
-                log.info("Gemini extraction via %s", model)
-                break
-            except Exception as exc:  # noqa: BLE001 - fall through to next model
-                log.warning("Gemini model %s failed: %s", model, exc)
+                log.info("Gemini extraction via %s (key #%d)", model, key_idx + 1)
+                return parsed
+            except Exception as exc:  # noqa: BLE001 - fall through to next model/key
+                log.warning("Gemini model %s failed (key #%d): %s", model, key_idx + 1, exc)
+    return None
+
+
+def _openai_compat_extract(chat_url: str, api_key: str, model: str, prompt: str) -> dict | None:
+    """Shared OpenAI-compatible JSON extraction (NVIDIA NIM, Mistral).
+
+    Sends reasoning_effort="none" for reasoning models; if the endpoint
+    rejects that field with HTTP 400, retries once without it.
+    """
+    payload = {
+        "model": model,
+        "messages": [
+            {"role": "system", "content": _SYSTEM},
+            {"role": "user", "content": prompt},
+        ],
+        "response_format": {"type": "json_object"},
+        "temperature": 0.1,
+        "stream": False,
+        "reasoning_effort": "none",
+    }
+    for attempt in range(2):
+        try:
+            resp = requests.post(
+                chat_url,
+                headers={
+                    "Authorization": f"Bearer {api_key}",
+                    "Content-Type": "application/json",
+                },
+                json=payload,
+                timeout=config.HTTP_TIMEOUT,
+            )
+        except requests.RequestException as exc:
+            log.warning("OpenAI-compatible extract %s network error: %s", model, exc)
+            return None
+        if resp.status_code == 400 and "reasoning_effort" in payload and attempt == 0:
+            log.info("Model %s rejected reasoning_effort; retrying without it", model)
+            payload = {k: v for k, v in payload.items() if k != "reasoning_effort"}
+            continue
+        if resp.status_code != 200:
+            log.warning("OpenAI-compatible extract %s -> HTTP %d", model, resp.status_code)
+            return None
+        try:
+            data = resp.json()
+            content = data["choices"][0]["message"]["content"]
+            return _valid_parsed(json.loads(content))
+        except (ValueError, KeyError, IndexError, TypeError) as exc:
+            log.warning("OpenAI-compatible extract %s bad response: %s", model, exc)
+            return None
+    return None
+
+
+def _compat_layer_extract(prompt: str, layer: str, chat_url: str, chain: list[str], keys: list[str]) -> dict | None:
+    """Layers 2/3: rotate keys, then models, until one returns valid JSON."""
+    for key_idx, key in enumerate(keys):
+        for model in chain:
+            parsed = _openai_compat_extract(chat_url, key, model, prompt)
+            if parsed is not None:
+                log.info("%s extraction via %s (key #%d)", layer, model, key_idx + 1)
+                return parsed
+    return None
+
+
+def _extract_batch(prompt: str) -> dict | None:
+    """3-layer fallback: Gemini -> NVIDIA Nemotron -> Mistral Small.
+
+    A layer is skipped when none of its keys are configured. Returns the
+    first valid parsed response, or None when every configured layer
+    failed — the caller then leaves the batch's posts unseen.
+    """
+    parsed = _gemini_extract(prompt, config.parse_api_keys(config.env("GEMINI_API_KEY")))
+    if parsed is not None:
+        return parsed
+    parsed = _compat_layer_extract(
+        prompt, "NVIDIA", config.NVIDIA_CHAT_URL, config.NVIDIA_MODEL_CHAIN,
+        config.parse_api_keys(config.env("NVIDIA_API_KEY")),
+    )
+    if parsed is not None:
+        return parsed
+    return _compat_layer_extract(
+        prompt, "Mistral", config.MISTRAL_CHAT_URL, config.MISTRAL_MODEL_CHAIN,
+        config.parse_api_keys(config.env("MISTRAL_API_KEY")),
+    )
+
+
+def extract_deals(posts: list[dict], state: dict) -> tuple[list[dict], list[dict]]:
+    """3-layer LLM extraction with per-layer multi-key rotation.
+
+    Returns (deals, processed_posts). Only posts from batches that actually
+    received a parsed LLM response from at least one layer are reported as
+    processed, so a total LLM outage (or all keys missing) never silently
+    consumes posts. Candidate posts are link-enriched first (allowlisted,
+    bounded, non-fatal).
+    """
+    if not posts:
+        return [], []
+    if not any(
+        config.parse_api_keys(config.env(name))
+        for name in ("GEMINI_API_KEY", "NVIDIA_API_KEY", "MISTRAL_API_KEY")
+    ):
+        log.warning("No extractor API keys configured; skipping LLM extraction (posts kept unseen)")
+        return [], []
+
+    posts = enrich_posts(posts)
+    deals, processed = [], []
+    for start in range(0, len(posts), config.LLM_BATCH_SIZE):
+        batch = posts[start : start + config.LLM_BATCH_SIZE]
+        prompt = _render_batch(batch)
+        parsed = _extract_batch(prompt)
         if parsed is None:
-            log.error("All Gemini models failed for batch at %d; posts kept unseen", start)
+            log.error("All extractor layers failed for batch at %d; posts kept unseen", start)
             continue
         processed.extend(batch)
         for raw in parsed.get("deals", []):
