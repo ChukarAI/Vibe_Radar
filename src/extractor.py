@@ -486,7 +486,9 @@ _NULLABLE_BOOL = {"type": "boolean", "nullable": True}
 _BILLING_SCHEMA = {
     "type": "object",
     "properties": {
-        "offer_type": {"type": "string", "nullable": True, "enum": [*_OFFER_TYPES, None]},
+        # NOTE: enum must not contain None — Gemini's schema validator
+        # rejects it; nullability is expressed by "nullable" alone.
+        "offer_type": {"type": "string", "nullable": True, "enum": list(_OFFER_TYPES)},
         "requires_card": _NULLABLE_BOOL,
         "requires_deposit": _NULLABLE_BOOL,
         "deposit_amount_usd": _NULLABLE_NUM,
@@ -511,7 +513,7 @@ _LIMITS_SCHEMA = {
         "limit_basis": {"type": "string", "enum": list(_LIMIT_BASES)},
         **{field: _NULLABLE_INT for field in _LIMIT_INT_FIELDS},
         "reset_window": _NULLABLE_STR,
-        "limit_source": {"type": "string", "nullable": True, "enum": [*_LIMIT_SOURCES, None]},
+        "limit_source": {"type": "string", "nullable": True, "enum": list(_LIMIT_SOURCES)},
     },
 }
 

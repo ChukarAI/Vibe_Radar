@@ -557,6 +557,24 @@ class TestEnrichment(unittest.TestCase):
         self.assertNotIn("page_excerpt", enriched)
 
 
+class TestGeminiSchema(unittest.TestCase):
+    def test_enums_contain_no_none(self):
+        # Gemini's response_schema validator rejects None inside enums
+        # (found live 2026-12-01: every Gemini model failed the schema,
+        # NVIDIA fallback carried the run). Nullability lives in the
+        # separate "nullable" flag.
+        def walk(node):
+            if isinstance(node, dict):
+                if "enum" in node:
+                    self.assertNotIn(None, node["enum"])
+                for value in node.values():
+                    walk(value)
+            elif isinstance(node, list):
+                for value in node:
+                    walk(value)
+        walk(extractor._RESPONSE_SCHEMA)
+
+
 class TestRichNormalization(unittest.TestCase):
     def test_strict_nulls_preserved(self):
         billing = extractor.normalize_billing({"offer_type": "free_credits", "requires_card": False, "deposit_amount_usd": "ten"})
