@@ -1,0 +1,154 @@
+name: keycheck (temp)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Token Harbor
+        env:
+          KEY: ${{ secrets.TOKENHARBOR_API_KEY }}
+        run: |
+          python3 - <<'EOF'
+          import json, os, urllib.request, urllib.error
+          KEY = os.environ.get("KEY", "")
+          def call(method, url, body=None):
+              req = urllib.request.Request(url, method=method,
+                  data=json.dumps(body).encode() if body is not None else None,
+                  headers={"Authorization": "Bearer " + KEY, "Content-Type": "application/json"})
+              try:
+                  with urllib.request.urlopen(req, timeout=30) as r:
+                      return r.status, r.read().decode()[:4000]
+              except urllib.error.HTTPError as e:
+                  return e.code, e.read().decode()[:400]
+              except Exception as e:
+                  return None, type(e).__name__ + ": " + str(e)
+          if not KEY:
+              print("RESULT: secret MISSING"); raise SystemExit
+          s, b = call("GET", "https://tokenharbor.ai/v1/models")
+          print("models status:", s)
+          ids = []
+          try:
+              ids = [m.get("id", "") for m in json.loads(b).get("data", [])]
+          except Exception:
+              print("models body (truncated):", b[:300])
+          print("total models:", len(ids))
+          free = [i for i in ids if i.endswith(":free")]
+          print("free ids:", free)
+          if free:
+              s2, b2 = call("POST", "https://tokenharbor.ai/v1/chat/completions",
+                            {"model": free[0], "messages": [{"role": "user", "content": "ping"}], "max_tokens": 5})
+              print("chat ping", free[0], "status:", s2)
+              if s2 != 200:
+                  print("chat body:", b2[:300])
+          EOF
+      - name: Requesty
+        env:
+          KEY: ${{ secrets.REQUESTY_API_KEY }}
+        run: |
+          python3 - <<'EOF'
+          import json, os, urllib.request, urllib.error
+          KEY = os.environ.get("KEY", "")
+          def call(method, url, body=None):
+              req = urllib.request.Request(url, method=method,
+                  data=json.dumps(body).encode() if body is not None else None,
+                  headers={"Authorization": "Bearer " + KEY, "Content-Type": "application/json"})
+              try:
+                  with urllib.request.urlopen(req, timeout=30) as r:
+                      return r.status, r.read().decode()[:8000]
+              except urllib.error.HTTPError as e:
+                  return e.code, e.read().decode()[:400]
+              except Exception as e:
+                  return None, type(e).__name__ + ": " + str(e)
+          if not KEY:
+              print("RESULT: secret MISSING"); raise SystemExit
+          s, b = call("GET", "https://router.requesty.ai/v1/models")
+          print("models status:", s)
+          models = []
+          try:
+              models = json.loads(b).get("data", [])
+          except Exception:
+              print("models body (truncated):", b[:300])
+          print("total models:", len(models))
+          if models:
+              print("first model keys:", sorted(models[0].keys()))
+          def is_zero(v):
+              try:
+                  return float(v) == 0.0
+              except Exception:
+                  return False
+          free = []
+          for m in models:
+              p = m.get("pricing") or {}
+              if p and is_zero(p.get("prompt")) and is_zero(p.get("completion")):
+                  free.append(m.get("id", ""))
+          print("zero-priced ids:", free)
+          target = free[0] if free else None
+          if target:
+              s2, b2 = call("POST", "https://router.requesty.ai/v1/chat/completions",
+                            {"model": target, "messages": [{"role": "user", "content": "ping"}], "max_tokens": 5})
+              print("chat ping", target, "status:", s2)
+              if s2 != 200:
+                  print("chat body:", b2[:300])
+          EOF
+      - name: TokenRouter
+        env:
+          KEY: ${{ secrets.TOKENROUTER_API_KEY }}
+        run: |
+          python3 - <<'EOF'
+          import json, os, urllib.request, urllib.error
+          KEY = os.environ.get("KEY", "")
+          def call(method, url, body=None, auth=True):
+              headers = {"Content-Type": "application/json"}
+              if auth:
+                  headers["Authorization"] = "Bearer " + KEY
+              req = urllib.request.Request(url, method=method,
+                  data=json.dumps(body).encode() if body is not None else None,
+                  headers=headers)
+              try:
+                  with urllib.request.urlopen(req, timeout=30) as r:
+                      return r.status, r.read().decode()[:8000]
+              except urllib.error.HTTPError as e:
+                  return e.code, e.read().decode()[:400]
+              except Exception as e:
+                  return None, type(e).__name__ + ": " + str(e)
+          if not KEY:
+              print("RESULT: secret MISSING"); raise SystemExit
+          s, b = call("GET", "https://api.tokenrouter.com/v1/models")
+          print("models status:", s)
+          ids = []
+          try:
+              ids = [m.get("id", "") for m in json.loads(b).get("data", [])]
+          except Exception:
+              print("models body (truncated):", b[:300])
+          print("total models:", len(ids))
+          free = [i for i in ids if i.endswith(":free") or i.endswith("-free")]
+          print("free-suffixed ids:", free)
+          s3, b3 = call("GET", "https://api.tokenrouter.com/api/pricing", auth=False)
+          print("public pricing status:", s3)
+          prow = []
+          try:
+              d = json.loads(b3)
+              rows = d.get("data", d) if isinstance(d, dict) else d
+              for r in rows if isinstance(rows, list) else []:
+                  name = str(r.get("model_name") or r.get("model") or r.get("id") or "")
+                  try:
+                      inp = float(r.get("input_price", r.get("prompt_price", 1)) or 0)
+                      outp = float(r.get("output_price", r.get("completion_price", 1)) or 0)
+                  except Exception:
+                      continue
+                  if inp == 0.0 and outp == 0.0 and name:
+                      prow.append(name)
+          except Exception as e:
+              print("pricing parse note:", type(e).__name__)
+          print("zero-priced rows in public pricing:", prow[:20])
+          target = free[0] if free else None
+          if target:
+              s2, b2 = call("POST", "https://api.tokenrouter.com/v1/chat/completions",
+                            {"model": target, "messages": [{"role": "user", "content": "ping"}], "max_tokens": 5})
+              print("chat ping", target, "status:", s2)
+              if s2 != 200:
+                  print("chat body:", b2[:300])
+          EOF
