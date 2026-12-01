@@ -1,0 +1,51 @@
+name: keycheck3 (temp)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ollama Cloud
+        env:
+          KEY: ${{ secrets.OLLAMA_API_KEY }}
+        run: |
+          python3 - <<'EOF'
+          import json, os, urllib.request, urllib.error
+          KEY = os.environ.get("KEY", "")
+          def call(method, url, body=None, timeout=60):
+              req = urllib.request.Request(url, method=method,
+                  data=json.dumps(body).encode() if body is not None else None,
+                  headers={"Authorization": "Bearer " + KEY, "Content-Type": "application/json"})
+              try:
+                  with urllib.request.urlopen(req, timeout=timeout) as r:
+                      return r.status, r.read().decode()[:3000000]
+              except urllib.error.HTTPError as e:
+                  return e.code, e.read().decode()[:400]
+              except Exception as e:
+                  return None, type(e).__name__ + ": " + str(e)
+          if not KEY:
+              print("RESULT: secret MISSING"); raise SystemExit
+          s, b = call("GET", "https://api.ollama.com/v1/models", timeout=30)
+          print("models status:", s)
+          if s != 200:
+              print("models body:", b[:300].replace("\n", " "))
+          ids = []
+          try:
+              ids = [m.get("id", "") for m in json.loads(b).get("data", [])]
+          except Exception as e:
+              print("parse error:", type(e).__name__)
+          print("total models:", len(ids))
+          print("all ids:", ids[:40])
+          pref = [i for i in ids if "gpt-oss:20b" in i or "gpt-oss-20b" in i]
+          if not pref:
+              pref = [i for i in ids if "gpt-oss" in i]
+          target = pref[0] if pref else (ids[0] if ids else None)
+          if target:
+              s2, b2 = call("POST", "https://api.ollama.com/v1/chat/completions",
+                            {"model": target, "messages": [{"role": "user", "content": "ping"}], "max_tokens": 32})
+              print("chat ping", target, "status:", s2)
+              if s2 != 200:
+                  print("chat body:", b2[:300].replace("\n", " "))
+          EOF
