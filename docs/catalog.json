@@ -1,5 +1,5 @@
 {
-  "generated_at": 1796158804,
+  "generated_at": 1796159213,
   "provider_models": [
     {
       "id": "liquid/lfm-3-1.7b:free",
@@ -73,6 +73,43 @@
         "limit_source": null
       },
       "direct_url": "https://openrouter.ai/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "has_affiliate": false
+    },
+    {
+      "id": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "provider": "nvidia",
+      "model_id": "nemotron-3-ultra-550b-a55b",
+      "deal_type": "free_tier",
+      "context_length": 1000000,
+      "supports_tools": true,
+      "claim_url": "https://openrouter.ai/nvidia/nemotron-3-ultra-550b-a55b:free",
+      "summary": "NVIDIA: Nemotron 3 Ultra (free) is now free on OpenRouter (1,000,000 ctx, tools: yes).",
+      "added_at": 1796159213,
+      "last_verified": 1796159213,
+      "billing": {
+        "offer_type": "free_tier",
+        "requires_card": null,
+        "requires_deposit": null,
+        "deposit_amount_usd": null,
+        "discount_percent": null,
+        "promo_code": null
+      },
+      "tiers": [],
+      "limits": {
+        "limit_basis": "unknown",
+        "rpm": null,
+        "rpd": null,
+        "rpw": null,
+        "rpmo": null,
+        "tpm": null,
+        "tpd": null,
+        "tpw": null,
+        "tpmo": null,
+        "concurrency": null,
+        "reset_window": null,
+        "limit_source": null
+      },
+      "direct_url": "https://openrouter.ai/nvidia/nemotron-3-ultra-550b-a55b:free",
       "has_affiliate": false
     },
     {
@@ -199,10 +236,10 @@
       ],
       "notes": "OpenAI-compatible, no key required. Rate limited; community funded.",
       "added_at": 1795110617,
-      "last_verified": 1796158804
+      "last_verified": 1796159213
     }
   ],
-  "updated_at": "2026-12-01T21:00:04Z",
+  "updated_at": "2026-12-01T21:06:53Z",
   "providers": [
     {
       "id": "openrouter",
@@ -218,6 +255,12 @@
           "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
           "context": 256000,
           "supports_tools": false,
+          "role_hint": "chat"
+        },
+        {
+          "id": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "context": 1000000,
+          "supports_tools": true,
           "role_hint": "chat"
         },
         {
@@ -244,6 +287,7 @@
   "daily_free_chain": [
     "openrouter/liquid/lfm-3-1.7b:free",
     "openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
     "openrouter/nvidia/nemotron-3.5-lightning:free",
     "openrouter/nvidia/nemotron-3.5-super-vl:free",
     "openrouter/recursive/flint-v1.0:free"
