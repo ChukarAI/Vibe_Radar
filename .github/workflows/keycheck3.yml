@@ -7,7 +7,7 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - name: Ollama Cloud
+      - name: Ollama Cloud round 2
         env:
           KEY: ${{ secrets.OLLAMA_API_KEY }}
         run: |
@@ -20,32 +20,22 @@ jobs:
                   headers={"Authorization": "Bearer " + KEY, "Content-Type": "application/json"})
               try:
                   with urllib.request.urlopen(req, timeout=timeout) as r:
-                      return r.status, r.read().decode()[:3000000]
+                      return r.status, r.read().decode()[:1000]
               except urllib.error.HTTPError as e:
                   return e.code, e.read().decode()[:400]
               except Exception as e:
                   return None, type(e).__name__ + ": " + str(e)
           if not KEY:
               print("RESULT: secret MISSING"); raise SystemExit
-          s, b = call("GET", "https://api.ollama.com/v1/models", timeout=30)
-          print("models status:", s)
+          s, b = call("POST", "https://api.ollama.com/api/chat",
+                      {"model": "gpt-oss:20b", "messages": [{"role": "user", "content": "ping"}], "stream": False})
+          print("native /api/chat gpt-oss:20b status:", s)
+          print("native body head:", b[:250].replace("\n", " "))
+          s, b = call("GET", "https://api.ollama.com/api/tags", timeout=30)
+          print("native /api/tags status:", s)
+          s, b = call("POST", "https://api.ollama.com/v1/chat/completions",
+                      {"model": "gemma4:31b", "messages": [{"role": "user", "content": "ping"}], "max_tokens": 32})
+          print("openai-compat gemma4:31b status:", s)
           if s != 200:
-              print("models body:", b[:300].replace("\n", " "))
-          ids = []
-          try:
-              ids = [m.get("id", "") for m in json.loads(b).get("data", [])]
-          except Exception as e:
-              print("parse error:", type(e).__name__)
-          print("total models:", len(ids))
-          print("all ids:", ids[:40])
-          pref = [i for i in ids if "gpt-oss:20b" in i or "gpt-oss-20b" in i]
-          if not pref:
-              pref = [i for i in ids if "gpt-oss" in i]
-          target = pref[0] if pref else (ids[0] if ids else None)
-          if target:
-              s2, b2 = call("POST", "https://api.ollama.com/v1/chat/completions",
-                            {"model": target, "messages": [{"role": "user", "content": "ping"}], "max_tokens": 32})
-              print("chat ping", target, "status:", s2)
-              if s2 != 200:
-                  print("chat body:", b2[:300].replace("\n", " "))
+              print("compat body:", b[:250].replace("\n", " "))
           EOF
