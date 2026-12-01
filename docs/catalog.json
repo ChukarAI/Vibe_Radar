@@ -1,6 +1,43 @@
 {
-  "generated_at": 1796159213,
+  "generated_at": 1796159296,
   "provider_models": [
+    {
+      "id": "baidu/ernie-5.5-flash-preview:free",
+      "provider": "baidu",
+      "model_id": "ernie-5.5-flash-preview",
+      "deal_type": "free_tier",
+      "context_length": 1024000,
+      "supports_tools": true,
+      "claim_url": "https://openrouter.ai/baidu/ernie-5.5-flash-preview:free",
+      "summary": "Baidu: ERNIE-5.5-Flash-Preview (free) is now free on OpenRouter (1,024,000 ctx, tools: yes).",
+      "added_at": 1796159296,
+      "last_verified": 1796159295,
+      "billing": {
+        "offer_type": "free_tier",
+        "requires_card": null,
+        "requires_deposit": null,
+        "deposit_amount_usd": null,
+        "discount_percent": null,
+        "promo_code": null
+      },
+      "tiers": [],
+      "limits": {
+        "limit_basis": "unknown",
+        "rpm": null,
+        "rpd": null,
+        "rpw": null,
+        "rpmo": null,
+        "tpm": null,
+        "tpd": null,
+        "tpw": null,
+        "tpmo": null,
+        "concurrency": null,
+        "reset_window": null,
+        "limit_source": null
+      },
+      "direct_url": "https://openrouter.ai/baidu/ernie-5.5-flash-preview:free",
+      "has_affiliate": false
+    },
     {
       "id": "liquid/lfm-3-1.7b:free",
       "provider": "liquid",
@@ -236,15 +273,21 @@
       ],
       "notes": "OpenAI-compatible, no key required. Rate limited; community funded.",
       "added_at": 1795110617,
-      "last_verified": 1796159213
+      "last_verified": 1796159296
     }
   ],
-  "updated_at": "2026-12-01T21:06:53Z",
+  "updated_at": "2026-12-01T21:08:16Z",
   "providers": [
     {
       "id": "openrouter",
       "base_url": "https://openrouter.ai/api/v1/chat/completions",
       "models": [
+        {
+          "id": "baidu/ernie-5.5-flash-preview:free",
+          "context": 1024000,
+          "supports_tools": true,
+          "role_hint": "chat"
+        },
         {
           "id": "liquid/lfm-3-1.7b:free",
           "context": 262144,
@@ -285,6 +328,7 @@
     }
   ],
   "daily_free_chain": [
+    "openrouter/baidu/ernie-5.5-flash-preview:free",
     "openrouter/liquid/lfm-3-1.7b:free",
     "openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
     "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
