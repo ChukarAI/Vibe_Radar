@@ -1,6 +1,192 @@
 {
-  "generated_at": 1796102335,
-  "provider_models": [],
+  "generated_at": 1796158804,
+  "provider_models": [
+    {
+      "id": "liquid/lfm-3-1.7b:free",
+      "provider": "liquid",
+      "model_id": "lfm-3-1.7b",
+      "deal_type": "free_tier",
+      "context_length": 262144,
+      "supports_tools": true,
+      "claim_url": "https://openrouter.ai/liquid/lfm-3-1.7b:free",
+      "summary": "LiquidAI: LFM3-1.7B (free) is now free on OpenRouter (262,144 ctx, tools: yes).",
+      "added_at": 1796158804,
+      "last_verified": 1796158787,
+      "billing": {
+        "offer_type": "free_tier",
+        "requires_card": null,
+        "requires_deposit": null,
+        "deposit_amount_usd": null,
+        "discount_percent": null,
+        "promo_code": null
+      },
+      "tiers": [],
+      "limits": {
+        "limit_basis": "unknown",
+        "rpm": null,
+        "rpd": null,
+        "rpw": null,
+        "rpmo": null,
+        "tpm": null,
+        "tpd": null,
+        "tpw": null,
+        "tpmo": null,
+        "concurrency": null,
+        "reset_window": null,
+        "limit_source": null
+      },
+      "direct_url": "https://openrouter.ai/liquid/lfm-3-1.7b:free",
+      "has_affiliate": false
+    },
+    {
+      "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "provider": "nvidia",
+      "model_id": "nemotron-3-nano-omni-30b-a3b-reasoning",
+      "deal_type": "free_tier",
+      "context_length": 256000,
+      "supports_tools": false,
+      "claim_url": "https://openrouter.ai/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "summary": "NVIDIA: Nemotron 3 Nano Omni (free) is now free on OpenRouter (256,000 ctx, tools: yes).",
+      "added_at": 1796158804,
+      "last_verified": 1796158803,
+      "billing": {
+        "offer_type": "free_tier",
+        "requires_card": null,
+        "requires_deposit": null,
+        "deposit_amount_usd": null,
+        "discount_percent": null,
+        "promo_code": null
+      },
+      "tiers": [],
+      "limits": {
+        "limit_basis": "unknown",
+        "rpm": null,
+        "rpd": null,
+        "rpw": null,
+        "rpmo": null,
+        "tpm": null,
+        "tpd": null,
+        "tpw": null,
+        "tpmo": null,
+        "concurrency": null,
+        "reset_window": null,
+        "limit_source": null
+      },
+      "direct_url": "https://openrouter.ai/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "has_affiliate": false
+    },
+    {
+      "id": "nvidia/nemotron-3.5-lightning:free",
+      "provider": "nvidia",
+      "model_id": "nemotron-3.5-lightning",
+      "deal_type": "free_tier",
+      "context_length": 1000000,
+      "supports_tools": false,
+      "claim_url": "https://openrouter.ai/nvidia/nemotron-3.5-lightning:free",
+      "summary": "NVIDIA: Nemotron 3.5 Lightning (free) is now free on OpenRouter (1,000,000 ctx, tools: yes).",
+      "added_at": 1796158804,
+      "last_verified": 1796158792,
+      "billing": {
+        "offer_type": "free_tier",
+        "requires_card": null,
+        "requires_deposit": null,
+        "deposit_amount_usd": null,
+        "discount_percent": null,
+        "promo_code": null
+      },
+      "tiers": [],
+      "limits": {
+        "limit_basis": "unknown",
+        "rpm": null,
+        "rpd": null,
+        "rpw": null,
+        "rpmo": null,
+        "tpm": null,
+        "tpd": null,
+        "tpw": null,
+        "tpmo": null,
+        "concurrency": null,
+        "reset_window": null,
+        "limit_source": null
+      },
+      "direct_url": "https://openrouter.ai/nvidia/nemotron-3.5-lightning:free",
+      "has_affiliate": false
+    },
+    {
+      "id": "nvidia/nemotron-3.5-super-vl:free",
+      "provider": "nvidia",
+      "model_id": "nemotron-3.5-super-vl",
+      "deal_type": "free_tier",
+      "context_length": 1000000,
+      "supports_tools": false,
+      "claim_url": "https://openrouter.ai/nvidia/nemotron-3.5-super-vl:free",
+      "summary": "NVIDIA: Nemotron 3.5 Super VL (free) is now free on OpenRouter (1,000,000 ctx, tools: yes).",
+      "added_at": 1796158804,
+      "last_verified": 1796158791,
+      "billing": {
+        "offer_type": "free_tier",
+        "requires_card": null,
+        "requires_deposit": null,
+        "deposit_amount_usd": null,
+        "discount_percent": null,
+        "promo_code": null
+      },
+      "tiers": [],
+      "limits": {
+        "limit_basis": "unknown",
+        "rpm": null,
+        "rpd": null,
+        "rpw": null,
+        "rpmo": null,
+        "tpm": null,
+        "tpd": null,
+        "tpw": null,
+        "tpmo": null,
+        "concurrency": null,
+        "reset_window": null,
+        "limit_source": null
+      },
+      "direct_url": "https://openrouter.ai/nvidia/nemotron-3.5-super-vl:free",
+      "has_affiliate": false
+    },
+    {
+      "id": "recursive/flint-v1.0:free",
+      "provider": "recursive",
+      "model_id": "flint-v1.0",
+      "deal_type": "free_tier",
+      "context_length": 262144,
+      "supports_tools": false,
+      "claim_url": "https://openrouter.ai/recursive/flint-v1.0:free",
+      "summary": "Recursive: Flint (free) is now free on OpenRouter (262,144 ctx, tools: yes).",
+      "added_at": 1796158804,
+      "last_verified": 1796158790,
+      "billing": {
+        "offer_type": "free_tier",
+        "requires_card": null,
+        "requires_deposit": null,
+        "deposit_amount_usd": null,
+        "discount_percent": null,
+        "promo_code": null
+      },
+      "tiers": [],
+      "limits": {
+        "limit_basis": "unknown",
+        "rpm": null,
+        "rpd": null,
+        "rpw": null,
+        "rpmo": null,
+        "tpm": null,
+        "tpd": null,
+        "tpw": null,
+        "tpmo": null,
+        "concurrency": null,
+        "reset_window": null,
+        "limit_source": null
+      },
+      "direct_url": "https://openrouter.ai/recursive/flint-v1.0:free",
+      "has_affiliate": false
+    }
+  ],
   "keyless_endpoints": [
     {
       "name": "Pollinations Text",
@@ -13,10 +199,53 @@
       ],
       "notes": "OpenAI-compatible, no key required. Rate limited; community funded.",
       "added_at": 1795110617,
-      "last_verified": 1796102335
+      "last_verified": 1796158804
     }
   ],
-  "updated_at": "2026-12-01T05:18:55Z",
-  "providers": [],
-  "daily_free_chain": []
+  "updated_at": "2026-12-01T21:00:04Z",
+  "providers": [
+    {
+      "id": "openrouter",
+      "base_url": "https://openrouter.ai/api/v1/chat/completions",
+      "models": [
+        {
+          "id": "liquid/lfm-3-1.7b:free",
+          "context": 262144,
+          "supports_tools": true,
+          "role_hint": "chat"
+        },
+        {
+          "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+          "context": 256000,
+          "supports_tools": false,
+          "role_hint": "chat"
+        },
+        {
+          "id": "nvidia/nemotron-3.5-lightning:free",
+          "context": 1000000,
+          "supports_tools": false,
+          "role_hint": "chat"
+        },
+        {
+          "id": "nvidia/nemotron-3.5-super-vl:free",
+          "context": 1000000,
+          "supports_tools": false,
+          "role_hint": "chat"
+        },
+        {
+          "id": "recursive/flint-v1.0:free",
+          "context": 262144,
+          "supports_tools": false,
+          "role_hint": "chat"
+        }
+      ]
+    }
+  ],
+  "daily_free_chain": [
+    "openrouter/liquid/lfm-3-1.7b:free",
+    "openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    "openrouter/nvidia/nemotron-3.5-lightning:free",
+    "openrouter/nvidia/nemotron-3.5-super-vl:free",
+    "openrouter/recursive/flint-v1.0:free"
+  ]
 }
