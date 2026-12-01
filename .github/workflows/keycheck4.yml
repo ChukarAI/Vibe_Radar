@@ -7,7 +7,7 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - name: B.AI
+      - name: B.AI round 2 (rumored-free models)
         env:
           KEY: ${{ secrets.BAI_API_KEY }}
         run: |
@@ -20,47 +20,19 @@ jobs:
                   headers={"Authorization": "Bearer " + KEY, "Content-Type": "application/json"})
               try:
                   with urllib.request.urlopen(req, timeout=timeout) as r:
-                      return r.status, r.read().decode()[:3000000]
+                      return r.status, r.read().decode()[:1000]
               except urllib.error.HTTPError as e:
                   return e.code, e.read().decode()[:500]
               except Exception as e:
                   return None, type(e).__name__ + ": " + str(e)
           if not KEY:
               print("RESULT: secret MISSING"); raise SystemExit
-          s, b = call("GET", "https://api.b.ai/v1/balance")
-          print("balance status:", s)
-          print("balance body:", b[:400].replace("\n", " "))
-          s, b = call("GET", "https://api.b.ai/v1/models")
-          print("models status:", s)
-          models = []
-          try:
-              models = json.loads(b).get("data", [])
-          except Exception as e:
-              print("parse error:", type(e).__name__, "| body head:", b[:200].replace("\n", " "))
-          print("total models:", len(models))
-          if models:
-              print("first model keys:", sorted(models[0].keys()))
-              print("first model:", json.dumps(models[0])[:400])
-          ids = [m.get("id", "") for m in models]
-          print("all ids:", ids[:60])
-          def is_zero(v):
-              try:
-                  return float(v) == 0.0
-              except Exception:
-                  return False
-          zero = []
-          for m in models:
-              p = m.get("pricing") or {}
-              if isinstance(p, dict) and p and is_zero(p.get("prompt", p.get("input"))) and is_zero(p.get("completion", p.get("output"))):
-                  zero.append(m.get("id", ""))
-          print("zero-priced ids:", zero)
-          hints = [i for i in ids if ("deepseek" in i.lower() and "flash" in i.lower()) or "mimo" in i.lower() or "hy3" in i.lower()]
-          print("known-free hints present:", hints)
-          target = (zero[0] if zero else None) or (hints[0] if hints else None) or (ids[0] if ids else None)
-          if target:
-              s2, b2 = call("POST", "https://api.b.ai/v1/chat/completions",
-                            {"model": target, "messages": [{"role": "user", "content": "ping"}], "max_tokens": 32})
-              print("chat ping", target, "status:", s2)
-              if s2 != 200:
-                  print("chat body:", b2[:300].replace("\n", " "))
+          for target in ("hy3", "deepseek-v4.1-flash", "deepseek-v4-flash", "mimo-v2.6-flash", "hy4-flash"):
+              s, b = call("POST", "https://api.b.ai/v1/chat/completions",
+                          {"model": target, "messages": [{"role": "user", "content": "ping"}], "max_tokens": 32})
+              print("chat ping", target, "status:", s)
+              if s == 200:
+                  print("FREE ROUTE CONFIRMED:", target)
+                  break
+              print("body:", b[:220].replace("\n", " "))
           EOF
