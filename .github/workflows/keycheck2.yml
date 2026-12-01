@@ -7,17 +7,20 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - name: Groq
+      - name: Groq diagnosis
         env:
           KEY: ${{ secrets.GROQ_API_KEY }}
         run: |
           python3 - <<'EOF'
           import json, os, urllib.request, urllib.error
           KEY = os.environ.get("KEY", "")
-          def call(method, url, body=None, timeout=30):
+          UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"
+          def call(method, url, body=None, timeout=30, ua=None):
+              headers = {"Authorization": "Bearer " + KEY, "Content-Type": "application/json"}
+              if ua:
+                  headers["User-Agent"] = ua
               req = urllib.request.Request(url, method=method,
-                  data=json.dumps(body).encode() if body is not None else None,
-                  headers={"Authorization": "Bearer " + KEY, "Content-Type": "application/json"})
+                  data=json.dumps(body).encode() if body is not None else None, headers=headers)
               try:
                   with urllib.request.urlopen(req, timeout=timeout) as r:
                       return r.status, r.read().decode()[:3000000]
@@ -28,31 +31,33 @@ jobs:
           if not KEY:
               print("RESULT: secret MISSING"); raise SystemExit
           s, b = call("GET", "https://api.groq.com/openai/v1/models")
-          print("models status:", s)
+          print("models (default UA) status:", s)
+          print("models body head:", b[:300].replace("\n", " "))
+          if s != 200:
+              s, b = call("GET", "https://api.groq.com/openai/v1/models", ua=UA)
+              print("models (browser UA) status:", s)
+              print("models body head:", b[:300].replace("\n", " "))
           ids = []
           try:
               ids = [m.get("id", "") for m in json.loads(b).get("data", [])]
-          except Exception as e:
-              print("parse error:", type(e).__name__)
+          except Exception:
+              pass
           print("total models:", len(ids))
-          free_plan = [i for i in ids if i in ("openai/gpt-oss-120b", "openai/gpt-oss-20b", "qwen/qwen3.8-27b")]
-          print("free-plan models present:", free_plan)
-          target = free_plan[0] if free_plan else (ids[0] if ids else None)
-          if target:
-              s2, b2 = call("POST", "https://api.groq.com/openai/v1/chat/completions",
-                            {"model": target, "messages": [{"role": "user", "content": "ping"}], "max_tokens": 32})
-              print("chat ping", target, "status:", s2)
-              if s2 != 200:
-                  print("chat body:", b2[:300])
+          print("all ids:", ids[:30])
+          s2, b2 = call("POST", "https://api.groq.com/openai/v1/chat/completions",
+                        {"model": "openai/gpt-oss-120b", "messages": [{"role": "user", "content": "ping"}], "max_tokens": 32}, ua=UA)
+          print("chat ping openai/gpt-oss-120b status:", s2)
+          if s2 != 200:
+              print("chat body:", b2[:300].replace("\n", " "))
           EOF
-      - name: SambaNova
+      - name: SambaNova retry
         env:
           KEY: ${{ secrets.SAMBANOVA_API_KEY }}
         run: |
           python3 - <<'EOF'
           import json, os, urllib.request, urllib.error
           KEY = os.environ.get("KEY", "")
-          def call(method, url, body=None, timeout=30):
+          def call(method, url, body=None, timeout=90):
               req = urllib.request.Request(url, method=method,
                   data=json.dumps(body).encode() if body is not None else None,
                   headers={"Authorization": "Bearer " + KEY, "Content-Type": "application/json"})
@@ -65,93 +70,19 @@ jobs:
                   return None, type(e).__name__ + ": " + str(e)
           if not KEY:
               print("RESULT: secret MISSING"); raise SystemExit
-          s, b = call("GET", "https://api.sambanova.ai/v1/models")
+          s, b = call("GET", "https://api.sambanova.ai/v1/models", timeout=30)
           print("models status:", s)
           ids = []
           try:
               ids = [m.get("id", "") for m in json.loads(b).get("data", [])]
           except Exception as e:
               print("parse error:", type(e).__name__)
-          print("total models:", len(ids))
-          pref = [i for i in ids if "Llama-3.3-70B" in i or "DeepSeek-V3.1" in i or i == "gpt-oss-120b"]
-          print("free-tier candidates present:", pref)
-          target = pref[0] if pref else (ids[0] if ids else None)
-          if target:
+          print("all ids:", ids)
+          for target in ids[:4]:
               s2, b2 = call("POST", "https://api.sambanova.ai/v1/chat/completions",
-                            {"model": target, "messages": [{"role": "user", "content": "ping"}], "max_tokens": 32})
+                            {"model": target, "messages": [{"role": "user", "content": "ping"}], "max_tokens": 16})
               print("chat ping", target, "status:", s2)
-              if s2 != 200:
-                  print("chat body:", b2[:300])
-          EOF
-      - name: Z.ai
-        env:
-          KEY: ${{ secrets.ZAI_API_KEY }}
-        run: |
-          python3 - <<'EOF'
-          import json, os, urllib.request, urllib.error
-          KEY = os.environ.get("KEY", "")
-          def call(method, url, body=None, timeout=60):
-              req = urllib.request.Request(url, method=method,
-                  data=json.dumps(body).encode() if body is not None else None,
-                  headers={"Authorization": "Bearer " + KEY, "Content-Type": "application/json"})
-              try:
-                  with urllib.request.urlopen(req, timeout=timeout) as r:
-                      return r.status, r.read().decode()[:3000000]
-              except urllib.error.HTTPError as e:
-                  return e.code, e.read().decode()[:400]
-              except Exception as e:
-                  return None, type(e).__name__ + ": " + str(e)
-          if not KEY:
-              print("RESULT: secret MISSING"); raise SystemExit
-          for model in ("glm-4.7-flash", "glm-4.5-flash"):
-              s2, b2 = call("POST", "https://api.z.ai/api/paas/v4/chat/completions",
-                            {"model": model, "messages": [{"role": "user", "content": "ping"}], "max_tokens": 32})
-              print("chat ping", model, "status:", s2)
-              if s2 != 200:
-                  print("chat body:", b2[:300])
-              else:
+              if s2 == 200:
                   break
-          EOF
-      - name: Cloudflare Workers AI
-        env:
-          TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          ACCT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: |
-          python3 - <<'EOF'
-          import json, os, urllib.request, urllib.error
-          TOKEN = os.environ.get("TOKEN", "")
-          ACCT = os.environ.get("ACCT", "")
-          def call(method, url, body=None, timeout=30):
-              req = urllib.request.Request(url, method=method,
-                  data=json.dumps(body).encode() if body is not None else None,
-                  headers={"Authorization": "Bearer " + TOKEN, "Content-Type": "application/json"})
-              try:
-                  with urllib.request.urlopen(req, timeout=timeout) as r:
-                      return r.status, r.read().decode()[:3000000]
-              except urllib.error.HTTPError as e:
-                  return e.code, e.read().decode()[:500]
-              except Exception as e:
-                  return None, type(e).__name__ + ": " + str(e)
-          if not TOKEN or not ACCT:
-              print("RESULT: secret MISSING (token or account id)"); raise SystemExit
-          base = "https://api.cloudflare.com/client/v4/accounts/" + ACCT + "/ai"
-          s, b = call("GET", base + "/models/search?per_page=100")
-          print("models search status:", s)
-          names = []
-          try:
-              d = json.loads(b)
-              print("api success flag:", d.get("success"))
-              names = [m.get("name", "") for m in d.get("result", [])]
-          except Exception as e:
-              print("parse error:", type(e).__name__, "| body head:", b[:200])
-          print("total models:", len(names))
-          print("first models:", names[:5])
-          chat = [n for n in names if "instruct" in n and n.startswith("@cf/")]
-          target = chat[0] if chat else (names[0] if names else None)
-          if target:
-              s2, b2 = call("POST", base + "/v1/chat/completions",
-                            {"model": target, "messages": [{"role": "user", "content": "ping"}], "max_tokens": 32})
-              print("chat ping", target, "status:", s2)
-              if s2 != 200:
-                  print("chat body:", b2[:300])
+              print("chat body:", b2[:200].replace("\n", " "))
           EOF
