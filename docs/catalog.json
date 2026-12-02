@@ -1,5 +1,5 @@
 {
-  "generated_at": 1796159296,
+  "generated_at": 1796172408,
   "provider_models": [
     {
       "id": "baidu/ernie-5.5-flash-preview:free",
@@ -273,10 +273,10 @@
       ],
       "notes": "OpenAI-compatible, no key required. Rate limited; community funded.",
       "added_at": 1795110617,
-      "last_verified": 1796159296
+      "last_verified": 1796172408
     }
   ],
-  "updated_at": "2026-12-01T21:08:16Z",
+  "updated_at": "2026-12-02T00:46:48Z",
   "providers": [
     {
       "id": "openrouter",
