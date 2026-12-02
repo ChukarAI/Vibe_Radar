@@ -23,6 +23,7 @@ log = logging.getLogger(__name__)
 PROBE_LIVE = "live"                # probe every candidate (drain-capped)
 PROBE_CANARY = "canary"            # probe <= N representative models only
 PROBE_CATALOG_ONLY = "catalog_only"  # never probe; sync the catalog as an Offer
+PROBE_PROMO_WATCH = "promo_watch"  # rotating slice of promo candidates, daily
 
 
 def role_hint(model_id: str) -> str:
@@ -59,9 +60,19 @@ class ProviderSpec:
     probe_mode: str = PROBE_LIVE
     reverify_interval_secs: int = 86400
     canary_limit: int = 2
+    # Per-provider overrides (0 = global default). Airforce: 1 RPM, so it
+    # caps at 2 new probes per sweep and paces 61s between probes.
+    max_new_probes_per_run: int = 0
+    probe_pacing_secs: float = 0
+    # Router-feed wire format for this provider's chat endpoint.
+    wire_format: str = "openai_compat"
     user_agent: str = ""                # "" -> config.USER_AGENT
     default_billing: dict = field(default_factory=dict)
     default_tiers: list = field(default_factory=list)
+    default_limits: dict = field(default_factory=dict)
+    # When True and no key is configured, the adapter downgrades itself
+    # to catalog_only so zero-spend discovery still runs today.
+    keyless_fallback: bool = False
     # Keyless providers (Kilo, LLM7) are ALSO emitted in keyless_endpoints[]
     # once verified, so Vibe Router can use them with no key at all.
     keyless_name: str = ""
@@ -84,6 +95,10 @@ class BaseAdapter:
         self.keys = config.parse_api_keys(raw)
         self._key_idx = 0
         self.extras = {name: config.env(name) for name in spec.extra_env}
+        if spec.keyless_fallback and not self.keys:
+            # Zero-spend today: sync the public catalog as an Offer until
+            # a key arrives, then the runner switches to live probing.
+            spec.probe_mode = PROBE_CATALOG_ONLY
 
     # -- configuration -----------------------------------------------------
     def configured(self) -> bool:

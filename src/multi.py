@@ -17,7 +17,12 @@ import logging
 import time
 
 from . import config
-from .adapters.base import PROBE_CANARY, PROBE_CATALOG_ONLY, role_hint
+from .adapters.base import (
+    PROBE_CANARY,
+    PROBE_CATALOG_ONLY,
+    PROBE_PROMO_WATCH,
+    role_hint,
+)
 from .adapters.registry import build_adapters
 from .extractor import (
     default_limits,
@@ -47,6 +52,11 @@ def _pstate(state: dict, provider_id: str) -> dict:
             raw[flag] = False
     if not isinstance(raw.get("last_canary_at"), (int, float)):
         raw["last_canary_at"] = 0
+    # Promo-watch cursor: rotating slice of candidates, one slice per day.
+    if not isinstance(raw.get("last_promo_at"), (int, float)):
+        raw["last_promo_at"] = 0
+    if not isinstance(raw.get("promo_cursor"), int):
+        raw["promo_cursor"] = 0
     providers_state[provider_id] = raw
     return raw
 
@@ -76,9 +86,10 @@ def _model_entry(spec, model: dict, now: int) -> dict:
         "context_length": model.get("context_length", 0),
         "supports_tools": model.get("supports_tools"),
         "role_hint": role_hint(model["id"]),
+        "category": config.CATEGORY_LLM_API,
         "billing": normalize_billing(spec.default_billing),
         "tiers": normalize_tiers(spec.default_tiers),
-        "limits": normalize_limits(None),
+        "limits": normalize_limits(spec.default_limits),
         "identity": "unknown",
         "identity_checked_at": None,
         "identity_notes": None,
@@ -124,6 +135,8 @@ def _provider_skeleton(spec, base_url: str) -> dict:
         "access_section": spec.access_section,
         "requires_key": spec.requires_key,
         "claim_url": spec.claim_url,
+        "category": config.CATEGORY_LLM_API,
+        "wire_format": spec.wire_format,
         "verification_status": "catalog_listed",
         "models": [],
     }
@@ -269,8 +282,9 @@ def _run_live(adapter, entry: dict, pstate: dict, discovered: list[dict],
     pending -= set(existing)
     pending = {mid for mid in pending if mid in discovered_by_id}
     drained = 0
+    drain_cap = spec.max_new_probes_per_run or config.MAX_NEW_PROBES_PER_PROVIDER
     for mid in sorted(pending):
-        if auth_hold or over_deadline() or drained >= config.MAX_NEW_PROBES_PER_PROVIDER:
+        if auth_hold or over_deadline() or drained >= drain_cap:
             break
         if _strike_blocks(pstate, mid, now):
             pending.discard(mid)
@@ -321,6 +335,54 @@ def _run_live(adapter, entry: dict, pstate: dict, discovered: list[dict],
                 model_entry["identity_notes"] = notes
 
 
+def _run_promo_watch(adapter, entry: dict, pstate: dict, discovered: list[dict],
+                     now: int, deadline: float | None, identity_budget: dict) -> None:
+    """B.AI rotating-promo watch: one small slice (4 models) per 24h.
+
+    - HTTP 200 -> publish as a verified active free promo.
+    - "not_free" (400 insufficient_user_quota) -> the promo is simply not
+      live right now: silently skipped, zero strikes, no expiry.
+    - Anything else (transient/auth/dead) -> skipped for today, retried
+      when the rotation comes back around. Nothing here ever strikes.
+    Published promos are re-probed daily; a promo that stops answering
+    200 (or turns not_free) leaves the entry the next day.
+    """
+    spec = adapter.spec
+    entry["verification_status"] = "live_probed"
+    if now - int(pstate.get("last_promo_at") or 0) < 86400 and entry.get("models"):
+        # Daily cadence; published promos were re-checked yesterday.
+        return
+    pstate["last_promo_at"] = now
+    existing = {m["id"]: m for m in entry.get("models", [])}
+    # Re-check yesterday's published promos first.
+    for mid in sorted(existing):
+        if deadline is not None and time.time() > deadline:
+            break
+        probe = adapter.probe(mid)
+        if probe["outcome"] == "ok":
+            _refresh_from_probe(existing[mid], spec, probe, now)
+        else:
+            existing.pop(mid)
+    ids = sorted({m["id"] for m in discovered} - set(existing))
+    if not ids:
+        entry["models"] = sorted(existing.values(), key=lambda m: m["id"])
+        return
+    cursor = pstate.get("promo_cursor", 0) % len(ids)
+    slice_size = getattr(adapter, "PROMO_SLICE", 4)
+    chosen = [ids[(cursor + i) % len(ids)] for i in range(min(slice_size, len(ids)))]
+    pstate["promo_cursor"] = (cursor + len(chosen)) % len(ids)
+    for mid in chosen:
+        if deadline is not None and time.time() > deadline:
+            break
+        probe = adapter.probe(mid)
+        if probe["outcome"] == "ok":
+            fresh = _model_entry(spec, {"id": mid, "context_length": 0,
+                                        "supports_tools": None}, now)
+            _refresh_from_probe(fresh, spec, probe, now)
+            existing[mid] = fresh
+    entry["models"] = sorted(existing.values(), key=lambda m: m["id"])
+
+
 def _openrouter_entry(catalog: dict, now: int) -> dict | None:
     models = catalog.get("provider_models", [])
     if not models:
@@ -332,6 +394,7 @@ def _openrouter_entry(catalog: dict, now: int) -> dict | None:
             "context_length": m.get("context_length", 0),
             "supports_tools": bool(m.get("supports_tools")),
             "role_hint": role_hint(m["id"]),
+            "category": config.CATEGORY_LLM_API,
             "billing": normalize_billing(m.get("billing")),
             "tiers": normalize_tiers(m.get("tiers")),
             "limits": normalize_limits(m.get("limits")),
@@ -349,6 +412,8 @@ def _openrouter_entry(catalog: dict, now: int) -> dict | None:
         "access_section": "truly_free",
         "requires_key": True,
         "claim_url": "https://openrouter.ai",
+        "category": config.CATEGORY_LLM_API,
+        "wire_format": "openai_compat",
         "verification_status": "live_probed",
         "models": sorted(out_models, key=lambda m: m["id"]),
     }
@@ -365,6 +430,7 @@ def _keyless_provider_entries(catalog: dict, now: int) -> list[dict]:
                 "context_length": 0,
                 "supports_tools": None,
                 "role_hint": role_hint(mid),
+                "category": config.CATEGORY_LLM_API,
                 "billing": normalize_billing({"offer_type": "free_tier", "requires_card": False, "requires_deposit": False}),
                 "tiers": [],
                 "limits": default_limits(),
@@ -382,6 +448,8 @@ def _keyless_provider_entries(catalog: dict, now: int) -> list[dict]:
                 "access_section": "truly_free",
                 "requires_key": False,
                 "claim_url": "https://pollinations.ai",
+                "category": config.CATEGORY_LLM_API,
+                "wire_format": "openai_compat",
                 "verification_status": "live_probed",
                 "models": models,
             })
@@ -447,6 +515,8 @@ def run_adapters(state: dict, catalog: dict, deadline: float | None = None) -> d
             "access_section": spec.access_section,
             "requires_key": spec.requires_key,
             "claim_url": spec.claim_url,
+            "category": config.CATEGORY_LLM_API,
+            "wire_format": spec.wire_format,
         })
         if not isinstance(entry.get("models"), list):
             entry["models"] = []
@@ -460,6 +530,8 @@ def run_adapters(state: dict, catalog: dict, deadline: float | None = None) -> d
                 _run_catalog_only(adapter, entry, discovered, now)
             elif spec.probe_mode == PROBE_CANARY:
                 _run_canary(adapter, entry, pstate, discovered, now)
+            elif spec.probe_mode == PROBE_PROMO_WATCH:
+                _run_promo_watch(adapter, entry, pstate, discovered, now, deadline, identity_budget)
             else:
                 _run_live(adapter, entry, pstate, discovered, now, deadline, identity_budget)
         except Exception as exc:  # noqa: BLE001

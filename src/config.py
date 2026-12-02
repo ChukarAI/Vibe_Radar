@@ -28,21 +28,25 @@ OPENROUTER_MODELS_URL = "https://openrouter.ai/api/v1/models"
 OPENROUTER_CHAT_URL = "https://openrouter.ai/api/v1/chat/completions"
 HN_SEARCH_URL = "https://hn.algolia.com/api/v1/search_by_date"
 
+# Benchmark-aligned extractor chains (Round B, hallucination & quality
+# benchmarks): Gemini 4-hydrogen first; Super VL before Lightning;
+# Mistral Large 4 first, Small 4 as fallback.
 GEMINI_MODEL_CHAIN = [
+    "gemini-4-hydrogen",
     "gemini-3.8-flash",
-    "gemini-3.7-flash",
     "gemini-3.5-flash-lite",
-    "gemini-2.5-flash",
+    "gemini-3.1-flash-lite",
 ]
 
 # Extractor fallback layers 2 and 3 (OpenAI-compatible chat endpoints).
 NVIDIA_CHAT_URL = "https://integrate.api.nvidia.com/v1/chat/completions"
 NVIDIA_MODEL_CHAIN = [
-    "nvidia/nemotron-3.5-lightning-30b-a3b",
     "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "nvidia/nemotron-3.5-lightning-30b-a3b",
 ]
 MISTRAL_CHAT_URL = "https://api.mistral.ai/v1/chat/completions"
 MISTRAL_MODEL_CHAIN = [
+    "mistral-large-latest",
     "mistral-small-latest",
 ]
 
@@ -173,7 +177,22 @@ TRUST_TIERS = {
     "tokenra": "B",
     "dahl": "B",
     "tokenrouter": "C",
+    # Wave 2 (Mohmmad-approved, Round B)
+    "novita": "A",
+    "cline": "A",
+    "siliconflow": "A",
+    "bazaarlink": "B",
+    "airforce": "B",
+    "agnes": "B",
+    "nararouter": "B",
+    "atria": "B",
+    "bai": "B",
 }
+
+# Additive category on catalog/directory/feed items. The first category is
+# llm_api; future categories (compute_vps, database, ...) slot in without
+# schema breaks.
+CATEGORY_LLM_API = "llm_api"
 
 # Access sections (Mohmmad's 4-section portal layout; "not_viable" sources
 # are never wired, so only three sections exist in the catalog).

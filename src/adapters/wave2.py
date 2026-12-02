@@ -1,0 +1,365 @@
+"""Wave 2 adapters (Round B): the next eight truly-free sources + the
+B.AI rotating-promo watch.
+
+Rules carried over from Wave 1: non-fatal everywhere, keys via
+parse_api_keys, per-provider silent baselines + drain caps, identity
+check on Tier B gateways. BazaarLink / Cline / Atria downgrade to
+catalog_only while their key is unset so zero-spend discovery already
+runs today.
+"""
+import logging
+
+from .. import config
+from .base import BaseAdapter, ProviderSpec, empty_probe
+from .openai_compat import OpenAICompatAdapter, payload_outcome
+
+log = logging.getLogger(__name__)
+
+_FREE_BILLING = {"offer_type": "free_tier", "requires_card": False, "requires_deposit": False}
+
+
+def _num(value):
+    try:
+        return float(value)
+    except (TypeError, ValueError):
+        return None
+
+
+def _zero_price_fields(raw: dict, *keys) -> bool:
+    """True when at least one of the given price fields exists and all
+    present ones are zero (prices may be numbers or numeric strings)."""
+    values = [raw.get(k) for k in keys if raw.get(k) is not None]
+    if not values:
+        return False
+    return all(_num(v) == 0 for v in values)
+
+
+class NovitaAdapter(OpenAICompatAdapter):
+    """Free marker = per-million prices (input_token_price_per_m /
+    output_token_price_per_m) == 0. Verified live 2026-12-02: the
+    account's catalog currently holds NO zero-priced models, so the
+    adapter legitimately publishes nothing until a promo rotates in."""
+
+    @staticmethod
+    def _zero_per_m(raw: dict) -> bool:
+        return _zero_price_fields(
+            raw, "input_token_price_per_m", "output_token_price_per_m"
+        )
+
+    def __init__(self):
+        spec = ProviderSpec(
+            provider_id="novita", name="Novita AI",
+            base_url="https://api.novita.ai/openai/v1",
+            claim_url="https://novita.ai",
+            key_env="NOVITA_API_KEY",
+            default_billing=dict(_FREE_BILLING),
+        )
+        super().__init__(
+            spec,
+            "https://api.novita.ai/openai/v1/models",
+            "https://api.novita.ai/openai/v1/chat/completions",
+            self._zero_per_m,
+        )
+
+
+class BazaarLinkAdapter(OpenAICompatAdapter):
+    """Keyless /v1/models (139 models probed live in round 3). Free
+    marker: pricing.prompt/completion == "0" (string) and/or :free.
+    Keyless -> catalog_only; keyed -> live probes."""
+
+    @staticmethod
+    def _is_free(raw: dict) -> bool:
+        mid = raw.get("id")
+        if isinstance(mid, str) and mid.endswith(":free"):
+            return True
+        pricing = raw.get("pricing")
+        if isinstance(pricing, dict):
+            return _zero_price_fields(pricing, "prompt", "completion")
+        return False
+
+    def __init__(self):
+        spec = ProviderSpec(
+            provider_id="bazaarlink", name="BazaarLink",
+            base_url="https://api.bazaarlink.ai/v1",
+            claim_url="https://bazaarlink.ai",
+            requires_key=False,
+            key_env="BAZAARLINK_API_KEY",
+            keyless_fallback=True,
+            default_billing=dict(_FREE_BILLING),
+        )
+        super().__init__(
+            spec,
+            "https://api.bazaarlink.ai/v1/models",
+            "https://api.bazaarlink.ai/v1/chat/completions",
+            self._is_free,
+        )
+
+
+class ClineAdapter(OpenAICompatAdapter):
+    """Main public models feed ONLY — the recommended-models feed
+    currently carries NO free tags (round-3 correction). Free marker:
+    $0 `:free` rows / zero prices in the main feed. Keyless feed sync
+    when the key is unset; live probes when it is set."""
+
+    FEED_URL = "https://api.cline.bot/api/v1/ai/cline/models"
+
+    @staticmethod
+    def _is_free(raw: dict) -> bool:
+        mid = raw.get("id") or raw.get("model_id") or raw.get("model")
+        if isinstance(mid, str) and mid.endswith(":free"):
+            return True
+        pricing = raw.get("pricing")
+        if isinstance(pricing, dict) and _zero_price_fields(
+            pricing, "prompt", "completion", "input", "output",
+            "input_price", "output_price",
+        ):
+            return True
+        return _zero_price_fields(
+            raw, "price", "input_price", "output_price",
+        )
+
+    def __init__(self):
+        spec = ProviderSpec(
+            provider_id="cline", name="Cline",
+            base_url="https://api.cline.bot/api/v1",
+            claim_url="https://docs.cline.bot/api/overview",
+            requires_key=False,
+            key_env="CLINE_API_KEY",
+            keyless_fallback=True,
+            default_billing=dict(_FREE_BILLING),
+        )
+        super().__init__(
+            spec,
+            self.FEED_URL,
+            "https://api.cline.bot/api/v1/chat/completions",
+            self._is_free,
+        )
+
+    def fetch_models_payload(self):
+        """The feed is a public catalog list, not a plain OpenAI /models
+        response: accept list or {data: [...]} / {models: [...]}."""
+        status, payload = self.get_json(self.FEED_URL, key=None)
+        if status != 200:
+            log.info("cline: models feed -> %s", status)
+            return []
+        if isinstance(payload, list):
+            rows = payload
+        elif isinstance(payload, dict):
+            rows = payload.get("data") or payload.get("models") or []
+        else:
+            rows = []
+        return [m for m in rows if isinstance(m, dict)]
+
+
+class AirforceAdapter(OpenAICompatAdapter):
+    """1 RPM free tier: max 2 new probes per sweep, 61s pacing, 48h
+    reverify. $0 rows in the keyed /models payload."""
+
+    def __init__(self):
+        spec = ProviderSpec(
+            provider_id="airforce", name="Api.Airforce",
+            base_url="https://api.airforce/v1",
+            claim_url="https://api.airforce",
+            key_env="AIRFORCE_API_KEY",
+            max_new_probes_per_run=2,
+            probe_pacing_secs=61,
+            reverify_interval_secs=172800,
+            default_billing=dict(_FREE_BILLING),
+        )
+        super().__init__(
+            spec,
+            "https://api.airforce/v1/models",
+            "https://api.airforce/v1/chat/completions",
+            lambda raw: _zero_price_fields(raw, "price", "input_price", "output_price")
+            or (
+                isinstance(raw.get("pricing"), dict)
+                and _zero_price_fields(
+                    raw["pricing"], "prompt", "completion", "input", "output",
+                    "input_price", "output_price",
+                )
+            ),
+        )
+
+
+class AgnesAdapter(OpenAICompatAdapter):
+    """$0 Flash set. The /models price field was unverified in research,
+    so the marker accepts a zero price when present — and, when a model
+    carries no price fields at all, the documented Flash ids (the
+    provider's own $0 "Angel User Trial" set). The live probe is what
+    ultimately proves a model free."""
+
+    @staticmethod
+    def _is_free(raw: dict) -> bool:
+        mid = raw.get("id")
+        if not isinstance(mid, str):
+            return False
+        price_fields = [raw.get(k) for k in ("price", "input_price", "output_price")]
+        pricing = raw.get("pricing")
+        if isinstance(pricing, dict):
+            price_fields += [pricing.get(k) for k in
+                             ("prompt", "completion", "input", "output",
+                              "input_price", "output_price")]
+        present = [v for v in price_fields if v is not None]
+        if present:
+            return all(_num(v) == 0 for v in present)
+        return "flash" in mid.lower()
+
+    def __init__(self):
+        spec = ProviderSpec(
+            provider_id="agnes", name="Agnes AI",
+            base_url="https://apihub.agnes-ai.com/v1",
+            claim_url="https://agnes-ai.com",
+            key_env="AGNES_API_KEY",
+            default_billing=dict(_FREE_BILLING),
+        )
+        super().__init__(
+            spec,
+            "https://apihub.agnes-ai.com/v1/models",
+            "https://apihub.agnes-ai.com/v1/chat/completions",
+            self._is_free,
+        )
+
+
+class SiliconFlowAdapter(OpenAICompatAdapter):
+    """Zero-priced models in the keyed catalog (price == 0, or zero
+    input/output prices)."""
+
+    @staticmethod
+    def _is_free(raw: dict) -> bool:
+        if _zero_price_fields(raw, "price", "input_price", "output_price"):
+            return True
+        pricing = raw.get("pricing")
+        return isinstance(pricing, dict) and _zero_price_fields(
+            pricing, "prompt", "completion", "input", "output",
+            "input_price", "output_price",
+        )
+
+    def __init__(self):
+        spec = ProviderSpec(
+            provider_id="siliconflow", name="SiliconFlow",
+            base_url="https://api.siliconflow.com/v1",
+            claim_url="https://siliconflow.cn",
+            key_env="SILICONFLOW_API_KEY",
+            default_billing=dict(_FREE_BILLING),
+        )
+        super().__init__(
+            spec,
+            "https://api.siliconflow.com/v1/models",
+            "https://api.siliconflow.com/v1/chat/completions",
+            self._is_free,
+        )
+
+
+class NaraRouterAdapter(OpenAICompatAdapter):
+    """Entitlement discovery: a free key's /v1/models returns EXACTLY its
+    free set — do NOT filter by the -free suffix (it is unreliable both
+    ways). Documented plan facts are attached to every model."""
+
+    def __init__(self):
+        spec = ProviderSpec(
+            provider_id="nararouter", name="NaraRouter",
+            base_url="https://router.bynara.id/v1",
+            claim_url="https://bynara.id",
+            key_env="NARAROUTER_API_KEY",
+            default_billing={
+                "offer_type": "free_tier",
+                "requires_card": False,
+                "requires_deposit": False,
+            },
+            default_limits={
+                "limit_basis": "tokens",
+                "rpm": 15,
+                "tpd": 7000000,
+                "limit_source": "docs",
+            },
+        )
+        super().__init__(
+            spec,
+            "https://router.bynara.id/v1/models",
+            "https://router.bynara.id/v1/chat/completions",
+            lambda raw: isinstance(raw.get("id"), str),
+        )
+
+
+class AtriaAdapter(OpenAICompatAdapter):
+    """Fixed entry: Atria Dawn has no discovery feed (single model,
+    free research preview). Live probe when the key is set; without a
+    key it is emitted as a catalog_listed fixed entry."""
+
+    FIXED = {"id": "Atria-Dawn", "context_length": 524288, "supports_tools": None}
+
+    def __init__(self):
+        spec = ProviderSpec(
+            provider_id="atria", name="Atria Dawn",
+            base_url="https://api.atria-asi.ai/v1",
+            claim_url="https://api.atria-asi.ai/docs",
+            requires_key=False,
+            key_env="ATRIA_API_KEY",
+            keyless_fallback=True,
+            default_billing=dict(_FREE_BILLING),
+        )
+        super().__init__(
+            spec,
+            "https://api.atria-asi.ai/v1/models",
+            "https://api.atria-asi.ai/v1/chat/completions",
+            lambda raw: True,
+        )
+
+    def discover(self) -> list[dict]:
+        return [dict(self.FIXED)]
+
+
+class BaiPromoWatchAdapter(OpenAICompatAdapter):
+    """B.AI rotating-promo watch. Balance is 0; a 400
+    `insufficient_user_quota` is NOT auth and NOT dead — it means this
+    model is not free RIGHT NOW (outcome "not_free"), silently skipped
+    with zero strikes. An HTTP 200 probe means the promo is live."""
+
+    PROMO_SLICE = 4
+
+    def __init__(self):
+        spec = ProviderSpec(
+            provider_id="bai", name="B.AI (Bank of AI)",
+            base_url="https://api.b.ai/v1",
+            claim_url="https://b.ai",
+            key_env="BAI_API_KEY",
+            probe_mode="promo_watch",
+            default_billing=dict(_FREE_BILLING),
+        )
+        super().__init__(
+            spec,
+            "https://api.b.ai/v1/models",
+            "https://api.b.ai/v1/chat/completions",
+            lambda raw: isinstance(raw.get("id"), str),
+        )
+
+    def probe(self, model_id: str) -> dict:
+        result = empty_probe()
+        self._pace()
+        status, payload, latency, headers = self.post_chat(
+            self.chat_url,
+            self.key,
+            {
+                "model": model_id,
+                "max_tokens": 5,
+                "messages": [{"role": "user", "content": "ping"}],
+            },
+            timeout=config.PROBE_TIMEOUT,
+        )
+        result["latency_ms"] = latency
+        if status == 400 and isinstance(payload, dict):
+            body = str(payload.get("message", "") or payload.get("error", ""))
+            if "insufficient_user_quota" in body.lower():
+                result["outcome"] = "not_free"
+                return result
+        outcome = payload_outcome(status, payload)
+        result["outcome"] = outcome
+        if outcome != "ok" or not isinstance(payload, dict):
+            return result
+        echoed = payload.get("model")
+        result["echoed_model"] = echoed if isinstance(echoed, str) else None
+        usage = payload.get("usage")
+        if isinstance(usage, dict):
+            tokens = usage.get("prompt_tokens")
+            result["prompt_tokens"] = tokens if isinstance(tokens, int) else None
+        return result

@@ -6,6 +6,7 @@ Classification reuses the verifier's outcome vocabulary so adapters and the
 OpenRouter pipeline agree on what ok/dead/transient/auth mean.
 """
 import logging
+import time
 
 from .. import config
 from ..verifier import _classify, _measured_limits
@@ -70,6 +71,16 @@ class OpenAICompatAdapter(BaseAdapter):
         self.models_url = models_url
         self.chat_url = chat_url
         self._marker = marker  # callable(raw_model_dict) -> bool
+        self._last_probe_at = 0.0
+
+    def _pace(self) -> None:
+        """Honor per-provider pacing (Airforce: 1 RPM -> 61s between probes)."""
+        pacing = self.spec.probe_pacing_secs
+        if pacing:
+            wait = pacing - (time.time() - self._last_probe_at)
+            if wait > 0:
+                time.sleep(wait)
+        self._last_probe_at = time.time()
 
     # -- discovery ---------------------------------------------------------
     def fetch_models_payload(self):
@@ -114,6 +125,7 @@ class OpenAICompatAdapter(BaseAdapter):
     # -- probing -------------------------------------------------------------
     def probe(self, model_id: str) -> dict:
         result = empty_probe()
+        self._pace()
         attempts = max(1, len(self.keys)) if self.spec.requires_key else 1
         status = payload = None
         for _ in range(attempts):

@@ -193,6 +193,7 @@ class CloudflareAdapter(BaseAdapter):
             extra_env=("CLOUDFLARE_ACCOUNT_ID",),
             probe_mode="canary",
             canary_limit=2,
+            wire_format="cloudflare_workers_ai",
             default_billing=dict(_FREE_BILLING),
         )
         super().__init__(spec)

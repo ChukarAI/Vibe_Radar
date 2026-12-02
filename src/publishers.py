@@ -83,6 +83,7 @@ def _deal_record(deal: dict, affiliates: dict) -> dict:
         "key": entity_key(deal),
         "provider": deal["provider"],
         "model_id": deal.get("model_id", ""),
+        "category": deal.get("category", config.CATEGORY_LLM_API),
         "deal_type": deal["deal_type"],
         "routable": bool(deal.get("routable")),
         "openrouter_id": deal.get("openrouter_id", ""),
@@ -171,6 +172,7 @@ def write_catalog(catalog: dict, affiliates: dict) -> None:
         merged = apply_affiliate(original, affiliates)
         provider_models.append({
             **m,
+            "category": m.get("category", config.CATEGORY_LLM_API),
             "claim_url": merged,
             "direct_url": m.get("direct_url", original),
             "has_affiliate": merged != original,
@@ -214,6 +216,7 @@ def write_catalog(catalog: dict, affiliates: dict) -> None:
                 "context_length": m.get("context_length", 0),
                 "supports_tools": m.get("supports_tools"),
                 "role_hint": m.get("role_hint", "chat"),
+                "category": m.get("category", config.CATEGORY_LLM_API),
                 "billing": normalize_billing(m.get("billing")),
                 "tiers": normalize_tiers(m.get("tiers")),
                 "limits": normalize_limits(m.get("limits")),
@@ -233,6 +236,8 @@ def write_catalog(catalog: dict, affiliates: dict) -> None:
             "claim_url": merged,
             "direct_url": original,
             "has_affiliate": merged != original,
+            "category": provider.get("category", config.CATEGORY_LLM_API),
+            "wire_format": provider.get("wire_format", "openai_compat"),
             "verification_status": provider.get("verification_status", "catalog_listed"),
             "models": sorted(models, key=lambda m: m["id"]),
         })

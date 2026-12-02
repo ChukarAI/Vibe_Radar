@@ -23,6 +23,17 @@ from .wave1 import (
     TokenRouterAdapter,
     ZaiAdapter,
 )
+from .wave2 import (
+    AgnesAdapter,
+    AirforceAdapter,
+    AtriaAdapter,
+    BaiPromoWatchAdapter,
+    BazaarLinkAdapter,
+    ClineAdapter,
+    NaraRouterAdapter,
+    NovitaAdapter,
+    SiliconFlowAdapter,
+)
 
 
 def build_adapters() -> list:
@@ -37,6 +48,17 @@ def build_adapters() -> list:
         NvidiaAdapter(),
         KiloAdapter(),
         Llm7Adapter(),
+        # Wave 2 — live-probed, truly free
+        NovitaAdapter(),
+        BazaarLinkAdapter(),
+        ClineAdapter(),
+        AirforceAdapter(),
+        AgnesAdapter(),
+        SiliconFlowAdapter(),
+        NaraRouterAdapter(),
+        AtriaAdapter(),
+        # B.AI rotating-promo watch
+        BaiPromoWatchAdapter(),
         # Zero-spend Offers — catalog sync only, never probed
         AiHubMixAdapter(),
         OrcaRouterAdapter(),
