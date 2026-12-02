@@ -1,5 +1,5 @@
 {
-  "generated_at": 1796200840,
+  "generated_at": 1796211731,
   "provider_models": [
     {
       "id": "baidu/ernie-5.5-flash-preview:free",
@@ -36,7 +36,8 @@
         "limit_source": null
       },
       "direct_url": "https://openrouter.ai/baidu/ernie-5.5-flash-preview:free",
-      "has_affiliate": false
+      "has_affiliate": false,
+      "category": "llm_api"
     },
     {
       "id": "liquid/lfm-3-1.7b:free",
@@ -73,7 +74,8 @@
         "limit_source": null
       },
       "direct_url": "https://openrouter.ai/liquid/lfm-3-1.7b:free",
-      "has_affiliate": false
+      "has_affiliate": false,
+      "category": "llm_api"
     },
     {
       "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
@@ -110,7 +112,8 @@
         "limit_source": null
       },
       "direct_url": "https://openrouter.ai/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-      "has_affiliate": false
+      "has_affiliate": false,
+      "category": "llm_api"
     },
     {
       "id": "nvidia/nemotron-3-ultra-550b-a55b:free",
@@ -147,7 +150,8 @@
         "limit_source": null
       },
       "direct_url": "https://openrouter.ai/nvidia/nemotron-3-ultra-550b-a55b:free",
-      "has_affiliate": false
+      "has_affiliate": false,
+      "category": "llm_api"
     },
     {
       "id": "nvidia/nemotron-3.5-lightning:free",
@@ -184,7 +188,8 @@
         "limit_source": null
       },
       "direct_url": "https://openrouter.ai/nvidia/nemotron-3.5-lightning:free",
-      "has_affiliate": false
+      "has_affiliate": false,
+      "category": "llm_api"
     },
     {
       "id": "nvidia/nemotron-3.5-super-vl:free",
@@ -221,7 +226,8 @@
         "limit_source": null
       },
       "direct_url": "https://openrouter.ai/nvidia/nemotron-3.5-super-vl:free",
-      "has_affiliate": false
+      "has_affiliate": false,
+      "category": "llm_api"
     },
     {
       "id": "recursive/flint-v1.0:free",
@@ -258,7 +264,8 @@
         "limit_source": null
       },
       "direct_url": "https://openrouter.ai/recursive/flint-v1.0:free",
-      "has_affiliate": false
+      "has_affiliate": false,
+      "category": "llm_api"
     }
   ],
   "keyless_endpoints": [
@@ -273,7 +280,7 @@
       ],
       "notes": "OpenAI-compatible, no key required. Rate limited; community funded.",
       "added_at": 1795110617,
-      "last_verified": 1796200728
+      "last_verified": 1796211668
     },
     {
       "name": "Kilo Gateway",
@@ -282,13 +289,16 @@
       "models": [
         "baidu/ernie-5.5-flash-preview:free",
         "kilo-auto/free",
+        "liquid/lfm-3-1.7b:free",
         "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
         "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "nvidia/nemotron-3.5-lightning:free"
+        "nvidia/nemotron-3.5-lightning:free",
+        "nvidia/nemotron-3.5-super-vl:free",
+        "recursive/flint-v1.0:free"
       ],
       "notes": "Keyless free models via Kilo Gateway; an optional API key raises limits.",
       "added_at": 1796200728,
-      "last_verified": 1796200728
+      "last_verified": 1796211668
     }
   ],
   "providers_catalog": [
@@ -302,6 +312,8 @@
       "claim_url": "https://cloud.cerebras.ai",
       "direct_url": "https://cloud.cerebras.ai",
       "has_affiliate": false,
+      "category": "llm_api",
+      "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
       "models": [
         {
@@ -309,6 +321,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "trial",
             "requires_card": true,
@@ -343,6 +356,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "trial",
             "requires_card": true,
@@ -375,6 +389,477 @@
       ]
     },
     {
+      "provider_id": "cline",
+      "name": "Cline",
+      "base_url": "https://api.cline.bot/api/v1",
+      "trust_tier": "A",
+      "access_section": "truly_free",
+      "requires_key": false,
+      "claim_url": "https://docs.cline.bot/api/overview",
+      "direct_url": "https://docs.cline.bot/api/overview",
+      "has_affiliate": false,
+      "category": "llm_api",
+      "wire_format": "openai_compat",
+      "verification_status": "catalog_listed",
+      "models": [
+        {
+          "id": "baidu/ernie-5.5-flash-preview:free",
+          "context_length": 1024000,
+          "supports_tools": true,
+          "role_hint": "chat",
+          "category": "llm_api",
+          "billing": {
+            "offer_type": "free_tier",
+            "requires_card": false,
+            "requires_deposit": false,
+            "deposit_amount_usd": null,
+            "discount_percent": null,
+            "promo_code": null
+          },
+          "tiers": [],
+          "limits": {
+            "limit_basis": "unknown",
+            "rpm": null,
+            "rpd": null,
+            "rpw": null,
+            "rpmo": null,
+            "tpm": null,
+            "tpd": null,
+            "tpw": null,
+            "tpmo": null,
+            "concurrency": null,
+            "reset_window": null,
+            "limit_source": null
+          },
+          "identity": "unknown",
+          "identity_checked_at": null,
+          "identity_notes": null,
+          "added_at": 1796211668,
+          "last_verified": null
+        },
+        {
+          "id": "google/gemma-4-26b-a4b-it:free",
+          "context_length": 262144,
+          "supports_tools": true,
+          "role_hint": "chat",
+          "category": "llm_api",
+          "billing": {
+            "offer_type": "free_tier",
+            "requires_card": false,
+            "requires_deposit": false,
+            "deposit_amount_usd": null,
+            "discount_percent": null,
+            "promo_code": null
+          },
+          "tiers": [],
+          "limits": {
+            "limit_basis": "unknown",
+            "rpm": null,
+            "rpd": null,
+            "rpw": null,
+            "rpmo": null,
+            "tpm": null,
+            "tpd": null,
+            "tpw": null,
+            "tpmo": null,
+            "concurrency": null,
+            "reset_window": null,
+            "limit_source": null
+          },
+          "identity": "unknown",
+          "identity_checked_at": null,
+          "identity_notes": null,
+          "added_at": 1796211668,
+          "last_verified": null
+        },
+        {
+          "id": "google/gemma-4-31b-it:free",
+          "context_length": 262144,
+          "supports_tools": true,
+          "role_hint": "chat",
+          "category": "llm_api",
+          "billing": {
+            "offer_type": "free_tier",
+            "requires_card": false,
+            "requires_deposit": false,
+            "deposit_amount_usd": null,
+            "discount_percent": null,
+            "promo_code": null
+          },
+          "tiers": [],
+          "limits": {
+            "limit_basis": "unknown",
+            "rpm": null,
+            "rpd": null,
+            "rpw": null,
+            "rpmo": null,
+            "tpm": null,
+            "tpd": null,
+            "tpw": null,
+            "tpmo": null,
+            "concurrency": null,
+            "reset_window": null,
+            "limit_source": null
+          },
+          "identity": "unknown",
+          "identity_checked_at": null,
+          "identity_notes": null,
+          "added_at": 1796211668,
+          "last_verified": null
+        },
+        {
+          "id": "google/lyria-3-clip-preview",
+          "context_length": 1048576,
+          "supports_tools": false,
+          "role_hint": "chat",
+          "category": "llm_api",
+          "billing": {
+            "offer_type": "free_tier",
+            "requires_card": false,
+            "requires_deposit": false,
+            "deposit_amount_usd": null,
+            "discount_percent": null,
+            "promo_code": null
+          },
+          "tiers": [],
+          "limits": {
+            "limit_basis": "unknown",
+            "rpm": null,
+            "rpd": null,
+            "rpw": null,
+            "rpmo": null,
+            "tpm": null,
+            "tpd": null,
+            "tpw": null,
+            "tpmo": null,
+            "concurrency": null,
+            "reset_window": null,
+            "limit_source": null
+          },
+          "identity": "unknown",
+          "identity_checked_at": null,
+          "identity_notes": null,
+          "added_at": 1796211668,
+          "last_verified": null
+        },
+        {
+          "id": "google/lyria-3-pro-preview",
+          "context_length": 1048576,
+          "supports_tools": false,
+          "role_hint": "chat",
+          "category": "llm_api",
+          "billing": {
+            "offer_type": "free_tier",
+            "requires_card": false,
+            "requires_deposit": false,
+            "deposit_amount_usd": null,
+            "discount_percent": null,
+            "promo_code": null
+          },
+          "tiers": [],
+          "limits": {
+            "limit_basis": "unknown",
+            "rpm": null,
+            "rpd": null,
+            "rpw": null,
+            "rpmo": null,
+            "tpm": null,
+            "tpd": null,
+            "tpw": null,
+            "tpmo": null,
+            "concurrency": null,
+            "reset_window": null,
+            "limit_source": null
+          },
+          "identity": "unknown",
+          "identity_checked_at": null,
+          "identity_notes": null,
+          "added_at": 1796211668,
+          "last_verified": null
+        },
+        {
+          "id": "liquid/lfm-3-1.7b:free",
+          "context_length": 262144,
+          "supports_tools": true,
+          "role_hint": "chat",
+          "category": "llm_api",
+          "billing": {
+            "offer_type": "free_tier",
+            "requires_card": false,
+            "requires_deposit": false,
+            "deposit_amount_usd": null,
+            "discount_percent": null,
+            "promo_code": null
+          },
+          "tiers": [],
+          "limits": {
+            "limit_basis": "unknown",
+            "rpm": null,
+            "rpd": null,
+            "rpw": null,
+            "rpmo": null,
+            "tpm": null,
+            "tpd": null,
+            "tpw": null,
+            "tpmo": null,
+            "concurrency": null,
+            "reset_window": null,
+            "limit_source": null
+          },
+          "identity": "unknown",
+          "identity_checked_at": null,
+          "identity_notes": null,
+          "added_at": 1796211668,
+          "last_verified": null
+        },
+        {
+          "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+          "context_length": 256000,
+          "supports_tools": true,
+          "role_hint": "vision",
+          "category": "llm_api",
+          "billing": {
+            "offer_type": "free_tier",
+            "requires_card": false,
+            "requires_deposit": false,
+            "deposit_amount_usd": null,
+            "discount_percent": null,
+            "promo_code": null
+          },
+          "tiers": [],
+          "limits": {
+            "limit_basis": "unknown",
+            "rpm": null,
+            "rpd": null,
+            "rpw": null,
+            "rpmo": null,
+            "tpm": null,
+            "tpd": null,
+            "tpw": null,
+            "tpmo": null,
+            "concurrency": null,
+            "reset_window": null,
+            "limit_source": null
+          },
+          "identity": "unknown",
+          "identity_checked_at": null,
+          "identity_notes": null,
+          "added_at": 1796211668,
+          "last_verified": null
+        },
+        {
+          "id": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "context_length": 1000000,
+          "supports_tools": true,
+          "role_hint": "chat",
+          "category": "llm_api",
+          "billing": {
+            "offer_type": "free_tier",
+            "requires_card": false,
+            "requires_deposit": false,
+            "deposit_amount_usd": null,
+            "discount_percent": null,
+            "promo_code": null
+          },
+          "tiers": [],
+          "limits": {
+            "limit_basis": "unknown",
+            "rpm": null,
+            "rpd": null,
+            "rpw": null,
+            "rpmo": null,
+            "tpm": null,
+            "tpd": null,
+            "tpw": null,
+            "tpmo": null,
+            "concurrency": null,
+            "reset_window": null,
+            "limit_source": null
+          },
+          "identity": "unknown",
+          "identity_checked_at": null,
+          "identity_notes": null,
+          "added_at": 1796211668,
+          "last_verified": null
+        },
+        {
+          "id": "nvidia/nemotron-3.5-lightning:free",
+          "context_length": 1000000,
+          "supports_tools": true,
+          "role_hint": "chat",
+          "category": "llm_api",
+          "billing": {
+            "offer_type": "free_tier",
+            "requires_card": false,
+            "requires_deposit": false,
+            "deposit_amount_usd": null,
+            "discount_percent": null,
+            "promo_code": null
+          },
+          "tiers": [],
+          "limits": {
+            "limit_basis": "unknown",
+            "rpm": null,
+            "rpd": null,
+            "rpw": null,
+            "rpmo": null,
+            "tpm": null,
+            "tpd": null,
+            "tpw": null,
+            "tpmo": null,
+            "concurrency": null,
+            "reset_window": null,
+            "limit_source": null
+          },
+          "identity": "unknown",
+          "identity_checked_at": null,
+          "identity_notes": null,
+          "added_at": 1796211668,
+          "last_verified": null
+        },
+        {
+          "id": "nvidia/nemotron-3.5-super-vl:free",
+          "context_length": 1000000,
+          "supports_tools": true,
+          "role_hint": "vision",
+          "category": "llm_api",
+          "billing": {
+            "offer_type": "free_tier",
+            "requires_card": false,
+            "requires_deposit": false,
+            "deposit_amount_usd": null,
+            "discount_percent": null,
+            "promo_code": null
+          },
+          "tiers": [],
+          "limits": {
+            "limit_basis": "unknown",
+            "rpm": null,
+            "rpd": null,
+            "rpw": null,
+            "rpmo": null,
+            "tpm": null,
+            "tpd": null,
+            "tpw": null,
+            "tpmo": null,
+            "concurrency": null,
+            "reset_window": null,
+            "limit_source": null
+          },
+          "identity": "unknown",
+          "identity_checked_at": null,
+          "identity_notes": null,
+          "added_at": 1796211668,
+          "last_verified": null
+        },
+        {
+          "id": "openrouter/free",
+          "context_length": 200000,
+          "supports_tools": true,
+          "role_hint": "chat",
+          "category": "llm_api",
+          "billing": {
+            "offer_type": "free_tier",
+            "requires_card": false,
+            "requires_deposit": false,
+            "deposit_amount_usd": null,
+            "discount_percent": null,
+            "promo_code": null
+          },
+          "tiers": [],
+          "limits": {
+            "limit_basis": "unknown",
+            "rpm": null,
+            "rpd": null,
+            "rpw": null,
+            "rpmo": null,
+            "tpm": null,
+            "tpd": null,
+            "tpw": null,
+            "tpmo": null,
+            "concurrency": null,
+            "reset_window": null,
+            "limit_source": null
+          },
+          "identity": "unknown",
+          "identity_checked_at": null,
+          "identity_notes": null,
+          "added_at": 1796211668,
+          "last_verified": null
+        },
+        {
+          "id": "recursive/flint-v1.0:free",
+          "context_length": 262144,
+          "supports_tools": true,
+          "role_hint": "chat",
+          "category": "llm_api",
+          "billing": {
+            "offer_type": "free_tier",
+            "requires_card": false,
+            "requires_deposit": false,
+            "deposit_amount_usd": null,
+            "discount_percent": null,
+            "promo_code": null
+          },
+          "tiers": [],
+          "limits": {
+            "limit_basis": "unknown",
+            "rpm": null,
+            "rpd": null,
+            "rpw": null,
+            "rpmo": null,
+            "tpm": null,
+            "tpd": null,
+            "tpw": null,
+            "tpmo": null,
+            "concurrency": null,
+            "reset_window": null,
+            "limit_source": null
+          },
+          "identity": "unknown",
+          "identity_checked_at": null,
+          "identity_notes": null,
+          "added_at": 1796211668,
+          "last_verified": null
+        },
+        {
+          "id": "scaledown/toolcall:free",
+          "context_length": 1000000,
+          "supports_tools": true,
+          "role_hint": "chat",
+          "category": "llm_api",
+          "billing": {
+            "offer_type": "free_tier",
+            "requires_card": false,
+            "requires_deposit": false,
+            "deposit_amount_usd": null,
+            "discount_percent": null,
+            "promo_code": null
+          },
+          "tiers": [],
+          "limits": {
+            "limit_basis": "unknown",
+            "rpm": null,
+            "rpd": null,
+            "rpw": null,
+            "rpmo": null,
+            "tpm": null,
+            "tpd": null,
+            "tpw": null,
+            "tpmo": null,
+            "concurrency": null,
+            "reset_window": null,
+            "limit_source": null
+          },
+          "identity": "unknown",
+          "identity_checked_at": null,
+          "identity_notes": null,
+          "added_at": 1796211668,
+          "last_verified": null
+        }
+      ]
+    },
+    {
       "provider_id": "cloudflare",
       "name": "Cloudflare Workers AI",
       "base_url": "https://api.cloudflare.com/client/v4/accounts/e20ab5e5ccd4062eafab27f518eec6d3/ai/v1",
@@ -384,6 +869,8 @@
       "claim_url": "https://developers.cloudflare.com/workers-ai/",
       "direct_url": "https://developers.cloudflare.com/workers-ai/",
       "has_affiliate": false,
+      "category": "llm_api",
+      "wire_format": "cloudflare_workers_ai",
       "verification_status": "live_probed",
       "models": [
         {
@@ -391,6 +878,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": false,
@@ -425,6 +913,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": false,
@@ -459,6 +948,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": false,
@@ -493,6 +983,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": false,
@@ -527,6 +1018,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": false,
@@ -561,6 +1053,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": false,
@@ -595,6 +1088,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": false,
@@ -629,6 +1123,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": false,
@@ -663,6 +1158,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": false,
@@ -697,6 +1193,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": false,
@@ -731,6 +1228,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "vision",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": false,
@@ -765,6 +1263,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": false,
@@ -799,6 +1298,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": false,
@@ -833,6 +1333,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": false,
@@ -867,6 +1368,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": false,
@@ -901,6 +1403,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": false,
@@ -935,6 +1438,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": false,
@@ -969,6 +1473,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": false,
@@ -1003,6 +1508,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "vision",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": false,
@@ -1037,6 +1543,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": false,
@@ -1071,6 +1578,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": false,
@@ -1105,6 +1613,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": false,
@@ -1139,6 +1648,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": false,
@@ -1173,6 +1683,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": false,
@@ -1207,6 +1718,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": false,
@@ -1241,6 +1753,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": false,
@@ -1275,6 +1788,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": false,
@@ -1309,6 +1823,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": false,
@@ -1343,6 +1858,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": false,
@@ -1377,6 +1893,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "code",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": false,
@@ -1411,6 +1928,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": false,
@@ -1445,6 +1963,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": false,
@@ -1479,6 +1998,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": false,
@@ -1513,6 +2033,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": false,
@@ -1547,6 +2068,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": false,
@@ -1581,6 +2103,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": false,
@@ -1622,6 +2145,8 @@
       "claim_url": "https://console.groq.com",
       "direct_url": "https://console.groq.com",
       "has_affiliate": false,
+      "category": "llm_api",
+      "wire_format": "openai_compat",
       "verification_status": "live_probed",
       "models": [
         {
@@ -1629,6 +2154,7 @@
           "context_length": 4096,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": false,
@@ -1663,6 +2189,7 @@
           "context_length": 512,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": false,
@@ -1697,6 +2224,7 @@
           "context_length": 512,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": false,
@@ -1731,6 +2259,7 @@
           "context_length": 131072,
           "supports_tools": true,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": false,
@@ -1759,8 +2288,128 @@
           "identity_notes": null,
           "added_at": 1796200728,
           "last_verified": 1796200728
+        },
+        {
+          "id": "openai/gpt-oss-20b",
+          "context_length": 131072,
+          "supports_tools": null,
+          "role_hint": "chat",
+          "category": "llm_api",
+          "billing": {
+            "offer_type": "free_tier",
+            "requires_card": false,
+            "requires_deposit": false,
+            "deposit_amount_usd": null,
+            "discount_percent": null,
+            "promo_code": null
+          },
+          "tiers": [],
+          "limits": {
+            "limit_basis": "unknown",
+            "rpm": null,
+            "rpd": null,
+            "rpw": null,
+            "rpmo": null,
+            "tpm": null,
+            "tpd": null,
+            "tpw": null,
+            "tpmo": null,
+            "concurrency": null,
+            "reset_window": null,
+            "limit_source": null
+          },
+          "identity": "verified",
+          "identity_checked_at": 1796211668,
+          "identity_notes": null,
+          "added_at": 1796211668,
+          "last_verified": 1796211668
+        },
+        {
+          "id": "openai/gpt-oss-safeguard-20b",
+          "context_length": 131072,
+          "supports_tools": true,
+          "role_hint": "chat",
+          "category": "llm_api",
+          "billing": {
+            "offer_type": "free_tier",
+            "requires_card": false,
+            "requires_deposit": false,
+            "deposit_amount_usd": null,
+            "discount_percent": null,
+            "promo_code": null
+          },
+          "tiers": [],
+          "limits": {
+            "limit_basis": "unknown",
+            "rpm": null,
+            "rpd": null,
+            "rpw": null,
+            "rpmo": null,
+            "tpm": null,
+            "tpd": null,
+            "tpw": null,
+            "tpmo": null,
+            "concurrency": null,
+            "reset_window": null,
+            "limit_source": null
+          },
+          "identity": "verified",
+          "identity_checked_at": 1796211668,
+          "identity_notes": null,
+          "added_at": 1796211668,
+          "last_verified": 1796211668
+        },
+        {
+          "id": "qwen/qwen3.8-27b",
+          "context_length": 131072,
+          "supports_tools": true,
+          "role_hint": "chat",
+          "category": "llm_api",
+          "billing": {
+            "offer_type": "free_tier",
+            "requires_card": false,
+            "requires_deposit": false,
+            "deposit_amount_usd": null,
+            "discount_percent": null,
+            "promo_code": null
+          },
+          "tiers": [],
+          "limits": {
+            "limit_basis": "unknown",
+            "rpm": null,
+            "rpd": null,
+            "rpw": null,
+            "rpmo": null,
+            "tpm": null,
+            "tpd": null,
+            "tpw": null,
+            "tpmo": null,
+            "concurrency": null,
+            "reset_window": null,
+            "limit_source": null
+          },
+          "identity": "verified",
+          "identity_checked_at": 1796211668,
+          "identity_notes": null,
+          "added_at": 1796211668,
+          "last_verified": 1796211668
         }
       ]
+    },
+    {
+      "provider_id": "novita",
+      "name": "Novita AI",
+      "base_url": "https://api.novita.ai/openai/v1",
+      "trust_tier": "A",
+      "access_section": "truly_free",
+      "requires_key": true,
+      "claim_url": "https://novita.ai",
+      "direct_url": "https://novita.ai",
+      "has_affiliate": false,
+      "category": "llm_api",
+      "wire_format": "openai_compat",
+      "verification_status": "live_probed",
+      "models": []
     },
     {
       "provider_id": "nvidia",
@@ -1772,6 +2421,8 @@
       "claim_url": "https://build.nvidia.com",
       "direct_url": "https://build.nvidia.com",
       "has_affiliate": false,
+      "category": "llm_api",
+      "wire_format": "openai_compat",
       "verification_status": "live_probed",
       "models": [
         {
@@ -1779,6 +2430,7 @@
           "context_length": 0,
           "supports_tools": true,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": false,
@@ -1813,6 +2465,7 @@
           "context_length": 0,
           "supports_tools": false,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": false,
@@ -1854,6 +2507,8 @@
       "claim_url": "https://ollama.com",
       "direct_url": "https://ollama.com",
       "has_affiliate": false,
+      "category": "llm_api",
+      "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
       "models": [
         {
@@ -1861,6 +2516,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_credits",
             "requires_card": null,
@@ -1895,6 +2551,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_credits",
             "requires_card": null,
@@ -1929,6 +2586,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_credits",
             "requires_card": null,
@@ -1963,6 +2621,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_credits",
             "requires_card": null,
@@ -1997,6 +2656,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_credits",
             "requires_card": null,
@@ -2031,6 +2691,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_credits",
             "requires_card": null,
@@ -2065,6 +2726,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_credits",
             "requires_card": null,
@@ -2099,6 +2761,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_credits",
             "requires_card": null,
@@ -2133,6 +2796,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_credits",
             "requires_card": null,
@@ -2167,6 +2831,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_credits",
             "requires_card": null,
@@ -2201,6 +2866,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_credits",
             "requires_card": null,
@@ -2235,6 +2901,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_credits",
             "requires_card": null,
@@ -2269,6 +2936,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_credits",
             "requires_card": null,
@@ -2303,6 +2971,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_credits",
             "requires_card": null,
@@ -2337,6 +3006,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "code",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_credits",
             "requires_card": null,
@@ -2371,6 +3041,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_credits",
             "requires_card": null,
@@ -2405,6 +3076,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_credits",
             "requires_card": null,
@@ -2439,6 +3111,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_credits",
             "requires_card": null,
@@ -2473,6 +3146,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_credits",
             "requires_card": null,
@@ -2507,6 +3181,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_credits",
             "requires_card": null,
@@ -2541,6 +3216,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_credits",
             "requires_card": null,
@@ -2575,6 +3251,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_credits",
             "requires_card": null,
@@ -2609,6 +3286,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_credits",
             "requires_card": null,
@@ -2643,6 +3321,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_credits",
             "requires_card": null,
@@ -2677,6 +3356,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_credits",
             "requires_card": null,
@@ -2718,6 +3398,8 @@
       "claim_url": "https://openrouter.ai",
       "direct_url": "https://openrouter.ai",
       "has_affiliate": false,
+      "category": "llm_api",
+      "wire_format": "openai_compat",
       "verification_status": "live_probed",
       "models": [
         {
@@ -2725,6 +3407,7 @@
           "context_length": 1024000,
           "supports_tools": true,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": null,
@@ -2759,6 +3442,7 @@
           "context_length": 262144,
           "supports_tools": true,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": null,
@@ -2793,6 +3477,7 @@
           "context_length": 256000,
           "supports_tools": false,
           "role_hint": "vision",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": null,
@@ -2827,6 +3512,7 @@
           "context_length": 1000000,
           "supports_tools": true,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": null,
@@ -2861,6 +3547,7 @@
           "context_length": 1000000,
           "supports_tools": false,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": null,
@@ -2895,6 +3582,7 @@
           "context_length": 1000000,
           "supports_tools": false,
           "role_hint": "vision",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": null,
@@ -2929,6 +3617,7 @@
           "context_length": 262144,
           "supports_tools": false,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": null,
@@ -2970,6 +3659,8 @@
       "claim_url": "https://cloud.sambanova.ai",
       "direct_url": "https://cloud.sambanova.ai",
       "has_affiliate": false,
+      "category": "llm_api",
+      "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
       "models": [
         {
@@ -2977,6 +3668,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": true,
@@ -3011,6 +3703,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": true,
@@ -3045,6 +3738,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": true,
@@ -3079,6 +3773,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": true,
@@ -3120,6 +3815,8 @@
       "claim_url": "https://z.ai",
       "direct_url": "https://z.ai",
       "has_affiliate": false,
+      "category": "llm_api",
+      "wire_format": "openai_compat",
       "verification_status": "live_probed",
       "models": [
         {
@@ -3127,6 +3824,7 @@
           "context_length": 131072,
           "supports_tools": false,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": false,
@@ -3168,6 +3866,8 @@
       "claim_url": "https://aihubmix.com",
       "direct_url": "https://aihubmix.com",
       "has_affiliate": false,
+      "category": "llm_api",
+      "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
       "models": [
         {
@@ -3175,6 +3875,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": null,
@@ -3209,6 +3910,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": null,
@@ -3243,6 +3945,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": null,
@@ -3277,6 +3980,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": null,
@@ -3311,6 +4015,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": null,
@@ -3345,6 +4050,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": null,
@@ -3379,6 +4085,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": null,
@@ -3413,6 +4120,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": null,
@@ -3447,6 +4155,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": null,
@@ -3481,6 +4190,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": null,
@@ -3515,6 +4225,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": null,
@@ -3549,6 +4260,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": null,
@@ -3583,6 +4295,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": null,
@@ -3617,6 +4330,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": null,
@@ -3651,6 +4365,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": null,
@@ -3685,6 +4400,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": null,
@@ -3719,6 +4435,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": null,
@@ -3753,6 +4470,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": null,
@@ -3787,6 +4505,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": null,
@@ -3821,6 +4540,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": null,
@@ -3855,6 +4575,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": null,
@@ -3889,6 +4610,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": null,
@@ -3923,6 +4645,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": null,
@@ -3957,6 +4680,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": null,
@@ -3991,6 +4715,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": null,
@@ -4025,6 +4750,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": null,
@@ -4059,6 +4785,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": null,
@@ -4093,6 +4820,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": null,
@@ -4127,6 +4855,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "code",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": null,
@@ -4161,6 +4890,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": null,
@@ -4195,6 +4925,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": null,
@@ -4229,6 +4960,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": null,
@@ -4263,6 +4995,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": null,
@@ -4297,6 +5030,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": null,
@@ -4331,6 +5065,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "vision",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": null,
@@ -4365,6 +5100,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": null,
@@ -4399,6 +5135,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": null,
@@ -4433,6 +5170,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "vision",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": null,
@@ -4467,6 +5205,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "code",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": null,
@@ -4501,6 +5240,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": null,
@@ -4535,6 +5275,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": null,
@@ -4569,6 +5310,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": null,
@@ -4603,6 +5345,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": null,
@@ -4637,6 +5380,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": null,
@@ -4669,6 +5413,508 @@
       ]
     },
     {
+      "provider_id": "atria",
+      "name": "Atria Dawn",
+      "base_url": "https://api.atria-asi.ai/v1",
+      "trust_tier": "B",
+      "access_section": "truly_free",
+      "requires_key": false,
+      "claim_url": "https://api.atria-asi.ai/docs",
+      "direct_url": "https://api.atria-asi.ai/docs",
+      "has_affiliate": false,
+      "category": "llm_api",
+      "wire_format": "openai_compat",
+      "verification_status": "catalog_listed",
+      "models": [
+        {
+          "id": "Atria-Dawn",
+          "context_length": 524288,
+          "supports_tools": null,
+          "role_hint": "chat",
+          "category": "llm_api",
+          "billing": {
+            "offer_type": "free_tier",
+            "requires_card": false,
+            "requires_deposit": false,
+            "deposit_amount_usd": null,
+            "discount_percent": null,
+            "promo_code": null
+          },
+          "tiers": [],
+          "limits": {
+            "limit_basis": "unknown",
+            "rpm": null,
+            "rpd": null,
+            "rpw": null,
+            "rpmo": null,
+            "tpm": null,
+            "tpd": null,
+            "tpw": null,
+            "tpmo": null,
+            "concurrency": null,
+            "reset_window": null,
+            "limit_source": null
+          },
+          "identity": "unknown",
+          "identity_checked_at": null,
+          "identity_notes": null,
+          "added_at": 1796211668,
+          "last_verified": null
+        }
+      ]
+    },
+    {
+      "provider_id": "bai",
+      "name": "B.AI (Bank of AI)",
+      "base_url": "https://api.b.ai/v1",
+      "trust_tier": "B",
+      "access_section": "truly_free",
+      "requires_key": true,
+      "claim_url": "https://b.ai",
+      "direct_url": "https://b.ai",
+      "has_affiliate": false,
+      "category": "llm_api",
+      "wire_format": "openai_compat",
+      "verification_status": "live_probed",
+      "models": []
+    },
+    {
+      "provider_id": "bazaarlink",
+      "name": "BazaarLink",
+      "base_url": "https://api.bazaarlink.ai/v1",
+      "trust_tier": "B",
+      "access_section": "truly_free",
+      "requires_key": false,
+      "claim_url": "https://bazaarlink.ai",
+      "direct_url": "https://bazaarlink.ai",
+      "has_affiliate": false,
+      "category": "llm_api",
+      "wire_format": "openai_compat",
+      "verification_status": "catalog_listed",
+      "models": [
+        {
+          "id": "auto:free",
+          "context_length": 0,
+          "supports_tools": null,
+          "role_hint": "chat",
+          "category": "llm_api",
+          "billing": {
+            "offer_type": "free_tier",
+            "requires_card": false,
+            "requires_deposit": false,
+            "deposit_amount_usd": null,
+            "discount_percent": null,
+            "promo_code": null
+          },
+          "tiers": [],
+          "limits": {
+            "limit_basis": "unknown",
+            "rpm": null,
+            "rpd": null,
+            "rpw": null,
+            "rpmo": null,
+            "tpm": null,
+            "tpd": null,
+            "tpw": null,
+            "tpmo": null,
+            "concurrency": null,
+            "reset_window": null,
+            "limit_source": null
+          },
+          "identity": "unknown",
+          "identity_checked_at": null,
+          "identity_notes": null,
+          "added_at": 1796211668,
+          "last_verified": null
+        },
+        {
+          "id": "beam-contributor",
+          "context_length": 1048576,
+          "supports_tools": null,
+          "role_hint": "chat",
+          "category": "llm_api",
+          "billing": {
+            "offer_type": "free_tier",
+            "requires_card": false,
+            "requires_deposit": false,
+            "deposit_amount_usd": null,
+            "discount_percent": null,
+            "promo_code": null
+          },
+          "tiers": [],
+          "limits": {
+            "limit_basis": "unknown",
+            "rpm": null,
+            "rpd": null,
+            "rpw": null,
+            "rpmo": null,
+            "tpm": null,
+            "tpd": null,
+            "tpw": null,
+            "tpmo": null,
+            "concurrency": null,
+            "reset_window": null,
+            "limit_source": null
+          },
+          "identity": "unknown",
+          "identity_checked_at": null,
+          "identity_notes": null,
+          "added_at": 1796211668,
+          "last_verified": null
+        },
+        {
+          "id": "deepseek/deepseek-flash-free:free",
+          "context_length": 1048576,
+          "supports_tools": null,
+          "role_hint": "chat",
+          "category": "llm_api",
+          "billing": {
+            "offer_type": "free_tier",
+            "requires_card": false,
+            "requires_deposit": false,
+            "deposit_amount_usd": null,
+            "discount_percent": null,
+            "promo_code": null
+          },
+          "tiers": [],
+          "limits": {
+            "limit_basis": "unknown",
+            "rpm": null,
+            "rpd": null,
+            "rpw": null,
+            "rpmo": null,
+            "tpm": null,
+            "tpd": null,
+            "tpw": null,
+            "tpmo": null,
+            "concurrency": null,
+            "reset_window": null,
+            "limit_source": null
+          },
+          "identity": "unknown",
+          "identity_checked_at": null,
+          "identity_notes": null,
+          "added_at": 1796211668,
+          "last_verified": null
+        },
+        {
+          "id": "deepseek/deepseek-v4-flash-0731free:free",
+          "context_length": 1048576,
+          "supports_tools": null,
+          "role_hint": "chat",
+          "category": "llm_api",
+          "billing": {
+            "offer_type": "free_tier",
+            "requires_card": false,
+            "requires_deposit": false,
+            "deposit_amount_usd": null,
+            "discount_percent": null,
+            "promo_code": null
+          },
+          "tiers": [],
+          "limits": {
+            "limit_basis": "unknown",
+            "rpm": null,
+            "rpd": null,
+            "rpw": null,
+            "rpmo": null,
+            "tpm": null,
+            "tpd": null,
+            "tpw": null,
+            "tpmo": null,
+            "concurrency": null,
+            "reset_window": null,
+            "limit_source": null
+          },
+          "identity": "unknown",
+          "identity_checked_at": null,
+          "identity_notes": null,
+          "added_at": 1796211668,
+          "last_verified": null
+        },
+        {
+          "id": "flint-v1.0",
+          "context_length": 262144,
+          "supports_tools": null,
+          "role_hint": "chat",
+          "category": "llm_api",
+          "billing": {
+            "offer_type": "free_tier",
+            "requires_card": false,
+            "requires_deposit": false,
+            "deposit_amount_usd": null,
+            "discount_percent": null,
+            "promo_code": null
+          },
+          "tiers": [],
+          "limits": {
+            "limit_basis": "unknown",
+            "rpm": null,
+            "rpd": null,
+            "rpw": null,
+            "rpmo": null,
+            "tpm": null,
+            "tpd": null,
+            "tpw": null,
+            "tpmo": null,
+            "concurrency": null,
+            "reset_window": null,
+            "limit_source": null
+          },
+          "identity": "unknown",
+          "identity_checked_at": null,
+          "identity_notes": null,
+          "added_at": 1796211668,
+          "last_verified": null
+        },
+        {
+          "id": "glyph-cluster",
+          "context_length": 256000,
+          "supports_tools": null,
+          "role_hint": "chat",
+          "category": "llm_api",
+          "billing": {
+            "offer_type": "free_tier",
+            "requires_card": false,
+            "requires_deposit": false,
+            "deposit_amount_usd": null,
+            "discount_percent": null,
+            "promo_code": null
+          },
+          "tiers": [],
+          "limits": {
+            "limit_basis": "unknown",
+            "rpm": null,
+            "rpd": null,
+            "rpw": null,
+            "rpmo": null,
+            "tpm": null,
+            "tpd": null,
+            "tpw": null,
+            "tpmo": null,
+            "concurrency": null,
+            "reset_window": null,
+            "limit_source": null
+          },
+          "identity": "unknown",
+          "identity_checked_at": null,
+          "identity_notes": null,
+          "added_at": 1796211668,
+          "last_verified": null
+        },
+        {
+          "id": "nemotron-3.5-lightning-free",
+          "context_length": 1000000,
+          "supports_tools": null,
+          "role_hint": "chat",
+          "category": "llm_api",
+          "billing": {
+            "offer_type": "free_tier",
+            "requires_card": false,
+            "requires_deposit": false,
+            "deposit_amount_usd": null,
+            "discount_percent": null,
+            "promo_code": null
+          },
+          "tiers": [],
+          "limits": {
+            "limit_basis": "unknown",
+            "rpm": null,
+            "rpd": null,
+            "rpw": null,
+            "rpmo": null,
+            "tpm": null,
+            "tpd": null,
+            "tpw": null,
+            "tpmo": null,
+            "concurrency": null,
+            "reset_window": null,
+            "limit_source": null
+          },
+          "identity": "unknown",
+          "identity_checked_at": null,
+          "identity_notes": null,
+          "added_at": 1796211668,
+          "last_verified": null
+        },
+        {
+          "id": "nvidia/nemotron-3.5-lightning-free:free",
+          "context_length": 1000000,
+          "supports_tools": null,
+          "role_hint": "chat",
+          "category": "llm_api",
+          "billing": {
+            "offer_type": "free_tier",
+            "requires_card": false,
+            "requires_deposit": false,
+            "deposit_amount_usd": null,
+            "discount_percent": null,
+            "promo_code": null
+          },
+          "tiers": [],
+          "limits": {
+            "limit_basis": "unknown",
+            "rpm": null,
+            "rpd": null,
+            "rpw": null,
+            "rpmo": null,
+            "tpm": null,
+            "tpd": null,
+            "tpw": null,
+            "tpmo": null,
+            "concurrency": null,
+            "reset_window": null,
+            "limit_source": null
+          },
+          "identity": "unknown",
+          "identity_checked_at": null,
+          "identity_notes": null,
+          "added_at": 1796211668,
+          "last_verified": null
+        },
+        {
+          "id": "qwen/qwen3.7-flash:free",
+          "context_length": 1000000,
+          "supports_tools": null,
+          "role_hint": "chat",
+          "category": "llm_api",
+          "billing": {
+            "offer_type": "free_tier",
+            "requires_card": false,
+            "requires_deposit": false,
+            "deposit_amount_usd": null,
+            "discount_percent": null,
+            "promo_code": null
+          },
+          "tiers": [],
+          "limits": {
+            "limit_basis": "unknown",
+            "rpm": null,
+            "rpd": null,
+            "rpw": null,
+            "rpmo": null,
+            "tpm": null,
+            "tpd": null,
+            "tpw": null,
+            "tpmo": null,
+            "concurrency": null,
+            "reset_window": null,
+            "limit_source": null
+          },
+          "identity": "unknown",
+          "identity_checked_at": null,
+          "identity_notes": null,
+          "added_at": 1796211668,
+          "last_verified": null
+        },
+        {
+          "id": "recursive/flint-v1.0:free",
+          "context_length": 262144,
+          "supports_tools": null,
+          "role_hint": "chat",
+          "category": "llm_api",
+          "billing": {
+            "offer_type": "free_tier",
+            "requires_card": false,
+            "requires_deposit": false,
+            "deposit_amount_usd": null,
+            "discount_percent": null,
+            "promo_code": null
+          },
+          "tiers": [],
+          "limits": {
+            "limit_basis": "unknown",
+            "rpm": null,
+            "rpd": null,
+            "rpw": null,
+            "rpmo": null,
+            "tpm": null,
+            "tpd": null,
+            "tpw": null,
+            "tpmo": null,
+            "concurrency": null,
+            "reset_window": null,
+            "limit_source": null
+          },
+          "identity": "unknown",
+          "identity_checked_at": null,
+          "identity_notes": null,
+          "added_at": 1796211668,
+          "last_verified": null
+        },
+        {
+          "id": "reflection/beam-contributor:free",
+          "context_length": 1048576,
+          "supports_tools": null,
+          "role_hint": "chat",
+          "category": "llm_api",
+          "billing": {
+            "offer_type": "free_tier",
+            "requires_card": false,
+            "requires_deposit": false,
+            "deposit_amount_usd": null,
+            "discount_percent": null,
+            "promo_code": null
+          },
+          "tiers": [],
+          "limits": {
+            "limit_basis": "unknown",
+            "rpm": null,
+            "rpd": null,
+            "rpw": null,
+            "rpmo": null,
+            "tpm": null,
+            "tpd": null,
+            "tpw": null,
+            "tpmo": null,
+            "concurrency": null,
+            "reset_window": null,
+            "limit_source": null
+          },
+          "identity": "unknown",
+          "identity_checked_at": null,
+          "identity_notes": null,
+          "added_at": 1796211668,
+          "last_verified": null
+        },
+        {
+          "id": "stealth/glyph-cluster:free",
+          "context_length": 256000,
+          "supports_tools": null,
+          "role_hint": "chat",
+          "category": "llm_api",
+          "billing": {
+            "offer_type": "free_tier",
+            "requires_card": false,
+            "requires_deposit": false,
+            "deposit_amount_usd": null,
+            "discount_percent": null,
+            "promo_code": null
+          },
+          "tiers": [],
+          "limits": {
+            "limit_basis": "unknown",
+            "rpm": null,
+            "rpd": null,
+            "rpw": null,
+            "rpmo": null,
+            "tpm": null,
+            "tpd": null,
+            "tpw": null,
+            "tpmo": null,
+            "concurrency": null,
+            "reset_window": null,
+            "limit_source": null
+          },
+          "identity": "unknown",
+          "identity_checked_at": null,
+          "identity_notes": null,
+          "added_at": 1796211668,
+          "last_verified": null
+        }
+      ]
+    },
+    {
       "provider_id": "dahl",
       "name": "Dahl Inference",
       "base_url": "https://inference.dahl.global/v1",
@@ -4678,6 +5924,8 @@
       "claim_url": "https://inference.dahl.global",
       "direct_url": "https://inference.dahl.global",
       "has_affiliate": false,
+      "category": "llm_api",
+      "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
       "models": [
         {
@@ -4685,6 +5933,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_credits",
             "requires_card": null,
@@ -4727,6 +5976,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_credits",
             "requires_card": null,
@@ -4769,6 +6019,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_credits",
             "requires_card": null,
@@ -4818,6 +6069,8 @@
       "claim_url": "https://kilo.ai",
       "direct_url": "https://kilo.ai",
       "has_affiliate": false,
+      "category": "llm_api",
+      "wire_format": "openai_compat",
       "verification_status": "live_probed",
       "models": [
         {
@@ -4825,6 +6078,7 @@
           "context_length": 1024000,
           "supports_tools": true,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": false,
@@ -4859,6 +6113,7 @@
           "context_length": 256000,
           "supports_tools": true,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": false,
@@ -4889,10 +6144,46 @@
           "last_verified": 1796200728
         },
         {
+          "id": "liquid/lfm-3-1.7b:free",
+          "context_length": 262144,
+          "supports_tools": false,
+          "role_hint": "chat",
+          "category": "llm_api",
+          "billing": {
+            "offer_type": "free_tier",
+            "requires_card": false,
+            "requires_deposit": false,
+            "deposit_amount_usd": null,
+            "discount_percent": null,
+            "promo_code": null
+          },
+          "tiers": [],
+          "limits": {
+            "limit_basis": "unknown",
+            "rpm": null,
+            "rpd": null,
+            "rpw": null,
+            "rpmo": null,
+            "tpm": null,
+            "tpd": null,
+            "tpw": null,
+            "tpmo": null,
+            "concurrency": null,
+            "reset_window": null,
+            "limit_source": null
+          },
+          "identity": "verified",
+          "identity_checked_at": 1796211668,
+          "identity_notes": null,
+          "added_at": 1796211668,
+          "last_verified": 1796211668
+        },
+        {
           "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
           "context_length": 256000,
           "supports_tools": false,
           "role_hint": "vision",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": false,
@@ -4927,6 +6218,7 @@
           "context_length": 1000000,
           "supports_tools": true,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": false,
@@ -4961,6 +6253,7 @@
           "context_length": 1000000,
           "supports_tools": false,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": false,
@@ -4989,6 +6282,76 @@
           "identity_notes": null,
           "added_at": 1796200728,
           "last_verified": 1796200728
+        },
+        {
+          "id": "nvidia/nemotron-3.5-super-vl:free",
+          "context_length": 1000000,
+          "supports_tools": false,
+          "role_hint": "vision",
+          "category": "llm_api",
+          "billing": {
+            "offer_type": "free_tier",
+            "requires_card": false,
+            "requires_deposit": false,
+            "deposit_amount_usd": null,
+            "discount_percent": null,
+            "promo_code": null
+          },
+          "tiers": [],
+          "limits": {
+            "limit_basis": "unknown",
+            "rpm": null,
+            "rpd": null,
+            "rpw": null,
+            "rpmo": null,
+            "tpm": null,
+            "tpd": null,
+            "tpw": null,
+            "tpmo": null,
+            "concurrency": null,
+            "reset_window": null,
+            "limit_source": null
+          },
+          "identity": "verified",
+          "identity_checked_at": 1796211668,
+          "identity_notes": null,
+          "added_at": 1796211668,
+          "last_verified": 1796211668
+        },
+        {
+          "id": "recursive/flint-v1.0:free",
+          "context_length": 262144,
+          "supports_tools": false,
+          "role_hint": "chat",
+          "category": "llm_api",
+          "billing": {
+            "offer_type": "free_tier",
+            "requires_card": false,
+            "requires_deposit": false,
+            "deposit_amount_usd": null,
+            "discount_percent": null,
+            "promo_code": null
+          },
+          "tiers": [],
+          "limits": {
+            "limit_basis": "unknown",
+            "rpm": null,
+            "rpd": null,
+            "rpw": null,
+            "rpmo": null,
+            "tpm": null,
+            "tpd": null,
+            "tpw": null,
+            "tpmo": null,
+            "concurrency": null,
+            "reset_window": null,
+            "limit_source": null
+          },
+          "identity": "verified",
+          "identity_checked_at": 1796211668,
+          "identity_notes": null,
+          "added_at": 1796211668,
+          "last_verified": 1796211668
         }
       ]
     },
@@ -5002,6 +6365,8 @@
       "claim_url": "https://llm7.io",
       "direct_url": "https://llm7.io",
       "has_affiliate": false,
+      "category": "llm_api",
+      "wire_format": "openai_compat",
       "verification_status": "live_probed",
       "models": []
     },
@@ -5015,6 +6380,8 @@
       "claim_url": "https://orcarouter.ai",
       "direct_url": "https://orcarouter.ai",
       "has_affiliate": false,
+      "category": "llm_api",
+      "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
       "models": [
         {
@@ -5022,6 +6389,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": null,
@@ -5056,6 +6424,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": null,
@@ -5090,6 +6459,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": null,
@@ -5124,6 +6494,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": null,
@@ -5158,6 +6529,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": null,
@@ -5199,6 +6571,8 @@
       "claim_url": "https://pollinations.ai",
       "direct_url": "https://pollinations.ai",
       "has_affiliate": false,
+      "category": "llm_api",
+      "wire_format": "openai_compat",
       "verification_status": "live_probed",
       "models": [
         {
@@ -5206,6 +6580,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": false,
@@ -5233,13 +6608,14 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1795110617,
-          "last_verified": 1796200728
+          "last_verified": 1796211668
         },
         {
           "id": "mistral",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": false,
@@ -5267,13 +6643,14 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1795110617,
-          "last_verified": 1796200728
+          "last_verified": 1796211668
         },
         {
           "id": "openai",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": false,
@@ -5301,7 +6678,7 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1795110617,
-          "last_verified": 1796200728
+          "last_verified": 1796211668
         }
       ]
     },
@@ -5315,6 +6692,8 @@
       "claim_url": "https://requesty.ai",
       "direct_url": "https://requesty.ai",
       "has_affiliate": false,
+      "category": "llm_api",
+      "wire_format": "openai_compat",
       "verification_status": "live_probed",
       "models": [
         {
@@ -5322,6 +6701,7 @@
           "context_length": 0,
           "supports_tools": false,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": false,
@@ -5356,6 +6736,7 @@
           "context_length": 0,
           "supports_tools": false,
           "role_hint": "vision",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": false,
@@ -5390,6 +6771,7 @@
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": false,
@@ -5424,6 +6806,7 @@
           "context_length": 0,
           "supports_tools": false,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": false,
@@ -5465,6 +6848,8 @@
       "claim_url": "https://tokenharbor.ai",
       "direct_url": "https://tokenharbor.ai",
       "has_affiliate": false,
+      "category": "llm_api",
+      "wire_format": "openai_compat",
       "verification_status": "live_probed",
       "models": [
         {
@@ -5472,6 +6857,7 @@
           "context_length": 1000000,
           "supports_tools": true,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": false,
@@ -5506,6 +6892,7 @@
           "context_length": 1048576,
           "supports_tools": true,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": false,
@@ -5540,6 +6927,7 @@
           "context_length": 1048576,
           "supports_tools": true,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": false,
@@ -5581,6 +6969,8 @@
       "claim_url": "https://tokenra.io",
       "direct_url": "https://tokenra.io",
       "has_affiliate": false,
+      "category": "llm_api",
+      "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
       "models": []
     },
@@ -5594,6 +6984,8 @@
       "claim_url": "https://tokenrouter.com",
       "direct_url": "https://tokenrouter.com",
       "has_affiliate": false,
+      "category": "llm_api",
+      "wire_format": "openai_compat",
       "verification_status": "live_probed",
       "models": [
         {
@@ -5601,6 +6993,7 @@
           "context_length": 0,
           "supports_tools": true,
           "role_hint": "chat",
+          "category": "llm_api",
           "billing": {
             "offer_type": "free_tier",
             "requires_card": false,
@@ -5625,15 +7018,15 @@
             "limit_source": null
           },
           "identity": "suspect",
-          "identity_checked_at": 1796200728,
-          "identity_notes": "echoed model 'deepseek-v4.1-flash' != requested 'deepseek/deepseek-v4.1-flash-1017-free'",
+          "identity_checked_at": 1796211668,
+          "identity_notes": "echoed model 'deepseek-v4.1-flash' != requested 'deepseek/deepseek-v4.1-flash-1017-free'; echoed model 'deepseek-v4.1-flash' != requested 'deepseek/deepseek-v4.1-flash-1017-free'; canary answer missing 'carbon'",
           "added_at": 1796200728,
           "last_verified": 1796200728
         }
       ]
     }
   ],
-  "updated_at": "2026-12-02T08:40:40Z",
+  "updated_at": "2026-12-02T11:42:11Z",
   "providers": [
     {
       "id": "openrouter",
