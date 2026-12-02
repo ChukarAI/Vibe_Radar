@@ -93,14 +93,19 @@ class TestFreeMarkers(unittest.TestCase):
         self.assertEqual(ids, ["free/one"])
 
     def test_tokenrouter_pricing_zero_rows(self):
+        # New-API semantics: quota_type 1 = per-call (free iff price 0);
+        # quota_type 0 = token-billed (free iff ratio 0; price is a
+        # placeholder). Verified against TokenRa's live payload shape.
         payload = {"data": [
-            {"model_name": "free-a", "model_price": 0, "model_ratio": 0},
-            {"model_name": "token-billed", "model_price": 0, "model_ratio": 1.5},
-            {"model_name": "paid-c", "model_price": 2.5, "model_ratio": 0},
-            {"model_name": "free-d", "model_price": "0", "model_ratio": "0"},
+            {"model_name": "free-call", "model_price": 0, "model_ratio": 3, "quota_type": 1},
+            {"model_name": "free-token", "model_price": 9, "model_ratio": 0, "quota_type": 0},
+            {"model_name": "token-billed", "model_price": 0, "model_ratio": 1.5, "quota_type": 0},
+            {"model_name": "paid-call", "model_price": 2.5, "model_ratio": 0, "quota_type": 1},
+            {"model_name": "legacy-both-zero", "model_price": "0", "model_ratio": "0"},
         ]}
         self.assertEqual(
-            TokenRouterAdapter._zero_priced_names(payload), {"free-a", "free-d"}
+            TokenRouterAdapter._zero_priced_names(payload),
+            {"free-call", "free-token", "legacy-both-zero"},
         )
 
     def test_groq_sends_browser_user_agent(self):
@@ -250,6 +255,16 @@ class TestIdentityCheck(unittest.TestCase):
         status, _ = verifier.identity_phase1({"outcome": "ok", "echoed_model": None}, "a/b")
         self.assertEqual(status, "unknown")
 
+    def test_phase1_auto_router_echo_is_not_evidence(self):
+        # kilo-auto/free echoes the routed model BY DESIGN (live finding,
+        # first sweep): it must come back unknown, never suspect.
+        status, notes = verifier.identity_phase1(
+            {"outcome": "ok", "echoed_model": "baidu/ernie-5.5-flash-preview:free"},
+            "kilo-auto/free",
+        )
+        self.assertEqual(status, "unknown")
+        self.assertIsNone(notes)
+
     def test_phase2_good_canaries_verify(self):
         adapter = _StubAdapter(_spec("tokenharbor"))
         status, _notes = verifier.identity_phase2(adapter, "some/model", 0)
@@ -307,6 +322,37 @@ class TestIdentityCheck(unittest.TestCase):
                         NOW, None, budget)
         self.assertTrue(adapter.chat_calls)
         self.assertEqual(entry["models"][0]["identity"], "verified")
+
+
+class TestKeylessAuthDrain(unittest.TestCase):
+    def test_keyless_auth_is_per_model_not_provider_hold(self):
+        # LLM7 live finding: anonymous probing gets 401 on token-only
+        # models. With no key configured that must drop just that model
+        # and keep draining — never hold the whole provider.
+        class KeylessStub(_StubAdapter):
+            keys = []
+
+            def probe(self, model_id):
+                self.probe_calls.append(model_id)
+                if model_id == "gated/model":
+                    return {"outcome": "auth", "supports_tools": None,
+                            "measured_limits": {}, "quota": False,
+                            "latency_ms": 5, "echoed_model": None,
+                            "prompt_tokens": None}
+                return super().probe(model_id)
+
+        spec = _spec("llm7")
+        adapter = KeylessStub(spec)
+        entry = {"provider_id": "llm7", "models": []}
+        pstate = {"pending": [], "strikes": {}, "snapshot_taken": False,
+                  "baseline_done": False, "last_canary_at": 0}
+        discovered = [
+            {"id": "gated/model", "context_length": 0, "supports_tools": None},
+            {"id": "open/model", "context_length": 0, "supports_tools": None},
+        ]
+        multi._run_live(adapter, entry, pstate, discovered, NOW, None, {"remaining": 0})
+        self.assertEqual([m["id"] for m in entry["models"]], ["open/model"])
+        self.assertEqual(pstate["pending"], [])
 
 
 class TestCatalogOnlyOffers(unittest.TestCase):

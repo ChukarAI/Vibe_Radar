@@ -425,6 +425,11 @@ def identity_phase1(probe: dict, requested_id: str) -> tuple[str, str | None]:
     """
     if probe.get("outcome") != "ok":
         return "unknown", None
+    # Auto-routers (kilo-auto/free, auto:free, stealth routers) echo
+    # whichever model they routed to BY DESIGN — the echo carries no
+    # identity signal for them, so it can neither verify nor incriminate.
+    if any("auto" in segment for segment in requested_id.lower().split("/")):
+        return "unknown", None
     echoed = probe.get("echoed_model")
     if not echoed:
         return "unknown", None

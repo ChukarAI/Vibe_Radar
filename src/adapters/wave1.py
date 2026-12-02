@@ -80,6 +80,10 @@ class TokenRouterAdapter(OpenAICompatAdapter):
 
     @staticmethod
     def _zero_priced_names(payload) -> set:
+        """New-API pricing semantics (verified against live payloads):
+        quota_type 1 = pay-per-call -> free iff model_price == 0;
+        quota_type 0 = token-billed -> model_price is a placeholder and
+        free iff model_ratio == 0. Without quota_type, require both 0."""
         names = set()
         rows = []
         if isinstance(payload, dict):
@@ -96,7 +100,14 @@ class TokenRouterAdapter(OpenAICompatAdapter):
                 continue
             price = _num(row.get("model_price"))
             ratio = _num(row.get("model_ratio"))
-            if price == 0 and ratio == 0:
+            quota_type = row.get("quota_type")
+            if quota_type == 1:
+                free = price == 0
+            elif quota_type == 0:
+                free = ratio == 0
+            else:
+                free = price == 0 and ratio == 0
+            if free:
                 names.add(name)
         return names
 
@@ -138,7 +149,15 @@ class TokenRouterAdapter(OpenAICompatAdapter):
 class GroqAdapter(OpenAICompatAdapter):
     """The account's /models list IS the free-plan set. The edge is behind
     Cloudflare bot rules: BROWSER_USER_AGENT is mandatory (1010 otherwise).
+    Speech models (Whisper STT, Orpheus/PlayAI TTS) are not chat models
+    and are filtered out — they can never pass a chat probe.
     """
+
+    _SKIP = ("whisper", "orpheus", "playai-tts", "-tts", "text-to-speech")
+
+    def _is_chat(self, raw: dict) -> bool:
+        mid = raw.get("id")
+        return isinstance(mid, str) and not any(m in mid.lower() for m in self._SKIP)
 
     def __init__(self):
         spec = ProviderSpec(
@@ -153,7 +172,7 @@ class GroqAdapter(OpenAICompatAdapter):
             spec,
             "https://api.groq.com/openai/v1/models",
             "https://api.groq.com/openai/v1/chat/completions",
-            lambda raw: isinstance(raw.get("id"), str),
+            self._is_chat,
         )
 
 

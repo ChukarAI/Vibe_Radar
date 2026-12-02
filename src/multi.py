@@ -195,6 +195,17 @@ def _run_canary(adapter, entry: dict, pstate: dict, discovered: list[dict], now:
     entry["models"] = sorted(models, key=lambda m: m["id"])
 
 
+def _effective_outcome(adapter, probe: dict) -> str:
+    """Keyless probing has no credential that could fail: an `auth`
+    response there is a per-model gate (e.g. LLM7's token-only models),
+    not a provider-wide credential failure. Treat it as dead for that
+    model only so one gated model cannot hold the whole provider."""
+    outcome = probe["outcome"]
+    if outcome == "auth" and not getattr(adapter, "keys", None):
+        return "dead"
+    return outcome
+
+
 def _run_live(adapter, entry: dict, pstate: dict, discovered: list[dict],
               now: int, deadline: float | None, identity_budget: dict) -> None:
     spec = adapter.spec
@@ -218,7 +229,7 @@ def _run_live(adapter, entry: dict, pstate: dict, discovered: list[dict],
         if isinstance(last, (int, float)) and last and now - int(last) < spec.reverify_interval_secs:
             continue
         probe = adapter.probe(mid)
-        outcome = probe["outcome"]
+        outcome = _effective_outcome(adapter, probe)
         if outcome == "ok":
             pstate["strikes"].pop(mid, None)
             if discovered_by_id[mid].get("context_length"):
@@ -266,7 +277,7 @@ def _run_live(adapter, entry: dict, pstate: dict, discovered: list[dict],
             continue
         probe = adapter.probe(mid)
         drained += 1
-        outcome = probe["outcome"]
+        outcome = _effective_outcome(adapter, probe)
         if outcome == "ok":
             pstate["strikes"].pop(mid, None)
             fresh = _model_entry(spec, discovered_by_id[mid], now)
