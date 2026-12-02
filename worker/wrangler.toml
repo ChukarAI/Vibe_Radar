@@ -1,0 +1,10 @@
+name = "vibe-radar-router-feed"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+# KV namespace holding the router feed + client registry.
+# Create it once:  wrangler kv namespace create RADAR_KV
+# then replace the placeholder id below with the real one.
+[[kv_namespaces]]
+binding = "RADAR_KV"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"

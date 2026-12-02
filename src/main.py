@@ -16,12 +16,14 @@ from .extractor import (
 )
 from .multi import run_adapters
 from .publishers import (
+    build_router_feed,
     load_affiliates,
     publish_baseline_summary,
     publish_bluesky,
     publish_discord,
     publish_telegram,
     publish_x,
+    push_router_feed_to_worker,
     update_feed,
     write_catalog,
 )
@@ -230,6 +232,11 @@ def main() -> None:
 
     write_catalog(catalog, affiliates)
     update_feed(verified, expired, affiliates)
+
+    # Phase 2: push the protected router feed (never committed to git;
+    # skipped silently until the Worker is deployed and configured).
+    router_feed = build_router_feed(catalog, affiliates)
+    push_router_feed_to_worker(router_feed)
 
     if (
         models_before == 0

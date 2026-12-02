@@ -66,6 +66,9 @@ jobs:
           TWITTER_CT0: ${{ secrets.TWITTER_CT0 }}
           X_PROXY_URL: ${{ secrets.X_PROXY_URL }}
           X_LIST_ID: ${{ secrets.X_LIST_ID }}
+          RADAR_WORKER_URL: ${{ vars.RADAR_WORKER_URL }}
+          RADAR_INGEST_TOKEN: ${{ secrets.RADAR_INGEST_TOKEN }}
+          PUBLIC_STRIP_ROUTER_FEED: ${{ vars.PUBLIC_STRIP_ROUTER_FEED }}
         run: python -m src.main
 
       - name: Commit and push radar state

@@ -226,7 +226,7 @@ def write_catalog(catalog: dict, affiliates: dict) -> None:
                 "added_at": m.get("added_at", generated_at),
                 "last_verified": m.get("last_verified"),
             })
-        providers_catalog.append({
+        provider_out = {
             "provider_id": provider["provider_id"],
             "name": provider.get("name", provider["provider_id"]),
             "base_url": provider.get("base_url", ""),
@@ -240,7 +240,14 @@ def write_catalog(catalog: dict, affiliates: dict) -> None:
             "wire_format": provider.get("wire_format", "openai_compat"),
             "verification_status": provider.get("verification_status", "catalog_listed"),
             "models": sorted(models, key=lambda m: m["id"]),
-        })
+        }
+        # Safe public transition toggle: when "1", the public catalog
+        # keeps working for humans but stops shipping routing internals
+        # (the protected router feed carries them instead).
+        if config.env("PUBLIC_STRIP_ROUTER_FEED") == "1":
+            provider_out.pop("base_url", None)
+            provider_out.pop("wire_format", None)
+        providers_catalog.append(provider_out)
 
     out = {
         "generated_at": generated_at,
@@ -634,6 +641,116 @@ def publish_bluesky(deals: list[dict], affiliates: dict) -> None:
                 log.warning("Bluesky post failed (%d): %s", resp.status_code, resp.text[:200])
         except requests.RequestException as exc:
             log.warning("Bluesky post error (non-fatal): %s", exc)
+
+
+# ---------------------------------------------------------------------------
+# Phase 2: protected Router feed (schema_version 2). The payload is built
+# in memory and pushed to the Cloudflare Worker; it is NEVER committed
+# to git. The public catalog keeps working while Router migrates.
+# ---------------------------------------------------------------------------
+
+ROUTER_FEED_TIMEOUT = 15
+
+
+def _router_provider_card(provider: dict, affiliates: dict) -> dict:
+    original = provider.get("claim_url", "")
+    merged = apply_affiliate(original, affiliates)
+    models = []
+    for m in provider.get("models", []):
+        if not isinstance(m, dict) or not isinstance(m.get("id"), str):
+            continue
+        models.append({
+            "id": m["id"],
+            "context_length": m.get("context_length", 0),
+            "supports_tools": m.get("supports_tools"),
+            "role_hint": m.get("role_hint", "chat"),
+            "category": m.get("category", config.CATEGORY_LLM_API),
+            "billing": normalize_billing(m.get("billing")),
+            "tiers": normalize_tiers(m.get("tiers")),
+            "limits": normalize_limits(m.get("limits")),
+            "identity": m.get("identity", "unknown"),
+            "identity_checked_at": m.get("identity_checked_at"),
+            "identity_notes": m.get("identity_notes"),
+            "last_verified": m.get("last_verified"),
+        })
+    return {
+        "provider_id": provider["provider_id"],
+        "name": provider.get("name", provider["provider_id"]),
+        "base_url": provider.get("base_url", ""),
+        "wire_format": provider.get("wire_format", "openai_compat"),
+        "requires_key": bool(provider.get("requires_key", True)),
+        "trust_tier": provider.get("trust_tier", "B"),
+        "access_section": provider.get("access_section", "truly_free"),
+        "verification_status": provider.get("verification_status", "catalog_listed"),
+        "claim_url": merged,
+        "direct_url": original,
+        "has_affiliate": merged != original,
+        "category": provider.get("category", config.CATEGORY_LLM_API),
+        "models": sorted(models, key=lambda m: m["id"]),
+    }
+
+
+def build_router_feed(catalog: dict, affiliates: dict) -> dict:
+    """Assemble the v2 router feed from the in-memory catalog."""
+    generated_at = int(time.time())
+    free, offers = [], []
+    for provider in catalog.get("providers_catalog", []):
+        if not isinstance(provider, dict) or not isinstance(provider.get("provider_id"), str):
+            continue
+        card = _router_provider_card(provider, affiliates)
+        if not card["models"]:
+            # A provider with no models routes nothing (e.g. the B.AI
+            # watch with no live promo yet) — leave it out of the feed.
+            continue
+        section = provider.get("access_section")
+        if section == "truly_free" and provider.get("verification_status") == "live_probed":
+            free.append(card)
+        elif section in ("card_or_deposit", "credits_only"):
+            offers.append(card)
+    return {
+        "schema_version": 2,
+        "generated_at": generated_at,
+        "updated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(generated_at)),
+        "sections": {"free": free, "offers": offers},
+        "legacy_openrouter_models": catalog.get("provider_models", []),
+        "keyless_endpoints": catalog.get("keyless_endpoints", []),
+    }
+
+
+def push_router_feed_to_worker(payload: dict) -> bool:
+    """PUT the router feed to the protected Worker ingest endpoint.
+
+    Optional + non-fatal: unset configuration logs a skip and succeeds.
+    One retry on 5xx; failures never break the sweep. The ingest token
+    is sent only in the Authorization header, never logged.
+    """
+    worker_url = config.env("RADAR_WORKER_URL").rstrip("/")
+    ingest_token = config.env("RADAR_INGEST_TOKEN")
+    if not worker_url or not ingest_token:
+        log.info("Router feed push skipped: RADAR_WORKER_URL / RADAR_INGEST_TOKEN not configured")
+        return True
+    url = f"{worker_url}/v1/internal/router-feed"
+    headers = {
+        "Authorization": f"Bearer {ingest_token}",
+        "Content-Type": "application/json",
+    }
+    for attempt in range(2):
+        try:
+            resp = requests.put(url, headers=headers, json=payload,
+                                timeout=ROUTER_FEED_TIMEOUT)
+        except requests.RequestException as exc:
+            log.warning("Router feed push error (non-fatal): %s", exc)
+            return False
+        if resp.status_code in (200, 201):
+            log.info("Router feed pushed to worker (%d bytes)", len(json.dumps(payload)))
+            return True
+        if resp.status_code >= 500 and attempt == 0:
+            log.warning("Router feed push got %d; retrying once", resp.status_code)
+            time.sleep(1)
+            continue
+        log.warning("Router feed push failed (%d): %s", resp.status_code, resp.text[:200])
+        return False
+    return False
 
 
 def publish_baseline_summary(count: int, affiliates: dict) -> None:

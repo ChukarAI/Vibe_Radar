@@ -40,3 +40,9 @@ jobs:
 
       - name: Check portal script
         run: node --check docs/app.js
+
+      - name: Check worker
+        run: node --check worker/src/index.js
+
+      - name: Worker tests
+        run: node --test worker/test_worker.mjs
