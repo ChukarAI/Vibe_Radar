@@ -3,7 +3,10 @@ import asyncio
 import html
 import json
 import logging
+import re
 import time
+import unicodedata
+from datetime import datetime, timezone
 from urllib.parse import urlencode, urlparse, urlunparse, parse_qsl
 
 import requests
@@ -193,10 +196,52 @@ def write_catalog(catalog: dict, affiliates: dict) -> None:
     # emitting keyless-* providers here made Router register every keyless
     # endpoint twice (legacy keyless-<slug> + native radar-<slug>).
 
+    # Round A unified directory: ALL verified providers (OpenRouter and
+    # keyless included). Additive only — the Router-facing arrays below
+    # stay strictly OpenRouter-shaped.
+    providers_catalog = []
+    for provider in catalog.get("providers_catalog", []):
+        if not isinstance(provider, dict) or not isinstance(provider.get("provider_id"), str):
+            continue
+        original = provider.get("claim_url", "")
+        merged = apply_affiliate(original, affiliates)
+        models = []
+        for m in provider.get("models", []):
+            if not isinstance(m, dict) or not isinstance(m.get("id"), str):
+                continue
+            models.append({
+                "id": m["id"],
+                "context_length": m.get("context_length", 0),
+                "supports_tools": m.get("supports_tools"),
+                "role_hint": m.get("role_hint", "chat"),
+                "billing": normalize_billing(m.get("billing")),
+                "tiers": normalize_tiers(m.get("tiers")),
+                "limits": normalize_limits(m.get("limits")),
+                "identity": m.get("identity") if m.get("identity") in ("verified", "suspect", "unknown") else "unknown",
+                "identity_checked_at": m.get("identity_checked_at"),
+                "identity_notes": m.get("identity_notes"),
+                "added_at": m.get("added_at", generated_at),
+                "last_verified": m.get("last_verified"),
+            })
+        providers_catalog.append({
+            "provider_id": provider["provider_id"],
+            "name": provider.get("name", provider["provider_id"]),
+            "base_url": provider.get("base_url", ""),
+            "trust_tier": provider.get("trust_tier", "B"),
+            "access_section": provider.get("access_section", "truly_free"),
+            "requires_key": bool(provider.get("requires_key", True)),
+            "claim_url": merged,
+            "direct_url": original,
+            "has_affiliate": merged != original,
+            "verification_status": provider.get("verification_status", "catalog_listed"),
+            "models": sorted(models, key=lambda m: m["id"]),
+        })
+
     out = {
         "generated_at": generated_at,
         "provider_models": provider_models,
         "keyless_endpoints": keyless,
+        "providers_catalog": providers_catalog,
         # Vibe Router RemoteCatalog compatibility
         "updated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(generated_at)),
         "providers": providers,
@@ -444,6 +489,148 @@ def publish_x(deals: list[dict], affiliates: dict) -> None:
         log.warning("X publish failed (non-fatal): %s", exc)
 
 
+# ---------------------------------------------------------------------------
+# Bluesky (AT Protocol). Optional + non-fatal, like every other channel.
+# Posts respect the 300-grapheme limit and carry proper byte-offset link
+# facets so URLs are clickable.
+# ---------------------------------------------------------------------------
+
+BLUESKY_API = "https://bsky.social/xrpc"
+BLUESKY_GRAPHEME_LIMIT = 300
+_URL_RE_BSKY = re.compile(r"https?://[^\s<>\"']+")
+
+
+def grapheme_len(text: str) -> int:
+    """Approximate grapheme-cluster count (combining marks / ZWJ glue do
+    not start a new cluster). Good enough to respect the 300 limit."""
+    count = 0
+    for ch in text:
+        if unicodedata.combining(ch) or ch in ("️", "‍"):
+            continue
+        count += 1
+    return count
+
+
+def _bluesky_facets(text: str) -> list[dict]:
+    facets = []
+    for match in _URL_RE_BSKY.finditer(text):
+        url = match.group(0)
+        byte_start = len(text[: match.start()].encode("utf-8"))
+        byte_end = byte_start + len(url.encode("utf-8"))
+        facets.append({
+            "index": {"byteStart": byte_start, "byteEnd": byte_end},
+            "features": [{"$type": "app.bsky.richtext.facet#link", "uri": url}],
+        })
+    return facets
+
+
+def _bluesky_record(text: str) -> dict:
+    text = cap_text(text, BLUESKY_GRAPHEME_LIMIT)
+    record = {
+        "$type": "app.bsky.feed.post",
+        "text": text,
+        "createdAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z"),
+    }
+    facets = _bluesky_facets(text)
+    if facets:
+        record["facets"] = facets
+    return record
+
+
+def _bluesky_session(handle: str, app_password: str):
+    try:
+        resp = requests.post(
+            f"{BLUESKY_API}/com.atproto.server.createSession",
+            json={"identifier": handle, "password": app_password},
+            timeout=config.HTTP_TIMEOUT,
+        )
+        if resp.status_code != 200:
+            log.warning("Bluesky session failed (%d)", resp.status_code)
+            return None
+        data = resp.json()
+        return data.get("accessJwt"), data.get("did")
+    except (requests.RequestException, ValueError) as exc:
+        log.warning("Bluesky session error (non-fatal): %s", exc)
+        return None
+
+
+def _bluesky_post_text(text: str) -> bool:
+    handle = config.env("BLUESKY_HANDLE")
+    app_password = config.env("BLUESKY_APP_PASSWORD")
+    if not (handle and app_password):
+        return False
+    session = _bluesky_session(handle, app_password)
+    if not session:
+        return False
+    jwt, did = session
+    try:
+        resp = requests.post(
+            f"{BLUESKY_API}/com.atproto.repo.createRecord",
+            headers={"Authorization": f"Bearer {jwt}"},
+            json={
+                "repo": did,
+                "collection": "app.bsky.feed.post",
+                "record": _bluesky_record(text),
+            },
+            timeout=config.HTTP_TIMEOUT,
+        )
+        if resp.status_code not in (200, 201):
+            log.warning("Bluesky post failed (%d): %s", resp.status_code, resp.text[:200])
+            return False
+        return True
+    except requests.RequestException as exc:
+        log.warning("Bluesky post error (non-fatal): %s", exc)
+        return False
+
+
+def _bluesky_texts(deals: list[dict], affiliates: dict) -> list[str]:
+    records = [_deal_record(d, affiliates) for d in deals]
+    if len(records) > config.X_DIGEST_THRESHOLD:
+        return [
+            f"Vibe Radar: {len(records)} new free AI API deals just verified. "
+            "Full list: https://chukarai.github.io/Vibe_Radar/"
+        ]
+    texts = []
+    for r in records:
+        label = {"free_tier": "FREE TIER", "credits": "FREE CREDITS", "promo": "PROMO"}[r["deal_type"]]
+        title = r["provider"] + (f"/{r['model_id']}" if r.get("model_id") else "")
+        text = f"[{label}] {title}\n{r['summary']}\n{r['claim_url']}"
+        if r.get("has_affiliate") and r.get("direct_url"):
+            text += f"\nDirect (no ref): {r['direct_url']}"
+        texts.append(text)
+    return texts
+
+
+def publish_bluesky(deals: list[dict], affiliates: dict) -> None:
+    handle = config.env("BLUESKY_HANDLE")
+    app_password = config.env("BLUESKY_APP_PASSWORD")
+    if not (handle and app_password):
+        log.info("Bluesky skipped: credentials not configured")
+        return
+    if not deals:
+        return
+    session = _bluesky_session(handle, app_password)
+    if not session:
+        return
+    jwt, did = session
+    for text in _bluesky_texts(deals, affiliates):
+        try:
+            resp = requests.post(
+                f"{BLUESKY_API}/com.atproto.repo.createRecord",
+                headers={"Authorization": f"Bearer {jwt}"},
+                json={
+                    "repo": did,
+                    "collection": "app.bsky.feed.post",
+                    "record": _bluesky_record(text),
+                },
+                timeout=config.HTTP_TIMEOUT,
+            )
+            if resp.status_code not in (200, 201):
+                log.warning("Bluesky post failed (%d): %s", resp.status_code, resp.text[:200])
+        except requests.RequestException as exc:
+            log.warning("Bluesky post error (non-fatal): %s", exc)
+
+
 def publish_baseline_summary(count: int, affiliates: dict) -> None:
     """One single summary announcement for the first populated catalog.
 
@@ -467,3 +654,6 @@ def publish_baseline_summary(count: int, affiliates: dict) -> None:
             log.info("X: posted baseline summary")
         except Exception as exc:  # noqa: BLE001 - X must never break the pipeline
             log.warning("X baseline summary failed (non-fatal): %s", exc)
+    if config.env("BLUESKY_HANDLE") and config.env("BLUESKY_APP_PASSWORD"):
+        if _bluesky_post_text(text):
+            log.info("Bluesky: posted baseline summary")

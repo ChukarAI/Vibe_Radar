@@ -48,6 +48,18 @@
     <section id="sponsored" class="sponsored-row" hidden></section>
 
     <section id="deals" class="deal-grid" aria-live="polite"></section>
+
+    <section id="providers-section" hidden>
+      <h2 class="section-title">ALL PROVIDERS <span class="section-sub">// TRUST-FIRST DIRECTORY</span></h2>
+      <div class="filters section-tabs" role="group" aria-label="Catalog sections">
+        <button class="chip section-tab active" data-section="all">ALL</button>
+        <button class="chip section-tab" data-section="truly_free">TRULY FREE (NO CARD / NO DEPOSIT)</button>
+        <button class="chip section-tab" data-section="card_or_deposit">CARD OR DEPOSIT REQUIRED</button>
+        <button class="chip section-tab" data-section="credits_only">CREDITS / QUOTA ONLY</button>
+      </div>
+      <div id="providers" class="deal-grid"></div>
+      <p id="providers-empty" class="empty-state" hidden>NO PROVIDERS IN THIS SECTION YET.</p>
+    </section>
     <p id="empty" class="empty-state" hidden>NO SIGNALS MATCH. ADJUST SEARCH OR FILTERS.</p>
 
     <section id="keyless-section" hidden>

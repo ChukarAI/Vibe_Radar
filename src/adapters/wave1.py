@@ -1,0 +1,345 @@
+"""Wave 1 adapters: every already-healthy or keyless source.
+
+Each adapter skips cleanly when its key is unset (configured() == False).
+Free-marker logic per provider comes from the live research + health
+checks of 2026-12-01/02 — see the Neon briefing doc.
+"""
+import logging
+
+from .. import config
+from .base import BaseAdapter, ProviderSpec, empty_probe
+from .openai_compat import OpenAICompatAdapter, payload_outcome
+
+log = logging.getLogger(__name__)
+
+_FREE_BILLING = {"offer_type": "free_tier", "requires_card": False, "requires_deposit": False}
+
+
+def _suffix_free(raw: dict) -> bool:
+    mid = raw.get("id")
+    return isinstance(mid, str) and mid.endswith(":free")
+
+
+def _num(value):
+    try:
+        return float(value)
+    except (TypeError, ValueError):
+        return None
+
+
+class TokenHarborAdapter(OpenAICompatAdapter):
+    def __init__(self):
+        spec = ProviderSpec(
+            provider_id="tokenharbor", name="Token Harbor",
+            base_url="https://tokenharbor.ai/v1",
+            claim_url="https://tokenharbor.ai",
+            key_env="TOKENHARBOR_API_KEY",
+            default_billing=dict(_FREE_BILLING),
+        )
+        super().__init__(
+            spec,
+            "https://tokenharbor.ai/v1/models",
+            "https://tokenharbor.ai/v1/chat/completions",
+            _suffix_free,
+        )
+
+
+class RequestyAdapter(OpenAICompatAdapter):
+    """Free marker = TOP-LEVEL input_price/output_price == 0 (floats).
+
+    Verified live 2026-12-02: the prices are NOT in a nested pricing
+    object on this router.
+    """
+
+    @staticmethod
+    def _zero_price(raw: dict) -> bool:
+        return _num(raw.get("input_price")) == 0 and _num(raw.get("output_price")) == 0
+
+    def __init__(self):
+        spec = ProviderSpec(
+            provider_id="requesty", name="Requesty",
+            base_url="https://router.requesty.ai/v1",
+            claim_url="https://requesty.ai",
+            key_env="REQUESTY_API_KEY",
+            default_billing=dict(_FREE_BILLING),
+        )
+        super().__init__(
+            spec,
+            "https://router.requesty.ai/v1/models",
+            "https://router.requesty.ai/v1/chat/completions",
+            self._zero_price,
+        )
+
+
+class TokenRouterAdapter(OpenAICompatAdapter):
+    """Free set = zero-priced rows of the PUBLIC /api/pricing payload
+    (New-API shape), cross-matched against the keyed /models list; ids
+    carrying a :free / -free marker in /models also count."""
+
+    PRICING_URL = "https://api.tokenrouter.com/api/pricing"
+
+    @staticmethod
+    def _zero_priced_names(payload) -> set:
+        names = set()
+        rows = []
+        if isinstance(payload, dict):
+            data = payload.get("data")
+            if isinstance(data, list):
+                rows = data
+            elif isinstance(data, dict):
+                rows = [v for v in data.values() if isinstance(v, dict)]
+        for row in rows:
+            if not isinstance(row, dict):
+                continue
+            name = row.get("model_name") or row.get("model") or row.get("name")
+            if not isinstance(name, str):
+                continue
+            price = _num(row.get("model_price"))
+            ratio = _num(row.get("model_ratio"))
+            if price == 0 and ratio == 0:
+                names.add(name)
+        return names
+
+    def __init__(self):
+        spec = ProviderSpec(
+            provider_id="tokenrouter", name="TokenRouter",
+            base_url="https://api.tokenrouter.com/v1",
+            claim_url="https://tokenrouter.com",
+            key_env="TOKENROUTER_API_KEY",
+            default_billing=dict(_FREE_BILLING),
+        )
+        super().__init__(
+            spec,
+            "https://api.tokenrouter.com/v1/models",
+            "https://api.tokenrouter.com/v1/chat/completions",
+            _suffix_free,
+        )
+
+    def discover(self) -> list[dict]:
+        _status, payload = self.get_json(self.PRICING_URL, key=None)
+        zero_names = self._zero_priced_names(payload)
+        out = []
+        for raw in self.fetch_models_payload():
+            mid = raw.get("id")
+            if not isinstance(mid, str):
+                continue
+            base_name = mid.split("/")[-1]
+            if (
+                mid.endswith(":free") or mid.endswith("-free")
+                or mid in zero_names or base_name in zero_names
+            ):
+                model = self.normalize_model(raw)
+                if model:
+                    out.append(model)
+        log.info("tokenrouter: %d free models discovered", len(out))
+        return out
+
+
+class GroqAdapter(OpenAICompatAdapter):
+    """The account's /models list IS the free-plan set. The edge is behind
+    Cloudflare bot rules: BROWSER_USER_AGENT is mandatory (1010 otherwise).
+    """
+
+    def __init__(self):
+        spec = ProviderSpec(
+            provider_id="groq", name="Groq",
+            base_url="https://api.groq.com/openai/v1",
+            claim_url="https://console.groq.com",
+            key_env="GROQ_API_KEY",
+            user_agent=config.BROWSER_USER_AGENT,
+            default_billing=dict(_FREE_BILLING),
+        )
+        super().__init__(
+            spec,
+            "https://api.groq.com/openai/v1/models",
+            "https://api.groq.com/openai/v1/chat/completions",
+            lambda raw: isinstance(raw.get("id"), str),
+        )
+
+
+class CloudflareAdapter(BaseAdapter):
+    """Workers AI: full catalog discovery, canary probing only.
+
+    The free plan budget is 10k neurons/day for the WHOLE account, so we
+    never probe per model: at most `canary_limit` lightweight models per
+    24h confirm plan health, and the discovered catalog rides on that.
+    """
+
+    def __init__(self):
+        spec = ProviderSpec(
+            provider_id="cloudflare", name="Cloudflare Workers AI",
+            base_url="https://api.cloudflare.com/client/v4/accounts/{account}/ai/v1",
+            claim_url="https://developers.cloudflare.com/workers-ai/",
+            key_env="CLOUDFLARE_API_TOKEN",
+            extra_env=("CLOUDFLARE_ACCOUNT_ID",),
+            probe_mode="canary",
+            canary_limit=2,
+            default_billing=dict(_FREE_BILLING),
+        )
+        super().__init__(spec)
+
+    @property
+    def _account(self) -> str:
+        return self.extras.get("CLOUDFLARE_ACCOUNT_ID", "")
+
+    def _api(self, path: str) -> str:
+        return f"https://api.cloudflare.com/client/v4/accounts/{self._account}{path}"
+
+    _SKIP = ("embed", "rerank", "whisper", "image", "tts", "asr", "translat",
+             "classif", "summar", "detect", "upscal", "segment", "depth",
+             "pose", "ocr", "bart", "clip", "resnet", "uform", "melotts",
+             "aura", "flux", "dreamshaper", "stable-diffusion", "phoenix")
+
+    def discover(self) -> list[dict]:
+        status, payload = self.get_json(
+            self._api("/ai/models/search?per_page=100"), key=self.key
+        )
+        if status != 200 or not isinstance(payload, dict) or payload.get("success") is not True:
+            log.info("cloudflare: models/search -> %s", status)
+            return []
+        out = []
+        for item in payload.get("result") or []:
+            if not isinstance(item, dict):
+                continue
+            name = item.get("name")
+            if not isinstance(name, str) or not name.startswith("@cf/"):
+                continue
+            if any(marker in name.lower() for marker in self._SKIP):
+                continue
+            out.append({"id": name, "context_length": 0, "supports_tools": None})
+        log.info("cloudflare: %d chat models discovered", len(out))
+        return out
+
+    def probe(self, model_id: str) -> dict:
+        result = empty_probe()
+        status, payload, latency, _headers = self.post_chat(
+            self._api(f"/ai/run/{model_id}"),
+            self.key,
+            {"messages": [{"role": "user", "content": "ping"}], "max_tokens": 5},
+            timeout=config.PROBE_TIMEOUT,
+        )
+        result["latency_ms"] = latency
+        if status is None:
+            return result
+        if status == 200 and isinstance(payload, dict) and payload.get("success") is not False:
+            inner = payload.get("result")
+            if isinstance(inner, dict) and isinstance(inner.get("response"), str):
+                result["outcome"] = "ok"
+                result["echoed_model"] = model_id
+                return result
+            result["outcome"] = "ok"
+            return result
+        body = str(payload)[:300] if payload is not None else ""
+        from ..verifier import _classify
+        result["outcome"] = _classify(status, body)
+        return result
+
+
+class ZaiAdapter(OpenAICompatAdapter):
+    """Fixed $0 set (verified live 2026-12-02). A 429 with code 1305 is
+    provider overload = transient, never dead — the shared classifier
+    already maps 429 -> transient."""
+
+    FIXED = [
+        {"id": "glm-4.5-flash", "context_length": 131072, "supports_tools": None},
+        {"id": "glm-4.7-flash", "context_length": 200000, "supports_tools": None},
+        {"id": "glm-4.6v-flash", "context_length": 131072, "supports_tools": None},
+    ]
+
+    def __init__(self):
+        spec = ProviderSpec(
+            provider_id="zai", name="Z.ai (Zhipu)",
+            base_url="https://api.z.ai/api/paas/v4",
+            claim_url="https://z.ai",
+            key_env="ZAI_API_KEY",
+            default_billing=dict(_FREE_BILLING),
+        )
+        super().__init__(
+            spec,
+            "https://api.z.ai/api/paas/v4/models",
+            "https://api.z.ai/api/paas/v4/chat/completions",
+            lambda raw: True,
+        )
+
+    def discover(self) -> list[dict]:
+        return [dict(m) for m in self.FIXED]
+
+
+class NvidiaAdapter(OpenAICompatAdapter):
+    """NVIDIA NIM free endpoints. The /v1/models list carries no price
+    field; free-endpoint models are discovered from the list and proven by
+    live probe (drain-capped, 72h reverify). Non-chat endpoints filtered.
+    """
+
+    _SKIP = ("embed", "rerank", "bge", "nvclip", "riva", "parakeet", "canary",
+             "deplot", "kosmos", "neva", "vila", "sdxl", "flux", "edify",
+             "diffusion", "gliner", "nv-grounding", "ocr", "paddle")
+
+    def _is_chat(self, raw: dict) -> bool:
+        mid = raw.get("id")
+        return isinstance(mid, str) and not any(m in mid.lower() for m in self._SKIP)
+
+    def __init__(self):
+        spec = ProviderSpec(
+            provider_id="nvidia", name="NVIDIA NIM",
+            base_url="https://integrate.api.nvidia.com/v1",
+            claim_url="https://build.nvidia.com",
+            key_env="NVIDIA_API_KEY",
+            reverify_interval_secs=config.REVERIFY_INTERVAL_LARGE_SECS,
+            default_billing=dict(_FREE_BILLING),
+        )
+        super().__init__(
+            spec,
+            "https://integrate.api.nvidia.com/v1/models",
+            config.NVIDIA_CHAT_URL,
+            self._is_chat,
+        )
+
+
+class KiloAdapter(OpenAICompatAdapter):
+    """Kilo Gateway: keyless :free models (+ optional key for headroom)."""
+
+    def __init__(self):
+        spec = ProviderSpec(
+            provider_id="kilo", name="Kilo Gateway",
+            base_url="https://api.kilo.ai/api/gateway",
+            claim_url="https://kilo.ai",
+            requires_key=False,
+            key_env="KILO_API_KEY",
+            keyless_name="Kilo Gateway",
+            keyless_base_url="https://api.kilo.ai/api/gateway",
+            keyless_check_url="https://api.kilo.ai/api/gateway/models",
+            default_billing=dict(_FREE_BILLING),
+        )
+        super().__init__(
+            spec,
+            "https://api.kilo.ai/api/gateway/models",
+            "https://api.kilo.ai/api/gateway/chat/completions",
+            lambda raw: isinstance(raw.get("id"), str)
+            and (raw["id"].endswith(":free") or raw["id"] == "kilo-auto/free"),
+        )
+
+
+class Llm7Adapter(OpenAICompatAdapter):
+    """LLM7: anonymous free tier. No price marker exists in /models, so
+    discovery = the full candidate list and the live probe (drain-capped)
+    is what proves a model free; only probe-verified models publish."""
+
+    def __init__(self):
+        spec = ProviderSpec(
+            provider_id="llm7", name="LLM7",
+            base_url="https://api.llm7.io/v1",
+            claim_url="https://llm7.io",
+            requires_key=False,
+            key_env="LLM7_API_KEY",
+            keyless_name="LLM7",
+            keyless_base_url="https://api.llm7.io/v1",
+            keyless_check_url="https://api.llm7.io/v1/models",
+            default_billing=dict(_FREE_BILLING),
+        )
+        super().__init__(
+            spec,
+            "https://api.llm7.io/v1/models",
+            "https://api.llm7.io/v1/chat/completions",
+            lambda raw: isinstance(raw.get("id"), str),
+        )

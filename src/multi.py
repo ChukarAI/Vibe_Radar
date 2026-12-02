@@ -1,0 +1,478 @@
+"""Multi-provider runner (Round A): discovery -> governed probing ->
+providers_catalog[] maintenance.
+
+Design rules (Neon's Round A order):
+- provider_models[] / providers[] / daily_free_chain[] stay OpenRouter-only
+  (Vibe Router compatibility). Everything else lives in providers_catalog[].
+- Every provider is non-fatal: any adapter failure degrades to "keep the
+  previous catalog entry untouched".
+- First discovery per provider is a SILENT baseline: the discovered set is
+  snapshotted into a pending queue and drained at most
+  MAX_NEW_PROBES_PER_PROVIDER probes per sweep.
+- Identity: Tier A = verified on liveness; Tier B/C gateways get the
+  verifier's Phase 1 on every probe and Phase 2 on a weekly cadence,
+  capped across all gateways. Suspect demotes + badges, never deletes.
+"""
+import logging
+import time
+
+from . import config
+from .adapters.base import PROBE_CANARY, PROBE_CATALOG_ONLY, role_hint
+from .adapters.registry import build_adapters
+from .extractor import (
+    default_limits,
+    merge_measured_limits,
+    normalize_billing,
+    normalize_limits,
+    normalize_tiers,
+)
+from .verifier import identity_phase1, identity_phase2, tier_for
+
+log = logging.getLogger(__name__)
+
+_STRIKE_TTL_SECS = 7 * 86400
+
+
+def _pstate(state: dict, provider_id: str) -> dict:
+    providers_state = state.setdefault("providers_state", {})
+    raw = providers_state.get(provider_id)
+    if not isinstance(raw, dict):
+        raw = {}
+    pending = raw.get("pending")
+    raw["pending"] = sorted({m for m in pending if isinstance(m, str)}) if isinstance(pending, list) else []
+    strikes = raw.get("strikes")
+    raw["strikes"] = strikes if isinstance(strikes, dict) else {}
+    for flag in ("snapshot_taken", "baseline_done"):
+        if not isinstance(raw.get(flag), bool):
+            raw[flag] = False
+    if not isinstance(raw.get("last_canary_at"), (int, float)):
+        raw["last_canary_at"] = 0
+    providers_state[provider_id] = raw
+    return raw
+
+
+def _strike(pstate: dict, model_id: str, now: int) -> int:
+    record = pstate["strikes"].get(model_id)
+    count = record[0] if isinstance(record, list) and record else 0
+    count = count + 1 if isinstance(count, int) else 1
+    pstate["strikes"][model_id] = [count, now]
+    return count
+
+
+def _strike_blocks(pstate: dict, model_id: str, now: int) -> bool:
+    record = pstate["strikes"].get(model_id)
+    if isinstance(record, list) and len(record) == 2:
+        count, at = record
+        return (
+            isinstance(count, int) and count >= config.MAX_STRIKES
+            and isinstance(at, (int, float)) and now - at < _STRIKE_TTL_SECS
+        )
+    return False
+
+
+def _model_entry(spec, model: dict, now: int) -> dict:
+    return {
+        "id": model["id"],
+        "context_length": model.get("context_length", 0),
+        "supports_tools": model.get("supports_tools"),
+        "role_hint": role_hint(model["id"]),
+        "billing": normalize_billing(spec.default_billing),
+        "tiers": normalize_tiers(spec.default_tiers),
+        "limits": normalize_limits(None),
+        "identity": "unknown",
+        "identity_checked_at": None,
+        "identity_notes": None,
+        "added_at": now,
+        "last_verified": None,
+    }
+
+
+def _apply_probe_identity(entry: dict, spec, probe: dict, now: int) -> None:
+    """Fold a fresh ok probe into an entry's identity fields."""
+    if spec.trust_tier == "A":
+        entry["identity"] = "verified"
+        entry["identity_checked_at"] = now
+        entry["identity_notes"] = None
+        return
+    status, notes = identity_phase1(probe, entry["id"])
+    if status == "suspect":
+        entry["identity"] = "suspect"
+        entry["identity_checked_at"] = now
+        entry["identity_notes"] = notes
+    elif status == "verified":
+        entry["identity"] = "verified"
+        entry["identity_checked_at"] = now
+        entry["identity_notes"] = None
+    # "unknown": keep whatever we already knew.
+
+
+def _refresh_from_probe(entry: dict, spec, probe: dict, now: int) -> None:
+    entry["last_verified"] = now
+    if probe.get("supports_tools") is not None:
+        entry["supports_tools"] = probe["supports_tools"]
+    if probe.get("measured_limits"):
+        entry["limits"] = merge_measured_limits(entry.get("limits"), probe["measured_limits"])
+    _apply_probe_identity(entry, spec, probe, now)
+
+
+def _provider_skeleton(spec, base_url: str) -> dict:
+    return {
+        "provider_id": spec.provider_id,
+        "name": spec.name,
+        "base_url": base_url,
+        "trust_tier": spec.trust_tier,
+        "access_section": spec.access_section,
+        "requires_key": spec.requires_key,
+        "claim_url": spec.claim_url,
+        "verification_status": "catalog_listed",
+        "models": [],
+    }
+
+
+def _run_catalog_only(adapter, entry: dict, discovered: list[dict], now: int) -> None:
+    """Offer sync: replace the model list with the fresh public catalog.
+
+    Never probes. A failed/empty fetch keeps the previous list untouched
+    (we cannot distinguish 'endpoint down' from 'offer ended' keylessly).
+    """
+    entry["verification_status"] = "catalog_listed"
+    if not discovered:
+        return
+    existing = {m["id"]: m for m in entry.get("models", [])}
+    models = []
+    for model in discovered:
+        old = existing.get(model["id"])
+        fresh = _model_entry(adapter.spec, model, old["added_at"] if old else now)
+        fresh["identity"] = "unknown"
+        fresh["last_verified"] = None
+        if old and old.get("context_length"):
+            fresh["context_length"] = old["context_length"]
+        models.append(fresh)
+    entry["models"] = sorted(models, key=lambda m: m["id"])
+
+
+def _run_canary(adapter, entry: dict, pstate: dict, discovered: list[dict], now: int) -> None:
+    """Neuron-budgeted providers: probe <= canary_limit models per 24h;
+    the whole discovered catalog rides on a healthy canary."""
+    spec = adapter.spec
+    due = (
+        now - int(pstate.get("last_canary_at") or 0) >= spec.reverify_interval_secs
+        or not entry.get("models")
+    )
+    if not due or not discovered:
+        return
+    by_id = {m["id"]: m for m in discovered}
+    preferred = [mid for mid in by_id if "mistral-7b-instruct" in mid]
+    canary_ids = (preferred + sorted(by_id))[: spec.canary_limit]
+    healthy = False
+    attempted = False
+    for mid in canary_ids:
+        probe = adapter.probe(mid)
+        if probe["outcome"] == "auth":
+            log.warning("cloudflare: canary auth failure; keeping previous entry")
+            return  # do not burn the 24h cadence on a credential problem
+        attempted = True
+        if probe["outcome"] == "ok":
+            healthy = True
+            break
+    if attempted:
+        pstate["last_canary_at"] = now
+    if not healthy:
+        log.info("cloudflare: canaries unhealthy; keeping previous entry")
+        return
+    entry["verification_status"] = "live_probed"
+    existing = {m["id"]: m for m in entry.get("models", [])}
+    models = []
+    for model in discovered:
+        old = existing.get(model["id"])
+        fresh = _model_entry(spec, model, old["added_at"] if old else now)
+        fresh["identity"] = "verified"  # Tier A: provider health is the proof
+        fresh["identity_checked_at"] = now
+        fresh["last_verified"] = now
+        if old and old.get("supports_tools") is not None:
+            fresh["supports_tools"] = old["supports_tools"]
+        models.append(fresh)
+    entry["models"] = sorted(models, key=lambda m: m["id"])
+
+
+def _run_live(adapter, entry: dict, pstate: dict, discovered: list[dict],
+              now: int, deadline: float | None, identity_budget: dict) -> None:
+    spec = adapter.spec
+    pid = spec.provider_id
+    entry["verification_status"] = "live_probed"
+    existing = {m["id"]: m for m in entry.get("models", [])}
+    discovered_by_id = {m["id"]: m for m in discovered}
+    auth_hold = False
+
+    def over_deadline() -> bool:
+        return deadline is not None and time.time() > deadline
+
+    # 1) Re-verify published models that aged out (still listed upstream).
+    for mid in sorted(existing):
+        if auth_hold or over_deadline():
+            break
+        model_entry = existing[mid]
+        if mid not in discovered_by_id:
+            continue  # delisting handled below
+        last = model_entry.get("last_verified")
+        if isinstance(last, (int, float)) and last and now - int(last) < spec.reverify_interval_secs:
+            continue
+        probe = adapter.probe(mid)
+        outcome = probe["outcome"]
+        if outcome == "ok":
+            pstate["strikes"].pop(mid, None)
+            if discovered_by_id[mid].get("context_length"):
+                model_entry["context_length"] = discovered_by_id[mid]["context_length"]
+            if model_entry.get("supports_tools") is None:
+                model_entry["supports_tools"] = discovered_by_id[mid].get("supports_tools")
+            _refresh_from_probe(model_entry, spec, probe, now)
+        elif outcome == "auth":
+            auth_hold = True
+            log.warning("%s: auth failure during reverify; holding provider", pid)
+        elif outcome == "dead":
+            pstate["strikes"].pop(mid, None)
+            existing.pop(mid)
+            log.info("%s: model %s dead on reverify; removed", pid, mid)
+        else:
+            if _strike(pstate, mid, now) >= config.MAX_STRIKES:
+                pstate["strikes"].pop(mid, None)
+                existing.pop(mid)
+                log.info("%s: model %s expired after repeated transient failures", pid, mid)
+
+    # 2) Delisting strikes for published models missing from a non-empty
+    #    discovery list (an empty list means 'fetch failed', never delisting).
+    if discovered:
+        for mid in sorted(list(existing)):
+            if mid not in discovered_by_id:
+                if _strike(pstate, mid, now) >= config.MAX_STRIKES:
+                    pstate["strikes"].pop(mid, None)
+                    existing.pop(mid)
+                    log.info("%s: model %s delisted upstream; removed", pid, mid)
+
+    # 3) New-model drain: snapshot baseline silently, cap probes per sweep.
+    new_ids = sorted(set(discovered_by_id) - set(existing))
+    if new_ids and not pstate["snapshot_taken"]:
+        pstate["snapshot_taken"] = True
+        log.info("%s: baseline snapshot, %d models pending", pid, len(new_ids))
+    pending = set(pstate["pending"]) | set(new_ids)
+    pending -= set(existing)
+    pending = {mid for mid in pending if mid in discovered_by_id}
+    drained = 0
+    for mid in sorted(pending):
+        if auth_hold or over_deadline() or drained >= config.MAX_NEW_PROBES_PER_PROVIDER:
+            break
+        if _strike_blocks(pstate, mid, now):
+            pending.discard(mid)
+            continue
+        probe = adapter.probe(mid)
+        drained += 1
+        outcome = probe["outcome"]
+        if outcome == "ok":
+            pstate["strikes"].pop(mid, None)
+            fresh = _model_entry(spec, discovered_by_id[mid], now)
+            _refresh_from_probe(fresh, spec, probe, now)
+            existing[mid] = fresh
+            pending.discard(mid)
+        elif outcome == "auth":
+            auth_hold = True
+            log.warning("%s: auth failure during drain; holding provider", pid)
+        elif outcome == "dead":
+            pending.discard(mid)
+        else:
+            _strike(pstate, mid, now)
+    pstate["pending"] = sorted(pending)
+    if pstate["snapshot_taken"] and not pending:
+        pstate["baseline_done"] = True
+
+    entry["models"] = sorted(existing.values(), key=lambda m: m["id"])
+
+    # 4) Identity Phase 2 (Tier B/C gateways only): onboarding + weekly,
+    #    early on a Phase-1 anomaly, hard-capped across all gateways.
+    if spec.trust_tier in ("B", "C"):
+        candidates = []
+        for model_entry in entry["models"]:
+            checked = model_entry.get("identity_checked_at")
+            stale = not isinstance(checked, (int, float)) or now - int(checked) >= config.IDENTITY_RECHECK_SECS
+            anomaly = model_entry.get("identity") == "suspect"
+            if stale or anomaly:
+                candidates.append(model_entry)
+        candidates.sort(key=lambda m: (m.get("identity") != "suspect", m.get("identity_checked_at") or 0))
+        for model_entry in candidates:
+            if identity_budget["remaining"] <= 0 or over_deadline():
+                break
+            identity_budget["remaining"] -= 1
+            status, notes = identity_phase2(
+                adapter, model_entry["id"], model_entry.get("context_length", 0)
+            )
+            if status in ("verified", "suspect"):
+                model_entry["identity"] = status
+                model_entry["identity_checked_at"] = now
+                model_entry["identity_notes"] = notes
+
+
+def _openrouter_entry(catalog: dict, now: int) -> dict | None:
+    models = catalog.get("provider_models", [])
+    if not models:
+        return None
+    out_models = []
+    for m in models:
+        out_models.append({
+            "id": m["id"],
+            "context_length": m.get("context_length", 0),
+            "supports_tools": bool(m.get("supports_tools")),
+            "role_hint": role_hint(m["id"]),
+            "billing": normalize_billing(m.get("billing")),
+            "tiers": normalize_tiers(m.get("tiers")),
+            "limits": normalize_limits(m.get("limits")),
+            "identity": "verified",  # Tier A, first-party route
+            "identity_checked_at": m.get("last_verified"),
+            "identity_notes": None,
+            "added_at": m.get("added_at", now),
+            "last_verified": m.get("last_verified"),
+        })
+    return {
+        "provider_id": "openrouter",
+        "name": "OpenRouter",
+        "base_url": "https://openrouter.ai/api/v1",
+        "trust_tier": "A",
+        "access_section": "truly_free",
+        "requires_key": True,
+        "claim_url": "https://openrouter.ai",
+        "verification_status": "live_probed",
+        "models": sorted(out_models, key=lambda m: m["id"]),
+    }
+
+
+def _keyless_provider_entries(catalog: dict, now: int) -> list[dict]:
+    """Unified directory view for keyless endpoints (Pollinations today)."""
+    entries = []
+    for endpoint in catalog.get("keyless_endpoints", []):
+        name = endpoint.get("name", "")
+        if name == "Pollinations Text":
+            models = [{
+                "id": mid,
+                "context_length": 0,
+                "supports_tools": None,
+                "role_hint": role_hint(mid),
+                "billing": normalize_billing({"offer_type": "free_tier", "requires_card": False, "requires_deposit": False}),
+                "tiers": [],
+                "limits": default_limits(),
+                "identity": "unknown",
+                "identity_checked_at": None,
+                "identity_notes": None,
+                "added_at": endpoint.get("added_at", now),
+                "last_verified": endpoint.get("last_verified"),
+            } for mid in endpoint.get("models", []) if isinstance(mid, str)]
+            entries.append({
+                "provider_id": "pollinations",
+                "name": "Pollinations",
+                "base_url": endpoint.get("base_url", "https://text.pollinations.ai/openai"),
+                "trust_tier": tier_for("pollinations"),
+                "access_section": "truly_free",
+                "requires_key": False,
+                "claim_url": "https://pollinations.ai",
+                "verification_status": "live_probed",
+                "models": models,
+            })
+    return entries
+
+
+def _emit_keyless_endpoint(catalog: dict, spec, entry: dict, now: int) -> None:
+    if not spec.keyless_name or not entry.get("models"):
+        return
+    endpoints = catalog.setdefault("keyless_endpoints", [])
+    ids = [m["id"] for m in entry["models"]]
+    for endpoint in endpoints:
+        if endpoint.get("name") == spec.keyless_name:
+            endpoint["models"] = ids
+            endpoint["last_verified"] = now
+            return
+    endpoints.append({
+        "name": spec.keyless_name,
+        "base_url": spec.keyless_base_url,
+        "check_url": spec.keyless_check_url,
+        "models": ids,
+        "notes": f"Keyless free models via {spec.name}; an optional API key raises limits.",
+        "added_at": now,
+        "last_verified": now,
+    })
+
+
+def run_adapters(state: dict, catalog: dict, deadline: float | None = None) -> dict:
+    """Run every Round A adapter; returns a per-provider summary dict."""
+    now = int(time.time())
+    previous = {
+        p["provider_id"]: p
+        for p in catalog.get("providers_catalog", [])
+        if isinstance(p, dict) and isinstance(p.get("provider_id"), str)
+    }
+    providers: dict[str, dict] = {}
+    summary: dict[str, dict] = {}
+    identity_budget = {"remaining": config.MAX_IDENTITY_CHECKS_PER_RUN}
+
+    openrouter = _openrouter_entry(catalog, now)
+    if openrouter:
+        providers["openrouter"] = openrouter
+    for entry in _keyless_provider_entries(catalog, now):
+        providers[entry["provider_id"]] = entry
+
+    for adapter in build_adapters():
+        spec = adapter.spec
+        pid = spec.provider_id
+        if not adapter.configured():
+            log.info("%s: skipped (not configured)", pid)
+            if pid in previous:
+                providers[pid] = previous[pid]
+            continue
+        pstate = _pstate(state, pid)
+        base_url = spec.base_url
+        if "{account}" in base_url:
+            base_url = base_url.format(account=adapter.extras.get("CLOUDFLARE_ACCOUNT_ID", ""))
+        entry = previous.get(pid) or _provider_skeleton(spec, base_url)
+        entry.update({
+            "name": spec.name,
+            "base_url": base_url,
+            "trust_tier": spec.trust_tier,
+            "access_section": spec.access_section,
+            "requires_key": spec.requires_key,
+            "claim_url": spec.claim_url,
+        })
+        if not isinstance(entry.get("models"), list):
+            entry["models"] = []
+        try:
+            discovered = adapter.discover()
+        except Exception as exc:  # noqa: BLE001 - adapters must never break the sweep
+            log.warning("%s: discovery crashed (non-fatal): %s", pid, exc)
+            discovered = []
+        try:
+            if spec.probe_mode == PROBE_CATALOG_ONLY:
+                _run_catalog_only(adapter, entry, discovered, now)
+            elif spec.probe_mode == PROBE_CANARY:
+                _run_canary(adapter, entry, pstate, discovered, now)
+            else:
+                _run_live(adapter, entry, pstate, discovered, now, deadline, identity_budget)
+        except Exception as exc:  # noqa: BLE001
+            log.warning("%s: runner crashed (non-fatal): %s", pid, exc)
+        providers[pid] = entry
+        if spec.keyless_name:
+            _emit_keyless_endpoint(catalog, spec, entry, now)
+        identity_counts = {"verified": 0, "suspect": 0, "unknown": 0}
+        for m in entry.get("models", []):
+            identity_counts[m.get("identity", "unknown")] = identity_counts.get(m.get("identity", "unknown"), 0) + 1
+        summary[pid] = {
+            "discovered": len(discovered),
+            "published": len(entry.get("models", [])),
+            "verification_status": entry.get("verification_status"),
+            "identity": identity_counts,
+        }
+        log.info(
+            "%s: %d discovered, %d published (%s)",
+            pid, len(discovered), len(entry.get("models", [])), entry.get("verification_status"),
+        )
+
+    tier_rank = {"A": 0, "B": 1, "C": 2}
+    catalog["providers_catalog"] = sorted(
+        providers.values(),
+        key=lambda p: (tier_rank.get(p.get("trust_tier", "B"), 1), p["provider_id"]),
+    )
+    return summary

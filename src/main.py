@@ -14,9 +14,11 @@ from .extractor import (
     prefilter,
     save_state,
 )
+from .multi import run_adapters
 from .publishers import (
     load_affiliates,
     publish_baseline_summary,
+    publish_bluesky,
     publish_discord,
     publish_telegram,
     publish_x,
@@ -45,6 +47,11 @@ def _load_catalog() -> dict:
     catalog["keyless_endpoints"] = [
         e for e in endpoints if isinstance(e, dict) and isinstance(e.get("name"), str)
     ] if isinstance(endpoints, list) else []
+    providers_catalog = catalog.get("providers_catalog")
+    catalog["providers_catalog"] = [
+        p for p in providers_catalog
+        if isinstance(p, dict) and isinstance(p.get("provider_id"), str)
+    ] if isinstance(providers_catalog, list) else []
     return catalog
 
 
@@ -206,6 +213,15 @@ def main() -> None:
             existing_ids.add(entry["id"])
     _refresh_metadata(catalog, models)
 
+    # Round A: multi-provider adapters -> providers_catalog[] (additive;
+    # the OpenRouter-only arrays above are untouched by the runner).
+    adapter_summary = run_adapters(state, catalog, probe_deadline)
+    for pid, info in adapter_summary.items():
+        log.info(
+            "Adapter %s: %d published models (%s)",
+            pid, info["published"], info["verification_status"],
+        )
+
     # Drop strike counters for entries no longer tracked.
     valid_strike_keys = existing_ids | {
         f"keyless:{e['name']}" for e in catalog["keyless_endpoints"]
@@ -228,6 +244,7 @@ def main() -> None:
         publish_telegram(verified, affiliates)
         publish_discord(verified, affiliates)
         publish_x(verified, affiliates)
+        publish_bluesky(verified, affiliates)
         mark_entities(verified, state)
     save_state(state)
 

@@ -275,6 +275,23 @@ main {
   margin-bottom: 20px;
 }
 
+/* Round A: provider directory — trust tiers, identity, offer badges */
+.badge.tier-a { border-color: var(--green); color: var(--green); }
+.badge.tier-b { border-color: #3D6BFF; color: #7D9BFF; }
+.badge.tier-c { border-color: #FF8A3D; color: #FF8A3D; }
+.badge.identity-verified { border-color: var(--green); color: var(--green); }
+.badge.identity-suspect { border-color: var(--red); color: var(--red); }
+.badge.identity-unknown { border-color: var(--line); color: var(--muted); }
+.badge.status-live { border-color: var(--green); color: var(--green); }
+.badge.status-catalog { border-color: var(--yellow-dim); color: var(--yellow); }
+.section-tabs { margin: 4px 0 16px; }
+.provider-card .model-row {
+  border-top: 1px solid var(--line);
+  padding: 8px 0 4px;
+  margin-top: 8px;
+}
+.provider-card .model-row .model-id-row { margin: 0 0 6px; }
+
 .section-title {
   font-size: 16px;
   letter-spacing: 2px;

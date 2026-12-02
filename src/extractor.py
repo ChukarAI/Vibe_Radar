@@ -58,6 +58,11 @@ def load_state() -> dict:
     if not isinstance(state.get("keyless_seeded"), list):
         state["keyless_seeded"] = []
     state["keyless_seeded"] = sorted({name for name in state["keyless_seeded"] if isinstance(name, str)})
+    # Round A: per-provider adapter state (pending drain queues, strikes,
+    # identity cadence). Free-form dict; the multi-provider runner owns its
+    # inner shape and normalizes defensively on every run.
+    if not isinstance(state.get("providers_state"), dict):
+        state["providers_state"] = {}
     return state
 
 

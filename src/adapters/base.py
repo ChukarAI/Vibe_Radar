@@ -1,0 +1,169 @@
+"""Adapter framework base: one provider = one adapter.
+
+An adapter knows how to DISCOVER a provider's free models and how to PROBE
+one model for liveness. Everything is non-fatal: a missing key, a network
+error, or an unexpected payload shape degrades to "skip this provider this
+run" — an adapter must never break the sweep.
+
+Probe results share the verifier's outcome vocabulary:
+  ok / dead / transient / auth   (see src/verifier.py)
+plus identity-check raw material (echoed model id, latency, prompt tokens).
+"""
+import logging
+import time
+from dataclasses import dataclass, field
+
+import requests
+
+from .. import config
+
+log = logging.getLogger(__name__)
+
+# probe_mode values
+PROBE_LIVE = "live"                # probe every candidate (drain-capped)
+PROBE_CANARY = "canary"            # probe <= N representative models only
+PROBE_CATALOG_ONLY = "catalog_only"  # never probe; sync the catalog as an Offer
+
+
+def role_hint(model_id: str) -> str:
+    lowered = (model_id or "").lower()
+    if any(marker in lowered for marker in ("coder", "codestral", "dev", "code")):
+        return "code"
+    if any(marker in lowered for marker in ("vl", "vision", "omni", "image")):
+        return "vision"
+    return "chat"
+
+
+def empty_probe() -> dict:
+    return {
+        "outcome": "transient",
+        "supports_tools": None,
+        "measured_limits": {},
+        "quota": False,
+        "latency_ms": None,
+        "echoed_model": None,
+        "prompt_tokens": None,
+    }
+
+
+@dataclass
+class ProviderSpec:
+    provider_id: str
+    name: str
+    base_url: str            # API base shown in providers_catalog[]
+    claim_url: str           # human signup/models page
+    access_section: str = "truly_free"
+    requires_key: bool = True
+    key_env: str | None = None          # primary secret env name
+    extra_env: tuple = ()               # e.g. Cloudflare account id env
+    probe_mode: str = PROBE_LIVE
+    reverify_interval_secs: int = 86400
+    canary_limit: int = 2
+    user_agent: str = ""                # "" -> config.USER_AGENT
+    default_billing: dict = field(default_factory=dict)
+    default_tiers: list = field(default_factory=list)
+    # Keyless providers (Kilo, LLM7) are ALSO emitted in keyless_endpoints[]
+    # once verified, so Vibe Router can use them with no key at all.
+    keyless_name: str = ""
+    keyless_base_url: str = ""
+    keyless_check_url: str = ""
+
+    @property
+    def trust_tier(self) -> str:
+        return config.TRUST_TIERS.get(self.provider_id, "B")
+
+
+class BaseAdapter:
+    """HTTP + key-rotation plumbing shared by every adapter."""
+
+    spec: ProviderSpec
+
+    def __init__(self, spec: ProviderSpec):
+        self.spec = spec
+        raw = config.env(spec.key_env) if spec.key_env else ""
+        self.keys = config.parse_api_keys(raw)
+        self._key_idx = 0
+        self.extras = {name: config.env(name) for name in spec.extra_env}
+
+    # -- configuration -----------------------------------------------------
+    def configured(self) -> bool:
+        if self.spec.requires_key and not self.keys:
+            return False
+        return all(self.extras.get(name) for name in self.spec.extra_env)
+
+    # -- HTTP ---------------------------------------------------------------
+    def _headers(self, key: str | None, extra: dict | None = None) -> dict:
+        headers = {
+            "User-Agent": self.spec.user_agent or config.USER_AGENT,
+            "Content-Type": "application/json",
+        }
+        if key:
+            headers["Authorization"] = f"Bearer {key}"
+        if extra:
+            headers.update(extra)
+        return headers
+
+    def get_json(self, url: str, key: str | None = None, timeout: int | None = None):
+        """GET -> (status, parsed_json_or_None). Never raises."""
+        try:
+            resp = requests.get(
+                url, headers=self._headers(key), timeout=timeout or config.HTTP_TIMEOUT
+            )
+        except requests.RequestException as exc:
+            log.warning("%s GET %s failed: %s", self.spec.provider_id, url, exc)
+            return None, None
+        try:
+            payload = resp.json()
+        except ValueError:
+            payload = None
+        return resp.status_code, payload
+
+    def post_chat(self, url: str, key: str | None, body: dict, timeout: int | None = None):
+        """POST -> (status, parsed_json_or_None, latency_ms, headers).
+
+        Never raises; a network failure yields status None.
+        """
+        started = time.time()
+        try:
+            resp = requests.post(
+                url,
+                headers=self._headers(key),
+                json=body,
+                timeout=timeout or config.PROBE_TIMEOUT,
+            )
+        except requests.RequestException as exc:
+            log.warning("%s POST %s failed: %s", self.spec.provider_id, url, exc)
+            return None, None, int((time.time() - started) * 1000), {}
+        latency_ms = int((time.time() - started) * 1000)
+        try:
+            payload = resp.json()
+        except ValueError:
+            payload = None
+        return resp.status_code, payload, latency_ms, resp.headers
+
+    # -- key rotation ---------------------------------------------------------
+    def rotate_key(self) -> bool:
+        """Advance to the next configured key; True when one remains."""
+        if self._key_idx + 1 < len(self.keys):
+            self._key_idx += 1
+            log.warning(
+                "%s: rotating to key #%d (auth/quota on previous key)",
+                self.spec.provider_id, self._key_idx + 1,
+            )
+            return True
+        return False
+
+    @property
+    def key(self) -> str | None:
+        if self.keys:
+            return self.keys[self._key_idx]
+        return None
+
+    # -- interface ------------------------------------------------------------
+    def discover(self) -> list[dict]:
+        """Return candidate models: [{id, context_length, supports_tools}]."""
+        raise NotImplementedError
+
+    def probe(self, model_id: str) -> dict:
+        """Live-probe one model; returns an empty_probe()-shaped dict."""
+        raise NotImplementedError

@@ -11,6 +11,13 @@ SEEN_PATH = STATE_DIR / "seen.json"
 AFFILIATES_PATH = ROOT / "affiliates.json"
 
 USER_AGENT = "VibeRadar/1.0 (+https://github.com/ChukarAI/Vibe_Radar; free-tier discovery bot)"
+# Some provider edges (Groq, Ollama) sit behind Cloudflare bot rules that
+# reject Python's default User-Agent from GitHub Actions IPs (error 1010).
+# Adapters for those edges MUST send this browser-like UA instead.
+BROWSER_USER_AGENT = (
+    "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+    "(KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+)
 HTTP_TIMEOUT = 30
 # Probe budget: worst case must stay well under the 30-min job timeout even
 # with dozens of models (2 requests per model, sequential).
@@ -127,6 +134,50 @@ KEYLESS_ENDPOINTS = [
 ]
 
 DEAL_TYPES = ("free_tier", "credits", "promo")
+
+# ---------------------------------------------------------------------------
+# Round A: multi-provider adapters, trust tiers, identity check.
+# ---------------------------------------------------------------------------
+
+# Per-provider probe governance: a provider's first discovery is a silent
+# baseline (snapshot -> pending queue); at most this many NEW models are
+# live-probed per provider per sweep so big catalogs can never blow the
+# probe time budget or a daily free quota.
+MAX_NEW_PROBES_PER_PROVIDER = 6
+# Identity Check Phase 2 is deliberately rare: onboarding + weekly, and
+# never more than this many models across ALL gateways in one run.
+MAX_IDENTITY_CHECKS_PER_RUN = 3
+IDENTITY_RECHECK_SECS = 7 * 86400
+# Large catalogs (NVIDIA NIM) re-verify on a slower cadence.
+REVERIFY_INTERVAL_LARGE_SECS = 259200  # 72h
+
+# Trust tiers (Mohmmad, approved 2026-12-02): A = proven first-party /
+# established, B = proving, C = unproven / suspect. Tier is a property of
+# the SOURCE; the portal sorts tier-first.
+TRUST_TIERS = {
+    "openrouter": "A",
+    "groq": "A",
+    "cloudflare": "A",
+    "zai": "A",
+    "nvidia": "A",
+    "cerebras": "A",
+    "sambanova": "A",
+    "ollama": "A",
+    "tokenharbor": "B",
+    "requesty": "B",
+    "kilo": "B",
+    "llm7": "B",
+    "pollinations": "B",
+    "aihubmix": "B",
+    "orcarouter": "B",
+    "tokenra": "B",
+    "dahl": "B",
+    "tokenrouter": "C",
+}
+
+# Access sections (Mohmmad's 4-section portal layout; "not_viable" sources
+# are never wired, so only three sections exist in the catalog).
+ACCESS_SECTIONS = ("truly_free", "card_or_deposit", "credits_only")
 
 
 def env(name: str, default: str = "") -> str:

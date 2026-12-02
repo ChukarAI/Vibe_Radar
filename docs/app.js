@@ -2,7 +2,7 @@
 (function () {
   "use strict";
 
-  var state = { query: "", filter: "all", quick: "all", deals: [], catalog: null, sponsored: [] };
+  var state = { query: "", filter: "all", quick: "all", section: "all", deals: [], providers: [], catalog: null, sponsored: [] };
 
   var els = {
     search: document.getElementById("search"),
@@ -11,6 +11,9 @@
     sponsored: document.getElementById("sponsored"),
     keylessSection: document.getElementById("keyless-section"),
     keyless: document.getElementById("keyless"),
+    providersSection: document.getElementById("providers-section"),
+    providers: document.getElementById("providers"),
+    providersEmpty: document.getElementById("providers-empty"),
     updated: document.getElementById("status-updated"),
     counts: document.getElementById("status-counts"),
     toast: document.getElementById("toast")
@@ -250,11 +253,159 @@
     return card;
   }
 
+  /* ---- Providers directory (providers_catalog[]): trust-first --------
+     Sort order is strict: Trust Tier (A -> B -> C), then Identity
+     (verified -> unknown -> suspect), then Freshness (newest first). */
+  var TIER_RANK = { A: 0, B: 1, C: 2 };
+  var IDENTITY_RANK = { verified: 0, unknown: 1, suspect: 2 };
+  var SECTION_LABELS = {
+    truly_free: "TRULY FREE",
+    card_or_deposit: "CARD OR DEPOSIT",
+    credits_only: "CREDITS / QUOTA"
+  };
+
+  function identityRank(model) {
+    var r = IDENTITY_RANK[model.identity || "unknown"];
+    return r === undefined ? 1 : r;
+  }
+
+  function sortModels(models) {
+    return models.slice().sort(function (a, b) {
+      var d = identityRank(a) - identityRank(b);
+      if (d) return d;
+      return (b.added_at || 0) - (a.added_at || 0);
+    });
+  }
+
+  function sortProviders(providers) {
+    return providers.slice().sort(function (a, b) {
+      var d = (TIER_RANK[a.trust_tier] !== undefined ? TIER_RANK[a.trust_tier] : 1)
+            - (TIER_RANK[b.trust_tier] !== undefined ? TIER_RANK[b.trust_tier] : 1);
+      if (d) return d;
+      var bestA = Math.min.apply(null, a.models.map(identityRank).concat([1]));
+      var bestB = Math.min.apply(null, b.models.map(identityRank).concat([1]));
+      if (bestA !== bestB) return bestA - bestB;
+      var freshA = Math.max.apply(null, a.models.map(function (m) { return m.added_at || 0; }).concat([0]));
+      var freshB = Math.max.apply(null, b.models.map(function (m) { return m.added_at || 0; }).concat([0]));
+      return freshB - freshA;
+    });
+  }
+
+  function modelMatchesQuick(model) {
+    var b = model.billing || {};
+    switch (state.quick) {
+      case "no_card": return b.requires_card === false;
+      case "no_deposit": return b.requires_deposit === false;
+      case "free_credits": return b.offer_type === "free_credits";
+      case "discounts": return b.offer_type === "discount" || typeof b.discount_percent === "number";
+      case "tools": return model.supports_tools === true;
+      default: return true;
+    }
+  }
+
+  function identityBadge(model) {
+    if (model.identity === "verified") return el("span", "badge identity-verified", "IDENTITY VERIFIED");
+    if (model.identity === "suspect") {
+      var badge = el("span", "badge identity-suspect", "SUSPECT");
+      if (model.identity_notes) badge.title = model.identity_notes;
+      return badge;
+    }
+    return el("span", "badge identity-unknown", "UNCHECKED");
+  }
+
+  function modelRow(model) {
+    var row = el("div", "model-row");
+    var idCell = el("div", "model-id-row");
+    idCell.appendChild(el("code", null, model.id));
+    var btn = el("button", "copy-btn", "COPY");
+    btn.type = "button";
+    btn.addEventListener("click", function () { copyText(model.id); });
+    idCell.appendChild(btn);
+    row.appendChild(idCell);
+    var badges = el("div", "badges");
+    badges.appendChild(identityBadge(model));
+    var ctx = fmtCtx(model.context_length);
+    if (ctx) badges.appendChild(el("span", "badge fact", ctx));
+    if (model.supports_tools === true) badges.appendChild(el("span", "badge fact", "TOOLS"));
+    factBadges(model).forEach(function (f) { badges.appendChild(el("span", "badge fact", f)); });
+    row.appendChild(badges);
+    return row;
+  }
+
+  function providerCard(provider, models) {
+    var card = el("article", "card provider-card");
+    var head = el("div", "card-head");
+    head.appendChild(el("div", "card-title", provider.name || provider.provider_id));
+    var badges = el("div", "badges");
+    badges.appendChild(el("span", "badge tier-" + (provider.trust_tier || "B").toLowerCase(),
+      "TIER " + (provider.trust_tier || "B")));
+    if (provider.verification_status === "live_probed") {
+      badges.appendChild(el("span", "badge status-live", "LIVE VERIFIED"));
+    } else {
+      badges.appendChild(el("span", "badge status-catalog", "CATALOG LISTED · CARD/DEPOSIT"));
+    }
+    badges.appendChild(el("span", "badge fact", SECTION_LABELS[provider.access_section] || "TRULY FREE"));
+    badges.appendChild(el("span", "badge fact", provider.requires_key ? "KEY REQUIRED" : "KEYLESS"));
+    head.appendChild(badges);
+    card.appendChild(head);
+
+    var baseRow = el("div", "model-id-row");
+    baseRow.appendChild(el("code", null, provider.base_url || ""));
+    var baseBtn = el("button", "copy-btn", "COPY");
+    baseBtn.type = "button";
+    baseBtn.addEventListener("click", function () { copyText(provider.base_url || ""); });
+    baseRow.appendChild(baseBtn);
+    card.appendChild(baseRow);
+
+    sortModels(models).forEach(function (m) { card.appendChild(modelRow(m)); });
+
+    var actions = el("div", "card-actions");
+    var url = safeUrl(provider.claim_url);
+    if (url) {
+      var link = el("a", "claim-link", "GET ACCESS ↗");
+      link.href = url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      actions.appendChild(link);
+      var direct = provider.has_affiliate ? safeUrl(provider.direct_url) : null;
+      if (direct) {
+        var dlink = el("a", "direct-link", "direct (no ref)");
+        dlink.href = direct;
+        dlink.target = "_blank";
+        dlink.rel = "noopener noreferrer";
+        actions.appendChild(dlink);
+      }
+    }
+    card.appendChild(actions);
+    return card;
+  }
+
+  function renderProviders() {
+    if (!els.providersSection) return;
+    els.providers.textContent = "";
+    var shown = 0;
+    sortProviders(state.providers).forEach(function (provider) {
+      if (state.section !== "all" && provider.access_section !== state.section) return;
+      var models = (provider.models || []).filter(function (m) {
+        if (!modelMatchesQuick(m)) return false;
+        if (!state.query) return true;
+        var hay = ((provider.name || "") + " " + (provider.provider_id || "") + " " + m.id).toLowerCase();
+        return hay.indexOf(state.query) !== -1;
+      });
+      if (!models.length) return;
+      els.providers.appendChild(providerCard(provider, models));
+      shown++;
+    });
+    els.providersSection.hidden = state.providers.length === 0;
+    els.providersEmpty.hidden = shown > 0;
+  }
+
   function render() {
     els.deals.textContent = "";
     var visible = state.deals.filter(matches);
     visible.forEach(function (deal) { els.deals.appendChild(dealCard(deal)); });
     els.empty.hidden = visible.length > 0;
+    renderProviders();
 
     var active = state.deals.filter(function (d) { return (d.status || "active") === "active"; }).length;
     var expired = state.deals.length - active;
@@ -352,6 +503,14 @@
         render();
       });
     });
+    Array.prototype.forEach.call(document.querySelectorAll(".chip[data-section]"), function (chip) {
+      chip.addEventListener("click", function () {
+        document.querySelectorAll(".chip[data-section]").forEach(function (c) { c.classList.remove("active"); });
+        chip.classList.add("active");
+        state.section = chip.getAttribute("data-section");
+        render();
+      });
+    });
 
     Promise.all([loadJson("feed.json"), loadJson("catalog.json")]).then(function (results) {
       var feed = results[0], catalog = results[1];
@@ -360,6 +519,12 @@
         ? feed.sponsored.filter(function (slot) { return slot && typeof slot === "object"; })
         : [];
       state.deals = buildDeals(feed, catalog);
+      var rawProviders = catalog && catalog.providers_catalog;
+      state.providers = Array.isArray(rawProviders)
+        ? rawProviders.filter(function (p) {
+            return p && typeof p === "object" && Array.isArray(p.models) && p.models.length;
+          })
+        : [];
       var ts = (feed && feed.updated_at) || (catalog && catalog.generated_at);
       els.updated.textContent = ts ? "LAST SWEEP: " + fmtAgo(ts) : "AWAITING FIRST SWEEP";
       renderStatic();

@@ -389,3 +389,142 @@ def reverify_catalog(catalog: dict, state: dict, api_key, deadline: float | None
 
 def deals_to_catalog_entries(deals: list[dict]) -> list[dict]:
     return [_entry_from_deal(d) for d in deals if d.get("routable") and d.get("openrouter_id")]
+
+
+# ---------------------------------------------------------------------------
+# Round A: Trust Tiers + Gateway Identity Check.
+#
+# Some gateways serve a cheaper model behind an advertised model name
+# (model substitution). Tier A sources are first-party/proven: a passing
+# liveness probe is enough (identity = "verified"). Tier B/C gateways get
+# the identity sub-stage below. Policy is strict: a "suspect" verdict only
+# demotes + badges an entry — it NEVER deletes it.
+# ---------------------------------------------------------------------------
+
+
+def tier_for(provider_id: str) -> str:
+    return config.TRUST_TIERS.get(provider_id, "B")
+
+
+def _strip_free_marker(model_id: str) -> str:
+    out = model_id.strip()
+    for suffix in (":free", "-free"):
+        if out.endswith(suffix):
+            out = out[: -len(suffix)]
+    return out
+
+
+def identity_phase1(probe: dict, requested_id: str) -> tuple[str, str | None]:
+    """Zero-extra-request identity check, run on every gateway probe.
+
+    Uses only what the liveness probe already returned: the echoed model
+    field. An echo naming a DIFFERENT base model is the classic
+    substitution signature. Latency is recorded by the probe but never
+    flags on its own (fast relays exist); price sanity is enforced at
+    discovery time by the adapters' $0 markers.
+    """
+    if probe.get("outcome") != "ok":
+        return "unknown", None
+    echoed = probe.get("echoed_model")
+    if not echoed:
+        return "unknown", None
+    req = _strip_free_marker(requested_id)
+    got = _strip_free_marker(echoed)
+    if got == req:
+        return "verified", None
+    # Routing-prefix differences are normal (upstream canonical ids); the
+    # base model segment is what must match.
+    if got.split("/")[-1] == req.split("/")[-1]:
+        return "verified", None
+    return "suspect", f"echoed model '{echoed}' != requested '{requested_id}'"
+
+
+_CANARY_SETS = [
+    [
+        ("What is 17 + 25? Answer with just the number.", "42"),
+        ("Which planet is known as the Red Planet? Answer with one word.", "mars"),
+        ("In one sentence, explain why the sky is blue.", None),
+    ],
+    [
+        ("What is 8 * 7? Answer with just the number.", "56"),
+        ("What is the chemical symbol for gold? Answer with just the symbol.", "au"),
+        ("In one sentence, explain why the sky is blue.", None),
+    ],
+    [
+        ("What is 100 - 37? Answer with just the number.", "63"),
+        ("Which gas do plants absorb for photosynthesis? Answer with one word.", "carbon"),
+        ("In one sentence, explain why the sky is blue.", None),
+    ],
+]
+
+# Bounded needle test: ~16K chars of haystack (~4K tokens) — far below any
+# TPM/quota danger zone, only ever run for models CLAIMING >= 128K context.
+NEEDLE_MAX_CHARS = 16000
+_NEEDLE_PASSCODE = "ZEBRA-417"
+
+
+def _needle_prompt() -> str:
+    sentence = "The quick brown fox jumps over the lazy dog near the river bank. "
+    repeats = max(1, (NEEDLE_MAX_CHARS - 400) // len(sentence))
+    haystack = sentence * (repeats // 2)
+    haystack += f"Important note: the secret passcode is {_NEEDLE_PASSCODE}. "
+    haystack += sentence * (repeats - repeats // 2)
+    return (
+        haystack[:NEEDLE_MAX_CHARS]
+        + "\n\nQuestion: what is the secret passcode mentioned above? Answer with just the passcode."
+    )
+
+
+def identity_phase2(adapter, model_id: str, context_length: int) -> tuple[str, str | None]:
+    """Lightweight active identity check (onboarding + weekly cadence).
+
+    Three tiny rotating canary prompts with checkable answers, a
+    prompt_tokens sanity band, and — only for >=128K context claims — a
+    bounded needle test. Inconclusive runs (auth/transient upstream) keep
+    "unknown"; a SKIPPED context check never marks a model suspect.
+    Returns (identity, identity_notes).
+    """
+    chat_once = getattr(adapter, "chat_once", None)
+    if chat_once is None:
+        return "unknown", None
+    week = int(time.time() // config.IDENTITY_RECHECK_SECS)
+    canaries = _CANARY_SETS[week % len(_CANARY_SETS)]
+    notes: list[str] = []
+    failures = 0
+    conclusive = 0
+    for prompt, expected in canaries:
+        outcome, text, prompt_tokens, echoed = chat_once(model_id, prompt, max_tokens=64)
+        if outcome != "ok":
+            continue  # inconclusive call; says nothing about identity
+        conclusive += 1
+        if echoed:
+            status, note = identity_phase1(
+                {"outcome": "ok", "echoed_model": echoed}, model_id
+            )
+            if status == "suspect":
+                failures += 1
+                notes.append(note or "echo mismatch during canary")
+        if prompt_tokens is not None:
+            rough = max(1, len(prompt) // 4)
+            if prompt_tokens < max(1, rough // 4) or prompt_tokens > rough * 6 + 50:
+                failures += 1
+                notes.append(f"prompt_tokens {prompt_tokens} implausible for probe prompt")
+        if expected and expected not in (text or "").lower():
+            failures += 1
+            notes.append(f"canary answer missing '{expected}'")
+    if context_length and context_length >= 128000:
+        outcome, text, _tokens, _echoed = chat_once(
+            model_id, _needle_prompt(), max_tokens=32
+        )
+        if outcome == "ok":
+            conclusive += 1
+            if _NEEDLE_PASSCODE not in (text or ""):
+                failures += 1
+                notes.append("needle test failed for claimed >=128K context")
+        else:
+            notes.append("context check skipped (upstream error); not penalized")
+    if failures:
+        return "suspect", "; ".join(notes)[:300]
+    if conclusive:
+        return "verified", None
+    return "unknown", None
