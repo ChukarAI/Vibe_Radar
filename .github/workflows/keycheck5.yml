@@ -7,7 +7,7 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - name: Novita
+      - name: Novita round 2 (correct price fields)
         env:
           KEY: ${{ secrets.NOVITA_API_KEY }}
         run: |
@@ -29,42 +29,27 @@ jobs:
               print("RESULT: secret MISSING"); raise SystemExit
           s, b = call("GET", "https://api.novita.ai/openai/v1/models")
           print("models status:", s)
-          models = []
-          try:
-              d = json.loads(b)
-              models = d.get("data", d if isinstance(d, list) else [])
-          except Exception as e:
-              print("parse error:", type(e).__name__, "| body head:", b[:200].replace("\n", " "))
+          d = json.loads(b)
+          models = d.get("data", [])
           print("total models:", len(models))
-          if models:
-              print("first model keys:", sorted(models[0].keys()))
-              print("first model:", json.dumps(models[0])[:500])
-          def is_zero(v):
-              try:
-                  return float(v) == 0.0
-              except Exception:
-                  return False
           zero = []
           for m in models:
-              p = m.get("pricing") or {}
-              cands = []
-              if isinstance(p, dict):
-                  cands = [p.get(k) for k in ("prompt", "completion", "input", "output", "input_price", "output_price")]
-              cands += [m.get(k) for k in ("input_price", "output_price")]
-              vals = [v for v in cands if v is not None]
-              if vals and all(is_zero(v) for v in vals):
+              ip = m.get("input_token_price_per_m")
+              op = m.get("output_token_price_per_m")
+              print("model:", m.get("id"), "| type:", m.get("model_type"), "| in_per_m:", ip, "| out_per_m:", op)
+              if ip == 0 and op == 0:
                   zero.append(m.get("id", ""))
           print("zero-priced ids:", zero)
-          ids = [m.get("id", "") for m in models]
-          skip = ("bge", "embed", "rerank", "flux", "sdxl", "image", "whisper", "tts", "stable")
-          chat_zero = [i for i in zero if not any(k in i.lower() for k in skip)]
-          target = (chat_zero[0] if chat_zero else None) or (ids[0] if ids else None)
+          skip = ("bge", "embed", "rerank", "flux", "sdxl", "image", "whisper", "tts", "stable", "ocr")
+          target = next((i for i in zero if not any(k in i.lower() for k in skip)), None)
           if target:
               s2, b2 = call("POST", "https://api.novita.ai/openai/v1/chat/completions",
                             {"model": target, "messages": [{"role": "user", "content": "ping"}], "max_tokens": 32})
               print("chat ping", target, "status:", s2)
               if s2 == 200:
-                  print("FREE ROUTE CONFIRMED (zero-priced model answered)" if target in zero else "ping ok (paid/first model)")
+                  print("FREE ROUTE CONFIRMED: zero-priced model answered at zero balance")
               else:
                   print("chat body:", b2[:300].replace("\n", " "))
+          else:
+              print("no zero-priced chat model in this key's list")
           EOF
