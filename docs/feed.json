@@ -1,6 +1,49 @@
 {
-  "updated_at": 1796260683,
+  "updated_at": 1796355934,
   "deals": [
+    {
+      "key": "particle-ai:particle-1",
+      "provider": "particle-ai",
+      "model_id": "particle-1",
+      "category": "llm_api",
+      "deal_type": "free_tier",
+      "routable": true,
+      "openrouter_id": "particle-ai/particle-1:free",
+      "context_length": 1048576,
+      "supports_tools": true,
+      "claim_url": "https://openrouter.ai/particle-ai/particle-1:free",
+      "direct_url": "https://openrouter.ai/particle-ai/particle-1:free",
+      "has_affiliate": false,
+      "summary": "Particle AI: Particle-1 (free) is now free on OpenRouter (1,048,576 ctx, tools: yes).",
+      "social_post": "FREE on OpenRouter: particle-ai/particle-1:free - 1,048,576 context, tool calling supported. https://openrouter.ai/particle-ai/particle-1:free",
+      "source": "openrouter",
+      "status": "active",
+      "added_at": 1796355934,
+      "expired_at": null,
+      "billing": {
+        "offer_type": "free_tier",
+        "requires_card": null,
+        "requires_deposit": null,
+        "deposit_amount_usd": null,
+        "discount_percent": null,
+        "promo_code": null
+      },
+      "tiers": [],
+      "limits": {
+        "limit_basis": "unknown",
+        "rpm": null,
+        "rpd": null,
+        "rpw": null,
+        "rpmo": null,
+        "tpm": null,
+        "tpd": null,
+        "tpw": null,
+        "tpmo": null,
+        "concurrency": null,
+        "reset_window": null,
+        "limit_source": null
+      }
+    },
     {
       "key": "~recursive:flint-latest",
       "provider": "~recursive",
