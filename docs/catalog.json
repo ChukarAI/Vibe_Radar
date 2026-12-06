@@ -1,5 +1,5 @@
 {
-  "generated_at": 1796568902,
+  "generated_at": 1796595110,
   "provider_models": [
     {
       "id": "baidu/ernie-5.5-flash-preview:free",
@@ -87,7 +87,7 @@
       "claim_url": "https://openrouter.ai/liquid/lfm-3-1.7b:free",
       "summary": "LiquidAI: LFM3-1.7B (free) is now free on OpenRouter (262,144 ctx, tools: yes).",
       "added_at": 1796158804,
-      "last_verified": 1796482507,
+      "last_verified": 1796595077,
       "billing": {
         "offer_type": "free_tier",
         "requires_card": null,
@@ -277,7 +277,7 @@
       "claim_url": "https://openrouter.ai/particle-ai/particle-1:free",
       "summary": "Particle AI: Particle-1 (free) is now free on OpenRouter (1,048,576 ctx, tools: yes).",
       "added_at": 1796355845,
-      "last_verified": 1796508343,
+      "last_verified": 1796595078,
       "billing": {
         "offer_type": "free_tier",
         "requires_card": null,
@@ -394,7 +394,7 @@
       ],
       "notes": "OpenAI-compatible, no key required. Rate limited; community funded.",
       "added_at": 1795110617,
-      "last_verified": 1796568840
+      "last_verified": 1796595078
     },
     {
       "name": "Kilo Gateway",
@@ -413,7 +413,7 @@
       ],
       "notes": "Keyless free models via Kilo Gateway; an optional API key raises limits.",
       "added_at": 1796200728,
-      "last_verified": 1796568840
+      "last_verified": 1796595079
     }
   ],
   "providers_catalog": [
@@ -4037,10 +4037,10 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1796482507,
+          "identity_checked_at": 1796595077,
           "identity_notes": null,
           "added_at": 1796158804,
-          "last_verified": 1796482507
+          "last_verified": 1796595077
         },
         {
           "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
@@ -4212,10 +4212,10 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1796508343,
+          "identity_checked_at": 1796595078,
           "identity_notes": null,
           "added_at": 1796355845,
-          "last_verified": 1796508343
+          "last_verified": 1796595078
         },
         {
           "id": "recursive/flint-v1.1:free",
@@ -4524,10 +4524,10 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1796508344,
+          "identity_checked_at": 1796595079,
           "identity_notes": null,
           "added_at": 1796260635,
-          "last_verified": 1796508344
+          "last_verified": 1796595079
         }
       ]
     },
@@ -6848,10 +6848,10 @@
             "limit_source": null
           },
           "identity": "suspect",
-          "identity_checked_at": 1796532434,
+          "identity_checked_at": 1796595079,
           "identity_notes": "needle test failed for claimed >=128K context",
           "added_at": 1796200728,
-          "last_verified": 1796447285
+          "last_verified": 1796595079
         },
         {
           "id": "liquid/lfm-3-1.7b:free",
@@ -7353,7 +7353,7 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1795110617,
-          "last_verified": 1796568840
+          "last_verified": 1796595078
         },
         {
           "id": "mistral",
@@ -7388,7 +7388,7 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1795110617,
-          "last_verified": 1796568840
+          "last_verified": 1796595078
         },
         {
           "id": "openai",
@@ -7423,7 +7423,7 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1795110617,
-          "last_verified": 1796568840
+          "last_verified": 1796595078
         }
       ]
     },
@@ -7763,15 +7763,15 @@
             "limit_source": null
           },
           "identity": "suspect",
-          "identity_checked_at": 1796568840,
-          "identity_notes": "echoed model 'deepseek-v4.1-flash' != requested 'deepseek/deepseek-v4.1-flash-1017-free'",
+          "identity_checked_at": 1796595079,
+          "identity_notes": "echoed model 'deepseek-v4.1-flash' != requested 'deepseek/deepseek-v4.1-flash-1017-free'; echoed model 'deepseek-v4.1-flash' != requested 'deepseek/deepseek-v4.1-flash-1017-free'; echoed model 'deepseek-v4.1-flash' != requested 'deepseek/deepseek-v4.1-flash-1017-free'",
           "added_at": 1796200728,
           "last_verified": 1796568840
         }
       ]
     }
   ],
-  "updated_at": "2026-12-06T14:55:02Z",
+  "updated_at": "2026-12-06T22:11:50Z",
   "providers": [
     {
       "id": "openrouter",
