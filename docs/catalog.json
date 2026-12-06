@@ -1,5 +1,5 @@
 {
-  "generated_at": 1796508379,
+  "generated_at": 1796532470,
   "provider_models": [
     {
       "id": "baidu/ernie-5.5-flash-preview:free",
@@ -394,7 +394,7 @@
       ],
       "notes": "OpenAI-compatible, no key required. Rate limited; community funded.",
       "added_at": 1795110617,
-      "last_verified": 1796508343
+      "last_verified": 1796532433
     },
     {
       "name": "Kilo Gateway",
@@ -413,7 +413,7 @@
       ],
       "notes": "Keyless free models via Kilo Gateway; an optional API key raises limits.",
       "added_at": 1796200728,
-      "last_verified": 1796508344
+      "last_verified": 1796532434
     }
   ],
   "providers_catalog": [
@@ -2924,6 +2924,41 @@
           "identity_notes": null,
           "added_at": 1796508344,
           "last_verified": 1796508344
+        },
+        {
+          "id": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+          "context_length": 0,
+          "supports_tools": false,
+          "role_hint": "vision",
+          "category": "llm_api",
+          "billing": {
+            "offer_type": "free_tier",
+            "requires_card": false,
+            "requires_deposit": false,
+            "deposit_amount_usd": null,
+            "discount_percent": null,
+            "promo_code": null
+          },
+          "tiers": [],
+          "limits": {
+            "limit_basis": "unknown",
+            "rpm": null,
+            "rpd": null,
+            "rpw": null,
+            "rpmo": null,
+            "tpm": null,
+            "tpd": null,
+            "tpw": null,
+            "tpmo": null,
+            "concurrency": null,
+            "reset_window": null,
+            "limit_source": null
+          },
+          "identity": "verified",
+          "identity_checked_at": 1796532434,
+          "identity_notes": null,
+          "added_at": 1796532434,
+          "last_verified": 1796532434
         }
       ]
     },
@@ -6813,7 +6848,7 @@
             "limit_source": null
           },
           "identity": "suspect",
-          "identity_checked_at": 1796508344,
+          "identity_checked_at": 1796532434,
           "identity_notes": "needle test failed for claimed >=128K context",
           "added_at": 1796200728,
           "last_verified": 1796447285
@@ -6996,7 +7031,7 @@
         {
           "id": "particle-ai/particle-1:free",
           "context_length": 1048576,
-          "supports_tools": false,
+          "supports_tools": true,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -7023,10 +7058,10 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1796422498,
+          "identity_checked_at": 1796532434,
           "identity_notes": null,
           "added_at": 1796422498,
-          "last_verified": 1796422498
+          "last_verified": 1796532434
         },
         {
           "id": "recursive/flint-v1.1:free",
@@ -7318,7 +7353,7 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1795110617,
-          "last_verified": 1796508343
+          "last_verified": 1796532433
         },
         {
           "id": "mistral",
@@ -7353,7 +7388,7 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1795110617,
-          "last_verified": 1796508343
+          "last_verified": 1796532433
         },
         {
           "id": "openai",
@@ -7388,7 +7423,7 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1795110617,
-          "last_verified": 1796508343
+          "last_verified": 1796532433
         }
       ]
     },
@@ -7728,7 +7763,7 @@
             "limit_source": null
           },
           "identity": "suspect",
-          "identity_checked_at": 1796508344,
+          "identity_checked_at": 1796532434,
           "identity_notes": "echoed model 'deepseek-v4.1-flash' != requested 'deepseek/deepseek-v4.1-flash-1017-free'; echoed model 'deepseek-v4.1-flash' != requested 'deepseek/deepseek-v4.1-flash-1017-free'; echoed model 'deepseek-v4.1-flash' != requested 'deepseek/deepseek-v4.1-flash-1017-free'",
           "added_at": 1796200728,
           "last_verified": 1796447285
@@ -7736,7 +7771,7 @@
       ]
     }
   ],
-  "updated_at": "2026-12-05T22:06:19Z",
+  "updated_at": "2026-12-06T04:47:50Z",
   "providers": [
     {
       "id": "openrouter",
