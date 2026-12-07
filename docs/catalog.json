@@ -1,5 +1,5 @@
 {
-  "generated_at": 1796595110,
+  "generated_at": 1796619980,
   "provider_models": [
     {
       "id": "baidu/ernie-5.5-flash-preview:free",
@@ -394,7 +394,7 @@
       ],
       "notes": "OpenAI-compatible, no key required. Rate limited; community funded.",
       "added_at": 1795110617,
-      "last_verified": 1796595078
+      "last_verified": 1796619957
     },
     {
       "name": "Kilo Gateway",
@@ -413,7 +413,7 @@
       ],
       "notes": "Keyless free models via Kilo Gateway; an optional API key raises limits.",
       "added_at": 1796200728,
-      "last_verified": 1796595079
+      "last_verified": 1796619957
     }
   ],
   "providers_catalog": [
@@ -517,41 +517,6 @@
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
       "models": [
-        {
-          "id": "baidu/ernie-5.5-flash-preview:free",
-          "context_length": 1024000,
-          "supports_tools": true,
-          "role_hint": "chat",
-          "category": "llm_api",
-          "billing": {
-            "offer_type": "free_tier",
-            "requires_card": false,
-            "requires_deposit": false,
-            "deposit_amount_usd": null,
-            "discount_percent": null,
-            "promo_code": null
-          },
-          "tiers": [],
-          "limits": {
-            "limit_basis": "unknown",
-            "rpm": null,
-            "rpd": null,
-            "rpw": null,
-            "rpmo": null,
-            "tpm": null,
-            "tpd": null,
-            "tpw": null,
-            "tpmo": null,
-            "concurrency": null,
-            "reset_window": null,
-            "limit_source": null
-          },
-          "identity": "unknown",
-          "identity_checked_at": null,
-          "identity_notes": null,
-          "added_at": 1796211668,
-          "last_verified": null
-        },
         {
           "id": "google/gemma-4-26b-a4b-it:free",
           "context_length": 262144,
@@ -2745,10 +2710,10 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1796355845,
+          "identity_checked_at": 1796619957,
           "identity_notes": null,
           "added_at": 1796355845,
-          "last_verified": 1796355845
+          "last_verified": 1796619957
         },
         {
           "id": "nvidia/llama-3.1-nemotron-safety-guard-8b-v3",
@@ -7353,7 +7318,7 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1795110617,
-          "last_verified": 1796595078
+          "last_verified": 1796619957
         },
         {
           "id": "mistral",
@@ -7388,7 +7353,7 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1795110617,
-          "last_verified": 1796595078
+          "last_verified": 1796619957
         },
         {
           "id": "openai",
@@ -7423,7 +7388,7 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1795110617,
-          "last_verified": 1796595078
+          "last_verified": 1796619957
         }
       ]
     },
@@ -7763,7 +7728,7 @@
             "limit_source": null
           },
           "identity": "suspect",
-          "identity_checked_at": 1796595079,
+          "identity_checked_at": 1796619957,
           "identity_notes": "echoed model 'deepseek-v4.1-flash' != requested 'deepseek/deepseek-v4.1-flash-1017-free'; echoed model 'deepseek-v4.1-flash' != requested 'deepseek/deepseek-v4.1-flash-1017-free'; echoed model 'deepseek-v4.1-flash' != requested 'deepseek/deepseek-v4.1-flash-1017-free'",
           "added_at": 1796200728,
           "last_verified": 1796568840
@@ -7771,7 +7736,7 @@
       ]
     }
   ],
-  "updated_at": "2026-12-06T22:11:50Z",
+  "updated_at": "2026-12-07T05:06:20Z",
   "providers": [
     {
       "id": "openrouter",
