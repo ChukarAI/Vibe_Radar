@@ -1,6 +1,45 @@
 {
-  "updated_at": 1796619980,
+  "updated_at": 1796666152,
   "deals": [
+    {
+      "key": "google:gemma-4-31b-it",
+      "provider": "google",
+      "model_id": "gemma-4-31b-it",
+      "deal_type": "free_tier",
+      "routable": true,
+      "openrouter_id": "google/gemma-4-31b-it:free",
+      "claim_url": "https://openrouter.ai/google/gemma-4-31b-it:free",
+      "direct_url": "https://openrouter.ai/google/gemma-4-31b-it:free",
+      "has_affiliate": false,
+      "summary": "Google: Gemma 4 31B (free) is now free on OpenRouter (262,144 ctx, tools: yes).",
+      "status": "expired",
+      "added_at": 1796482516,
+      "expired_at": 1796665943,
+      "reason": "repeated_failures",
+      "billing": {
+        "offer_type": "free_tier",
+        "requires_card": null,
+        "requires_deposit": null,
+        "deposit_amount_usd": null,
+        "discount_percent": null,
+        "promo_code": null
+      },
+      "tiers": [],
+      "limits": {
+        "limit_basis": "unknown",
+        "rpm": null,
+        "rpd": null,
+        "rpw": null,
+        "rpmo": null,
+        "tpm": null,
+        "tpd": null,
+        "tpw": null,
+        "tpmo": null,
+        "concurrency": null,
+        "reset_window": null,
+        "limit_source": null
+      }
+    },
     {
       "key": "particle-ai:particle-1",
       "provider": "particle-ai",
@@ -106,6 +145,45 @@
       "status": "active",
       "added_at": 1796260683,
       "expired_at": null,
+      "billing": {
+        "offer_type": "free_tier",
+        "requires_card": null,
+        "requires_deposit": null,
+        "deposit_amount_usd": null,
+        "discount_percent": null,
+        "promo_code": null
+      },
+      "tiers": [],
+      "limits": {
+        "limit_basis": "unknown",
+        "rpm": null,
+        "rpd": null,
+        "rpw": null,
+        "rpmo": null,
+        "tpm": null,
+        "tpd": null,
+        "tpw": null,
+        "tpmo": null,
+        "concurrency": null,
+        "reset_window": null,
+        "limit_source": null
+      }
+    },
+    {
+      "key": "baidu:ernie-5.5-flash-preview",
+      "provider": "baidu",
+      "model_id": "ernie-5.5-flash-preview",
+      "deal_type": "free_tier",
+      "routable": true,
+      "openrouter_id": "baidu/ernie-5.5-flash-preview:free",
+      "claim_url": "https://openrouter.ai/baidu/ernie-5.5-flash-preview:free",
+      "direct_url": "https://openrouter.ai/baidu/ernie-5.5-flash-preview:free",
+      "has_affiliate": false,
+      "summary": "Baidu: ERNIE-5.5-Flash-Preview (free) is now free on OpenRouter (1,024,000 ctx, tools: yes).",
+      "status": "expired",
+      "added_at": 1796159296,
+      "expired_at": 1796665943,
+      "reason": "probe_dead",
       "billing": {
         "offer_type": "free_tier",
         "requires_card": null,
