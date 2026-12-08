@@ -1,6 +1,49 @@
 {
-  "updated_at": 1796709296,
+  "updated_at": 1796750880,
   "deals": [
+    {
+      "key": "meta:muse-ember-1.1",
+      "provider": "meta",
+      "model_id": "muse-ember-1.1",
+      "category": "llm_api",
+      "deal_type": "free_tier",
+      "routable": true,
+      "openrouter_id": "meta/muse-ember-1.1:free",
+      "context_length": 1048576,
+      "supports_tools": false,
+      "claim_url": "https://openrouter.ai/meta/muse-ember-1.1:free",
+      "direct_url": "https://openrouter.ai/meta/muse-ember-1.1:free",
+      "has_affiliate": false,
+      "summary": "Meta: Muse Ember 1.1 (free) is now free on OpenRouter (1,048,576 ctx, tools: yes).",
+      "social_post": "FREE on OpenRouter: meta/muse-ember-1.1:free - 1,048,576 context, tool calling supported. https://openrouter.ai/meta/muse-ember-1.1:free",
+      "source": "openrouter",
+      "status": "active",
+      "added_at": 1796750880,
+      "expired_at": null,
+      "billing": {
+        "offer_type": "free_tier",
+        "requires_card": null,
+        "requires_deposit": null,
+        "deposit_amount_usd": null,
+        "discount_percent": null,
+        "promo_code": null
+      },
+      "tiers": [],
+      "limits": {
+        "limit_basis": "unknown",
+        "rpm": null,
+        "rpd": null,
+        "rpw": null,
+        "rpmo": null,
+        "tpm": null,
+        "tpd": null,
+        "tpw": null,
+        "tpmo": null,
+        "concurrency": null,
+        "reset_window": null,
+        "limit_source": null
+      }
+    },
     {
       "key": "google:gemma-4-31b-it",
       "provider": "google",
