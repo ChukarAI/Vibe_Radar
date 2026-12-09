@@ -1,5 +1,5 @@
 {
-  "updated_at": 1796750880,
+  "updated_at": 1796785503,
   "deals": [
     {
       "key": "meta:muse-ember-1.1",
@@ -99,9 +99,9 @@
       "summary": "Particle AI: Particle-1 (free) is now free on OpenRouter (1,048,576 ctx, tools: yes).",
       "social_post": "FREE on OpenRouter: particle-ai/particle-1:free - 1,048,576 context, tool calling supported. https://openrouter.ai/particle-ai/particle-1:free",
       "source": "openrouter",
-      "status": "active",
+      "status": "expired",
       "added_at": 1796355934,
-      "expired_at": null,
+      "expired_at": 1796785342,
       "billing": {
         "offer_type": "free_tier",
         "requires_card": null,
@@ -124,7 +124,8 @@
         "concurrency": null,
         "reset_window": null,
         "limit_source": null
-      }
+      },
+      "reason": "repeated_failures"
     },
     {
       "key": "~recursive:flint-latest",

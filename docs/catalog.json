@@ -1,5 +1,5 @@
 {
-  "generated_at": 1796750880,
+  "generated_at": 1796785503,
   "provider_models": [
     {
       "id": "google/gemma-4-26b-a4b-it:free",
@@ -125,7 +125,7 @@
       "claim_url": "https://openrouter.ai/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
       "summary": "NVIDIA: Nemotron 3 Nano Omni (free) is now free on OpenRouter (256,000 ctx, tools: yes).",
       "added_at": 1796158804,
-      "last_verified": 1796665944,
+      "last_verified": 1796785332,
       "billing": {
         "offer_type": "free_tier",
         "requires_card": null,
@@ -201,7 +201,7 @@
       "claim_url": "https://openrouter.ai/nvidia/nemotron-3.5-lightning:free",
       "summary": "NVIDIA: Nemotron 3.5 Lightning (free) is now free on OpenRouter (1,000,000 ctx, tools: yes).",
       "added_at": 1796158804,
-      "last_verified": 1796665956,
+      "last_verified": 1796785333,
       "billing": {
         "offer_type": "free_tier",
         "requires_card": null,
@@ -239,7 +239,7 @@
       "claim_url": "https://openrouter.ai/nvidia/nemotron-3.5-super-vl:free",
       "summary": "NVIDIA: Nemotron 3.5 Super VL (free) is now free on OpenRouter (1,000,000 ctx, tools: yes).",
       "added_at": 1796158804,
-      "last_verified": 1796665957,
+      "last_verified": 1796785334,
       "billing": {
         "offer_type": "free_tier",
         "requires_card": null,
@@ -268,54 +268,16 @@
       "category": "llm_api"
     },
     {
-      "id": "particle-ai/particle-1:free",
-      "provider": "particle-ai",
-      "model_id": "particle-1",
-      "deal_type": "free_tier",
-      "context_length": 1048576,
-      "supports_tools": true,
-      "claim_url": "https://openrouter.ai/particle-ai/particle-1:free",
-      "summary": "Particle AI: Particle-1 (free) is now free on OpenRouter (1,048,576 ctx, tools: yes).",
-      "added_at": 1796355845,
-      "last_verified": 1796595078,
-      "billing": {
-        "offer_type": "free_tier",
-        "requires_card": null,
-        "requires_deposit": null,
-        "deposit_amount_usd": null,
-        "discount_percent": null,
-        "promo_code": null
-      },
-      "tiers": [],
-      "limits": {
-        "limit_basis": "unknown",
-        "rpm": null,
-        "rpd": null,
-        "rpw": null,
-        "rpmo": null,
-        "tpm": null,
-        "tpd": null,
-        "tpw": null,
-        "tpmo": null,
-        "concurrency": null,
-        "reset_window": null,
-        "limit_source": null
-      },
-      "category": "llm_api",
-      "direct_url": "https://openrouter.ai/particle-ai/particle-1:free",
-      "has_affiliate": false
-    },
-    {
       "id": "recursive/flint-v1.1:free",
       "provider": "recursive",
       "model_id": "flint-v1.1",
       "deal_type": "free_tier",
       "context_length": 262144,
-      "supports_tools": true,
+      "supports_tools": false,
       "claim_url": "https://openrouter.ai/recursive/flint-v1.1:free",
       "summary": "Recursive: Flint 1.1 (free) is now free on OpenRouter (262,144 ctx, tools: yes).",
       "added_at": 1796260635,
-      "last_verified": 1796665959,
+      "last_verified": 1796785344,
       "billing": {
         "offer_type": "free_tier",
         "requires_card": null,
@@ -353,7 +315,7 @@
       "claim_url": "https://openrouter.ai/~recursive/flint-latest:free",
       "summary": "Recursive: Flint Latest (free) is now free on OpenRouter (262,144 ctx, tools: yes).",
       "added_at": 1796260635,
-      "last_verified": 1796665962,
+      "last_verified": 1796785346,
       "billing": {
         "offer_type": "free_tier",
         "requires_card": null,
@@ -394,7 +356,7 @@
       ],
       "notes": "OpenAI-compatible, no key required. Rate limited; community funded.",
       "added_at": 1795110617,
-      "last_verified": 1796750749
+      "last_verified": 1796785347
     },
     {
       "name": "Kilo Gateway",
@@ -410,7 +372,7 @@
       ],
       "notes": "Keyless free models via Kilo Gateway; an optional API key raises limits.",
       "added_at": 1796200728,
-      "last_verified": 1796750750
+      "last_verified": 1796785347
     }
   ],
   "providers_catalog": [
@@ -630,10 +592,10 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1796665963,
+          "identity_checked_at": 1796785347,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1796665963
+          "last_verified": 1796785347
         },
         {
           "id": "@cf/aisingapore/gemma-sea-lion-v4-27b-it",
@@ -665,10 +627,10 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1796665963,
+          "identity_checked_at": 1796785347,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1796665963
+          "last_verified": 1796785347
         },
         {
           "id": "@cf/baai/bge-base-en-v1.5",
@@ -700,10 +662,10 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1796665963,
+          "identity_checked_at": 1796785347,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1796665963
+          "last_verified": 1796785347
         },
         {
           "id": "@cf/baai/bge-large-en-v1.5",
@@ -735,10 +697,10 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1796665963,
+          "identity_checked_at": 1796785347,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1796665963
+          "last_verified": 1796785347
         },
         {
           "id": "@cf/baai/bge-m3",
@@ -770,10 +732,10 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1796665963,
+          "identity_checked_at": 1796785347,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1796665963
+          "last_verified": 1796785347
         },
         {
           "id": "@cf/baai/bge-small-en-v1.5",
@@ -805,10 +767,10 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1796665963,
+          "identity_checked_at": 1796785347,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1796665963
+          "last_verified": 1796785347
         },
         {
           "id": "@cf/cloudflare/clairic",
@@ -840,10 +802,10 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1796665963,
+          "identity_checked_at": 1796785347,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1796665963
+          "last_verified": 1796785347
         },
         {
           "id": "@cf/cloudflare/clairic-flash",
@@ -875,10 +837,10 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1796665963,
+          "identity_checked_at": 1796785347,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1796665963
+          "last_verified": 1796785347
         },
         {
           "id": "@cf/cloudflare/clef",
@@ -910,10 +872,10 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1796665963,
+          "identity_checked_at": 1796785347,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1796665963
+          "last_verified": 1796785347
         },
         {
           "id": "@cf/cloudflare/clef-flash",
@@ -945,10 +907,10 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1796665963,
+          "identity_checked_at": 1796785347,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1796665963
+          "last_verified": 1796785347
         },
         {
           "id": "@cf/cloudflare/clef-omni",
@@ -980,10 +942,10 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1796665963,
+          "identity_checked_at": 1796785347,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1796665963
+          "last_verified": 1796785347
         },
         {
           "id": "@cf/daily-co/phonellm-mini-alpha-2",
@@ -1015,10 +977,10 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1796665963,
+          "identity_checked_at": 1796785347,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1796665963
+          "last_verified": 1796785347
         },
         {
           "id": "@cf/deepgram/nova-3",
@@ -1050,10 +1012,10 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1796665963,
+          "identity_checked_at": 1796785347,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1796665963
+          "last_verified": 1796785347
         },
         {
           "id": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
@@ -1085,10 +1047,10 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1796665963,
+          "identity_checked_at": 1796785347,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1796665963
+          "last_verified": 1796785347
         },
         {
           "id": "@cf/google/gemma-4-26b-a4b-it",
@@ -1120,10 +1082,10 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1796665963,
+          "identity_checked_at": 1796785347,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1796665963
+          "last_verified": 1796785347
         },
         {
           "id": "@cf/huggingface/distilbert-sst-2-int8",
@@ -1155,10 +1117,10 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1796665963,
+          "identity_checked_at": 1796785347,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1796665963
+          "last_verified": 1796785347
         },
         {
           "id": "@cf/ibm-granite/granite-4.0-h-micro",
@@ -1190,10 +1152,10 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1796665963,
+          "identity_checked_at": 1796785347,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1796665963
+          "last_verified": 1796785347
         },
         {
           "id": "@cf/leonardo/lucid-origin",
@@ -1225,10 +1187,10 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1796665963,
+          "identity_checked_at": 1796785347,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1796665963
+          "last_verified": 1796785347
         },
         {
           "id": "@cf/meta/llama-3.2-11b-vision-instruct",
@@ -1260,10 +1222,10 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1796665963,
+          "identity_checked_at": 1796785347,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1796665963
+          "last_verified": 1796785347
         },
         {
           "id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
@@ -1295,10 +1257,10 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1796665963,
+          "identity_checked_at": 1796785347,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1796665963
+          "last_verified": 1796785347
         },
         {
           "id": "@cf/meta/llama-4-scout-17b-16e-instruct",
@@ -1330,10 +1292,10 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1796665963,
+          "identity_checked_at": 1796785347,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1796665963
+          "last_verified": 1796785347
         },
         {
           "id": "@cf/meta/llama-guard-3-8b",
@@ -1365,10 +1327,10 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1796665963,
+          "identity_checked_at": 1796785347,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1796665963
+          "last_verified": 1796785347
         },
         {
           "id": "@cf/meta/m2m100-1.2b",
@@ -1400,10 +1362,10 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1796665963,
+          "identity_checked_at": 1796785347,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1796665963
+          "last_verified": 1796785347
         },
         {
           "id": "@cf/mistral/mistral-7b-instruct-v0.2-lora",
@@ -1435,10 +1397,10 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1796665963,
+          "identity_checked_at": 1796785347,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1796665963
+          "last_verified": 1796785347
         },
         {
           "id": "@cf/mistralai/mistral-small-3.1-24b-instruct",
@@ -1470,10 +1432,10 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1796665963,
+          "identity_checked_at": 1796785347,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1796665963
+          "last_verified": 1796785347
         },
         {
           "id": "@cf/moondream/moondream3.1-9B-A2B",
@@ -1505,10 +1467,10 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1796665963,
+          "identity_checked_at": 1796785347,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1796665963
+          "last_verified": 1796785347
         },
         {
           "id": "@cf/openai/gpt-oss-120b",
@@ -1540,10 +1502,10 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1796665963,
+          "identity_checked_at": 1796785347,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1796665963
+          "last_verified": 1796785347
         },
         {
           "id": "@cf/openai/gpt-oss-20b",
@@ -1575,10 +1537,10 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1796665963,
+          "identity_checked_at": 1796785347,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1796665963
+          "last_verified": 1796785347
         },
         {
           "id": "@cf/pipecat-ai/smart-turn-v2",
@@ -1610,10 +1572,10 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1796665963,
+          "identity_checked_at": 1796785347,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1796665963
+          "last_verified": 1796785347
         },
         {
           "id": "@cf/qwen/qwen2.5-coder-32b-instruct",
@@ -1645,10 +1607,10 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1796665963,
+          "identity_checked_at": 1796785347,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1796665963
+          "last_verified": 1796785347
         },
         {
           "id": "@cf/qwen/qwen3.8-27b",
@@ -1680,10 +1642,10 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1796665963,
+          "identity_checked_at": 1796785347,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1796665963
+          "last_verified": 1796785347
         },
         {
           "id": "@cf/swiss-ai/apertus-v1.5-8b",
@@ -1715,10 +1677,10 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1796665963,
+          "identity_checked_at": 1796785347,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1796665963
+          "last_verified": 1796785347
         },
         {
           "id": "@cf/thinkingmachines/inkling-2-small",
@@ -1750,10 +1712,10 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1796665963,
+          "identity_checked_at": 1796785347,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1796665963
+          "last_verified": 1796785347
         },
         {
           "id": "@cf/utter-project/eurollm-9b-it",
@@ -1785,10 +1747,10 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1796665963,
+          "identity_checked_at": 1796785347,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1796665963
+          "last_verified": 1796785347
         },
         {
           "id": "@cf/zai-org/glm-4.7-flash",
@@ -1820,10 +1782,10 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1796665963,
+          "identity_checked_at": 1796785347,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1796665963
+          "last_verified": 1796785347
         },
         {
           "id": "@cf/zai-org/glm-5.3",
@@ -1855,10 +1817,10 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1796665963,
+          "identity_checked_at": 1796785347,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1796665963
+          "last_verified": 1796785347
         }
       ]
     },
@@ -1906,10 +1868,10 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1796665963,
+          "identity_checked_at": 1796785347,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1796665963
+          "last_verified": 1796785347
         },
         {
           "id": "meta-llama/llama-prompt-guard-2-22m",
@@ -1941,10 +1903,10 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1796665963,
+          "identity_checked_at": 1796785347,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1796665963
+          "last_verified": 1796785347
         },
         {
           "id": "meta-llama/llama-prompt-guard-2-86m",
@@ -1976,10 +1938,10 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1796665963,
+          "identity_checked_at": 1796785347,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1796665963
+          "last_verified": 1796785347
         },
         {
           "id": "openai/gpt-oss-120b",
@@ -2011,10 +1973,10 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1796665963,
+          "identity_checked_at": 1796785347,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1796665963
+          "last_verified": 1796785347
         },
         {
           "id": "openai/gpt-oss-20b",
@@ -2046,10 +2008,10 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1796665963,
+          "identity_checked_at": 1796785347,
           "identity_notes": null,
           "added_at": 1796211668,
-          "last_verified": 1796665963
+          "last_verified": 1796785347
         },
         {
           "id": "openai/gpt-oss-safeguard-20b",
@@ -2081,10 +2043,10 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1796665963,
+          "identity_checked_at": 1796785347,
           "identity_notes": null,
           "added_at": 1796211668,
-          "last_verified": 1796665963
+          "last_verified": 1796785347
         },
         {
           "id": "qwen/qwen3.8-27b",
@@ -2116,10 +2078,10 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1796665963,
+          "identity_checked_at": 1796785347,
           "identity_notes": null,
           "added_at": 1796211668,
-          "last_verified": 1796665963
+          "last_verified": 1796785347
         }
       ]
     },
@@ -2217,10 +2179,10 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1796482516,
+          "identity_checked_at": 1796785347,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1796482516
+          "last_verified": 1796785347
         },
         {
           "id": "nvidia/ising-calibration-1.5-31b",
@@ -2427,10 +2389,10 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1796508344,
+          "identity_checked_at": 1796785347,
           "identity_notes": null,
           "added_at": 1796508344,
-          "last_verified": 1796508344
+          "last_verified": 1796785347
         },
         {
           "id": "nvidia/nemotron-3.5-super-vl-120b-a12b",
@@ -3579,10 +3541,10 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1796665944,
+          "identity_checked_at": 1796785332,
           "identity_notes": null,
           "added_at": 1796158804,
-          "last_verified": 1796665944
+          "last_verified": 1796785332
         },
         {
           "id": "nvidia/nemotron-3-ultra-550b-a55b:free",
@@ -3649,10 +3611,10 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1796665956,
+          "identity_checked_at": 1796785333,
           "identity_notes": null,
           "added_at": 1796158804,
-          "last_verified": 1796665956
+          "last_verified": 1796785333
         },
         {
           "id": "nvidia/nemotron-3.5-super-vl:free",
@@ -3684,50 +3646,15 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1796665957,
+          "identity_checked_at": 1796785334,
           "identity_notes": null,
           "added_at": 1796158804,
-          "last_verified": 1796665957
-        },
-        {
-          "id": "particle-ai/particle-1:free",
-          "context_length": 1048576,
-          "supports_tools": true,
-          "role_hint": "chat",
-          "category": "llm_api",
-          "billing": {
-            "offer_type": "free_tier",
-            "requires_card": null,
-            "requires_deposit": null,
-            "deposit_amount_usd": null,
-            "discount_percent": null,
-            "promo_code": null
-          },
-          "tiers": [],
-          "limits": {
-            "limit_basis": "unknown",
-            "rpm": null,
-            "rpd": null,
-            "rpw": null,
-            "rpmo": null,
-            "tpm": null,
-            "tpd": null,
-            "tpw": null,
-            "tpmo": null,
-            "concurrency": null,
-            "reset_window": null,
-            "limit_source": null
-          },
-          "identity": "verified",
-          "identity_checked_at": 1796595078,
-          "identity_notes": null,
-          "added_at": 1796355845,
-          "last_verified": 1796595078
+          "last_verified": 1796785334
         },
         {
           "id": "recursive/flint-v1.1:free",
           "context_length": 262144,
-          "supports_tools": true,
+          "supports_tools": false,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -3754,10 +3681,10 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1796665959,
+          "identity_checked_at": 1796785344,
           "identity_notes": null,
           "added_at": 1796260635,
-          "last_verified": 1796665959
+          "last_verified": 1796785344
         },
         {
           "id": "~recursive/flint-latest:free",
@@ -3789,10 +3716,10 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1796665962,
+          "identity_checked_at": 1796785346,
           "identity_notes": null,
           "added_at": 1796260635,
-          "last_verified": 1796665962
+          "last_verified": 1796785346
         }
       ]
     },
@@ -4000,41 +3927,6 @@
           "identity_notes": null,
           "added_at": 1796200728,
           "last_verified": 1796665963
-        },
-        {
-          "id": "glm-4.7-flash",
-          "context_length": 200000,
-          "supports_tools": false,
-          "role_hint": "chat",
-          "category": "llm_api",
-          "billing": {
-            "offer_type": "free_tier",
-            "requires_card": false,
-            "requires_deposit": false,
-            "deposit_amount_usd": null,
-            "discount_percent": null,
-            "promo_code": null
-          },
-          "tiers": [],
-          "limits": {
-            "limit_basis": "unknown",
-            "rpm": null,
-            "rpd": null,
-            "rpw": null,
-            "rpmo": null,
-            "tpm": null,
-            "tpd": null,
-            "tpw": null,
-            "tpmo": null,
-            "concurrency": null,
-            "reset_window": null,
-            "limit_source": null
-          },
-          "identity": "verified",
-          "identity_checked_at": 1796595079,
-          "identity_notes": null,
-          "added_at": 1796260635,
-          "last_verified": 1796595079
         }
       ]
     },
@@ -6425,10 +6317,10 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1796665963,
+          "identity_checked_at": 1796785347,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1796665963
+          "last_verified": 1796785347
         },
         {
           "id": "nvidia/nemotron-3.5-super-vl:free",
@@ -6790,7 +6682,7 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1795110617,
-          "last_verified": 1796750749
+          "last_verified": 1796785347
         },
         {
           "id": "mistral",
@@ -6825,7 +6717,7 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1795110617,
-          "last_verified": 1796750749
+          "last_verified": 1796785347
         },
         {
           "id": "openai",
@@ -6860,7 +6752,7 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1795110617,
-          "last_verified": 1796750749
+          "last_verified": 1796785347
         }
       ]
     },
@@ -6908,10 +6800,10 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1796665963,
+          "identity_checked_at": 1796785347,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1796665963
+          "last_verified": 1796785347
         },
         {
           "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
@@ -6943,10 +6835,10 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1796665963,
+          "identity_checked_at": 1796785347,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1796665963
+          "last_verified": 1796785347
         },
         {
           "id": "nvidia/nemotron-3-ultra-550b-a55b",
@@ -7064,10 +6956,10 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1796665963,
+          "identity_checked_at": 1796785347,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1796665963
+          "last_verified": 1796785347
         },
         {
           "id": "deepseek-v4.1-flash:free",
@@ -7099,10 +6991,10 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1796665963,
+          "identity_checked_at": 1796785347,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1796665963
+          "last_verified": 1796785347
         },
         {
           "id": "mimo-v2.5:free",
@@ -7134,10 +7026,10 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1796665963,
+          "identity_checked_at": 1796785347,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1796665963
+          "last_verified": 1796785347
         },
         {
           "id": "mimo-v2.6-flash:free",
@@ -7235,15 +7127,15 @@
             "limit_source": null
           },
           "identity": "suspect",
-          "identity_checked_at": 1796709222,
+          "identity_checked_at": 1796785347,
           "identity_notes": "echoed model 'deepseek-v4.1-flash' != requested 'deepseek/deepseek-v4.1-flash-1017-free'; echoed model 'deepseek-v4.1-flash' != requested 'deepseek/deepseek-v4.1-flash-1017-free'; echoed model 'deepseek-v4.1-flash' != requested 'deepseek/deepseek-v4.1-flash-1017-free'",
           "added_at": 1796200728,
-          "last_verified": 1796665963
+          "last_verified": 1796785347
         }
       ]
     }
   ],
-  "updated_at": "2026-12-08T17:28:00Z",
+  "updated_at": "2026-12-09T03:05:03Z",
   "providers": [
     {
       "id": "openrouter",
@@ -7292,15 +7184,9 @@
           "role_hint": "chat"
         },
         {
-          "id": "particle-ai/particle-1:free",
-          "context": 1048576,
-          "supports_tools": true,
-          "role_hint": "chat"
-        },
-        {
           "id": "recursive/flint-v1.1:free",
           "context": 262144,
-          "supports_tools": true,
+          "supports_tools": false,
           "role_hint": "chat"
         },
         {
@@ -7320,7 +7206,6 @@
     "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
     "openrouter/nvidia/nemotron-3.5-lightning:free",
     "openrouter/nvidia/nemotron-3.5-super-vl:free",
-    "openrouter/particle-ai/particle-1:free",
     "openrouter/recursive/flint-v1.1:free",
     "openrouter/~recursive/flint-latest:free"
   ]
