@@ -1,5 +1,5 @@
 {
-  "generated_at": 1796785503,
+  "generated_at": 1796845270,
   "provider_models": [
     {
       "id": "google/gemma-4-26b-a4b-it:free",
@@ -49,7 +49,7 @@
       "claim_url": "https://openrouter.ai/liquid/lfm-3-1.7b:free",
       "summary": "LiquidAI: LFM3-1.7B (free) is now free on OpenRouter (262,144 ctx, tools: yes).",
       "added_at": 1796158804,
-      "last_verified": 1796750741,
+      "last_verified": 1796845148,
       "billing": {
         "offer_type": "free_tier",
         "requires_card": null,
@@ -87,7 +87,7 @@
       "claim_url": "https://openrouter.ai/meta/muse-ember-1.1:free",
       "summary": "Meta: Muse Ember 1.1 (free) is now free on OpenRouter (1,048,576 ctx, tools: yes).",
       "added_at": 1796750750,
-      "last_verified": 1796750739,
+      "last_verified": 1796845151,
       "billing": {
         "offer_type": "free_tier",
         "requires_card": null,
@@ -163,7 +163,7 @@
       "claim_url": "https://openrouter.ai/nvidia/nemotron-3-ultra-550b-a55b:free",
       "summary": "NVIDIA: Nemotron 3 Ultra (free) is now free on OpenRouter (1,000,000 ctx, tools: yes).",
       "added_at": 1796159213,
-      "last_verified": 1796709214,
+      "last_verified": 1796845155,
       "billing": {
         "offer_type": "free_tier",
         "requires_card": null,
@@ -356,7 +356,7 @@
       ],
       "notes": "OpenAI-compatible, no key required. Rate limited; community funded.",
       "added_at": 1795110617,
-      "last_verified": 1796785347
+      "last_verified": 1796845155
     },
     {
       "name": "Kilo Gateway",
@@ -365,6 +365,8 @@
       "models": [
         "kilo-auto/free",
         "meta/muse-ember-1.1:free",
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+        "nvidia/nemotron-3-ultra-550b-a55b:free",
         "nvidia/nemotron-3.5-lightning:free",
         "nvidia/nemotron-3.5-super-vl:free",
         "particle-ai/particle-1:free",
@@ -372,7 +374,7 @@
       ],
       "notes": "Keyless free models via Kilo Gateway; an optional API key raises limits.",
       "added_at": 1796200728,
-      "last_verified": 1796785347
+      "last_verified": 1796845155
     }
   ],
   "providers_catalog": [
@@ -2144,10 +2146,10 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1796482516,
+          "identity_checked_at": 1796845155,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1796482516
+          "last_verified": 1796845155
         },
         {
           "id": "mistralai/mistral-large-4-1t-a52b",
@@ -2360,6 +2362,41 @@
           "last_verified": 1796750750
         },
         {
+          "id": "nvidia/nemotron-3.5-content-safety",
+          "context_length": 0,
+          "supports_tools": null,
+          "role_hint": "chat",
+          "category": "llm_api",
+          "billing": {
+            "offer_type": "free_tier",
+            "requires_card": false,
+            "requires_deposit": false,
+            "deposit_amount_usd": null,
+            "discount_percent": null,
+            "promo_code": null
+          },
+          "tiers": [],
+          "limits": {
+            "limit_basis": "unknown",
+            "rpm": null,
+            "rpd": null,
+            "rpw": null,
+            "rpmo": null,
+            "tpm": null,
+            "tpd": null,
+            "tpw": null,
+            "tpmo": null,
+            "concurrency": null,
+            "reset_window": null,
+            "limit_source": null
+          },
+          "identity": "verified",
+          "identity_checked_at": 1796845155,
+          "identity_notes": null,
+          "added_at": 1796845155,
+          "last_verified": 1796845155
+        },
+        {
           "id": "nvidia/nemotron-3.5-lightning-30b-a3b",
           "context_length": 0,
           "supports_tools": false,
@@ -2424,10 +2461,10 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1796532434,
+          "identity_checked_at": 1796845155,
           "identity_notes": null,
           "added_at": 1796532434,
-          "last_verified": 1796532434
+          "last_verified": 1796845155
         }
       ]
     },
@@ -3471,10 +3508,10 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1796750741,
+          "identity_checked_at": 1796845148,
           "identity_notes": null,
           "added_at": 1796158804,
-          "last_verified": 1796750741
+          "last_verified": 1796845148
         },
         {
           "id": "meta/muse-ember-1.1:free",
@@ -3506,10 +3543,10 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1796750739,
+          "identity_checked_at": 1796845151,
           "identity_notes": null,
           "added_at": 1796750750,
-          "last_verified": 1796750739
+          "last_verified": 1796845151
         },
         {
           "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
@@ -3576,10 +3613,10 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1796709214,
+          "identity_checked_at": 1796845155,
           "identity_notes": null,
           "added_at": 1796159213,
-          "last_verified": 1796709214
+          "last_verified": 1796845155
         },
         {
           "id": "nvidia/nemotron-3.5-lightning:free",
@@ -6220,7 +6257,7 @@
         {
           "id": "kilo-auto/free",
           "context_length": 256000,
-          "supports_tools": false,
+          "supports_tools": true,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -6250,7 +6287,7 @@
           "identity_checked_at": 1796665963,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1796750750
+          "last_verified": 1796845155
         },
         {
           "id": "meta/muse-ember-1.1:free",
@@ -6286,6 +6323,76 @@
           "identity_notes": null,
           "added_at": 1796750750,
           "last_verified": 1796750750
+        },
+        {
+          "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+          "context_length": 256000,
+          "supports_tools": true,
+          "role_hint": "vision",
+          "category": "llm_api",
+          "billing": {
+            "offer_type": "free_tier",
+            "requires_card": false,
+            "requires_deposit": false,
+            "deposit_amount_usd": null,
+            "discount_percent": null,
+            "promo_code": null
+          },
+          "tiers": [],
+          "limits": {
+            "limit_basis": "unknown",
+            "rpm": null,
+            "rpd": null,
+            "rpw": null,
+            "rpmo": null,
+            "tpm": null,
+            "tpd": null,
+            "tpw": null,
+            "tpmo": null,
+            "concurrency": null,
+            "reset_window": null,
+            "limit_source": null
+          },
+          "identity": "verified",
+          "identity_checked_at": 1796845155,
+          "identity_notes": null,
+          "added_at": 1796845155,
+          "last_verified": 1796845155
+        },
+        {
+          "id": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "context_length": 1000000,
+          "supports_tools": true,
+          "role_hint": "chat",
+          "category": "llm_api",
+          "billing": {
+            "offer_type": "free_tier",
+            "requires_card": false,
+            "requires_deposit": false,
+            "deposit_amount_usd": null,
+            "discount_percent": null,
+            "promo_code": null
+          },
+          "tiers": [],
+          "limits": {
+            "limit_basis": "unknown",
+            "rpm": null,
+            "rpd": null,
+            "rpw": null,
+            "rpmo": null,
+            "tpm": null,
+            "tpd": null,
+            "tpw": null,
+            "tpmo": null,
+            "concurrency": null,
+            "reset_window": null,
+            "limit_source": null
+          },
+          "identity": "verified",
+          "identity_checked_at": 1796845155,
+          "identity_notes": null,
+          "added_at": 1796845155,
+          "last_verified": 1796845155
         },
         {
           "id": "nvidia/nemotron-3.5-lightning:free",
@@ -6387,10 +6494,10 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1796665963,
+          "identity_checked_at": 1796845155,
           "identity_notes": null,
           "added_at": 1796422498,
-          "last_verified": 1796665963
+          "last_verified": 1796845155
         },
         {
           "id": "recursive/flint-v1.1:free",
@@ -6682,7 +6789,7 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1795110617,
-          "last_verified": 1796785347
+          "last_verified": 1796845155
         },
         {
           "id": "mistral",
@@ -6717,7 +6824,7 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1795110617,
-          "last_verified": 1796785347
+          "last_verified": 1796845155
         },
         {
           "id": "openai",
@@ -6752,7 +6859,7 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1795110617,
-          "last_verified": 1796785347
+          "last_verified": 1796845155
         }
       ]
     },
@@ -6870,10 +6977,10 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1796709222,
+          "identity_checked_at": 1796845155,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1796709222
+          "last_verified": 1796845155
         },
         {
           "id": "nvidia/nemotron-3.5-lightning-30b-a3b",
@@ -7061,10 +7168,10 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1796750750,
+          "identity_checked_at": 1796845155,
           "identity_notes": null,
           "added_at": 1796750750,
-          "last_verified": 1796750750
+          "last_verified": 1796845155
         }
       ]
     },
@@ -7127,7 +7234,7 @@
             "limit_source": null
           },
           "identity": "suspect",
-          "identity_checked_at": 1796785347,
+          "identity_checked_at": 1796845155,
           "identity_notes": "echoed model 'deepseek-v4.1-flash' != requested 'deepseek/deepseek-v4.1-flash-1017-free'; echoed model 'deepseek-v4.1-flash' != requested 'deepseek/deepseek-v4.1-flash-1017-free'; echoed model 'deepseek-v4.1-flash' != requested 'deepseek/deepseek-v4.1-flash-1017-free'",
           "added_at": 1796200728,
           "last_verified": 1796785347
@@ -7135,7 +7242,7 @@
       ]
     }
   ],
-  "updated_at": "2026-12-09T03:05:03Z",
+  "updated_at": "2026-12-09T19:41:10Z",
   "providers": [
     {
       "id": "openrouter",
