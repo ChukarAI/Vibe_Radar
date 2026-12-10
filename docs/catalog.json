@@ -1,5 +1,5 @@
 {
-  "generated_at": 1796877770,
+  "generated_at": 1796893672,
   "provider_models": [
     {
       "id": "liquid/lfm-3-1.7b:free",
@@ -318,7 +318,7 @@
       ],
       "notes": "OpenAI-compatible, no key required. Rate limited; community funded.",
       "added_at": 1795110617,
-      "last_verified": 1796877724
+      "last_verified": 1796893627
     },
     {
       "name": "Kilo Gateway",
@@ -335,7 +335,7 @@
       ],
       "notes": "Keyless free models via Kilo Gateway; an optional API key raises limits.",
       "added_at": 1796200728,
-      "last_verified": 1796877724
+      "last_verified": 1796893627
     }
   ],
   "providers_catalog": [
@@ -2177,10 +2177,10 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1796619957,
+          "identity_checked_at": 1796893627,
           "identity_notes": null,
           "added_at": 1796355845,
-          "last_verified": 1796619957
+          "last_verified": 1796893627
         },
         {
           "id": "nvidia/llama-3.1-nemotron-safety-guard-8b-v3",
@@ -2496,6 +2496,41 @@
           "identity_notes": null,
           "added_at": 1796877724,
           "last_verified": 1796877724
+        },
+        {
+          "id": "thinkingmachines/inkling-2-mini",
+          "context_length": 0,
+          "supports_tools": true,
+          "role_hint": "chat",
+          "category": "llm_api",
+          "billing": {
+            "offer_type": "free_tier",
+            "requires_card": false,
+            "requires_deposit": false,
+            "deposit_amount_usd": null,
+            "discount_percent": null,
+            "promo_code": null
+          },
+          "tiers": [],
+          "limits": {
+            "limit_basis": "unknown",
+            "rpm": null,
+            "rpd": null,
+            "rpw": null,
+            "rpmo": null,
+            "tpm": null,
+            "tpd": null,
+            "tpw": null,
+            "tpmo": null,
+            "concurrency": null,
+            "reset_window": null,
+            "limit_source": null
+          },
+          "identity": "verified",
+          "identity_checked_at": 1796893627,
+          "identity_notes": null,
+          "added_at": 1796893627,
+          "last_verified": 1796893627
         }
       ]
     },
@@ -4993,6 +5028,41 @@
           "last_verified": null
         },
         {
+          "id": "happywan-prime",
+          "context_length": 0,
+          "supports_tools": null,
+          "role_hint": "chat",
+          "category": "llm_api",
+          "billing": {
+            "offer_type": "free_tier",
+            "requires_card": null,
+            "requires_deposit": true,
+            "deposit_amount_usd": 1,
+            "discount_percent": null,
+            "promo_code": null
+          },
+          "tiers": [],
+          "limits": {
+            "limit_basis": "unknown",
+            "rpm": null,
+            "rpd": null,
+            "rpw": null,
+            "rpmo": null,
+            "tpm": null,
+            "tpd": null,
+            "tpw": null,
+            "tpmo": null,
+            "concurrency": null,
+            "reset_window": null,
+            "limit_source": null
+          },
+          "identity": "unknown",
+          "identity_checked_at": null,
+          "identity_notes": null,
+          "added_at": 1796893627,
+          "last_verified": null
+        },
+        {
           "id": "intern-s2-free",
           "context_length": 0,
           "supports_tools": null,
@@ -6750,7 +6820,7 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1795110617,
-          "last_verified": 1796877724
+          "last_verified": 1796893627
         },
         {
           "id": "mistral",
@@ -6785,7 +6855,7 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1795110617,
-          "last_verified": 1796877724
+          "last_verified": 1796893627
         },
         {
           "id": "openai",
@@ -6820,7 +6890,7 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1795110617,
-          "last_verified": 1796877724
+          "last_verified": 1796893627
         }
       ]
     },
@@ -7164,10 +7234,46 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "models": []
+      "models": [
+        {
+          "id": "deepseek/deepseek-v4.1-flash-1017-free",
+          "context_length": 0,
+          "supports_tools": true,
+          "role_hint": "chat",
+          "category": "llm_api",
+          "billing": {
+            "offer_type": "free_tier",
+            "requires_card": false,
+            "requires_deposit": false,
+            "deposit_amount_usd": null,
+            "discount_percent": null,
+            "promo_code": null
+          },
+          "tiers": [],
+          "limits": {
+            "limit_basis": "unknown",
+            "rpm": null,
+            "rpd": null,
+            "rpw": null,
+            "rpmo": null,
+            "tpm": null,
+            "tpd": null,
+            "tpw": null,
+            "tpmo": null,
+            "concurrency": null,
+            "reset_window": null,
+            "limit_source": null
+          },
+          "identity": "suspect",
+          "identity_checked_at": 1796893627,
+          "identity_notes": "echoed model 'deepseek-v4.1-flash' != requested 'deepseek/deepseek-v4.1-flash-1017-free'",
+          "added_at": 1796893627,
+          "last_verified": 1796893627
+        }
+      ]
     }
   ],
-  "updated_at": "2026-12-10T04:42:50Z",
+  "updated_at": "2026-12-10T09:07:52Z",
   "providers": [
     {
       "id": "openrouter",
