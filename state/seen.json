@@ -5,9 +5,7 @@
   "baseline_snapshot_taken": true,
   "entities": {
     "meta:muse-ember-1.1": 1796750880,
-    "particle-ai:particle-1": 1796355934,
-    "recursive:flint-v1.1": 1796260683,
-    "~recursive:flint-latest": 1796260683
+    "particle-ai:particle-1": 1796355934
   },
   "keyless_seeded": [
     "Kilo Gateway",
@@ -229,54 +227,61 @@
     "hn:50823803": 1796845147,
     "hn:50824680": 1796845147,
     "hn:50825765": 1796845147,
-    "hn:50826157": 1796845147,
+    "hn:50826157": 1796877110,
+    "hn:50827829": 1796877110,
+    "hn:50829244": 1796877110,
+    "hn:50830010": 1796877110,
+    "hn:50830378": 1796877110,
+    "hn:50831767": 1796877110,
+    "hn:50831958": 1796877110,
     "rss:cloudflare:https://blog.cloudflare.com/adapting-to-ai-penetration-testing-orchestrators/": 1795155400,
-    "rss:cloudflare:https://blog.cloudflare.com/ai-discovery/": 1796845147,
-    "rss:cloudflare:https://blog.cloudflare.com/consent-aware-rum-zaraz/": 1796845147,
-    "rss:cloudflare:https://blog.cloudflare.com/freedom-on-the-net/": 1796845147,
+    "rss:cloudflare:https://blog.cloudflare.com/ai-discovery/": 1796877110,
+    "rss:cloudflare:https://blog.cloudflare.com/consent-aware-rum-zaraz/": 1796877110,
+    "rss:cloudflare:https://blog.cloudflare.com/freedom-on-the-net/": 1796877110,
     "rss:cloudflare:https://blog.cloudflare.com/internet-traffic-2026-us-election/": 1796211667,
     "rss:cloudflare:https://blog.cloudflare.com/java4shell-waf-protection/": 1796042207,
     "rss:cloudflare:https://blog.cloudflare.com/kitesurf-open-source/": 1795195516,
+    "rss:cloudflare:https://blog.cloudflare.com/new-security-audit-skill/": 1796877110,
     "rss:cloudflare:https://blog.cloudflare.com/nginx2root/": 1796211667,
     "rss:cloudflare:https://blog.cloudflare.com/open-clairic/": 1796042207,
     "rss:cloudflare:https://blog.cloudflare.com/phpaftershell-waf-protection/": 1796568802,
     "rss:cloudflare:https://blog.cloudflare.com/pq-is-still-safe/": 1796845147,
     "rss:cloudflare:https://blog.cloudflare.com/probing-dns-at-cloudflare/": 1796785331,
-    "rss:cloudflare:https://blog.cloudflare.com/project-quantum-leap/": 1796845147,
+    "rss:cloudflare:https://blog.cloudflare.com/project-quantum-leap/": 1796877110,
     "rss:cloudflare:https://blog.cloudflare.com/quad9-withdrawal-from-france/": 1795269191,
     "rss:cloudflare:https://blog.cloudflare.com/ruby2shell-waf-protection/": 1796750738,
     "rss:cloudflare:https://blog.cloudflare.com/search-for-agents/": 1796785331,
-    "rss:cloudflare:https://blog.cloudflare.com/varlock-joins-cloudflare/": 1796845147,
+    "rss:cloudflare:https://blog.cloudflare.com/varlock-joins-cloudflare/": 1796877110,
     "rss:google_ai:https://developers.googleblog.com/accelerating-development-for-massive-git-repositories/": 1795195516,
     "rss:google_ai:https://developers.googleblog.com/agent-anomaly-detection-safeguarding-agents-across-other-clouds/": 1796211667,
     "rss:google_ai:https://developers.googleblog.com/agents-are-sessions-not-requests-size-gke-node-pools-for-ai-agent-sessions/": 1795195516,
-    "rss:google_ai:https://developers.googleblog.com/announcing-adk-for-kotlin-20-graph-based-workflows-and-production-ready-agents-for-the-jvm/": 1796845147,
+    "rss:google_ai:https://developers.googleblog.com/announcing-adk-for-kotlin-20-graph-based-workflows-and-production-ready-agents-for-the-jvm/": 1796877110,
     "rss:google_ai:https://developers.googleblog.com/benchmarking-moe-training-on-ironwood-part-1-scaling-to-8k-chips/": 1796709210,
     "rss:google_ai:https://developers.googleblog.com/benchmarking-moe-training-on-ironwood-part-2-pursuing-peak-performance/": 1796750738,
     "rss:google_ai:https://developers.googleblog.com/bringing-google-antigravity-to-your-eclipse-ide/": 1796785331,
-    "rss:google_ai:https://developers.googleblog.com/bringing-health-ai-to-the-edge-with-medgemma-2/": 1796845147,
+    "rss:google_ai:https://developers.googleblog.com/bringing-health-ai-to-the-edge-with-medgemma-2/": 1796877110,
     "rss:google_ai:https://developers.googleblog.com/build-full-stack-android-apps-with-gemini-in-google-ai-studio/": 1795433336,
     "rss:google_ai:https://developers.googleblog.com/catch-token-misuse-with-agent-anomaly-detection/": 1796785331,
     "rss:google_ai:https://developers.googleblog.com/check-what-your-ai-agents-do-before-they-do-it-with-semantic-governance-policies/": 1796260622,
     "rss:google_ai:https://developers.googleblog.com/did-the-user-ask-for-this-securing-ai-agents-against-intent-hijacking-with-semantic-governance-policies/": 1796619956,
     "rss:google_ai:https://developers.googleblog.com/distributed-llm-training-across-metros-streaming-diloco-in-maxtext/": 1796042207,
-    "rss:google_ai:https://developers.googleblog.com/evaluating-personal-ai-agents-with-longitudinal-simulation/": 1796845147,
+    "rss:google_ai:https://developers.googleblog.com/evaluating-personal-ai-agents-with-longitudinal-simulation/": 1796877110,
     "rss:google_ai:https://developers.googleblog.com/from-files-to-cited-answers-in-one-api-call-managed-ingestion-and-searchdocuments-in-agent-retrieval/": 1796709210,
     "rss:google_ai:https://developers.googleblog.com/gemini-hydrogen-for-robotics/": 1795195516,
     "rss:google_ai:https://developers.googleblog.com/how-payermax-lifted-checkout-conversion-by-63-and-payment-success-rate-by-38-with-the-dynamic-google-pay-button/": 1796750738,
     "rss:google_ai:https://developers.googleblog.com/how-to-handle-user-connector-and-agent-auth-in-gemini-enterprise-with-a-custom-ui/": 1796211667,
     "rss:google_ai:https://developers.googleblog.com/how-to-securely-connect-internal-cloud-run-mcp-servers-to-gemini-enterprise/": 1796568802,
     "rss:google_ai:https://developers.googleblog.com/multi-turn-agentic-reinforcement-learning-with-tunix-and-gemma-4-on-google-tpus/": 1796211667,
-    "rss:google_ai:https://developers.googleblog.com/on-device-structured-decisions-in-google-ai-edge-gallery/": 1796845147,
-    "rss:google_ai:https://developers.googleblog.com/optimizing-splash-attention-with-jax-and-xla-on-ironwood-tpu-v7x/": 1796845147,
-    "rss:google_ai:https://developers.googleblog.com/securing-machine-to-machine-access-to-gemini-enterprise-agents/": 1796845147,
+    "rss:google_ai:https://developers.googleblog.com/on-device-structured-decisions-in-google-ai-edge-gallery/": 1796877110,
+    "rss:google_ai:https://developers.googleblog.com/optimizing-splash-attention-with-jax-and-xla-on-ironwood-tpu-v7x/": 1796877110,
+    "rss:google_ai:https://developers.googleblog.com/securing-machine-to-machine-access-to-gemini-enterprise-agents/": 1796877110,
     "rss:google_ai:https://developers.googleblog.com/securing-your-agents-a-hands-on-guide-to-agent-anomaly-detection/": 1795195516,
     "rss:google_ai:https://developers.googleblog.com/tpu-model-design-considerations-and-optimization-guide/": 1795110620,
-    "rss:google_ai:https://developers.googleblog.com/whats-new-in-tensorflow-222/": 1796845147,
+    "rss:google_ai:https://developers.googleblog.com/whats-new-in-tensorflow-222/": 1796877110,
     "rss:huggingface:https://huggingface.co/blog/Arm/edge-ai-in-wonderland": 1796211667,
-    "rss:huggingface:https://huggingface.co/blog/Dharma-AI/lenovo-nvidia-hackathon-thinkstation-pgx": 1796845147,
+    "rss:huggingface:https://huggingface.co/blog/Dharma-AI/lenovo-nvidia-hackathon-thinkstation-pgx": 1796877110,
     "rss:huggingface:https://huggingface.co/blog/Dharma-AI/predicting-fine-tuning-time": 1795578718,
-    "rss:huggingface:https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model": 1796845147,
+    "rss:huggingface:https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model": 1796877110,
     "rss:huggingface:https://huggingface.co/blog/RadixArk/daisyrose-27b-pushing-the-frontier-of-post-trainin": 1795623964,
     "rss:huggingface:https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual": 1796785331,
     "rss:huggingface:https://huggingface.co/blog/agentic-evals": 1795749750,
@@ -285,15 +290,15 @@
     "rss:huggingface:https://huggingface.co/blog/allenai/molmoweb2": 1796260622,
     "rss:huggingface:https://huggingface.co/blog/allenai/olmicro": 1796102335,
     "rss:huggingface:https://huggingface.co/blog/allenai/robotrack": 1795623964,
-    "rss:huggingface:https://huggingface.co/blog/allenai/specter3": 1796845147,
+    "rss:huggingface:https://huggingface.co/blog/allenai/specter3": 1796877110,
     "rss:huggingface:https://huggingface.co/blog/allenai/where-scientists-draw-the-line-on-ai-agents": 1796042207,
     "rss:huggingface:https://huggingface.co/blog/ggml-org/llamacpp-amd-bench": 1796211667,
     "rss:huggingface:https://huggingface.co/blog/harness-adapters-at-scale": 1795693255,
-    "rss:huggingface:https://huggingface.co/blog/harness-adapters-for-all": 1796845147,
+    "rss:huggingface:https://huggingface.co/blog/harness-adapters-for-all": 1796877110,
     "rss:huggingface:https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026": 1796393561,
     "rss:huggingface:https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models": 1796260622,
     "rss:huggingface:https://huggingface.co/blog/ibm-research/an-indic-voice-agent-with-cuga": 1796042207,
-    "rss:huggingface:https://huggingface.co/blog/ibm-research/cuga-agents-that-wake-up": 1796845147,
+    "rss:huggingface:https://huggingface.co/blog/ibm-research/cuga-agents-that-wake-up": 1796877110,
     "rss:huggingface:https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra": 1796619956,
     "rss:huggingface:https://huggingface.co/blog/ibm-research/time-series-powered-streamhouse": 1795505461,
     "rss:huggingface:https://huggingface.co/blog/inkling-2-mini-inference-hillclimb": 1796042207,
@@ -306,9 +311,9 @@
     "rss:huggingface:https://huggingface.co/blog/openrouter": 1795195516,
     "rss:huggingface:https://huggingface.co/blog/qvac/visionpsy2-blog": 1796785331,
     "rss:huggingface:https://huggingface.co/blog/qwen4": 1796785331,
-    "rss:huggingface:https://huggingface.co/blog/recall-eval": 1796845147,
+    "rss:huggingface:https://huggingface.co/blog/recall-eval": 1796877110,
     "rss:huggingface:https://huggingface.co/blog/rumble-2-flash": 1795433336,
-    "rss:huggingface:https://huggingface.co/blog/ssh-post-quantum": 1796845147,
+    "rss:huggingface:https://huggingface.co/blog/ssh-post-quantum": 1796877110,
     "rss:huggingface:https://huggingface.co/blog/training-swarms": 1796042207,
     "rss:huggingface:https://huggingface.co/blog/video-trainium3": 1796211667,
     "rss:huggingface:https://huggingface.co/blog/voice-code-bench": 1796709210,
@@ -319,7 +324,7 @@
     "rss:openai:https://openai.com/business/customer-stories/intuit": 1796785331,
     "rss:openai:https://openai.com/business/customer-stories/leave-a-nest": 1796568802,
     "rss:openai:https://openai.com/business/customer-stories/netomi-2026": 1796260622,
-    "rss:openai:https://openai.com/business/customer-stories/perplexity-builds-and-secures-codex": 1796845147,
+    "rss:openai:https://openai.com/business/customer-stories/perplexity-builds-and-secures-codex": 1796877110,
     "rss:openai:https://openai.com/business/customer-stories/pillsbury": 1796750738,
     "rss:openai:https://openai.com/business/customer-stories/richpanel-ai-customer-support": 1796042207,
     "rss:openai:https://openai.com/business/customer-stories/sierra-internal-ai-codex": 1796845147,
@@ -335,17 +340,18 @@
     "rss:openai:https://openai.com/index/expanding-ai-access-california-government": 1796845147,
     "rss:openai:https://openai.com/index/expanding-our-salesforce-partnership": 1796393561,
     "rss:openai:https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities": 1796211667,
+    "rss:openai:https://openai.com/index/how-much-water-and-electricity-does-ai-use": 1796877110,
     "rss:openai:https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast": 1795433336,
     "rss:openai:https://openai.com/index/how-we-measure-alignment": 1796750738,
     "rss:openai:https://openai.com/index/inside-the-codex-sandbox": 1795110620,
     "rss:openai:https://openai.com/index/introducing-medchembench": 1795505461,
     "rss:openai:https://openai.com/index/introducing-shirudo": 1796042207,
     "rss:openai:https://openai.com/index/joint-statement-post-quantum-cryptography": 1796422497,
-    "rss:openai:https://openai.com/index/joint-statement-recent-advances-cryptography": 1796845147,
+    "rss:openai:https://openai.com/index/joint-statement-recent-advances-cryptography": 1796877110,
     "rss:openai:https://openai.com/index/le-groupe-figaro-and-openai-announce-partnership": 1795110620,
     "rss:openai:https://openai.com/index/managing-frontier-ai-risk": 1795110620,
-    "rss:openai:https://openai.com/index/mazda-openai-automotive-design-astra": 1796845147,
-    "rss:openai:https://openai.com/index/millennium-expands-openai-access": 1796845147,
+    "rss:openai:https://openai.com/index/mazda-openai-automotive-design-astra": 1796877110,
+    "rss:openai:https://openai.com/index/millennium-expands-openai-access": 1796877110,
     "rss:openai:https://openai.com/index/openai-aws-reinvent-2026": 1796260622,
     "rss:openai:https://openai.com/index/people-must-remain-in-control-of-the-future": 1796260622,
     "rss:openai:https://openai.com/index/perplexity-and-intelligence": 1795549679,
@@ -353,21 +359,22 @@
     "rss:openai:https://openai.com/index/searching-for-distant-planets-with-astra": 1796211667,
     "rss:openai:https://openai.com/index/the-demand-for-frontier-intelligence": 1796709210,
     "rss:openai:https://openai.com/index/the-silent-consensus": 1795195516,
-    "rss:openai:https://openai.com/index/vulnerability-response-with-ai": 1796845147,
+    "rss:openai:https://openai.com/index/violence-interventions-in-chatgpt": 1796877110,
+    "rss:openai:https://openai.com/index/vulnerability-response-with-ai": 1796877110,
     "rss:together:https://www.together.ai/blog/auto-repair-for-together-gpu-clusters": 1795110620,
-    "rss:together:https://www.together.ai/blog/distilling-kimi-into-qwen": 1796845147,
+    "rss:together:https://www.together.ai/blog/distilling-kimi-into-qwen": 1796877110,
     "rss:together:https://www.together.ai/blog/how-we-do-agent-evals-at-together-ai": 1795293788,
-    "rss:together:https://www.together.ai/blog/introducing-hurdle-run-agent-evals-on-your-api-skills-and-docs": 1796845147,
-    "rss:together:https://www.together.ai/blog/introducing-preemptible-compute-the-same-compute-half-the-price": 1796845147,
+    "rss:together:https://www.together.ai/blog/introducing-hurdle-run-agent-evals-on-your-api-skills-and-docs": 1796877110,
+    "rss:together:https://www.together.ai/blog/introducing-preemptible-compute-the-same-compute-half-the-price": 1796877110,
     "rss:together:https://www.together.ai/blog/introducing-together-storage-accelerator": 1795693255,
-    "rss:together:https://www.together.ai/blog/kimi-k3-1-pro-api": 1796845147,
+    "rss:together:https://www.together.ai/blog/kimi-k3-1-pro-api": 1796877110,
     "rss:together:https://www.together.ai/blog/making-open-models-work-for-long-horizon-agentic-workloads": 1795293788,
     "rss:together:https://www.together.ai/blog/polymorphic-inference": 1795132807,
     "rss:together:https://www.together.ai/blog/qwen3-tts": 1796568802,
     "rss:together:https://www.together.ai/blog/qwen4-max": 1796665943,
     "rss:together:https://www.together.ai/blog/road-to-together-compiler": 1795549679,
-    "rss:together:https://www.together.ai/blog/security-event-prompt-leakage-for-requests-in-june-and-july-of-2026": 1796845147,
-    "rss:together:https://www.together.ai/blog/step-5-api": 1796845147,
+    "rss:together:https://www.together.ai/blog/security-event-prompt-leakage-for-requests-in-june-and-july-of-2026": 1796877110,
+    "rss:together:https://www.together.ai/blog/step-5-api": 1796877110,
     "rss:together:https://www.together.ai/blog/tencent-hy4": 1796482506,
     "rss:together:https://www.together.ai/blog/together-compiler-continual-compilation-for-ai-inference": 1795269191
   },
@@ -393,9 +400,9 @@
     "bai": {
       "baseline_done": false,
       "last_canary_at": 0,
-      "last_promo_at": 1796845155,
+      "last_promo_at": 1796877118,
       "pending": [],
-      "promo_cursor": 68,
+      "promo_cursor": 72,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -428,7 +435,7 @@
     },
     "cloudflare": {
       "baseline_done": false,
-      "last_canary_at": 1796785347,
+      "last_canary_at": 1796877118,
       "last_promo_at": 0,
       "pending": [],
       "promo_cursor": 0,
@@ -466,9 +473,7 @@
       "baseline_done": true,
       "last_canary_at": 0,
       "last_promo_at": 0,
-      "pending": [
-        "liquid/lfm-3-1.7b:free"
-      ],
+      "pending": [],
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {
@@ -481,16 +486,12 @@
           1796845155
         ],
         "meta/muse-ember-1.1:free": [
-          1,
-          1796845155
-        ],
-        "nvidia/nemotron-3.5-super-vl:free": [
-          1,
-          1796845155
-        ],
-        "recursive/flint-v1.1:free": [
           2,
-          1796845155
+          1796877118
+        ],
+        "particle-ai/particle-1:free": [
+          1,
+          1796877118
         ],
         "scaledown/toolcall:free": [
           3,
@@ -521,11 +522,13 @@
         "claude-sonnet-5",
         "codex/gpt-6-astra",
         "dark-beast-krea2",
+        "deepseek-v4-flash-0731-fast",
         "deepseek-v4-flash:0731",
         "deepseek-v4-pro",
         "deepseek-v4.1-flash",
         "deepseek-v4.1-flash-uncensored",
         "ergo",
+        "flux-2-pro",
         "gemini-3-flash",
         "gemini-3.0-pro-image",
         "gemini-3.1-flash-image",
@@ -539,6 +542,8 @@
         "gemini-4-hydrogen",
         "gemini-4-neon",
         "gemini-nano-banana-2.1",
+        "gemma-3-27b",
+        "gemma-4-uncensored",
         "gemma4:31b",
         "glm-5-3-flash-uncensored",
         "glm-5.2",
@@ -562,21 +567,28 @@
         "gpt-oss:120b",
         "gpt-oss:20b",
         "grok-4.7",
+        "grok-imagine-image",
         "hy4",
         "jev-latest",
         "kimi-k2.6",
         "kimi-k2.7-code",
         "kimi-k3",
         "kimi-k3.1-pro",
+        "kling-v3-standard-image-to-video",
         "llama-4-maverick",
         "mimo-v2.6-flash",
         "mimo-v2.6-pro",
+        "minimax-h3-image",
+        "minimax-h3-max-image-to-video",
         "minimax-m3",
         "minimax-m3.1-flash",
         "mistral-Nemo-Instruct-2407",
         "muse-spark-open",
+        "qwen-image-3",
+        "qwen-image-3-pro",
         "whisper-large-v3",
-        "whisper-large-v3-turbo"
+        "whisper-large-v3-turbo",
+        "z-image-turbo"
       ],
       "promo_cursor": 0,
       "snapshot_taken": true,
@@ -605,6 +617,7 @@
       "last_canary_at": 0,
       "last_promo_at": 0,
       "pending": [
+        "moonshotai/kimi-k3.1-pro",
         "poolside/laguna-xs-2.1",
         "stepfun-ai/step-5-preview",
         "thinkingmachines/inkling-2-mini",
@@ -615,8 +628,8 @@
       "snapshot_taken": true,
       "strikes": {
         "moonshotai/kimi-k3.1-pro": [
-          3,
-          1796260635
+          4,
+          1796877118
         ],
         "nvidia/ai-synthetic-video-detector": [
           3,
@@ -691,34 +704,41 @@
       ],
       "promo_cursor": 0,
       "snapshot_taken": true,
-      "strikes": {}
+      "strikes": {
+        "deepseek/deepseek-v4.1-flash-1017-free": [
+          1,
+          1796877118
+        ]
+      }
     },
     "zai": {
       "baseline_done": true,
       "last_canary_at": 0,
       "last_promo_at": 0,
       "pending": [
+        "glm-4.5-flash",
+        "glm-4.6v-flash",
         "glm-4.7-flash"
       ],
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {
         "glm-4.5-flash": [
-          2,
-          1796845155
+          1,
+          1796877118
         ],
         "glm-4.6v-flash": [
-          3,
-          1796260635
+          4,
+          1796877118
         ],
         "glm-4.7-flash": [
-          2,
-          1796845155
+          3,
+          1796877118
         ]
       }
     }
   },
   "strikes": {
-    "google/gemma-4-26b-a4b-it:free": 1
+    "google/gemma-4-26b-a4b-it:free": 2
   }
 }
