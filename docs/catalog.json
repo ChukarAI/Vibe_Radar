@@ -1,44 +1,6 @@
 {
-  "generated_at": 1796877241,
+  "generated_at": 1796877494,
   "provider_models": [
-    {
-      "id": "google/gemma-4-26b-a4b-it:free",
-      "provider": "google",
-      "model_id": "gemma-4-26b-a4b-it",
-      "deal_type": "free_tier",
-      "context_length": 262144,
-      "supports_tools": true,
-      "claim_url": "https://openrouter.ai/google/gemma-4-26b-a4b-it:free",
-      "summary": "Google: Gemma 4 26B A4B  (free) is now free on OpenRouter (262,144 ctx, tools: yes).",
-      "added_at": 1796750750,
-      "last_verified": 1796750741,
-      "billing": {
-        "offer_type": "free_tier",
-        "requires_card": null,
-        "requires_deposit": null,
-        "deposit_amount_usd": null,
-        "discount_percent": null,
-        "promo_code": null
-      },
-      "tiers": [],
-      "limits": {
-        "limit_basis": "unknown",
-        "rpm": null,
-        "rpd": null,
-        "rpw": null,
-        "rpmo": null,
-        "tpm": null,
-        "tpd": null,
-        "tpw": null,
-        "tpmo": null,
-        "concurrency": null,
-        "reset_window": null,
-        "limit_source": null
-      },
-      "category": "llm_api",
-      "direct_url": "https://openrouter.ai/google/gemma-4-26b-a4b-it:free",
-      "has_affiliate": false
-    },
     {
       "id": "liquid/lfm-3-1.7b:free",
       "provider": "liquid",
@@ -356,7 +318,7 @@
       ],
       "notes": "OpenAI-compatible, no key required. Rate limited; community funded.",
       "added_at": 1795110617,
-      "last_verified": 1796877118
+      "last_verified": 1796877433
     },
     {
       "name": "Kilo Gateway",
@@ -374,7 +336,7 @@
       ],
       "notes": "Keyless free models via Kilo Gateway; an optional API key raises limits.",
       "added_at": 1796200728,
-      "last_verified": 1796877118
+      "last_verified": 1796877434
     }
   ],
   "providers_catalog": [
@@ -2465,6 +2427,41 @@
           "identity_notes": null,
           "added_at": 1796532434,
           "last_verified": 1796845155
+        },
+        {
+          "id": "poolside/laguna-xs-2.1",
+          "context_length": 0,
+          "supports_tools": true,
+          "role_hint": "chat",
+          "category": "llm_api",
+          "billing": {
+            "offer_type": "free_tier",
+            "requires_card": false,
+            "requires_deposit": false,
+            "deposit_amount_usd": null,
+            "discount_percent": null,
+            "promo_code": null
+          },
+          "tiers": [],
+          "limits": {
+            "limit_basis": "unknown",
+            "rpm": null,
+            "rpd": null,
+            "rpw": null,
+            "rpmo": null,
+            "tpm": null,
+            "tpd": null,
+            "tpw": null,
+            "tpmo": null,
+            "concurrency": null,
+            "reset_window": null,
+            "limit_source": null
+          },
+          "identity": "verified",
+          "identity_checked_at": 1796877434,
+          "identity_notes": null,
+          "added_at": 1796877434,
+          "last_verified": 1796877434
         }
       ]
     },
@@ -3443,41 +3440,6 @@
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
       "models": [
-        {
-          "id": "google/gemma-4-26b-a4b-it:free",
-          "context_length": 262144,
-          "supports_tools": true,
-          "role_hint": "chat",
-          "category": "llm_api",
-          "billing": {
-            "offer_type": "free_tier",
-            "requires_card": null,
-            "requires_deposit": null,
-            "deposit_amount_usd": null,
-            "discount_percent": null,
-            "promo_code": null
-          },
-          "tiers": [],
-          "limits": {
-            "limit_basis": "unknown",
-            "rpm": null,
-            "rpd": null,
-            "rpw": null,
-            "rpmo": null,
-            "tpm": null,
-            "tpd": null,
-            "tpw": null,
-            "tpmo": null,
-            "concurrency": null,
-            "reset_window": null,
-            "limit_source": null
-          },
-          "identity": "verified",
-          "identity_checked_at": 1796750741,
-          "identity_notes": null,
-          "added_at": 1796750750,
-          "last_verified": 1796750741
-        },
         {
           "id": "liquid/lfm-3-1.7b:free",
           "context_length": 262144,
@@ -6283,10 +6245,10 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1796750750,
+          "identity_checked_at": 1796877434,
           "identity_notes": null,
           "added_at": 1796750750,
-          "last_verified": 1796750750
+          "last_verified": 1796877434
         },
         {
           "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
@@ -6753,7 +6715,7 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1795110617,
-          "last_verified": 1796877118
+          "last_verified": 1796877433
         },
         {
           "id": "mistral",
@@ -6788,7 +6750,7 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1795110617,
-          "last_verified": 1796877118
+          "last_verified": 1796877433
         },
         {
           "id": "openai",
@@ -6823,7 +6785,7 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1795110617,
-          "last_verified": 1796877118
+          "last_verified": 1796877433
         }
       ]
     },
@@ -6906,10 +6868,10 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1796785347,
+          "identity_checked_at": 1796877434,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1796785347
+          "last_verified": 1796877434
         },
         {
           "id": "nvidia/nemotron-3-ultra-550b-a55b",
@@ -6976,10 +6938,10 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1796709222,
+          "identity_checked_at": 1796877434,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1796709222
+          "last_verified": 1796877434
         }
       ]
     },
@@ -7206,18 +7168,12 @@
       ]
     }
   ],
-  "updated_at": "2026-12-10T04:34:01Z",
+  "updated_at": "2026-12-10T04:38:14Z",
   "providers": [
     {
       "id": "openrouter",
       "base_url": "https://openrouter.ai/api/v1/chat/completions",
       "models": [
-        {
-          "id": "google/gemma-4-26b-a4b-it:free",
-          "context": 262144,
-          "supports_tools": true,
-          "role_hint": "chat"
-        },
         {
           "id": "liquid/lfm-3-1.7b:free",
           "context": 262144,
@@ -7270,7 +7226,6 @@
     }
   ],
   "daily_free_chain": [
-    "openrouter/google/gemma-4-26b-a4b-it:free",
     "openrouter/liquid/lfm-3-1.7b:free",
     "openrouter/meta/muse-ember-1.1:free",
     "openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",

@@ -1,5 +1,5 @@
 {
-  "updated_at": 1796877241,
+  "updated_at": 1796877494,
   "deals": [
     {
       "key": "meta:muse-ember-1.1",
@@ -20,6 +20,45 @@
       "status": "active",
       "added_at": 1796750880,
       "expired_at": null,
+      "billing": {
+        "offer_type": "free_tier",
+        "requires_card": null,
+        "requires_deposit": null,
+        "deposit_amount_usd": null,
+        "discount_percent": null,
+        "promo_code": null
+      },
+      "tiers": [],
+      "limits": {
+        "limit_basis": "unknown",
+        "rpm": null,
+        "rpd": null,
+        "rpw": null,
+        "rpmo": null,
+        "tpm": null,
+        "tpd": null,
+        "tpw": null,
+        "tpmo": null,
+        "concurrency": null,
+        "reset_window": null,
+        "limit_source": null
+      }
+    },
+    {
+      "key": "google:gemma-4-26b-a4b-it",
+      "provider": "google",
+      "model_id": "gemma-4-26b-a4b-it",
+      "deal_type": "free_tier",
+      "routable": true,
+      "openrouter_id": "google/gemma-4-26b-a4b-it:free",
+      "claim_url": "https://openrouter.ai/google/gemma-4-26b-a4b-it:free",
+      "direct_url": "https://openrouter.ai/google/gemma-4-26b-a4b-it:free",
+      "has_affiliate": false,
+      "summary": "Google: Gemma 4 26B A4B  (free) is now free on OpenRouter (262,144 ctx, tools: yes).",
+      "status": "expired",
+      "added_at": 1796750750,
+      "expired_at": 1796877433,
+      "reason": "repeated_failures",
       "billing": {
         "offer_type": "free_tier",
         "requires_card": null,
