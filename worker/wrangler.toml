@@ -7,4 +7,4 @@ compatibility_date = "2026-12-01"
 # then replace the placeholder id below with the real one.
 [[kv_namespaces]]
 binding = "RADAR_KV"
-id = "REPLACE_WITH_KV_NAMESPACE_ID"
+id = "b7a6ffc4d8604fbfa44587171fbc2cdc"
