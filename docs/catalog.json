@@ -1,5 +1,5 @@
 {
-  "generated_at": 1796877494,
+  "generated_at": 1796877770,
   "provider_models": [
     {
       "id": "liquid/lfm-3-1.7b:free",
@@ -318,7 +318,7 @@
       ],
       "notes": "OpenAI-compatible, no key required. Rate limited; community funded.",
       "added_at": 1795110617,
-      "last_verified": 1796877433
+      "last_verified": 1796877724
     },
     {
       "name": "Kilo Gateway",
@@ -331,12 +331,11 @@
         "nvidia/nemotron-3-ultra-550b-a55b:free",
         "nvidia/nemotron-3.5-lightning:free",
         "nvidia/nemotron-3.5-super-vl:free",
-        "particle-ai/particle-1:free",
         "recursive/flint-v1.1:free"
       ],
       "notes": "Keyless free models via Kilo Gateway; an optional API key raises limits.",
       "added_at": 1796200728,
-      "last_verified": 1796877434
+      "last_verified": 1796877724
     }
   ],
   "providers_catalog": [
@@ -2462,6 +2461,41 @@
           "identity_notes": null,
           "added_at": 1796877434,
           "last_verified": 1796877434
+        },
+        {
+          "id": "stepfun-ai/step-5-preview",
+          "context_length": 0,
+          "supports_tools": true,
+          "role_hint": "chat",
+          "category": "llm_api",
+          "billing": {
+            "offer_type": "free_tier",
+            "requires_card": false,
+            "requires_deposit": false,
+            "deposit_amount_usd": null,
+            "discount_percent": null,
+            "promo_code": null
+          },
+          "tiers": [],
+          "limits": {
+            "limit_basis": "unknown",
+            "rpm": null,
+            "rpd": null,
+            "rpw": null,
+            "rpmo": null,
+            "tpm": null,
+            "tpd": null,
+            "tpw": null,
+            "tpmo": null,
+            "concurrency": null,
+            "reset_window": null,
+            "limit_source": null
+          },
+          "identity": "verified",
+          "identity_checked_at": 1796877724,
+          "identity_notes": null,
+          "added_at": 1796877724,
+          "last_verified": 1796877724
         }
       ]
     },
@@ -3891,7 +3925,43 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "models": []
+      "models": [
+        {
+          "id": "glm-4.5-flash",
+          "context_length": 131072,
+          "supports_tools": false,
+          "role_hint": "chat",
+          "category": "llm_api",
+          "billing": {
+            "offer_type": "free_tier",
+            "requires_card": false,
+            "requires_deposit": false,
+            "deposit_amount_usd": null,
+            "discount_percent": null,
+            "promo_code": null
+          },
+          "tiers": [],
+          "limits": {
+            "limit_basis": "unknown",
+            "rpm": null,
+            "rpd": null,
+            "rpw": null,
+            "rpmo": null,
+            "tpm": null,
+            "tpd": null,
+            "tpw": null,
+            "tpmo": null,
+            "concurrency": null,
+            "reset_window": null,
+            "limit_source": null
+          },
+          "identity": "verified",
+          "identity_checked_at": 1796877724,
+          "identity_notes": null,
+          "added_at": 1796877724,
+          "last_verified": 1796877724
+        }
+      ]
     },
     {
       "provider_id": "aihubmix",
@@ -6391,41 +6461,6 @@
           "last_verified": 1796877118
         },
         {
-          "id": "particle-ai/particle-1:free",
-          "context_length": 1048576,
-          "supports_tools": true,
-          "role_hint": "chat",
-          "category": "llm_api",
-          "billing": {
-            "offer_type": "free_tier",
-            "requires_card": false,
-            "requires_deposit": false,
-            "deposit_amount_usd": null,
-            "discount_percent": null,
-            "promo_code": null
-          },
-          "tiers": [],
-          "limits": {
-            "limit_basis": "unknown",
-            "rpm": null,
-            "rpd": null,
-            "rpw": null,
-            "rpmo": null,
-            "tpm": null,
-            "tpd": null,
-            "tpw": null,
-            "tpmo": null,
-            "concurrency": null,
-            "reset_window": null,
-            "limit_source": null
-          },
-          "identity": "verified",
-          "identity_checked_at": 1796845155,
-          "identity_notes": null,
-          "added_at": 1796422498,
-          "last_verified": 1796845155
-        },
-        {
           "id": "recursive/flint-v1.1:free",
           "context_length": 262144,
           "supports_tools": false,
@@ -6715,7 +6750,7 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1795110617,
-          "last_verified": 1796877433
+          "last_verified": 1796877724
         },
         {
           "id": "mistral",
@@ -6750,7 +6785,7 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1795110617,
-          "last_verified": 1796877433
+          "last_verified": 1796877724
         },
         {
           "id": "openai",
@@ -6785,7 +6820,7 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1795110617,
-          "last_verified": 1796877433
+          "last_verified": 1796877724
         }
       ]
     },
@@ -7129,46 +7164,10 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "models": [
-        {
-          "id": "deepseek/deepseek-v4.1-flash-1017-free",
-          "context_length": 0,
-          "supports_tools": true,
-          "role_hint": "chat",
-          "category": "llm_api",
-          "billing": {
-            "offer_type": "free_tier",
-            "requires_card": false,
-            "requires_deposit": false,
-            "deposit_amount_usd": null,
-            "discount_percent": null,
-            "promo_code": null
-          },
-          "tiers": [],
-          "limits": {
-            "limit_basis": "unknown",
-            "rpm": null,
-            "rpd": null,
-            "rpw": null,
-            "rpmo": null,
-            "tpm": null,
-            "tpd": null,
-            "tpw": null,
-            "tpmo": null,
-            "concurrency": null,
-            "reset_window": null,
-            "limit_source": null
-          },
-          "identity": "suspect",
-          "identity_checked_at": 1796845155,
-          "identity_notes": "echoed model 'deepseek-v4.1-flash' != requested 'deepseek/deepseek-v4.1-flash-1017-free'; echoed model 'deepseek-v4.1-flash' != requested 'deepseek/deepseek-v4.1-flash-1017-free'; echoed model 'deepseek-v4.1-flash' != requested 'deepseek/deepseek-v4.1-flash-1017-free'",
-          "added_at": 1796200728,
-          "last_verified": 1796785347
-        }
-      ]
+      "models": []
     }
   ],
-  "updated_at": "2026-12-10T04:38:14Z",
+  "updated_at": "2026-12-10T04:42:50Z",
   "providers": [
     {
       "id": "openrouter",
