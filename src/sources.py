@@ -297,8 +297,69 @@ def fetch_x_list_posts() -> list[dict]:
         return []
 
 
+_MSG_RE = re.compile(r'data-post="([A-Za-z0-9_]+)/(\d+)"')
+_TG_TEXT_RE = re.compile(r'class="tgme_widget_message_text[^"]*"[^>]*>(.*?)</div>', re.S)
+_TG_TIME_RE = re.compile(r'<time datetime="([^"]+)"')
+
+
+def _parse_telegram_page(html_text: str, channel: str) -> list[dict]:
+    """Parse a t.me/s/<channel> preview page into post dicts.
+
+    Splits on each message's data-post anchor; the message text and its
+    <time> live in the chunk that follows it. Messages without text
+    (bare photo/video, service notes) carry nothing the keyword gate can
+    match, so they are skipped.
+    """
+    items = []
+    parts = _MSG_RE.split(html_text)
+    for i in range(1, len(parts), 3):
+        ch, mid, chunk = parts[i], parts[i + 1], parts[i + 2]
+        if ch != channel:
+            continue
+        text_m = _TG_TEXT_RE.search(chunk)
+        text = _strip_html(text_m.group(1))[:2000] if text_m else ""
+        if not text:
+            continue
+        time_m = _TG_TIME_RE.search(chunk)
+        ts = _parse_date(time_m.group(1)) if time_m else int(time.time())
+        items.append(
+            {
+                "id": f"tg:{channel}:{mid}",
+                "source": f"telegram:{channel}",
+                "title": text[:120],
+                "url": f"https://t.me/{channel}/{mid}",
+                "text": text,
+                "ts": ts or int(time.time()),
+            }
+        )
+    return items
+
+
+def fetch_telegram_posts() -> list[dict]:
+    """Public t.me/s/<channel> preview pages — no login, no credentials.
+
+    Verified 2026-12-11: the plain VibeRadar User-Agent gets HTTP 200
+    with the latest ~20 posts per channel. Best-effort like every other
+    source: a failure logs a warning and returns an empty list.
+    """
+    items = []
+    for channel in config.TELEGRAM_CHANNELS:
+        url = f"https://t.me/s/{channel}"
+        try:
+            resp = _get(url)
+            if resp.status_code != 200:
+                log.warning("Telegram @%s -> %s; skipping", channel, resp.status_code)
+                continue
+            items.extend(_parse_telegram_page(resp.text, channel))
+        except requests.RequestException as exc:
+            log.warning("Telegram @%s failed: %s", channel, exc)
+    log.info("Telegram: %d posts", len(items))
+    return items
+
+
 def collect_posts() -> list[dict]:
-    posts = fetch_hn_posts() + fetch_rss_posts() + fetch_reddit_posts() + fetch_x_list_posts()
+    posts = (fetch_hn_posts() + fetch_rss_posts() + fetch_reddit_posts()
+             + fetch_x_list_posts() + fetch_telegram_posts())
     # Round-robin across sources so one prolific feed cannot starve the others
     # when the per-run cap truncates the list.
     by_source: dict[str, list[dict]] = {}

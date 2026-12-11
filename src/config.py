@@ -81,6 +81,14 @@ RSS_FEEDS = [
     ("together", "https://www.together.ai/blog/rss.xml"),
 ]
 
+# Telegram channels read as a SOURCE (public t.me/s/<channel> preview pages:
+# no login, no credentials, no card). Mohmmad-approved 2026-12-11.
+# AISaaSDealsPulse posts free/cheap API deals and free tiers (incl. OpenRouter);
+# deepseek_ai is DeepSeek's official channel (new models, API price changes).
+# Rejected the same day: @aipost (general AI news, not deals) and
+# @best_ai_tools (mostly ads). Add Mohmmad's own channels here when he sends them.
+TELEGRAM_CHANNELS = ["AISaaSDealsPulse", "deepseek_ai"]
+
 # Hostnames an extracted claim_url must match (exact or subdomain) to survive
 # the prompt-injection gate. Anything else is dropped. ALLOWED_CLAIM_DOMAINS
 # is the same list under the name the enrichment code uses.
