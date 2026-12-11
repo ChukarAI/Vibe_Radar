@@ -1,0 +1,71 @@
+name: novita-apodex-check
+on:
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check Novita Apodex promo
+        env:
+          NOVITA_API_KEY: ${{ secrets.NOVITA_API_KEY }}
+        run: |
+          python3 - <<'PYEOF'
+          import json, os, re, urllib.request, urllib.error
+          key = os.environ.get("NOVITA_API_KEY", "")
+          print("key present:", bool(key))
+          headers = {"Authorization": "Bearer " + key,
+                     "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120.0 Safari/537.36"}
+          models = []
+          try:
+              req = urllib.request.Request("https://api.novita.ai/openai/v1/models", headers=headers)
+              with urllib.request.urlopen(req, timeout=30) as r:
+                  data = json.load(r)
+                  models = data.get("data", []) if isinstance(data, dict) else []
+                  print("models status:", r.status, "count:", len(models))
+                  apodex = [m for m in models if isinstance(m, dict) and "apodex" in str(m.get("id", "")).lower()]
+                  print("apodex rows:", len(apodex))
+                  for m in apodex:
+                      print("apodex row:", m.get("id"),
+                            "in/m:", m.get("input_token_price_per_m"),
+                            "out/m:", m.get("output_token_price_per_m"))
+                  zero = [m.get("id") for m in models if isinstance(m, dict)
+                          and m.get("input_token_price_per_m") in (0, 0.0, "0")
+                          and m.get("output_token_price_per_m") in (0, 0.0, "0")]
+                  print("zero-priced models:", zero)
+          except urllib.error.HTTPError as e:
+              print("models status:", e.code)
+              try:
+                  body = e.read().decode("utf-8", "replace")[:300]
+                  body = re.sub(r"sk-[A-Za-z0-9\-_]+", "[KEY]", body)
+                  print("models error body:", body)
+              except Exception:
+                  pass
+          except Exception as e:
+              print("models error:", type(e).__name__)
+          target = None
+          for m in models:
+              if isinstance(m, dict) and "apodex" in str(m.get("id", "")).lower():
+                  target = m.get("id")
+                  break
+          if target:
+              body = json.dumps({"model": target,
+                                 "messages": [{"role": "user", "content": "Say OK"}],
+                                 "max_tokens": 5}).encode()
+              try:
+                  req = urllib.request.Request(
+                      "https://api.novita.ai/openai/v1/chat/completions", data=body,
+                      headers={**headers, "Content-Type": "application/json"}, method="POST")
+                  with urllib.request.urlopen(req, timeout=60) as r:
+                      d = json.load(r)
+                      print("chat status:", r.status, "model:", target)
+                      try:
+                          print("chat reply:", d["choices"][0]["message"]["content"][:100])
+                      except Exception:
+                          print("chat reply: (unparsable)")
+              except urllib.error.HTTPError as e:
+                  print("chat status:", e.code, "model:", target)
+              except Exception as e:
+                  print("chat error:", type(e).__name__, "model:", target)
+          else:
+              print("no apodex model in catalog; chat ping skipped")
+          PYEOF
