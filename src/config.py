@@ -187,6 +187,8 @@ TRUST_TIERS = {
     "nararouter": "B",
     "atria": "B",
     "bai": "B",
+    # Wave 3 (Mohmmad-approved, Round C)
+    "gemini": "A",
 }
 
 # Additive category on catalog/directory/feed items. The first category is
