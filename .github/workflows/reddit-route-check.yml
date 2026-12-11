@@ -1,0 +1,31 @@
+name: reddit-route-check (temp)
+on:
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Try Reddit routes from Actions IPs
+        run: |
+          python3 - <<'EOF'
+          import requests
+          UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"}
+          urls = [
+              "https://www.reddit.com/r/LocalLLaMA/new.json?limit=5",
+              "https://old.reddit.com/r/LocalLLaMA/new.json?limit=5",
+              "https://www.reddit.com/r/LocalLLaMA/new.rss",
+              "https://old.reddit.com/r/LocalLLaMA/top.json?limit=5&t=day",
+          ]
+          for u in urls:
+              try:
+                  r = requests.get(u, headers=UA, timeout=15)
+                  n = ""
+                  try:
+                      d = r.json()
+                      n = "children=%s" % len(d.get("data", {}).get("children", []))
+                  except Exception:
+                      n = "bytes=%d" % len(r.content)
+                  print(u, "->", r.status_code, n)
+              except Exception as e:
+                  print(u, "-> ERROR", type(e).__name__, str(e)[:120])
+          EOF
