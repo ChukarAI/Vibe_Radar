@@ -1,5 +1,5 @@
 {
-  "generated_at": 1796986566,
+  "generated_at": 1797028744,
   "provider_models": [
     {
       "id": "meta/muse-ember-1.1:free",
@@ -280,7 +280,7 @@
       ],
       "notes": "OpenAI-compatible, no key required. Rate limited; community funded.",
       "added_at": 1795110617,
-      "last_verified": 1796986503
+      "last_verified": 1797028699
     },
     {
       "name": "Kilo Gateway",
@@ -297,7 +297,7 @@
       ],
       "notes": "Keyless free models via Kilo Gateway; an optional API key raises limits.",
       "added_at": 1796200728,
-      "last_verified": 1796986504
+      "last_verified": 1797028699
     }
   ],
   "providers_catalog": [
@@ -348,6 +348,41 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
+          "last_verified": null
+        },
+        {
+          "id": "inkling-2-small",
+          "context_length": 0,
+          "supports_tools": null,
+          "role_hint": "chat",
+          "category": "llm_api",
+          "billing": {
+            "offer_type": "trial",
+            "requires_card": true,
+            "requires_deposit": null,
+            "deposit_amount_usd": null,
+            "discount_percent": null,
+            "promo_code": null
+          },
+          "tiers": [],
+          "limits": {
+            "limit_basis": "unknown",
+            "rpm": null,
+            "rpd": null,
+            "rpw": null,
+            "rpmo": null,
+            "tpm": null,
+            "tpd": null,
+            "tpw": null,
+            "tpmo": null,
+            "concurrency": null,
+            "reset_window": null,
+            "limit_source": null
+          },
+          "identity": "unknown",
+          "identity_checked_at": null,
+          "identity_notes": null,
+          "added_at": 1797028699,
           "last_verified": null
         },
         {
@@ -2505,10 +2540,10 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1796709222,
+          "identity_checked_at": 1797028699,
           "identity_notes": null,
           "added_at": 1796393562,
-          "last_verified": 1796709222
+          "last_verified": 1797028699
         },
         {
           "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
@@ -2610,10 +2645,10 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1796750750,
+          "identity_checked_at": 1797028699,
           "identity_notes": null,
           "added_at": 1796482516,
-          "last_verified": 1796750750
+          "last_verified": 1797028699
         },
         {
           "id": "nvidia/nemotron-3.5-content-safety",
@@ -4319,10 +4354,10 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1796877724,
+          "identity_checked_at": 1797028699,
           "identity_notes": null,
           "added_at": 1796877724,
-          "last_verified": 1796877724
+          "last_verified": 1797028699
         }
       ]
     },
@@ -6678,7 +6713,7 @@
             "limit_source": null
           },
           "identity": "suspect",
-          "identity_checked_at": 1796986504,
+          "identity_checked_at": 1797028699,
           "identity_notes": "needle test failed for claimed >=128K context",
           "added_at": 1796986504,
           "last_verified": 1796986504
@@ -7148,7 +7183,7 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1795110617,
-          "last_verified": 1796986503
+          "last_verified": 1797028699
         },
         {
           "id": "mistral",
@@ -7183,7 +7218,7 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1795110617,
-          "last_verified": 1796986503
+          "last_verified": 1797028699
         },
         {
           "id": "openai",
@@ -7218,7 +7253,7 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1795110617,
-          "last_verified": 1796986503
+          "last_verified": 1797028699
         }
       ]
     },
@@ -7336,10 +7371,10 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1796845155,
+          "identity_checked_at": 1797028699,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1796845155
+          "last_verified": 1797028699
         },
         {
           "id": "nvidia/nemotron-3.5-lightning-30b-a3b",
@@ -7371,10 +7406,10 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1796877434,
+          "identity_checked_at": 1797028699,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1796877434
+          "last_verified": 1797028699
         }
       ]
     },
@@ -7593,15 +7628,15 @@
             "limit_source": null
           },
           "identity": "suspect",
-          "identity_checked_at": 1796986504,
-          "identity_notes": "echoed model 'deepseek-v4.1-flash' != requested 'deepseek/deepseek-v4.1-flash-1017-free'; echoed model 'deepseek-v4.1-flash' != requested 'deepseek/deepseek-v4.1-flash-1017-free'; echoed model 'deepseek-v4.1-flash' != requested 'deepseek/deepseek-v4.1-flash-1017-free'",
+          "identity_checked_at": 1797028699,
+          "identity_notes": "echoed model 'deepseek-v4.1-flash' != requested 'deepseek/deepseek-v4.1-flash-1017-free'; echoed model 'deepseek-v4.1-flash' != requested 'deepseek/deepseek-v4.1-flash-1017-free'",
           "added_at": 1796893627,
           "last_verified": 1796986504
         }
       ]
     }
   ],
-  "updated_at": "2026-12-11T10:56:06Z",
+  "updated_at": "2026-12-11T22:39:04Z",
   "providers": [
     {
       "id": "openrouter",
