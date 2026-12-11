@@ -1,5 +1,5 @@
 {
-  "generated_at": 1796951287,
+  "generated_at": 1796952557,
   "provider_models": [
     {
       "id": "liquid/lfm-3-1.7b:free",
@@ -318,7 +318,7 @@
       ],
       "notes": "OpenAI-compatible, no key required. Rate limited; community funded.",
       "added_at": 1795110617,
-      "last_verified": 1796951226
+      "last_verified": 1796952482
     },
     {
       "name": "Kilo Gateway",
@@ -335,7 +335,7 @@
       ],
       "notes": "Keyless free models via Kilo Gateway; an optional API key raises limits.",
       "added_at": 1796200728,
-      "last_verified": 1796951226
+      "last_verified": 1796952483
     }
   ],
   "providers_catalog": [
@@ -1928,6 +1928,197 @@
       ]
     },
     {
+      "provider_id": "gemini",
+      "name": "Google Gemini",
+      "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+      "trust_tier": "A",
+      "access_section": "truly_free",
+      "requires_key": true,
+      "claim_url": "https://aistudio.google.com",
+      "direct_url": "https://aistudio.google.com",
+      "has_affiliate": false,
+      "category": "llm_api",
+      "wire_format": "openai_compat",
+      "verification_status": "live_probed",
+      "models": [
+        {
+          "id": "gemini-3.1-flash-lite",
+          "context_length": 1048576,
+          "supports_tools": null,
+          "role_hint": "chat",
+          "category": "llm_api",
+          "billing": {
+            "offer_type": "free_tier",
+            "requires_card": false,
+            "requires_deposit": false,
+            "deposit_amount_usd": null,
+            "discount_percent": null,
+            "promo_code": null
+          },
+          "tiers": [],
+          "limits": {
+            "limit_basis": "tokens",
+            "rpm": 10,
+            "rpd": 1500,
+            "rpw": null,
+            "rpmo": null,
+            "tpm": null,
+            "tpd": null,
+            "tpw": null,
+            "tpmo": null,
+            "concurrency": null,
+            "reset_window": null,
+            "limit_source": "reported"
+          },
+          "identity": "verified",
+          "identity_checked_at": 1796952483,
+          "identity_notes": null,
+          "added_at": 1796952483,
+          "last_verified": 1796952483
+        },
+        {
+          "id": "gemini-3.5-flash-lite",
+          "context_length": 1048576,
+          "supports_tools": null,
+          "role_hint": "chat",
+          "category": "llm_api",
+          "billing": {
+            "offer_type": "free_tier",
+            "requires_card": false,
+            "requires_deposit": false,
+            "deposit_amount_usd": null,
+            "discount_percent": null,
+            "promo_code": null
+          },
+          "tiers": [],
+          "limits": {
+            "limit_basis": "tokens",
+            "rpm": 10,
+            "rpd": 1500,
+            "rpw": null,
+            "rpmo": null,
+            "tpm": null,
+            "tpd": null,
+            "tpw": null,
+            "tpmo": null,
+            "concurrency": null,
+            "reset_window": null,
+            "limit_source": "reported"
+          },
+          "identity": "verified",
+          "identity_checked_at": 1796952483,
+          "identity_notes": null,
+          "added_at": 1796952483,
+          "last_verified": 1796952483
+        },
+        {
+          "id": "gemini-3.6-flash",
+          "context_length": 1048576,
+          "supports_tools": null,
+          "role_hint": "chat",
+          "category": "llm_api",
+          "billing": {
+            "offer_type": "free_tier",
+            "requires_card": false,
+            "requires_deposit": false,
+            "deposit_amount_usd": null,
+            "discount_percent": null,
+            "promo_code": null
+          },
+          "tiers": [],
+          "limits": {
+            "limit_basis": "tokens",
+            "rpm": 10,
+            "rpd": 1500,
+            "rpw": null,
+            "rpmo": null,
+            "tpm": null,
+            "tpd": null,
+            "tpw": null,
+            "tpmo": null,
+            "concurrency": null,
+            "reset_window": null,
+            "limit_source": "reported"
+          },
+          "identity": "verified",
+          "identity_checked_at": 1796952483,
+          "identity_notes": null,
+          "added_at": 1796952483,
+          "last_verified": 1796952483
+        },
+        {
+          "id": "gemini-3.8-flash",
+          "context_length": 1048576,
+          "supports_tools": null,
+          "role_hint": "chat",
+          "category": "llm_api",
+          "billing": {
+            "offer_type": "free_tier",
+            "requires_card": false,
+            "requires_deposit": false,
+            "deposit_amount_usd": null,
+            "discount_percent": null,
+            "promo_code": null
+          },
+          "tiers": [],
+          "limits": {
+            "limit_basis": "tokens",
+            "rpm": 10,
+            "rpd": 1500,
+            "rpw": null,
+            "rpmo": null,
+            "tpm": null,
+            "tpd": null,
+            "tpw": null,
+            "tpmo": null,
+            "concurrency": null,
+            "reset_window": null,
+            "limit_source": "reported"
+          },
+          "identity": "verified",
+          "identity_checked_at": 1796952483,
+          "identity_notes": null,
+          "added_at": 1796952483,
+          "last_verified": 1796952483
+        },
+        {
+          "id": "gemini-4-hydrogen",
+          "context_length": 1048576,
+          "supports_tools": null,
+          "role_hint": "chat",
+          "category": "llm_api",
+          "billing": {
+            "offer_type": "free_tier",
+            "requires_card": false,
+            "requires_deposit": false,
+            "deposit_amount_usd": null,
+            "discount_percent": null,
+            "promo_code": null
+          },
+          "tiers": [],
+          "limits": {
+            "limit_basis": "tokens",
+            "rpm": 10,
+            "rpd": 1500,
+            "rpw": null,
+            "rpmo": null,
+            "tpm": null,
+            "tpd": null,
+            "tpw": null,
+            "tpmo": null,
+            "concurrency": null,
+            "reset_window": null,
+            "limit_source": "reported"
+          },
+          "identity": "verified",
+          "identity_checked_at": 1796952483,
+          "identity_notes": null,
+          "added_at": 1796952483,
+          "last_verified": 1796952483
+        }
+      ]
+    },
+    {
       "provider_id": "groq",
       "name": "Groq",
       "base_url": "https://api.groq.com/openai/v1",
@@ -2706,6 +2897,41 @@
           "identity_notes": null,
           "added_at": 1796951226,
           "last_verified": 1796951226
+        },
+        {
+          "id": "z-ai/glm-5.3-flash",
+          "context_length": 0,
+          "supports_tools": true,
+          "role_hint": "chat",
+          "category": "llm_api",
+          "billing": {
+            "offer_type": "free_tier",
+            "requires_card": false,
+            "requires_deposit": false,
+            "deposit_amount_usd": null,
+            "discount_percent": null,
+            "promo_code": null
+          },
+          "tiers": [],
+          "limits": {
+            "limit_basis": "unknown",
+            "rpm": null,
+            "rpd": null,
+            "rpw": null,
+            "rpmo": null,
+            "tpm": null,
+            "tpd": null,
+            "tpw": null,
+            "tpmo": null,
+            "concurrency": null,
+            "reset_window": null,
+            "limit_source": null
+          },
+          "identity": "verified",
+          "identity_checked_at": 1796952483,
+          "identity_notes": null,
+          "added_at": 1796952483,
+          "last_verified": 1796952483
         }
       ]
     },
@@ -6595,10 +6821,10 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1796845155,
+          "identity_checked_at": 1796952483,
           "identity_notes": null,
           "added_at": 1796845155,
-          "last_verified": 1796845155
+          "last_verified": 1796952483
         },
         {
           "id": "nvidia/nemotron-3-ultra-550b-a55b:free",
@@ -6630,10 +6856,10 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1796845155,
+          "identity_checked_at": 1796952483,
           "identity_notes": null,
           "added_at": 1796845155,
-          "last_verified": 1796845155
+          "last_verified": 1796952483
         },
         {
           "id": "nvidia/nemotron-3.5-lightning:free",
@@ -6995,7 +7221,7 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1795110617,
-          "last_verified": 1796951226
+          "last_verified": 1796952482
         },
         {
           "id": "mistral",
@@ -7030,7 +7256,7 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1795110617,
-          "last_verified": 1796951226
+          "last_verified": 1796952482
         },
         {
           "id": "openai",
@@ -7065,7 +7291,7 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1795110617,
-          "last_verified": 1796951226
+          "last_verified": 1796952482
         }
       ]
     },
@@ -7440,7 +7666,7 @@
             "limit_source": null
           },
           "identity": "suspect",
-          "identity_checked_at": 1796951226,
+          "identity_checked_at": 1796952483,
           "identity_notes": "echoed model 'deepseek-v4.1-flash' != requested 'deepseek/deepseek-v4.1-flash-1017-free'; echoed model 'deepseek-v4.1-flash' != requested 'deepseek/deepseek-v4.1-flash-1017-free'; echoed model 'deepseek-v4.1-flash' != requested 'deepseek/deepseek-v4.1-flash-1017-free'",
           "added_at": 1796893627,
           "last_verified": 1796893627
@@ -7448,7 +7674,7 @@
       ]
     }
   ],
-  "updated_at": "2026-12-11T01:08:07Z",
+  "updated_at": "2026-12-11T01:29:17Z",
   "providers": [
     {
       "id": "openrouter",
