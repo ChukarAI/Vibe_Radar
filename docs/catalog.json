@@ -1,5 +1,5 @@
 {
-  "generated_at": 1796893672,
+  "generated_at": 1796951287,
   "provider_models": [
     {
       "id": "liquid/lfm-3-1.7b:free",
@@ -49,7 +49,7 @@
       "claim_url": "https://openrouter.ai/meta/muse-ember-1.1:free",
       "summary": "Meta: Muse Ember 1.1 (free) is now free on OpenRouter (1,048,576 ctx, tools: yes).",
       "added_at": 1796750750,
-      "last_verified": 1796845151,
+      "last_verified": 1796951223,
       "billing": {
         "offer_type": "free_tier",
         "requires_card": null,
@@ -125,7 +125,7 @@
       "claim_url": "https://openrouter.ai/nvidia/nemotron-3-ultra-550b-a55b:free",
       "summary": "NVIDIA: Nemotron 3 Ultra (free) is now free on OpenRouter (1,000,000 ctx, tools: yes).",
       "added_at": 1796159213,
-      "last_verified": 1796845155,
+      "last_verified": 1796951226,
       "billing": {
         "offer_type": "free_tier",
         "requires_card": null,
@@ -318,7 +318,7 @@
       ],
       "notes": "OpenAI-compatible, no key required. Rate limited; community funded.",
       "added_at": 1795110617,
-      "last_verified": 1796893627
+      "last_verified": 1796951226
     },
     {
       "name": "Kilo Gateway",
@@ -335,7 +335,7 @@
       ],
       "notes": "Keyless free models via Kilo Gateway; an optional API key raises limits.",
       "added_at": 1796200728,
-      "last_verified": 1796893627
+      "last_verified": 1796951226
     }
   ],
   "providers_catalog": [
@@ -439,6 +439,146 @@
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
       "models": [
+        {
+          "id": "google/gemma-4-26b-a4b-it:free",
+          "context_length": 262144,
+          "supports_tools": true,
+          "role_hint": "chat",
+          "category": "llm_api",
+          "billing": {
+            "offer_type": "free_tier",
+            "requires_card": false,
+            "requires_deposit": false,
+            "deposit_amount_usd": null,
+            "discount_percent": null,
+            "promo_code": null
+          },
+          "tiers": [],
+          "limits": {
+            "limit_basis": "unknown",
+            "rpm": null,
+            "rpd": null,
+            "rpw": null,
+            "rpmo": null,
+            "tpm": null,
+            "tpd": null,
+            "tpw": null,
+            "tpmo": null,
+            "concurrency": null,
+            "reset_window": null,
+            "limit_source": null
+          },
+          "identity": "unknown",
+          "identity_checked_at": null,
+          "identity_notes": null,
+          "added_at": 1796951226,
+          "last_verified": null
+        },
+        {
+          "id": "google/gemma-4-31b-it:free",
+          "context_length": 262144,
+          "supports_tools": true,
+          "role_hint": "chat",
+          "category": "llm_api",
+          "billing": {
+            "offer_type": "free_tier",
+            "requires_card": false,
+            "requires_deposit": false,
+            "deposit_amount_usd": null,
+            "discount_percent": null,
+            "promo_code": null
+          },
+          "tiers": [],
+          "limits": {
+            "limit_basis": "unknown",
+            "rpm": null,
+            "rpd": null,
+            "rpw": null,
+            "rpmo": null,
+            "tpm": null,
+            "tpd": null,
+            "tpw": null,
+            "tpmo": null,
+            "concurrency": null,
+            "reset_window": null,
+            "limit_source": null
+          },
+          "identity": "unknown",
+          "identity_checked_at": null,
+          "identity_notes": null,
+          "added_at": 1796951226,
+          "last_verified": null
+        },
+        {
+          "id": "google/lyria-3-clip-preview",
+          "context_length": 1048576,
+          "supports_tools": false,
+          "role_hint": "chat",
+          "category": "llm_api",
+          "billing": {
+            "offer_type": "free_tier",
+            "requires_card": false,
+            "requires_deposit": false,
+            "deposit_amount_usd": null,
+            "discount_percent": null,
+            "promo_code": null
+          },
+          "tiers": [],
+          "limits": {
+            "limit_basis": "unknown",
+            "rpm": null,
+            "rpd": null,
+            "rpw": null,
+            "rpmo": null,
+            "tpm": null,
+            "tpd": null,
+            "tpw": null,
+            "tpmo": null,
+            "concurrency": null,
+            "reset_window": null,
+            "limit_source": null
+          },
+          "identity": "unknown",
+          "identity_checked_at": null,
+          "identity_notes": null,
+          "added_at": 1796951226,
+          "last_verified": null
+        },
+        {
+          "id": "google/lyria-3-pro-preview",
+          "context_length": 1048576,
+          "supports_tools": false,
+          "role_hint": "chat",
+          "category": "llm_api",
+          "billing": {
+            "offer_type": "free_tier",
+            "requires_card": false,
+            "requires_deposit": false,
+            "deposit_amount_usd": null,
+            "discount_percent": null,
+            "promo_code": null
+          },
+          "tiers": [],
+          "limits": {
+            "limit_basis": "unknown",
+            "rpm": null,
+            "rpd": null,
+            "rpw": null,
+            "rpmo": null,
+            "tpm": null,
+            "tpd": null,
+            "tpw": null,
+            "tpmo": null,
+            "concurrency": null,
+            "reset_window": null,
+            "limit_source": null
+          },
+          "identity": "unknown",
+          "identity_checked_at": null,
+          "identity_notes": null,
+          "added_at": 1796951226,
+          "last_verified": null
+        },
         {
           "id": "openrouter/free",
           "context_length": 200000,
@@ -2531,6 +2671,41 @@
           "identity_notes": null,
           "added_at": 1796893627,
           "last_verified": 1796893627
+        },
+        {
+          "id": "thinkingmachines/inkling-2-small",
+          "context_length": 0,
+          "supports_tools": null,
+          "role_hint": "chat",
+          "category": "llm_api",
+          "billing": {
+            "offer_type": "free_tier",
+            "requires_card": false,
+            "requires_deposit": false,
+            "deposit_amount_usd": null,
+            "discount_percent": null,
+            "promo_code": null
+          },
+          "tiers": [],
+          "limits": {
+            "limit_basis": "unknown",
+            "rpm": null,
+            "rpd": null,
+            "rpw": null,
+            "rpmo": null,
+            "tpm": null,
+            "tpd": null,
+            "tpw": null,
+            "tpmo": null,
+            "concurrency": null,
+            "reset_window": null,
+            "limit_source": null
+          },
+          "identity": "verified",
+          "identity_checked_at": 1796951226,
+          "identity_notes": null,
+          "added_at": 1796951226,
+          "last_verified": 1796951226
         }
       ]
     },
@@ -3574,10 +3749,10 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1796845151,
+          "identity_checked_at": 1796951223,
           "identity_notes": null,
           "added_at": 1796750750,
-          "last_verified": 1796845151
+          "last_verified": 1796951223
         },
         {
           "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
@@ -3644,10 +3819,10 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1796845155,
+          "identity_checked_at": 1796951226,
           "identity_notes": null,
           "added_at": 1796159213,
-          "last_verified": 1796845155
+          "last_verified": 1796951226
         },
         {
           "id": "nvidia/nemotron-3.5-lightning:free",
@@ -6820,7 +6995,7 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1795110617,
-          "last_verified": 1796893627
+          "last_verified": 1796951226
         },
         {
           "id": "mistral",
@@ -6855,7 +7030,7 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1795110617,
-          "last_verified": 1796893627
+          "last_verified": 1796951226
         },
         {
           "id": "openai",
@@ -6890,7 +7065,7 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1795110617,
-          "last_verified": 1796893627
+          "last_verified": 1796951226
         }
       ]
     },
@@ -7265,15 +7440,15 @@
             "limit_source": null
           },
           "identity": "suspect",
-          "identity_checked_at": 1796893627,
-          "identity_notes": "echoed model 'deepseek-v4.1-flash' != requested 'deepseek/deepseek-v4.1-flash-1017-free'",
+          "identity_checked_at": 1796951226,
+          "identity_notes": "echoed model 'deepseek-v4.1-flash' != requested 'deepseek/deepseek-v4.1-flash-1017-free'; echoed model 'deepseek-v4.1-flash' != requested 'deepseek/deepseek-v4.1-flash-1017-free'; echoed model 'deepseek-v4.1-flash' != requested 'deepseek/deepseek-v4.1-flash-1017-free'",
           "added_at": 1796893627,
           "last_verified": 1796893627
         }
       ]
     }
   ],
-  "updated_at": "2026-12-10T09:07:52Z",
+  "updated_at": "2026-12-11T01:08:07Z",
   "providers": [
     {
       "id": "openrouter",
