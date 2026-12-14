@@ -1,6 +1,44 @@
 {
-  "generated_at": 1797194319,
+  "generated_at": 1797239933,
   "provider_models": [
+    {
+      "id": "google/gemma-4-26b-a4b-it:free",
+      "provider": "google",
+      "model_id": "gemma-4-26b-a4b-it",
+      "deal_type": "free_tier",
+      "context_length": 262144,
+      "supports_tools": true,
+      "claim_url": "https://openrouter.ai/google/gemma-4-26b-a4b-it:free",
+      "summary": "Google: Gemma 4 26B A4B  (free) is now free on OpenRouter (262,144 ctx, tools: yes).",
+      "added_at": 1797239869,
+      "last_verified": 1797239869,
+      "billing": {
+        "offer_type": "free_tier",
+        "requires_card": null,
+        "requires_deposit": null,
+        "deposit_amount_usd": null,
+        "discount_percent": null,
+        "promo_code": null
+      },
+      "tiers": [],
+      "limits": {
+        "limit_basis": "unknown",
+        "rpm": null,
+        "rpd": null,
+        "rpw": null,
+        "rpmo": null,
+        "tpm": null,
+        "tpd": null,
+        "tpw": null,
+        "tpmo": null,
+        "concurrency": null,
+        "reset_window": null,
+        "limit_source": null
+      },
+      "category": "llm_api",
+      "direct_url": "https://openrouter.ai/google/gemma-4-26b-a4b-it:free",
+      "has_affiliate": false
+    },
     {
       "id": "liquid/lfm-3-1.7b:free",
       "provider": "liquid",
@@ -318,7 +356,7 @@
       ],
       "notes": "OpenAI-compatible, no key required. Rate limited; community funded.",
       "added_at": 1795110617,
-      "last_verified": 1797194171
+      "last_verified": 1797239869
     },
     {
       "name": "Kilo Gateway",
@@ -326,13 +364,16 @@
       "check_url": "https://api.kilo.ai/api/gateway/models",
       "models": [
         "kilo-auto/free",
+        "meta/muse-ember-1.1:free",
         "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+        "nvidia/nemotron-3-ultra-550b-a55b:free",
         "nvidia/nemotron-3.5-lightning:free",
-        "nvidia/nemotron-3.5-super-vl:free"
+        "nvidia/nemotron-3.5-super-vl:free",
+        "recursive/flint-v1.1:free"
       ],
       "notes": "Keyless free models via Kilo Gateway; an optional API key raises limits.",
       "added_at": 1796200728,
-      "last_verified": 1797194171
+      "last_verified": 1797239869
     }
   ],
   "providers_catalog": [
@@ -2933,7 +2974,7 @@
         {
           "id": "thinkingmachines/inkling-2-small",
           "context_length": 0,
-          "supports_tools": null,
+          "supports_tools": true,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -2960,10 +3001,10 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1796951226,
+          "identity_checked_at": 1797239869,
           "identity_notes": null,
           "added_at": 1796951226,
-          "last_verified": 1796951226
+          "last_verified": 1797239869
         },
         {
           "id": "z-ai/glm-5.3-flash",
@@ -3977,6 +4018,41 @@
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
       "models": [
+        {
+          "id": "google/gemma-4-26b-a4b-it:free",
+          "context_length": 262144,
+          "supports_tools": true,
+          "role_hint": "chat",
+          "category": "llm_api",
+          "billing": {
+            "offer_type": "free_tier",
+            "requires_card": null,
+            "requires_deposit": null,
+            "deposit_amount_usd": null,
+            "discount_percent": null,
+            "promo_code": null
+          },
+          "tiers": [],
+          "limits": {
+            "limit_basis": "unknown",
+            "rpm": null,
+            "rpd": null,
+            "rpw": null,
+            "rpmo": null,
+            "tpm": null,
+            "tpd": null,
+            "tpw": null,
+            "tpmo": null,
+            "concurrency": null,
+            "reset_window": null,
+            "limit_source": null
+          },
+          "identity": "verified",
+          "identity_checked_at": 1797239869,
+          "identity_notes": null,
+          "added_at": 1797239869,
+          "last_verified": 1797239869
+        },
         {
           "id": "liquid/lfm-3-1.7b:free",
           "context_length": 262144,
@@ -6821,7 +6897,42 @@
           "identity_checked_at": 1797080107,
           "identity_notes": null,
           "added_at": 1796986504,
-          "last_verified": 1797080107
+          "last_verified": 1797239869
+        },
+        {
+          "id": "meta/muse-ember-1.1:free",
+          "context_length": 1048576,
+          "supports_tools": true,
+          "role_hint": "chat",
+          "category": "llm_api",
+          "billing": {
+            "offer_type": "free_tier",
+            "requires_card": false,
+            "requires_deposit": false,
+            "deposit_amount_usd": null,
+            "discount_percent": null,
+            "promo_code": null
+          },
+          "tiers": [],
+          "limits": {
+            "limit_basis": "unknown",
+            "rpm": null,
+            "rpd": null,
+            "rpw": null,
+            "rpmo": null,
+            "tpm": null,
+            "tpd": null,
+            "tpw": null,
+            "tpmo": null,
+            "concurrency": null,
+            "reset_window": null,
+            "limit_source": null
+          },
+          "identity": "verified",
+          "identity_checked_at": 1797239869,
+          "identity_notes": null,
+          "added_at": 1797239869,
+          "last_verified": 1797239869
         },
         {
           "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
@@ -6857,6 +6968,41 @@
           "identity_notes": null,
           "added_at": 1796845155,
           "last_verified": 1797194171
+        },
+        {
+          "id": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "context_length": 1000000,
+          "supports_tools": true,
+          "role_hint": "chat",
+          "category": "llm_api",
+          "billing": {
+            "offer_type": "free_tier",
+            "requires_card": false,
+            "requires_deposit": false,
+            "deposit_amount_usd": null,
+            "discount_percent": null,
+            "promo_code": null
+          },
+          "tiers": [],
+          "limits": {
+            "limit_basis": "unknown",
+            "rpm": null,
+            "rpd": null,
+            "rpw": null,
+            "rpmo": null,
+            "tpm": null,
+            "tpd": null,
+            "tpw": null,
+            "tpmo": null,
+            "concurrency": null,
+            "reset_window": null,
+            "limit_source": null
+          },
+          "identity": "verified",
+          "identity_checked_at": 1797239869,
+          "identity_notes": null,
+          "added_at": 1797239869,
+          "last_verified": 1797239869
         },
         {
           "id": "nvidia/nemotron-3.5-lightning:free",
@@ -6927,6 +7073,41 @@
           "identity_notes": null,
           "added_at": 1796211668,
           "last_verified": 1797194171
+        },
+        {
+          "id": "recursive/flint-v1.1:free",
+          "context_length": 262144,
+          "supports_tools": true,
+          "role_hint": "chat",
+          "category": "llm_api",
+          "billing": {
+            "offer_type": "free_tier",
+            "requires_card": false,
+            "requires_deposit": false,
+            "deposit_amount_usd": null,
+            "discount_percent": null,
+            "promo_code": null
+          },
+          "tiers": [],
+          "limits": {
+            "limit_basis": "unknown",
+            "rpm": null,
+            "rpd": null,
+            "rpw": null,
+            "rpmo": null,
+            "tpm": null,
+            "tpd": null,
+            "tpw": null,
+            "tpmo": null,
+            "concurrency": null,
+            "reset_window": null,
+            "limit_source": null
+          },
+          "identity": "verified",
+          "identity_checked_at": 1797239869,
+          "identity_notes": null,
+          "added_at": 1797239869,
+          "last_verified": 1797239869
         }
       ]
     },
@@ -7183,7 +7364,7 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1795110617,
-          "last_verified": 1797194171
+          "last_verified": 1797239869
         },
         {
           "id": "mistral",
@@ -7218,7 +7399,7 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1795110617,
-          "last_verified": 1797194171
+          "last_verified": 1797239869
         },
         {
           "id": "openai",
@@ -7253,7 +7434,7 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1795110617,
-          "last_verified": 1797194171
+          "last_verified": 1797239869
         }
       ]
     },
@@ -7406,10 +7587,10 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1797140759,
+          "identity_checked_at": 1797239869,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1797140759
+          "last_verified": 1797239869
         }
       ]
     },
@@ -7636,12 +7817,18 @@
       ]
     }
   ],
-  "updated_at": "2026-12-13T20:38:39Z",
+  "updated_at": "2026-12-14T09:18:53Z",
   "providers": [
     {
       "id": "openrouter",
       "base_url": "https://openrouter.ai/api/v1/chat/completions",
       "models": [
+        {
+          "id": "google/gemma-4-26b-a4b-it:free",
+          "context": 262144,
+          "supports_tools": true,
+          "role_hint": "chat"
+        },
         {
           "id": "liquid/lfm-3-1.7b:free",
           "context": 262144,
@@ -7694,6 +7881,7 @@
     }
   ],
   "daily_free_chain": [
+    "openrouter/google/gemma-4-26b-a4b-it:free",
     "openrouter/liquid/lfm-3-1.7b:free",
     "openrouter/meta/muse-ember-1.1:free",
     "openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
