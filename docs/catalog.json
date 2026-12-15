@@ -1,5 +1,5 @@
 {
-  "generated_at": 1797325720,
+  "generated_at": 1797374330,
   "provider_models": [
     {
       "id": "google/gemma-4-26b-a4b-it:free",
@@ -356,7 +356,7 @@
       ],
       "notes": "OpenAI-compatible, no key required. Rate limited; community funded.",
       "added_at": 1795110617,
-      "last_verified": 1797325627
+      "last_verified": 1797374305
     },
     {
       "name": "Kilo Gateway",
@@ -373,7 +373,18 @@
       ],
       "notes": "Keyless free models via Kilo Gateway; an optional API key raises limits.",
       "added_at": 1796200728,
-      "last_verified": 1797325627
+      "last_verified": 1797374305
+    },
+    {
+      "name": "LLM7",
+      "base_url": "https://api.llm7.io/v1",
+      "check_url": "https://api.llm7.io/v1/models",
+      "models": [
+        "gemma4:31b"
+      ],
+      "notes": "Keyless free models via LLM7; an optional API key raises limits.",
+      "added_at": 1797374305,
+      "last_verified": 1797374305
     }
   ],
   "providers_catalog": [
@@ -685,6 +696,41 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796211668,
+          "last_verified": null
+        },
+        {
+          "id": "scaledown/toolcall-fast:free",
+          "context_length": 100000,
+          "supports_tools": true,
+          "role_hint": "chat",
+          "category": "llm_api",
+          "billing": {
+            "offer_type": "free_tier",
+            "requires_card": false,
+            "requires_deposit": false,
+            "deposit_amount_usd": null,
+            "discount_percent": null,
+            "promo_code": null
+          },
+          "tiers": [],
+          "limits": {
+            "limit_basis": "unknown",
+            "rpm": null,
+            "rpd": null,
+            "rpw": null,
+            "rpmo": null,
+            "tpm": null,
+            "tpd": null,
+            "tpw": null,
+            "tpmo": null,
+            "concurrency": null,
+            "reset_window": null,
+            "limit_source": null
+          },
+          "identity": "unknown",
+          "identity_checked_at": null,
+          "identity_notes": null,
+          "added_at": 1797374305,
           "last_verified": null
         },
         {
@@ -2727,41 +2773,6 @@
           "last_verified": 1797194171
         },
         {
-          "id": "nvidia/llama-3.1-nemotron-safety-guard-8b-v3",
-          "context_length": 0,
-          "supports_tools": null,
-          "role_hint": "chat",
-          "category": "llm_api",
-          "billing": {
-            "offer_type": "free_tier",
-            "requires_card": false,
-            "requires_deposit": false,
-            "deposit_amount_usd": null,
-            "discount_percent": null,
-            "promo_code": null
-          },
-          "tiers": [],
-          "limits": {
-            "limit_basis": "unknown",
-            "rpm": null,
-            "rpd": null,
-            "rpw": null,
-            "rpmo": null,
-            "tpm": null,
-            "tpd": null,
-            "tpw": null,
-            "tpmo": null,
-            "concurrency": null,
-            "reset_window": null,
-            "limit_source": null
-          },
-          "identity": "verified",
-          "identity_checked_at": 1797028699,
-          "identity_notes": null,
-          "added_at": 1796393562,
-          "last_verified": 1797028699
-        },
-        {
           "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
           "context_length": 0,
           "supports_tools": false,
@@ -2931,10 +2942,10 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1797080107,
+          "identity_checked_at": 1797374305,
           "identity_notes": null,
           "added_at": 1796508344,
-          "last_verified": 1797080107
+          "last_verified": 1797374305
         },
         {
           "id": "nvidia/nemotron-3.5-super-vl-120b-a12b",
@@ -3145,41 +3156,6 @@
           "identity_notes": null,
           "added_at": 1796951226,
           "last_verified": 1797239869
-        },
-        {
-          "id": "z-ai/glm-5.3-flash",
-          "context_length": 0,
-          "supports_tools": true,
-          "role_hint": "chat",
-          "category": "llm_api",
-          "billing": {
-            "offer_type": "free_tier",
-            "requires_card": false,
-            "requires_deposit": false,
-            "deposit_amount_usd": null,
-            "discount_percent": null,
-            "promo_code": null
-          },
-          "tiers": [],
-          "limits": {
-            "limit_basis": "unknown",
-            "rpm": null,
-            "rpd": null,
-            "rpw": null,
-            "rpmo": null,
-            "tpm": null,
-            "tpd": null,
-            "tpw": null,
-            "tpmo": null,
-            "concurrency": null,
-            "reset_window": null,
-            "limit_source": null
-          },
-          "identity": "verified",
-          "identity_checked_at": 1796952483,
-          "identity_notes": null,
-          "added_at": 1796952483,
-          "last_verified": 1796952483
         }
       ]
     },
@@ -7142,7 +7118,7 @@
           "identity_checked_at": 1797080107,
           "identity_notes": null,
           "added_at": 1796986504,
-          "last_verified": 1797239869
+          "last_verified": 1797374305
         },
         {
           "id": "meta/muse-ember-1.1:free",
@@ -7174,10 +7150,10 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1797239869,
+          "identity_checked_at": 1797374305,
           "identity_notes": null,
           "added_at": 1797239869,
-          "last_verified": 1797239869
+          "last_verified": 1797374305
         },
         {
           "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
@@ -7244,10 +7220,10 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1797239869,
+          "identity_checked_at": 1797374305,
           "identity_notes": null,
           "added_at": 1797239869,
-          "last_verified": 1797239869
+          "last_verified": 1797374305
         },
         {
           "id": "nvidia/nemotron-3.5-lightning:free",
@@ -7322,6 +7298,57 @@
         {
           "id": "recursive/flint-v1.1:free",
           "context_length": 262144,
+          "supports_tools": false,
+          "role_hint": "chat",
+          "category": "llm_api",
+          "billing": {
+            "offer_type": "free_tier",
+            "requires_card": false,
+            "requires_deposit": false,
+            "deposit_amount_usd": null,
+            "discount_percent": null,
+            "promo_code": null
+          },
+          "tiers": [],
+          "limits": {
+            "limit_basis": "unknown",
+            "rpm": null,
+            "rpd": null,
+            "rpw": null,
+            "rpmo": null,
+            "tpm": null,
+            "tpd": null,
+            "tpw": null,
+            "tpmo": null,
+            "concurrency": null,
+            "reset_window": null,
+            "limit_source": null
+          },
+          "identity": "verified",
+          "identity_checked_at": 1797374305,
+          "identity_notes": null,
+          "added_at": 1797239869,
+          "last_verified": 1797374305
+        }
+      ]
+    },
+    {
+      "provider_id": "llm7",
+      "name": "LLM7",
+      "base_url": "https://api.llm7.io/v1",
+      "trust_tier": "B",
+      "access_section": "truly_free",
+      "requires_key": false,
+      "claim_url": "https://llm7.io",
+      "direct_url": "https://llm7.io",
+      "has_affiliate": false,
+      "category": "llm_api",
+      "wire_format": "openai_compat",
+      "verification_status": "live_probed",
+      "models": [
+        {
+          "id": "gemma4:31b",
+          "context_length": 256000,
           "supports_tools": true,
           "role_hint": "chat",
           "category": "llm_api",
@@ -7349,27 +7376,12 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1797239869,
+          "identity_checked_at": 1797374305,
           "identity_notes": null,
-          "added_at": 1797239869,
-          "last_verified": 1797239869
+          "added_at": 1797374305,
+          "last_verified": 1797374305
         }
       ]
-    },
-    {
-      "provider_id": "llm7",
-      "name": "LLM7",
-      "base_url": "https://api.llm7.io/v1",
-      "trust_tier": "B",
-      "access_section": "truly_free",
-      "requires_key": false,
-      "claim_url": "https://llm7.io",
-      "direct_url": "https://llm7.io",
-      "has_affiliate": false,
-      "category": "llm_api",
-      "wire_format": "openai_compat",
-      "verification_status": "live_probed",
-      "models": []
     },
     {
       "provider_id": "orcarouter",
@@ -7609,7 +7621,7 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1795110617,
-          "last_verified": 1797325627
+          "last_verified": 1797374305
         },
         {
           "id": "mistral",
@@ -7644,7 +7656,7 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1795110617,
-          "last_verified": 1797325627
+          "last_verified": 1797374305
         },
         {
           "id": "openai",
@@ -7679,7 +7691,7 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1795110617,
-          "last_verified": 1797325627
+          "last_verified": 1797374305
         }
       ]
     },
@@ -7832,10 +7844,10 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1797239869,
+          "identity_checked_at": 1797374305,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1797239869
+          "last_verified": 1797374305
         }
       ]
     },
@@ -8097,7 +8109,7 @@
       ]
     }
   ],
-  "updated_at": "2026-12-15T09:08:40Z",
+  "updated_at": "2026-12-15T22:38:50Z",
   "providers": [
     {
       "id": "openrouter",
