@@ -36,6 +36,11 @@ from .verifier import identity_phase1, identity_phase2, tier_for
 log = logging.getLogger(__name__)
 
 _STRIKE_TTL_SECS = 7 * 86400
+# A model that probed dead (404, or a keyless 401/402 gate) stays out of
+# the new-model drain for this long. Without dead-memory it re-enters via
+# new_ids every sweep and, sorted first, starves the drain cap forever
+# (LLM7, 2026-12-16: 87 gated models queued ahead of the 4 free ones).
+_DEAD_TTL_SECS = 48 * 3600
 
 
 def _pstate(state: dict, provider_id: str) -> dict:
@@ -47,6 +52,11 @@ def _pstate(state: dict, provider_id: str) -> dict:
     raw["pending"] = sorted({m for m in pending if isinstance(m, str)}) if isinstance(pending, list) else []
     strikes = raw.get("strikes")
     raw["strikes"] = strikes if isinstance(strikes, dict) else {}
+    dead = raw.get("dead")
+    raw["dead"] = {
+        m: at for m, at in dead.items()
+        if isinstance(m, str) and isinstance(at, (int, float))
+    } if isinstance(dead, dict) else {}
     for flag in ("snapshot_taken", "baseline_done"):
         if not isinstance(raw.get(flag), bool):
             raw[flag] = False
@@ -224,6 +234,7 @@ def _run_live(adapter, entry: dict, pstate: dict, discovered: list[dict],
     spec = adapter.spec
     pid = spec.provider_id
     entry["verification_status"] = "live_probed"
+    pstate.setdefault("dead", {})
     existing = {m["id"]: m for m in entry.get("models", [])}
     discovered_by_id = {m["id"]: m for m in discovered}
     auth_hold = False
@@ -255,6 +266,7 @@ def _run_live(adapter, entry: dict, pstate: dict, discovered: list[dict],
             log.warning("%s: auth failure during reverify; holding provider", pid)
         elif outcome == "dead":
             pstate["strikes"].pop(mid, None)
+            pstate["dead"][mid] = now
             existing.pop(mid)
             log.info("%s: model %s dead on reverify; removed", pid, mid)
         else:
@@ -281,6 +293,13 @@ def _run_live(adapter, entry: dict, pstate: dict, discovered: list[dict],
     pending = set(pstate["pending"]) | set(new_ids)
     pending -= set(existing)
     pending = {mid for mid in pending if mid in discovered_by_id}
+    # Dead-memory (see _DEAD_TTL_SECS): prune delisted/expired records,
+    # then keep recently-dead models out of this sweep's drain.
+    pstate["dead"] = {
+        mid: at for mid, at in pstate["dead"].items()
+        if mid in discovered_by_id and now - at < _DEAD_TTL_SECS
+    }
+    pending -= set(pstate["dead"])
     drained = 0
     drain_cap = spec.max_new_probes_per_run or config.MAX_NEW_PROBES_PER_PROVIDER
     for mid in sorted(pending):
@@ -294,6 +313,7 @@ def _run_live(adapter, entry: dict, pstate: dict, discovered: list[dict],
         outcome = _effective_outcome(adapter, probe)
         if outcome == "ok":
             pstate["strikes"].pop(mid, None)
+            pstate["dead"].pop(mid, None)
             fresh = _model_entry(spec, discovered_by_id[mid], now)
             _refresh_from_probe(fresh, spec, probe, now)
             existing[mid] = fresh
@@ -302,6 +322,7 @@ def _run_live(adapter, entry: dict, pstate: dict, discovered: list[dict],
             auth_hold = True
             log.warning("%s: auth failure during drain; holding provider", pid)
         elif outcome == "dead":
+            pstate["dead"][mid] = now
             pending.discard(mid)
         else:
             _strike(pstate, mid, now)

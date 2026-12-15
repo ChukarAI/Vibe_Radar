@@ -341,9 +341,14 @@ class KiloAdapter(OpenAICompatAdapter):
 
 
 class Llm7Adapter(OpenAICompatAdapter):
-    """LLM7: anonymous free tier. No price marker exists in /models, so
-    discovery = the full candidate list and the live probe (drain-capped)
-    is what proves a model free; only probe-verified models publish."""
+    """LLM7: anonymous free tier = the `turbo` chat models. /models now
+    carries tier + pricing (verified live 2026-12-16): the 88 `pro`
+    models are paid (anonymous probe -> 401 missing key, or 402 pro
+    access required), while the 4 `turbo` chat models are the free set
+    (anonymous probe -> 200, or 429 quota_exceeded when the per-IP free
+    allowance is exhausted). The old accept-all marker admitted all 93
+    models and the drain starved on the alphabetically-first gated
+    ones, publishing nothing."""
 
     def __init__(self):
         spec = ProviderSpec(
@@ -361,5 +366,18 @@ class Llm7Adapter(OpenAICompatAdapter):
             spec,
             "https://api.llm7.io/v1/models",
             "https://api.llm7.io/v1/chat/completions",
-            lambda raw: isinstance(raw.get("id"), str),
+            lambda raw: isinstance(raw.get("id"), str)
+            and raw.get("tier") == "turbo"
+            and raw.get("model_type") == "chat",
         )
+
+    def normalize_model(self, raw: dict) -> dict | None:
+        model = super().normalize_model(raw)
+        if model is None:
+            return None
+        window = raw.get("context_window")
+        if isinstance(window, dict) and isinstance(window.get("tokens"), int):
+            model["context_length"] = window["tokens"]
+        if isinstance(raw.get("tools_calling"), bool):
+            model["supports_tools"] = raw["tools_calling"]
+        return model
