@@ -48,7 +48,8 @@ class _Resp:
 class TestTelegramSource(unittest.TestCase):
     def test_config_channels(self):
         self.assertEqual(config.TELEGRAM_CHANNELS,
-                         ["AISaaSDealsPulse", "deepseek_ai", "bynara_ai"])
+                         ["AISaaSDealsPulse", "deepseek_ai", "bynara_ai",
+                          "AiwithISRA"])
 
     def test_parse_page(self):
         items = sources._parse_telegram_page(FIXTURE, "AISaaSDealsPulse")
