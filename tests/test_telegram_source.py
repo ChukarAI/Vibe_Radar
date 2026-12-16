@@ -49,7 +49,7 @@ class TestTelegramSource(unittest.TestCase):
     def test_config_channels(self):
         self.assertEqual(config.TELEGRAM_CHANNELS,
                          ["AISaaSDealsPulse", "deepseek_ai", "bynara_ai",
-                          "AiwithISRA", "runcomputer"])
+                          "AiwithISRA", "Runcomputer"])
 
     def test_parse_page(self):
         items = sources._parse_telegram_page(FIXTURE, "AISaaSDealsPulse")
@@ -64,6 +64,13 @@ class TestTelegramSource(unittest.TestCase):
         self.assertEqual(first["ts"], 1796907609)  # 2026-12-10T13:00:09Z
         self.assertEqual(second["id"], "tg:AISaaSDealsPulse:294")
         self.assertIn("DeepSeek-V4.1-Flash", second["text"])
+
+    def test_parse_page_channel_case_insensitive(self):
+        # data-post carries the canonical username case ("Runcomputer");
+        # a config entry in another case must still parse (2026-12-16:
+        # lowercase "runcomputer" silently yielded zero posts).
+        items = sources._parse_telegram_page(FIXTURE, "aisaasdealspulse")
+        self.assertEqual(len(items), 2)
 
     def test_fetch_non_200_skips(self):
         with mock.patch.object(sources, "_get", return_value=_Resp(404)):

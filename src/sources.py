@@ -314,7 +314,10 @@ def _parse_telegram_page(html_text: str, channel: str) -> list[dict]:
     parts = _MSG_RE.split(html_text)
     for i in range(1, len(parts), 3):
         ch, mid, chunk = parts[i], parts[i + 1], parts[i + 2]
-        if ch != channel:
+        # t.me usernames are case-insensitive in URLs but data-post carries
+        # the canonical case (e.g. "Runcomputer"); a config entry in another
+        # case must not silently yield zero posts (2026-12-16 finding).
+        if ch.lower() != channel.lower():
             continue
         text_m = _TG_TEXT_RE.search(chunk)
         text = _strip_html(text_m.group(1))[:2000] if text_m else ""
