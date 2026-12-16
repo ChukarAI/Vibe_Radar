@@ -87,7 +87,8 @@ RSS_FEEDS = [
 # deepseek_ai is DeepSeek's official channel (new models, API price changes).
 # Rejected the same day: @aipost (general AI news, not deals) and
 # @best_ai_tools (mostly ads). Add Mohmmad's own channels here when he sends them.
-TELEGRAM_CHANNELS = ["AISaaSDealsPulse", "deepseek_ai", "bynara_ai", "AiwithISRA"]
+TELEGRAM_CHANNELS = ["AISaaSDealsPulse", "deepseek_ai", "bynara_ai", "AiwithISRA",
+                     "runcomputer"]
 
 # Hostnames an extracted claim_url must match (exact or subdomain) to survive
 # the prompt-injection gate. Anything else is dropped. ALLOWED_CLAIM_DOMAINS
