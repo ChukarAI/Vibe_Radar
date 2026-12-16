@@ -64,6 +64,8 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           TWITTER_AUTH_TOKEN: ${{ secrets.TWITTER_AUTH_TOKEN }}
           TWITTER_CT0: ${{ secrets.TWITTER_CT0 }}
+          X_PUBLISH_AUTH_TOKEN: ${{ secrets.X_PUBLISH_AUTH_TOKEN }}
+          X_PUBLISH_CT0: ${{ secrets.X_PUBLISH_CT0 }}
           X_PROXY_URL: ${{ secrets.X_PROXY_URL }}
           X_LIST_ID: ${{ secrets.X_LIST_ID }}
           RADAR_WORKER_URL: ${{ vars.RADAR_WORKER_URL }}

@@ -486,8 +486,11 @@ async def _post_x_async(texts: list[str], auth_token: str, ct0: str, proxy: str)
 
 
 def publish_x(deals: list[dict], affiliates: dict) -> None:
-    auth_token = config.env("TWITTER_AUTH_TOKEN")
-    ct0 = config.env("TWITTER_CT0")
+    # Publish cookies are deliberately separate from the reader cookies
+    # (TWITTER_AUTH_TOKEN/TWITTER_CT0, list reading only): configuring the
+    # X list source must never turn on posting from the reader account.
+    auth_token = config.env("X_PUBLISH_AUTH_TOKEN")
+    ct0 = config.env("X_PUBLISH_CT0")
     if not (auth_token and ct0):
         log.info("X publish skipped: credentials not configured")
         return
@@ -768,8 +771,9 @@ def publish_baseline_summary(count: int, affiliates: dict) -> None:
     webhook = config.env("DISCORD_WEBHOOK_URL")
     if webhook:
         _discord_send(webhook, {"embeds": [{"title": text}]})
-    auth_token = config.env("TWITTER_AUTH_TOKEN")
-    ct0 = config.env("TWITTER_CT0")
+    # Publish cookies only — never the reader cookies (see publish_x).
+    auth_token = config.env("X_PUBLISH_AUTH_TOKEN")
+    ct0 = config.env("X_PUBLISH_CT0")
     if auth_token and ct0:
         try:
             asyncio.run(_post_x_async([text], auth_token, ct0, config.env("X_PROXY_URL")))
