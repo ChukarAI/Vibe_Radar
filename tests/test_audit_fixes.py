@@ -5,8 +5,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from src import config, extractor, sources  # noqa: E402
+from src import config, extractor, multi, sources  # noqa: E402
+from src.adapters.base import ProviderSpec  # noqa: E402
 from unittest import mock  # noqa: E402
+import time  # noqa: E402
 
 TG_HREF_FIXTURE = """
 <div class="tgme_widget_message js-widget_message" data-post="bynara_ai/42">
@@ -82,6 +84,63 @@ class TestDedupBeforeCap(unittest.TestCase):
 
     def test_windows_widened(self):
         self.assertEqual(config.HN_LOOKBACK_HOURS, 48)
+
+
+class _KeyedStub:
+    """Keyed adapter stub: gated/* probes auth, the rest ok."""
+    keys = ["test-key"]
+
+    def __init__(self, spec):
+        self.spec = spec
+        self.probe_calls = []
+
+    def probe(self, model_id):
+        self.probe_calls.append(model_id)
+        outcome = "auth" if model_id.startswith("gated/") else "ok"
+        return {"outcome": outcome, "supports_tools": None,
+                "measured_limits": {}, "quota": False, "latency_ms": 5,
+                "echoed_model": model_id if outcome == "ok" else None,
+                "prompt_tokens": 2 if outcome == "ok" else None}
+
+    def chat_once(self, model_id, prompt, max_tokens=64):
+        return "transient", "", None, None
+
+
+class TestAuthHoldEscape(unittest.TestCase):
+    def test_gated_model_stops_holding_provider_after_limit(self):
+        spec = ProviderSpec(provider_id="keyed", name="Keyed",
+                            base_url="https://example.invalid/v1",
+                            claim_url="https://example.invalid",
+                            requires_key=True)
+        adapter = _KeyedStub(spec)
+        entry = {"provider_id": "keyed", "models": []}
+        pstate = {"pending": [], "strikes": {}, "snapshot_taken": False,
+                  "baseline_done": False, "last_canary_at": 0}
+        discovered = [
+            {"id": "gated/model", "context_length": 0, "supports_tools": None},
+            {"id": "open/model", "context_length": 0, "supports_tools": None},
+        ]
+        now = int(time.time())
+        # Sweeps 1-2: auth holds the provider; open/model never probed.
+        for i in range(2):
+            multi._run_live(adapter, entry, pstate, discovered,
+                            now + i * 3600, None, {"remaining": 0})
+            self.assertEqual(entry["models"], [])
+            self.assertNotIn("open/model", adapter.probe_calls)
+        self.assertEqual(pstate["auth_holds"], {"gated/model": 2})
+        # Sweep 3: limit reached -> per-model dead, drain continues past it.
+        multi._run_live(adapter, entry, pstate, discovered,
+                        now + 2 * 3600, None, {"remaining": 0})
+        self.assertEqual([m["id"] for m in entry["models"]], ["open/model"])
+        self.assertIn("gated/model", pstate["dead"])
+        self.assertEqual(pstate["auth_holds"], {})
+
+    def test_pstate_normalizes_auth_holds(self):
+        state = {"providers_state": {"x": {"auth_holds": {"a": 2, "b": "no"}}}}
+        pstate = multi._pstate(state, "x")
+        self.assertEqual(pstate["auth_holds"], {"a": 2})
+        state2 = {}
+        self.assertEqual(multi._pstate(state2, "y")["auth_holds"], {})
 
 
 if __name__ == "__main__":

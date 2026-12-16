@@ -41,6 +41,9 @@ _STRIKE_TTL_SECS = 7 * 86400
 # new_ids every sweep and, sorted first, starves the drain cap forever
 # (LLM7, 2026-12-16: 87 gated models queued ahead of the 4 free ones).
 _DEAD_TTL_SECS = 48 * 3600
+# Consecutive sweeps one model may auth-block a keyed provider before it
+# is treated as per-model dead and probing continues past it.
+_AUTH_HOLD_LIMIT = 3
 
 
 def _pstate(state: dict, provider_id: str) -> dict:
@@ -57,6 +60,11 @@ def _pstate(state: dict, provider_id: str) -> dict:
         m: at for m, at in dead.items()
         if isinstance(m, str) and isinstance(at, (int, float))
     } if isinstance(dead, dict) else {}
+    auth_holds = raw.get("auth_holds")
+    raw["auth_holds"] = {
+        m: n for m, n in auth_holds.items()
+        if isinstance(m, str) and isinstance(n, int)
+    } if isinstance(auth_holds, dict) else {}
     for flag in ("snapshot_taken", "baseline_done"):
         if not isinstance(raw.get(flag), bool):
             raw[flag] = False
@@ -229,12 +237,32 @@ def _effective_outcome(adapter, probe: dict) -> str:
     return outcome
 
 
+def _auth_block(pstate: dict, model_id: str, now: int) -> bool:
+    """Record a keyed-provider auth outcome for one model.
+
+    Returns True while the provider should hold (credential may be bad).
+    After _AUTH_HOLD_LIMIT consecutive sweeps auth-blocking on the same
+    model, that model is treated as per-model dead (dead-memory, 48h TTL)
+    and False is returned so probing continues past it — one plan-gated
+    model must not freeze the whole provider forever (2026-12-16 audit;
+    the keyed-provider twin of the LLM7 starvation)."""
+    holds = pstate.setdefault("auth_holds", {})
+    count = holds.get(model_id, 0) + 1
+    if count >= _AUTH_HOLD_LIMIT:
+        holds.pop(model_id, None)
+        pstate.setdefault("dead", {})[model_id] = now
+        return False
+    holds[model_id] = count
+    return True
+
+
 def _run_live(adapter, entry: dict, pstate: dict, discovered: list[dict],
               now: int, deadline: float | None, identity_budget: dict) -> None:
     spec = adapter.spec
     pid = spec.provider_id
     entry["verification_status"] = "live_probed"
     pstate.setdefault("dead", {})
+    pstate.setdefault("auth_holds", {})
     existing = {m["id"]: m for m in entry.get("models", [])}
     discovered_by_id = {m["id"]: m for m in discovered}
     auth_hold = False
@@ -256,14 +284,21 @@ def _run_live(adapter, entry: dict, pstate: dict, discovered: list[dict],
         outcome = _effective_outcome(adapter, probe)
         if outcome == "ok":
             pstate["strikes"].pop(mid, None)
+            pstate["auth_holds"].pop(mid, None)
             if discovered_by_id[mid].get("context_length"):
                 model_entry["context_length"] = discovered_by_id[mid]["context_length"]
             if model_entry.get("supports_tools") is None:
                 model_entry["supports_tools"] = discovered_by_id[mid].get("supports_tools")
             _refresh_from_probe(model_entry, spec, probe, now)
         elif outcome == "auth":
-            auth_hold = True
-            log.warning("%s: auth failure during reverify; holding provider", pid)
+            if _auth_block(pstate, mid, now):
+                auth_hold = True
+                log.warning("%s: auth failure during reverify; holding provider", pid)
+            else:
+                pstate["strikes"].pop(mid, None)
+                existing.pop(mid)
+                log.info("%s: model %s auth-blocked %d sweeps; per-model dead",
+                         pid, mid, _AUTH_HOLD_LIMIT)
         elif outcome == "dead":
             pstate["strikes"].pop(mid, None)
             pstate["dead"][mid] = now
@@ -299,6 +334,10 @@ def _run_live(adapter, entry: dict, pstate: dict, discovered: list[dict],
         mid: at for mid, at in pstate["dead"].items()
         if mid in discovered_by_id and now - at < _DEAD_TTL_SECS
     }
+    pstate["auth_holds"] = {
+        mid: n for mid, n in pstate["auth_holds"].items()
+        if mid in discovered_by_id
+    }
     pending -= set(pstate["dead"])
     drained = 0
     drain_cap = spec.max_new_probes_per_run or config.MAX_NEW_PROBES_PER_PROVIDER
@@ -314,13 +353,19 @@ def _run_live(adapter, entry: dict, pstate: dict, discovered: list[dict],
         if outcome == "ok":
             pstate["strikes"].pop(mid, None)
             pstate["dead"].pop(mid, None)
+            pstate["auth_holds"].pop(mid, None)
             fresh = _model_entry(spec, discovered_by_id[mid], now)
             _refresh_from_probe(fresh, spec, probe, now)
             existing[mid] = fresh
             pending.discard(mid)
         elif outcome == "auth":
-            auth_hold = True
-            log.warning("%s: auth failure during drain; holding provider", pid)
+            if _auth_block(pstate, mid, now):
+                auth_hold = True
+                log.warning("%s: auth failure during drain; holding provider", pid)
+            else:
+                pending.discard(mid)
+                log.info("%s: model %s auth-blocked %d sweeps; per-model dead",
+                         pid, mid, _AUTH_HOLD_LIMIT)
         elif outcome == "dead":
             pstate["dead"][mid] = now
             pending.discard(mid)
