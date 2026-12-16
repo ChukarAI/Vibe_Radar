@@ -1,5 +1,5 @@
 {
-  "generated_at": 1797439552,
+  "generated_at": 1797443407,
   "provider_models": [
     {
       "id": "google/gemma-4-31b-it:free",
@@ -394,7 +394,7 @@
       ],
       "notes": "OpenAI-compatible, no key required. Rate limited; community funded.",
       "added_at": 1795110617,
-      "last_verified": 1797439539
+      "last_verified": 1797443396
     },
     {
       "name": "Kilo Gateway",
@@ -410,7 +410,7 @@
       ],
       "notes": "Keyless free models via Kilo Gateway; an optional API key raises limits.",
       "added_at": 1796200728,
-      "last_verified": 1797439540
+      "last_verified": 1797443396
     },
     {
       "name": "LLM7",
@@ -423,7 +423,7 @@
       ],
       "notes": "Keyless free models via LLM7; an optional API key raises limits.",
       "added_at": 1797374305,
-      "last_verified": 1797439540
+      "last_verified": 1797443396
     }
   ],
   "providers_catalog": [
@@ -7485,7 +7485,7 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1795110617,
-          "last_verified": 1797439539
+          "last_verified": 1797443396
         },
         {
           "id": "mistral",
@@ -7520,7 +7520,7 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1795110617,
-          "last_verified": 1797439539
+          "last_verified": 1797443396
         },
         {
           "id": "openai",
@@ -7555,7 +7555,7 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1795110617,
-          "last_verified": 1797439539
+          "last_verified": 1797443396
         }
       ]
     },
@@ -7938,7 +7938,7 @@
       ]
     }
   ],
-  "updated_at": "2026-12-16T16:45:52Z",
+  "updated_at": "2026-12-16T17:50:07Z",
   "providers": [
     {
       "id": "openrouter",

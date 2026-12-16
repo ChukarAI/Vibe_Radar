@@ -275,17 +275,23 @@
     "hn:50901056": 1797325609,
     "hn:50901637": 1797325609,
     "hn:50902234": 1797325609,
+    "hn:50905187": 1797443395,
+    "hn:50905358": 1797443395,
+    "hn:50905886": 1797443395,
     "hn:50907454": 1797374304,
     "hn:50907488": 1797374305,
     "hn:50909558": 1797398575,
     "hn:50910180": 1797398575,
     "hn:50910578": 1797398575,
     "hn:50914110": 1797398575,
+    "hn:50918979": 1797443395,
+    "hn:50920818": 1797443395,
     "hn:50920956": 1797438859,
     "hn:50921022": 1797439538,
     "hn:50921044": 1797439538,
     "hn:50921706": 1797439538,
     "hn:50921765": 1797439538,
+    "hn:50922709": 1797443395,
     "rss:cloudflare:https://blog.cloudflare.com/1111-withdrawal-from-belgium/": 1797239863,
     "rss:cloudflare:https://blog.cloudflare.com/adapting-to-ai-penetration-testing-orchestrators/": 1795155400,
     "rss:cloudflare:https://blog.cloudflare.com/ai-discovery/": 1796893627,
@@ -317,6 +323,7 @@
     "rss:google_ai:https://developers.googleblog.com/accelerating-development-for-massive-git-repositories/": 1795195516,
     "rss:google_ai:https://developers.googleblog.com/agent-anomaly-detection-safeguarding-agents-across-other-clouds/": 1796211667,
     "rss:google_ai:https://developers.googleblog.com/agents-are-sessions-not-requests-size-gke-node-pools-for-ai-agent-sessions/": 1795195516,
+    "rss:google_ai:https://developers.googleblog.com/announcing-adk-for-java-20-graph-based-workflows-for-production-jvm-agents/": 1797443395,
     "rss:google_ai:https://developers.googleblog.com/announcing-adk-for-kotlin-20-graph-based-workflows-and-production-ready-agents-for-the-jvm/": 1797325609,
     "rss:google_ai:https://developers.googleblog.com/benchmarking-moe-training-on-ironwood-part-1-scaling-to-8k-chips/": 1796709210,
     "rss:google_ai:https://developers.googleblog.com/benchmarking-moe-training-on-ironwood-part-2-pursuing-peak-performance/": 1796750738,
@@ -399,7 +406,9 @@
     "rss:huggingface:https://huggingface.co/blog/training-swarms-part-2": 1797325609,
     "rss:huggingface:https://huggingface.co/blog/video-trainium3": 1796211667,
     "rss:huggingface:https://huggingface.co/blog/voice-code-bench": 1796709210,
+    "rss:openai:https://openai.com/business/customer-stories/brex-daybreak-security-reviews": 1797443395,
     "rss:openai:https://openai.com/business/customer-stories/clay-plugins-openai": 1796211667,
+    "rss:openai:https://openai.com/business/customer-stories/coderabbit-design-production-codex": 1797443395,
     "rss:openai:https://openai.com/business/customer-stories/deutsche-telekom-iaw": 1797439538,
     "rss:openai:https://openai.com/business/customer-stories/hebbia": 1795505461,
     "rss:openai:https://openai.com/business/customer-stories/ifood": 1796042207,
@@ -410,6 +419,7 @@
     "rss:openai:https://openai.com/business/customer-stories/mixi-codex": 1797325609,
     "rss:openai:https://openai.com/business/customer-stories/mozilla-firefox-security": 1797239863,
     "rss:openai:https://openai.com/business/customer-stories/netomi-2026": 1796260622,
+    "rss:openai:https://openai.com/business/customer-stories/ollive-ai-decisions-api": 1797443395,
     "rss:openai:https://openai.com/business/customer-stories/perplexity-builds-and-secures-codex": 1796893627,
     "rss:openai:https://openai.com/business/customer-stories/pillsbury": 1796750738,
     "rss:openai:https://openai.com/business/customer-stories/richpanel-ai-customer-support": 1796042207,
@@ -461,12 +471,14 @@
     "rss:openai:https://openai.com/policies/au-privacy-information": 1797239863,
     "rss:together:https://www.together.ai/blog/auto-repair-for-together-gpu-clusters": 1795110620,
     "rss:together:https://www.together.ai/blog/distilling-kimi-into-qwen": 1797439538,
+    "rss:together:https://www.together.ai/blog/expanding-our-enterprise-inference-capacity-with-ibm-cloud-and-nvidia": 1797443395,
     "rss:together:https://www.together.ai/blog/how-we-do-agent-evals-at-together-ai": 1795293788,
     "rss:together:https://www.together.ai/blog/introducing-hurdle-run-agent-evals-on-your-api-skills-and-docs": 1797439538,
     "rss:together:https://www.together.ai/blog/introducing-preemptible-compute-the-same-compute-half-the-price": 1797438520,
     "rss:together:https://www.together.ai/blog/introducing-together-storage-accelerator": 1795693255,
     "rss:together:https://www.together.ai/blog/kimi-k3-1-pro-api": 1797439538,
     "rss:together:https://www.together.ai/blog/making-open-models-work-for-long-horizon-agentic-workloads": 1795293788,
+    "rss:together:https://www.together.ai/blog/meta-muse-spark-open": 1797443395,
     "rss:together:https://www.together.ai/blog/polymorphic-inference": 1795132807,
     "rss:together:https://www.together.ai/blog/qwen3-tts": 1796568802,
     "rss:together:https://www.together.ai/blog/qwen4-max": 1796665943,
@@ -475,7 +487,15 @@
     "rss:together:https://www.together.ai/blog/step-5-api": 1797439538,
     "rss:together:https://www.together.ai/blog/tencent-hy4": 1796482506,
     "rss:together:https://www.together.ai/blog/together-compiler-continual-compilation-for-ai-inference": 1795269191,
+    "rss:together:https://www.together.ai/blog/together-link-frontier-quality-open-models-in-the-harness-you-already-use": 1797443395,
+    "rss:together:https://www.together.ai/blog/together-post-training": 1797443395,
+    "tg:AISaaSDealsPulse:302": 1797443395,
+    "tg:AISaaSDealsPulse:303": 1797443395,
+    "tg:AISaaSDealsPulse:304": 1797443395,
+    "tg:AISaaSDealsPulse:305": 1797443395,
+    "tg:AISaaSDealsPulse:306": 1797443395,
     "tg:AISaaSDealsPulse:307": 1796986503,
+    "tg:AISaaSDealsPulse:308": 1797443395,
     "tg:AISaaSDealsPulse:309": 1796986503,
     "tg:AISaaSDealsPulse:310": 1796986503,
     "tg:AISaaSDealsPulse:311": 1797438520,
@@ -484,13 +504,28 @@
     "tg:AISaaSDealsPulse:314": 1797439538,
     "tg:AISaaSDealsPulse:315": 1797439538,
     "tg:AISaaSDealsPulse:316": 1797439538,
+    "tg:AiwithISRA:260": 1797443395,
+    "tg:AiwithISRA:261": 1797443395,
+    "tg:AiwithISRA:262": 1797443395,
+    "tg:AiwithISRA:263": 1797443395,
     "tg:AiwithISRA:264": 1797439328,
     "tg:AiwithISRA:265": 1797439538,
     "tg:AiwithISRA:266": 1797439538,
     "tg:AiwithISRA:267": 1797439538,
+    "tg:AiwithISRA:268": 1797443395,
     "tg:Runcomputer:10": 1797439538,
     "tg:Runcomputer:11": 1797439538,
+    "tg:Runcomputer:3": 1797443395,
+    "tg:Runcomputer:4": 1797443395,
+    "tg:Runcomputer:5": 1797443395,
+    "tg:Runcomputer:6": 1797443395,
+    "tg:Runcomputer:7": 1797443395,
     "tg:Runcomputer:8": 1797439538,
+    "tg:bynara_ai:225": 1797443395,
+    "tg:bynara_ai:226": 1797443395,
+    "tg:bynara_ai:227": 1797443395,
+    "tg:bynara_ai:228": 1797443395,
+    "tg:bynara_ai:229": 1797443395,
     "tg:bynara_ai:230": 1797439328,
     "tg:bynara_ai:231": 1797439538,
     "tg:bynara_ai:232": 1797439538,
@@ -499,10 +534,16 @@
     "tg:deepseek_ai:101": 1797439328,
     "tg:deepseek_ai:102": 1797439538,
     "tg:deepseek_ai:103": 1797439538,
-    "tg:deepseek_ai:104": 1797439538
+    "tg:deepseek_ai:104": 1797439538,
+    "tg:deepseek_ai:95": 1797443395,
+    "tg:deepseek_ai:96": 1797443395,
+    "tg:deepseek_ai:97": 1797443395,
+    "tg:deepseek_ai:98": 1797443395,
+    "tg:deepseek_ai:99": 1797443395
   },
   "providers_state": {
     "aihubmix": {
+      "auth_holds": {},
       "baseline_done": false,
       "dead": {},
       "last_canary_at": 0,
@@ -513,6 +554,7 @@
       "strikes": {}
     },
     "atria": {
+      "auth_holds": {},
       "baseline_done": false,
       "dead": {},
       "last_canary_at": 0,
@@ -523,16 +565,18 @@
       "strikes": {}
     },
     "bai": {
+      "auth_holds": {},
       "baseline_done": false,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1797439540,
+      "last_promo_at": 1797443396,
       "pending": [],
-      "promo_cursor": 0,
+      "promo_cursor": 4,
       "snapshot_taken": false,
       "strikes": {}
     },
     "bazaarlink": {
+      "auth_holds": {},
       "baseline_done": false,
       "dead": {},
       "last_canary_at": 0,
@@ -543,6 +587,7 @@
       "strikes": {}
     },
     "cerebras": {
+      "auth_holds": {},
       "baseline_done": false,
       "dead": {},
       "last_canary_at": 0,
@@ -553,6 +598,7 @@
       "strikes": {}
     },
     "cline": {
+      "auth_holds": {},
       "baseline_done": false,
       "dead": {},
       "last_canary_at": 0,
@@ -563,6 +609,7 @@
       "strikes": {}
     },
     "cloudflare": {
+      "auth_holds": {},
       "baseline_done": false,
       "dead": {},
       "last_canary_at": 1797438540,
@@ -573,6 +620,7 @@
       "strikes": {}
     },
     "dahl": {
+      "auth_holds": {},
       "baseline_done": false,
       "dead": {},
       "last_canary_at": 0,
@@ -583,6 +631,7 @@
       "strikes": {}
     },
     "gemini": {
+      "auth_holds": {},
       "baseline_done": false,
       "dead": {},
       "last_canary_at": 1797438540,
@@ -593,6 +642,7 @@
       "strikes": {}
     },
     "groq": {
+      "auth_holds": {},
       "baseline_done": true,
       "dead": {},
       "last_canary_at": 0,
@@ -612,6 +662,7 @@
       }
     },
     "kilo": {
+      "auth_holds": {},
       "baseline_done": true,
       "dead": {
         "~z-ai/glm-latest:free": 1797374305
@@ -645,6 +696,7 @@
       }
     },
     "llm7": {
+      "auth_holds": {},
       "baseline_done": true,
       "dead": {},
       "last_canary_at": 0,
@@ -672,6 +724,7 @@
       }
     },
     "novita": {
+      "auth_holds": {},
       "baseline_done": false,
       "dead": {},
       "last_canary_at": 0,
@@ -682,6 +735,7 @@
       "strikes": {}
     },
     "nvidia": {
+      "auth_holds": {},
       "baseline_done": true,
       "dead": {
         "bigcode/starcoder2-15b": 1797374305,
@@ -713,6 +767,7 @@
       }
     },
     "ollama": {
+      "auth_holds": {},
       "baseline_done": false,
       "dead": {},
       "last_canary_at": 0,
@@ -723,6 +778,7 @@
       "strikes": {}
     },
     "orcarouter": {
+      "auth_holds": {},
       "baseline_done": false,
       "dead": {},
       "last_canary_at": 0,
@@ -733,6 +789,7 @@
       "strikes": {}
     },
     "requesty": {
+      "auth_holds": {},
       "baseline_done": true,
       "dead": {},
       "last_canary_at": 0,
@@ -743,6 +800,7 @@
       "strikes": {}
     },
     "sambanova": {
+      "auth_holds": {},
       "baseline_done": false,
       "dead": {},
       "last_canary_at": 0,
@@ -753,6 +811,7 @@
       "strikes": {}
     },
     "tokenharbor": {
+      "auth_holds": {},
       "baseline_done": true,
       "dead": {},
       "last_canary_at": 0,
@@ -763,6 +822,7 @@
       "strikes": {}
     },
     "tokenra": {
+      "auth_holds": {},
       "baseline_done": false,
       "dead": {},
       "last_canary_at": 0,
@@ -773,6 +833,7 @@
       "strikes": {}
     },
     "tokenrouter": {
+      "auth_holds": {},
       "baseline_done": true,
       "dead": {},
       "last_canary_at": 0,
@@ -783,6 +844,7 @@
       "strikes": {}
     },
     "zai": {
+      "auth_holds": {},
       "baseline_done": true,
       "dead": {},
       "last_canary_at": 0,
