@@ -262,5 +262,33 @@ class TestProviderFreshness(unittest.TestCase):
         self.assertEqual(feed["sections"]["offers"], [])
 
 
+class TestLastDiscoveryRoundTrip(unittest.TestCase):
+    def test_write_catalog_preserves_last_discovery_at(self):
+        # run_adapters loads previous entries from the written catalog;
+        # if write_catalog strips the stamp, every sweep re-stamps and
+        # staleness never triggers (found live 2026-12-16).
+        import json
+        import tempfile
+
+        catalog = {
+            "provider_models": [],
+            "keyless_endpoints": [],
+            "providers_catalog": [{
+                "provider_id": "tokenrouter",
+                "name": "TokenRouter",
+                "verification_status": "live_probed",
+                "last_discovery_at": 1797000000,
+                "models": [{"id": "m1"}],
+            }],
+        }
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td) / "catalog.json"
+            with mock.patch.object(config, "CATALOG_PATH", path):
+                publishers.write_catalog(catalog, {})
+            written = json.loads(path.read_text())
+        entry = written["providers_catalog"][0]
+        self.assertEqual(entry["last_discovery_at"], 1797000000)
+
+
 if __name__ == "__main__":
     unittest.main()

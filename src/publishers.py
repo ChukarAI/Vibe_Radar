@@ -239,6 +239,10 @@ def write_catalog(catalog: dict, affiliates: dict) -> None:
             "category": provider.get("category", config.CATEGORY_LLM_API),
             "wire_format": provider.get("wire_format", "openai_compat"),
             "verification_status": provider.get("verification_status", "catalog_listed"),
+            # Must round-trip: run_adapters loads previous entries from the
+            # written catalog, so stripping this would re-stamp every sweep
+            # and staleness could never trigger.
+            "last_discovery_at": provider.get("last_discovery_at"),
             "models": sorted(models, key=lambda m: m["id"]),
         }
         # Safe public transition toggle: when "1", the public catalog
