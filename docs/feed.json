@@ -1,6 +1,49 @@
 {
-  "updated_at": 1797443630,
+  "updated_at": 1797464391,
   "deals": [
+    {
+      "key": "deepseek:deepseek-v4.1-flash-eco",
+      "provider": "deepseek",
+      "model_id": "deepseek-v4.1-flash-eco",
+      "category": "llm_api",
+      "deal_type": "promo",
+      "routable": false,
+      "openrouter_id": "",
+      "context_length": 0,
+      "supports_tools": false,
+      "claim_url": "https://router.bynara.id/pricing",
+      "direct_url": "https://router.bynara.id/pricing",
+      "has_affiliate": false,
+      "summary": "DeepSeek v4.1 Flash Eco offers up to 99% off on cache and 20% off on input/output tokens until December 2, 2026.",
+      "social_post": "DeepSeek v4.1 Flash Eco promo: up to 99% off cache and 20% off tokens until Dec 2, 2026. See all prices at https://router.bynara.id/pricing",
+      "source": "llm",
+      "status": "active",
+      "added_at": 1797464391,
+      "expired_at": null,
+      "billing": {
+        "offer_type": "discount",
+        "requires_card": null,
+        "requires_deposit": null,
+        "deposit_amount_usd": null,
+        "discount_percent": 99.0,
+        "promo_code": null
+      },
+      "tiers": [],
+      "limits": {
+        "limit_basis": "unknown",
+        "rpm": null,
+        "rpd": null,
+        "rpw": null,
+        "rpmo": null,
+        "tpm": null,
+        "tpd": null,
+        "tpw": null,
+        "tpmo": null,
+        "concurrency": null,
+        "reset_window": null,
+        "limit_source": null
+      }
+    },
     {
       "key": "~z-ai:glm-latest",
       "provider": "~z-ai",

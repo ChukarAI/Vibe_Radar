@@ -4,6 +4,7 @@
   "baseline_pending": [],
   "baseline_snapshot_taken": true,
   "entities": {
+    "deepseek:deepseek-v4.1-flash-eco": 1797464392,
     "google:gemma-4-26b-a4b-it": 1797239934,
     "google:gemma-4-31b-it": 1797438641,
     "liquid:lfm-3-1.7b": 1797080274,
@@ -299,6 +300,9 @@
     "hn:50921706": 1797439538,
     "hn:50921765": 1797439538,
     "hn:50922709": 1797443395,
+    "hn:50926444": 1797464344,
+    "hn:50927103": 1797464344,
+    "hn:50927231": 1797464343,
     "rss:cloudflare:https://blog.cloudflare.com/1111-withdrawal-from-belgium/": 1797239863,
     "rss:cloudflare:https://blog.cloudflare.com/adapting-to-ai-penetration-testing-orchestrators/": 1795155400,
     "rss:cloudflare:https://blog.cloudflare.com/ai-discovery/": 1796893627,
@@ -343,6 +347,7 @@
     "rss:google_ai:https://developers.googleblog.com/did-the-user-ask-for-this-securing-ai-agents-against-intent-hijacking-with-semantic-governance-policies/": 1796619956,
     "rss:google_ai:https://developers.googleblog.com/distributed-llm-training-across-metros-streaming-diloco-in-maxtext/": 1796042207,
     "rss:google_ai:https://developers.googleblog.com/evaluating-personal-ai-agents-with-longitudinal-simulation/": 1796893627,
+    "rss:google_ai:https://developers.googleblog.com/evaluating-sandbox-agents-with-harbor-on-gemini-platform/": 1797464343,
     "rss:google_ai:https://developers.googleblog.com/from-files-to-cited-answers-in-one-api-call-managed-ingestion-and-searchdocuments-in-agent-retrieval/": 1796709210,
     "rss:google_ai:https://developers.googleblog.com/gemini-hydrogen-for-robotics/": 1795195516,
     "rss:google_ai:https://developers.googleblog.com/how-payermax-lifted-checkout-conversion-by-63-and-payment-success-rate-by-38-with-the-dynamic-google-pay-button/": 1796750738,
@@ -486,6 +491,7 @@
     "rss:together:https://www.together.ai/blog/kimi-k3-1-pro-api": 1797439538,
     "rss:together:https://www.together.ai/blog/making-open-models-work-for-long-horizon-agentic-workloads": 1795293788,
     "rss:together:https://www.together.ai/blog/meta-muse-spark-open": 1797443395,
+    "rss:together:https://www.together.ai/blog/multi-teacher-on-policy-distillation": 1797464343,
     "rss:together:https://www.together.ai/blog/polymorphic-inference": 1795132807,
     "rss:together:https://www.together.ai/blog/qwen3-tts": 1796568802,
     "rss:together:https://www.together.ai/blog/qwen4-max": 1796665943,
@@ -516,6 +522,7 @@
     "tg:AISaaSDealsPulse:314": 1797439538,
     "tg:AISaaSDealsPulse:315": 1797439538,
     "tg:AISaaSDealsPulse:316": 1797439538,
+    "tg:AiwithISRA:249": 1797464344,
     "tg:AiwithISRA:250": 1797443619,
     "tg:AiwithISRA:251": 1797443619,
     "tg:AiwithISRA:252": 1797443619,
@@ -543,6 +550,8 @@
     "tg:Runcomputer:6": 1797443395,
     "tg:Runcomputer:7": 1797443395,
     "tg:Runcomputer:8": 1797439538,
+    "tg:bynara_ai:214": 1797464343,
+    "tg:bynara_ai:215": 1797464344,
     "tg:bynara_ai:216": 1797443619,
     "tg:bynara_ai:217": 1797443619,
     "tg:bynara_ai:218": 1797443619,
@@ -609,9 +618,9 @@
       "baseline_done": false,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1797443620,
+      "last_promo_at": 1797464344,
       "pending": [],
-      "promo_cursor": 8,
+      "promo_cursor": 12,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -782,6 +791,7 @@
         "google/gemma-3-12b-it": 1797374305,
         "google/gemma-3-4b-it": 1797374305,
         "nvidia/cosmos-reason2-8b": 1797374305,
+        "nvidia/ising-calibration-1.5-31b": 1797464344,
         "nvidia/llama-3.1-nemotron-safety-guard-8b-v3": 1797374305,
         "nvidia/nemotron-3.5-decision-8b": 1797374305,
         "perplexity-ai/pplx-decider-v1.3": 1797374305
@@ -803,6 +813,10 @@
         "nvidia/llama-3.1-nemoguard-8b-topic-control": [
           4,
           1797080107
+        ],
+        "stepfun-ai/step-5-preview": [
+          1,
+          1797464344
         ]
       }
     },
