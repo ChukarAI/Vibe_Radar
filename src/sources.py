@@ -249,7 +249,7 @@ async def _fetch_x_list_async(list_id: str, auth_token: str, ct0: str, proxy: st
 
     client = Client("en-US", proxy=proxy or None)
     client.set_cookies({"auth_token": auth_token, "ct0": ct0})
-    tweets = await client.get_list_tweets(list_id, count=20)
+    tweets = await client.get_list_tweets(list_id, count=40)
     items = []
     for tweet in tweets:
         text = getattr(tweet, "text", "") or ""
@@ -374,9 +374,15 @@ def fetch_telegram_posts() -> list[dict]:
     return items
 
 
-def collect_posts() -> list[dict]:
+def collect_posts(seen_ids=None) -> list[dict]:
     posts = (fetch_hn_posts() + fetch_rss_posts() + fetch_reddit_posts()
              + fetch_x_list_posts() + fetch_telegram_posts())
+    # Drop already-seen posts BEFORE the per-run cap: with ~14 source
+    # queues and a daily sweep cadence, seen posts otherwise occupy the
+    # 40 slots and unseen bursts fall off permanently (2026-12-16 audit).
+    # prefilter keeps its own dedup as a backstop.
+    if seen_ids:
+        posts = [p for p in posts if p["id"] not in seen_ids]
     # Round-robin across sources so one prolific feed cannot starve the others
     # when the per-run cap truncates the list.
     by_source: dict[str, list[dict]] = {}

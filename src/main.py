@@ -170,7 +170,7 @@ def main() -> None:
     else:
         new_deals = openrouter_deals(models, catalog, state)
 
-    posts = collect_posts()
+    posts = collect_posts(seen_ids=set(state.get("posts", {})))
     candidates = prefilter(posts, state)
     llm_deals, processed = extract_deals(candidates, state)
     new_deals.extend(llm_deals)
