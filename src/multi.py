@@ -44,6 +44,36 @@ _DEAD_TTL_SECS = 48 * 3600
 # Consecutive sweeps one model may auth-block a keyed provider before it
 # is treated as per-model dead and probing continues past it.
 _AUTH_HOLD_LIMIT = 3
+# A provider whose discovery has not succeeded for this long stops
+# advertising its old models: entry stays, models clear, status goes
+# "stale" (2026-12-16 audit: TokenRouter key died 12-12, catalog kept
+# claiming live_probed with last_verified 100h old).
+_STALE_AFTER_SECS = 7 * 86400
+
+
+def _apply_freshness(entry: dict, discovery_ok: bool, now: int) -> None:
+    """Stamp last_discovery_at on successful discovery; expire stale entries.
+
+    discover() returns [] both on fetch failure and on a genuinely empty
+    free list, so success is approximated as non-empty discovery (a
+    healthy-but-empty provider has no models to expire anyway).
+    Entries predating the field initialize to now (migration) so nothing
+    instantly stales on the first sweep after this ships.
+    """
+    last = entry.get("last_discovery_at")
+    if not isinstance(last, (int, float)):
+        entry["last_discovery_at"] = now
+        last = now
+    if discovery_ok:
+        entry["last_discovery_at"] = now
+        return
+    if entry.get("models") and now - int(last) > _STALE_AFTER_SECS:
+        log.warning(
+            "%s: no successful discovery for >7d; clearing %d stale models",
+            entry.get("provider_id"), len(entry["models"]),
+        )
+        entry["models"] = []
+        entry["verification_status"] = "stale"
 
 
 def _pstate(state: dict, provider_id: str) -> dict:
@@ -481,6 +511,7 @@ def _openrouter_entry(catalog: dict, now: int) -> dict | None:
         "category": config.CATEGORY_LLM_API,
         "wire_format": "openai_compat",
         "verification_status": "live_probed",
+        "last_discovery_at": now,
         "models": sorted(out_models, key=lambda m: m["id"]),
     }
 
@@ -517,15 +548,24 @@ def _keyless_provider_entries(catalog: dict, now: int) -> list[dict]:
                 "category": config.CATEGORY_LLM_API,
                 "wire_format": "openai_compat",
                 "verification_status": "live_probed",
+                "last_discovery_at": now,
                 "models": models,
             })
     return entries
 
 
 def _emit_keyless_endpoint(catalog: dict, spec, entry: dict, now: int) -> None:
-    if not spec.keyless_name or not entry.get("models"):
+    if not spec.keyless_name:
         return
     endpoints = catalog.setdefault("keyless_endpoints", [])
+    if not entry.get("models"):
+        # Provider emptied (delisted/stale): stop advertising dead models
+        # in keyless_endpoints[] forever (2026-12-16 audit).
+        for endpoint in endpoints:
+            if endpoint.get("name") == spec.keyless_name and endpoint.get("models"):
+                endpoint["models"] = []
+                log.info("%s: keyless endpoint models cleared", spec.provider_id)
+        return
     ids = [m["id"] for m in entry["models"]]
     for endpoint in endpoints:
         if endpoint.get("name") == spec.keyless_name:
@@ -567,6 +607,7 @@ def run_adapters(state: dict, catalog: dict, deadline: float | None = None) -> d
         if not adapter.configured():
             log.info("%s: skipped (not configured)", pid)
             if pid in previous:
+                _apply_freshness(previous[pid], False, now)
                 providers[pid] = previous[pid]
             continue
         pstate = _pstate(state, pid)
@@ -602,6 +643,7 @@ def run_adapters(state: dict, catalog: dict, deadline: float | None = None) -> d
                 _run_live(adapter, entry, pstate, discovered, now, deadline, identity_budget)
         except Exception as exc:  # noqa: BLE001
             log.warning("%s: runner crashed (non-fatal): %s", pid, exc)
+        _apply_freshness(entry, bool(discovered), now)
         providers[pid] = entry
         if spec.keyless_name:
             _emit_keyless_endpoint(catalog, spec, entry, now)

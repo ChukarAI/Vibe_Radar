@@ -5,7 +5,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from src import config, extractor, multi, sources  # noqa: E402
+from src import config, extractor, multi, publishers, sources  # noqa: E402
 from src import main as radar_main  # noqa: E402
 from src.adapters.base import ProviderSpec  # noqa: E402
 from unittest import mock  # noqa: E402
@@ -204,6 +204,62 @@ class TestCheckpointAndGeminiTimeout(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 extractor._gemini_extract("prompt", ["k"])
         self.assertEqual(captured["timeout"], 60_000)
+
+
+class TestProviderFreshness(unittest.TestCase):
+    NOW = 1_800_000_000
+
+    def _entry(self, **kw):
+        entry = {"provider_id": "x", "verification_status": "live_probed",
+                 "models": [{"id": "m"}]}
+        entry.update(kw)
+        return entry
+
+    def test_migration_initializes_without_staling(self):
+        entry = self._entry()  # no last_discovery_at (pre-fix catalog)
+        multi._apply_freshness(entry, False, self.NOW)
+        self.assertEqual(entry["last_discovery_at"], self.NOW)
+        self.assertEqual(len(entry["models"]), 1)
+
+    def test_successful_discovery_stamps(self):
+        entry = self._entry(last_discovery_at=self.NOW - 30 * 86400)
+        multi._apply_freshness(entry, True, self.NOW)
+        self.assertEqual(entry["last_discovery_at"], self.NOW)
+        self.assertEqual(len(entry["models"]), 1)
+
+    def test_stale_after_7_days_clears_models(self):
+        entry = self._entry(last_discovery_at=self.NOW - 8 * 86400)
+        multi._apply_freshness(entry, False, self.NOW)
+        self.assertEqual(entry["models"], [])
+        self.assertEqual(entry["verification_status"], "stale")
+
+    def test_within_7_days_keeps_models(self):
+        entry = self._entry(last_discovery_at=self.NOW - 6 * 86400)
+        multi._apply_freshness(entry, False, self.NOW)
+        self.assertEqual(len(entry["models"]), 1)
+        self.assertEqual(entry["verification_status"], "live_probed")
+
+    def test_keyless_endpoint_cleared_when_entry_empties(self):
+        spec = ProviderSpec(provider_id="llm7", name="LLM7",
+                            base_url="https://example.invalid/v1",
+                            claim_url="https://example.invalid",
+                            requires_key=False, keyless_name="LLM7",
+                            keyless_base_url="https://example.invalid/v1",
+                            keyless_check_url="https://example.invalid/v1/models")
+        catalog = {"keyless_endpoints": [
+            {"name": "LLM7", "models": ["a", "b"], "last_verified": 1}]}
+        multi._emit_keyless_endpoint(catalog, spec, {"models": []}, self.NOW)
+        self.assertEqual(catalog["keyless_endpoints"][0]["models"], [])
+
+    def test_router_feed_excludes_stale(self):
+        catalog = {"providers_catalog": [{
+            "provider_id": "dead", "name": "Dead", "access_section": "truly_free",
+            "verification_status": "stale", "base_url": "https://example.invalid",
+            "claim_url": "https://example.invalid", "models": [{"id": "m"}],
+        }], "provider_models": [], "keyless_endpoints": []}
+        feed = publishers.build_router_feed(catalog, {})
+        self.assertEqual(feed["sections"]["free"], [])
+        self.assertEqual(feed["sections"]["offers"], [])
 
 
 if __name__ == "__main__":

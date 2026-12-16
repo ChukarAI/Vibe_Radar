@@ -701,9 +701,10 @@ def build_router_feed(catalog: dict, affiliates: dict) -> dict:
         if not isinstance(provider, dict) or not isinstance(provider.get("provider_id"), str):
             continue
         card = _router_provider_card(provider, affiliates)
-        if not card["models"]:
+        if not card["models"] or provider.get("verification_status") == "stale":
             # A provider with no models routes nothing (e.g. the B.AI
             # watch with no live promo yet) — leave it out of the feed.
+            # Stale entries (discovery dead >7d) never leak either.
             continue
         section = provider.get("access_section")
         if section == "truly_free" and provider.get("verification_status") == "live_probed":
