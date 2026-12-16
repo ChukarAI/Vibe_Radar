@@ -300,6 +300,7 @@ def fetch_x_list_posts() -> list[dict]:
 _MSG_RE = re.compile(r'data-post="([A-Za-z0-9_]+)/(\d+)"')
 _TG_TEXT_RE = re.compile(r'class="tgme_widget_message_text[^"]*"[^>]*>(.*?)</div>', re.S)
 _TG_TIME_RE = re.compile(r'<time datetime="([^"]+)"')
+_TG_HREF_RE = re.compile(r'href="(https?://[^"]+)"')
 
 
 def _parse_telegram_page(html_text: str, channel: str) -> list[dict]:
@@ -323,6 +324,19 @@ def _parse_telegram_page(html_text: str, channel: str) -> list[dict]:
         text = _strip_html(text_m.group(1))[:2000] if text_m else ""
         if not text:
             continue
+        # _strip_html drops hrefs, so a hyperlink-only claim URL ("claim
+        # here") would never reach the extractor and the deal would die at
+        # the allowlist gate. Append unique non-t.me link targets to the
+        # text so the provider URL survives.
+        if text_m:
+            seen_urls = []
+            for href in _TG_HREF_RE.findall(text_m.group(1)):
+                host = href.split("/")[2].lower() if "://" in href else ""
+                if host in ("t.me", "telegram.me") or href in seen_urls:
+                    continue
+                seen_urls.append(href)
+            if seen_urls:
+                text = (text + " " + " ".join(seen_urls))[:2000]
         time_m = _TG_TIME_RE.search(chunk)
         ts = _parse_date(time_m.group(1)) if time_m else int(time.time())
         items.append(

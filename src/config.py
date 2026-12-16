@@ -93,6 +93,9 @@ TELEGRAM_CHANNELS = ["AISaaSDealsPulse", "deepseek_ai", "bynara_ai", "AiwithISRA
 # Hostnames an extracted claim_url must match (exact or subdomain) to survive
 # the prompt-injection gate. Anything else is dropped. ALLOWED_CLAIM_DOMAINS
 # is the same list under the name the enrichment code uses.
+# NOTE: when adding a provider adapter, add its claim/base domain here too —
+# otherwise extracted deals for that provider are silently dropped at the
+# gate and enrichment never fetches its pages (2026-12-16 audit finding).
 DOMAIN_ALLOWLIST = [
     "openrouter.ai",
     "ai.google.dev",
@@ -112,10 +115,36 @@ DOMAIN_ALLOWLIST = [
     "cloudflare.com",
     "huggingface.co",
     "siliconflow.cn",
+    "siliconflow.com",
     "novita.ai",
     "hyperbolic.xyz",
     "sambanova.ai",
     "pollinations.ai",
+    "nvidia.com",
+    "ollama.com",
+    # Radar's own gateway/provider domains (from adapter claim/base URLs).
+    "bynara.id",
+    "runcomputer.id",
+    "tokenharbor.ai",
+    "requesty.ai",
+    "kilo.ai",
+    "llm7.io",
+    "z.ai",
+    "alibaba.com",
+    "qwen.ai",
+    "moonshot.ai",
+    "minimax.io",
+    "bazaarlink.ai",
+    "cline.bot",
+    "api.airforce",
+    "agnes-ai.com",
+    "atria-asi.ai",
+    "b.ai",
+    "tokenrouter.com",
+    "aihubmix.com",
+    "orcarouter.ai",
+    "tokenra.io",
+    "dahl.global",
     "github.com",
     "reddit.com",
     "news.ycombinator.com",
