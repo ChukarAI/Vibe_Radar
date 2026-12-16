@@ -6,6 +6,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from src import config, extractor, multi, sources  # noqa: E402
+from src import main as radar_main  # noqa: E402
 from src.adapters.base import ProviderSpec  # noqa: E402
 from unittest import mock  # noqa: E402
 import time  # noqa: E402
@@ -141,6 +142,68 @@ class TestAuthHoldEscape(unittest.TestCase):
         self.assertEqual(pstate["auth_holds"], {"a": 2})
         state2 = {}
         self.assertEqual(multi._pstate(state2, "y")["auth_holds"], {})
+
+
+class TestCheckpointAndGeminiTimeout(unittest.TestCase):
+    def test_state_saved_despite_publisher_crash(self):
+        state = {"baseline_complete": True, "baseline_snapshot_taken": True,
+                 "baseline_pending": [], "baseline_announced": True,
+                 "posts": {}, "strikes": {}, "keyless_seeded": [],
+                 "entities": {}}
+        catalog = {"provider_models": [], "keyless_endpoints": [],
+                   "providers_catalog": []}
+        saves = []
+        with mock.patch.object(radar_main, "load_state", return_value=state), \
+                mock.patch.object(radar_main, "_load_catalog", return_value=catalog), \
+                mock.patch.object(radar_main, "load_affiliates", return_value={}), \
+                mock.patch.object(radar_main, "fetch_openrouter_free_models",
+                                  return_value=[]), \
+                mock.patch.object(radar_main, "collect_posts", return_value=[]), \
+                mock.patch.object(radar_main, "prefilter", return_value=[]), \
+                mock.patch.object(radar_main, "extract_deals",
+                                  return_value=([], [])), \
+                mock.patch.object(radar_main, "verify_new_deals",
+                                  return_value=([], [])), \
+                mock.patch.object(radar_main, "reverify_catalog",
+                                  return_value=(catalog, [])), \
+                mock.patch.object(radar_main, "run_adapters", return_value={}), \
+                mock.patch.object(radar_main, "write_catalog",
+                                  side_effect=RuntimeError("boom")), \
+                mock.patch.object(radar_main, "save_state",
+                                  side_effect=lambda s: saves.append(True)):
+            with self.assertRaises(RuntimeError):
+                radar_main.main()
+        # Checkpoint after adapters + finally around publishers.
+        self.assertGreaterEqual(len(saves), 2)
+
+    def test_gemini_client_has_60s_timeout(self):
+        import types as _types
+        fake_genai = _types.ModuleType("google.genai")
+        fake_types = _types.ModuleType("google.genai.types")
+        captured = {}
+
+        class FakeHttpOptions:
+            def __init__(self, timeout=None):
+                captured["timeout"] = timeout
+
+        class FakeClient:
+            def __init__(self, api_key=None, http_options=None):
+                captured["http_options"] = http_options
+                raise RuntimeError("stop here")
+
+        fake_genai.Client = FakeClient
+        fake_genai.types = fake_types
+        fake_types.HttpOptions = FakeHttpOptions
+        fake_google = _types.ModuleType("google")
+        fake_google.genai = fake_genai
+        with mock.patch.dict(sys.modules, {"google": fake_google,
+                                           "google.genai": fake_genai,
+                                           "google.genai.types": fake_types}):
+            # Client construction raising is outside the per-model try, so
+            # it propagates; we only assert the timeout was passed.
+            with self.assertRaises(RuntimeError):
+                extractor._gemini_extract("prompt", ["k"])
+        self.assertEqual(captured["timeout"], 60_000)
 
 
 if __name__ == "__main__":

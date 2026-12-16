@@ -638,7 +638,13 @@ def _gemini_extract(prompt: str, keys: list[str]) -> dict | None:
         log.error("google-genai not installed; run pip install -r requirements.txt")
         return None
     for key_idx, key in enumerate(keys):
-        client = genai.Client(api_key=key)
+        # Explicit 60s timeout (HttpOptions.timeout is milliseconds): the
+        # SDK default is unbounded, so one hung call could eat the whole
+        # 20-minute job and roll back the sweep (2026-12-16 audit).
+        client = genai.Client(
+            api_key=key,
+            http_options=types.HttpOptions(timeout=60_000),
+        )
         for model in config.GEMINI_MODEL_CHAIN:
             try:
                 resp = client.models.generate_content(

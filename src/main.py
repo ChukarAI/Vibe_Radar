@@ -223,6 +223,10 @@ def main() -> None:
             "Adapter %s: %d published models (%s)",
             pid, info["published"], info["verification_status"],
         )
+    # Checkpoint: adapter state (pending/strikes/dead-memory), post dedup
+    # and cooldowns must survive a late publisher crash or job timeout
+    # instead of rolling back the whole sweep (2026-12-16 audit).
+    save_state(state)
 
     # Drop strike counters for entries no longer tracked.
     valid_strike_keys = existing_ids | {
@@ -230,30 +234,34 @@ def main() -> None:
     }
     state["strikes"] = {k: v for k, v in state["strikes"].items() if k in valid_strike_keys}
 
-    write_catalog(catalog, affiliates)
-    update_feed(verified, expired, affiliates)
+    # Publishers are best-effort; state (entity cooldowns, baseline flag)
+    # is saved in finally so a publisher crash cannot roll back the sweep.
+    try:
+        write_catalog(catalog, affiliates)
+        update_feed(verified, expired, affiliates)
 
-    # Phase 2: push the protected router feed (never committed to git;
-    # skipped silently until the Worker is deployed and configured).
-    router_feed = build_router_feed(catalog, affiliates)
-    push_router_feed_to_worker(router_feed)
+        # Phase 2: push the protected router feed (never committed to git;
+        # skipped silently until the Worker is deployed and configured).
+        router_feed = build_router_feed(catalog, affiliates)
+        push_router_feed_to_worker(router_feed)
 
-    if (
-        models_before == 0
-        and catalog["provider_models"]
-        and not state.get("baseline_announced")
-    ):
-        # First populated catalog ever: one summary, never per-model cards.
-        state["baseline_announced"] = True
-        publish_baseline_summary(len(catalog["provider_models"]), affiliates)
+        if (
+            models_before == 0
+            and catalog["provider_models"]
+            and not state.get("baseline_announced")
+        ):
+            # First populated catalog ever: one summary, never per-model cards.
+            state["baseline_announced"] = True
+            publish_baseline_summary(len(catalog["provider_models"]), affiliates)
 
-    if verified:
-        publish_telegram(verified, affiliates)
-        publish_discord(verified, affiliates)
-        publish_x(verified, affiliates)
-        publish_bluesky(verified, affiliates)
-        mark_entities(verified, state)
-    save_state(state)
+        if verified:
+            publish_telegram(verified, affiliates)
+            publish_discord(verified, affiliates)
+            publish_x(verified, affiliates)
+            publish_bluesky(verified, affiliates)
+            mark_entities(verified, state)
+    finally:
+        save_state(state)
 
     log.info(
         "Run complete in %.1fs: %d new deals, %d expired, %d held for retry, %d models in catalog",
