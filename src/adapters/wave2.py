@@ -363,3 +363,50 @@ class BaiPromoWatchAdapter(OpenAICompatAdapter):
             tokens = usage.get("prompt_tokens")
             result["prompt_tokens"] = tokens if isinstance(tokens, int) else None
         return result
+
+
+def _orca_free_marker(raw: dict) -> bool:
+    """OrcaRouter free marker (docs.orcarouter.ai/routing/free-models):
+    a pricing block with a single zero per-request entry and no per-token
+    prices. Verified live 2026-12-17: exactly the two -free models match;
+    per-request paid media models carry a non-zero request price."""
+    pricing = raw.get("pricing")
+    if not isinstance(pricing, dict):
+        return False
+    if "prompt" in pricing or "completion" in pricing:
+        return False
+    return _num(pricing.get("request")) == 0
+
+
+class OrcaRouterAdapter(OpenAICompatAdapter):
+    """Live free tier (promoted from catalog-only offer 2026-12-17).
+
+    No card/deposit: a never-paid account gets 10 RPM / 50 RPD on -free
+    models plus an unpublished per-request prompt cap, gated on linking
+    an established GitHub account (or topping up). Probe budget stays
+    small against the 50/day allowance. Context length is not published
+    in /v1/models, so it stays 0 (unknown) — which also keeps the
+    identity needle test (and its prompt-cap 400) out of the way.
+    """
+
+    def __init__(self):
+        spec = ProviderSpec(
+            provider_id="orcarouter", name="OrcaRouter",
+            base_url="https://api.orcarouter.ai/v1",
+            claim_url="https://orcarouter.ai",
+            key_env="ORCAROUTER_API_KEY",
+            max_new_probes_per_run=4,
+            default_billing=dict(_FREE_BILLING),
+            default_limits={
+                "limit_basis": "requests",
+                "rpm": 10,
+                "rpd": 50,
+                "limit_source": "docs",
+            },
+        )
+        super().__init__(
+            spec,
+            "https://api.orcarouter.ai/v1/models",
+            "https://api.orcarouter.ai/v1/chat/completions",
+            _orca_free_marker,
+        )

@@ -70,52 +70,6 @@ class AiHubMixAdapter(CatalogOnlyAdapter):
         return out
 
 
-class OrcaRouterAdapter(CatalogOnlyAdapter):
-    """The free package's live -free aliases are the offer."""
-
-    def __init__(self):
-        spec = ProviderSpec(
-            provider_id="orcarouter", name="OrcaRouter",
-            base_url="https://api.orcarouter.ai/v1",
-            claim_url="https://orcarouter.ai",
-            access_section="card_or_deposit",
-            requires_key=False,
-            probe_mode="catalog_only",
-            default_billing={"offer_type": "free_tier", "requires_deposit": True},
-        )
-        super().__init__(spec)
-
-    def discover(self) -> list[dict]:
-        status, payload = self.get_json(
-            "https://api.orcarouter.ai/api/free-package/public", key=None
-        )
-        ids = []
-        if status == 200 and isinstance(payload, dict):
-            data = payload.get("data") if isinstance(payload.get("data"), dict) else payload
-            raw_models = data.get("models") if isinstance(data, dict) else None
-            for item in raw_models or []:
-                if isinstance(item, str):
-                    ids.append(item)
-                elif isinstance(item, dict):
-                    mid = item.get("id") or item.get("model") or item.get("name")
-                    if isinstance(mid, str):
-                        ids.append(mid)
-        if not ids:
-            # Fallback: -free aliases straight from the keyless catalog.
-            status2, payload2 = self.get_json(
-                "https://api.orcarouter.ai/v1/models", key=None
-            )
-            if status2 == 200 and isinstance(payload2, dict):
-                for raw in payload2.get("data") or []:
-                    if isinstance(raw, dict):
-                        mid = raw.get("id")
-                        if isinstance(mid, str) and mid.endswith("-free"):
-                            ids.append(mid)
-        out = [{"id": mid, "context_length": 0, "supports_tools": None} for mid in sorted(set(ids))]
-        log.info("orcarouter: %d free-package offer models", len(out))
-        return out
-
-
 class TokenRaAdapter(CatalogOnlyAdapter):
     """Zero-priced rows of the public New-API /api/pricing payload."""
 

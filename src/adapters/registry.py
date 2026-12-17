@@ -8,7 +8,6 @@ from .offers import (
     CerebrasAdapter,
     DahlAdapter,
     OllamaOfferAdapter,
-    OrcaRouterAdapter,
     SambaNovaOfferAdapter,
     TokenRaAdapter,
 )
@@ -32,6 +31,7 @@ from .wave2 import (
     ClineAdapter,
     NaraRouterAdapter,
     NovitaAdapter,
+    OrcaRouterAdapter,
     SiliconFlowAdapter,
 )
 from .wave3 import GeminiAdapter
@@ -57,6 +57,7 @@ def build_adapters() -> list:
         AgnesAdapter(),
         SiliconFlowAdapter(),
         NaraRouterAdapter(),
+        OrcaRouterAdapter(),
         AtriaAdapter(),
         # Wave 3 — Round C: Gemini free tier as a published provider
         GeminiAdapter(),
@@ -64,7 +65,6 @@ def build_adapters() -> list:
         BaiPromoWatchAdapter(),
         # Zero-spend Offers — catalog sync only, never probed
         AiHubMixAdapter(),
-        OrcaRouterAdapter(),
         TokenRaAdapter(),
         CerebrasAdapter(),
         DahlAdapter(),
