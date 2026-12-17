@@ -1,0 +1,33 @@
+"""Canonical model identity across providers (Radar->Router combos).
+
+The same underlying model appears under provider-specific ids:
+``z-ai/glm-5.3:free`` (OpenRouter), ``@cf/zai-org/glm-5.3``
+(Cloudflare), ``GLM-5.3`` (SambaNova), ``glm-5.3-free`` (AiHubMix).
+canonical_model_id() folds those to one key (``glm-5.3``) so the
+Router can group same-name models into combos; everything else lands
+in its ``others`` bucket.
+
+Deliberately conservative: snapshot/date suffixes are KEPT
+(``deepseek-v4.1-flash-1214`` != ``deepseek-v4.1-flash`` — different
+builds), quant/serving suffixes are kept, and auto-router aliases
+(``openrouter/free``, ``kilo-auto/free``) never fold into each other.
+"""
+import re
+
+_FREE_SUFFIX_RE = re.compile(r"[:\-_ ]?\(?free\)?$")
+
+
+def canonical_model_id(model_id: str) -> str:
+    s = model_id.strip().lower().lstrip("~")
+    if "/" in s:
+        s = s.rsplit("/", 1)[-1]
+    s = _FREE_SUFFIX_RE.sub("", s)
+    s = s.replace("_", "-").replace(" ", "-")
+    s = re.sub(r"-+", "-", s).strip("-")
+    if not s:
+        # Auto-router alias like "openrouter/free": the last segment was
+        # the whole name. Keep the full id, normalized, as its own key.
+        s = model_id.strip().lower().lstrip("~")
+        s = s.replace("/", "-").replace("_", "-").replace(" ", "-")
+        s = re.sub(r"-+", "-", s).strip("-")
+    return s

@@ -31,6 +31,7 @@ from .extractor import (
     normalize_limits,
     normalize_tiers,
 )
+from .model_identity import canonical_model_id
 from .verifier import identity_phase1, identity_phase2, tier_for
 
 log = logging.getLogger(__name__)
@@ -131,6 +132,7 @@ def _strike_blocks(pstate: dict, model_id: str, now: int) -> bool:
 def _model_entry(spec, model: dict, now: int) -> dict:
     return {
         "id": model["id"],
+        "canonical_id": canonical_model_id(model["id"]),
         "context_length": model.get("context_length", 0),
         "supports_tools": model.get("supports_tools"),
         "role_hint": role_hint(model["id"]),
@@ -143,6 +145,8 @@ def _model_entry(spec, model: dict, now: int) -> dict:
         "identity_notes": None,
         "added_at": now,
         "last_verified": None,
+        "latency_ms": None,
+        "latency_measured_at": None,
     }
 
 
@@ -167,6 +171,9 @@ def _apply_probe_identity(entry: dict, spec, probe: dict, now: int) -> None:
 
 def _refresh_from_probe(entry: dict, spec, probe: dict, now: int) -> None:
     entry["last_verified"] = now
+    if isinstance(probe.get("latency_ms"), (int, float)):
+        entry["latency_ms"] = int(round(probe["latency_ms"]))
+        entry["latency_measured_at"] = now
     if probe.get("supports_tools") is not None:
         entry["supports_tools"] = probe["supports_tools"]
     if probe.get("measured_limits"):
@@ -252,6 +259,11 @@ def _run_canary(adapter, entry: dict, pstate: dict, discovered: list[dict], now:
         fresh["last_verified"] = now
         if old and old.get("supports_tools") is not None:
             fresh["supports_tools"] = old["supports_tools"]
+        if old and old.get("latency_ms") is not None:
+            # Canary models ride provider health; carry the last real
+            # per-model latency instead of blanking it every sweep.
+            fresh["latency_ms"] = old["latency_ms"]
+            fresh["latency_measured_at"] = old.get("latency_measured_at")
         models.append(fresh)
     entry["models"] = sorted(models, key=lambda m: m["id"])
 

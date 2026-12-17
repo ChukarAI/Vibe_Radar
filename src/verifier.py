@@ -136,8 +136,10 @@ def _is_account_quota(resp: requests.Response) -> bool:
 
 def probe_model(openrouter_id: str, api_key: str) -> dict:
     """Minimal liveness probe (max_tokens 5) + small tool-call check."""
-    result = {"outcome": "transient", "supports_tools": None, "measured_limits": {}, "quota": False}
+    result = {"outcome": "transient", "supports_tools": None, "measured_limits": {}, "quota": False,
+              "latency_ms": None}
     try:
+        started = time.time()
         resp = requests.post(
             config.OPENROUTER_CHAT_URL,
             headers=_headers(api_key),
@@ -148,6 +150,7 @@ def probe_model(openrouter_id: str, api_key: str) -> dict:
             },
             timeout=config.PROBE_TIMEOUT,
         )
+        result["latency_ms"] = int(round((time.time() - started) * 1000))
         result["outcome"] = _response_outcome(resp)
         result["measured_limits"] = _measured_limits(resp)
         if resp.status_code == 429:
@@ -332,6 +335,9 @@ def reverify_catalog(catalog: dict, state: dict, api_key, deadline: float | None
         if outcome == "ok":
             strikes.pop(entry["id"], None)
             entry["last_verified"] = int(time.time())
+            if isinstance(probe.get("latency_ms"), (int, float)):
+                entry["latency_ms"] = int(round(probe["latency_ms"]))
+                entry["latency_measured_at"] = entry["last_verified"]
             if probe["supports_tools"] is not None:
                 entry["supports_tools"] = probe["supports_tools"]
             if probe.get("measured_limits"):

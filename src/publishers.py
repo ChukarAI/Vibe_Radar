@@ -24,6 +24,8 @@ from .extractor import (
     normalize_tiers,
 )
 
+from .model_identity import canonical_model_id
+
 log = logging.getLogger(__name__)
 
 FEED_HISTORY_LIMIT = 300
@@ -213,6 +215,9 @@ def write_catalog(catalog: dict, affiliates: dict) -> None:
                 continue
             models.append({
                 "id": m["id"],
+                # Derived at publish time so every entry carries it,
+                # including ones loaded from an older catalog.
+                "canonical_id": m.get("canonical_id") or canonical_model_id(m["id"]),
                 "context_length": m.get("context_length", 0),
                 "supports_tools": m.get("supports_tools"),
                 "role_hint": m.get("role_hint", "chat"),
@@ -225,6 +230,8 @@ def write_catalog(catalog: dict, affiliates: dict) -> None:
                 "identity_notes": m.get("identity_notes"),
                 "added_at": m.get("added_at", generated_at),
                 "last_verified": m.get("last_verified"),
+                "latency_ms": m.get("latency_ms"),
+                "latency_measured_at": m.get("latency_measured_at"),
             })
         provider_out = {
             "provider_id": provider["provider_id"],
@@ -668,6 +675,7 @@ def _router_provider_card(provider: dict, affiliates: dict) -> dict:
             continue
         models.append({
             "id": m["id"],
+            "canonical_id": m.get("canonical_id") or canonical_model_id(m["id"]),
             "context_length": m.get("context_length", 0),
             "supports_tools": m.get("supports_tools"),
             "role_hint": m.get("role_hint", "chat"),
@@ -679,6 +687,8 @@ def _router_provider_card(provider: dict, affiliates: dict) -> dict:
             "identity_checked_at": m.get("identity_checked_at"),
             "identity_notes": m.get("identity_notes"),
             "last_verified": m.get("last_verified"),
+            "latency_ms": m.get("latency_ms"),
+            "latency_measured_at": m.get("latency_measured_at"),
         })
     return {
         "provider_id": provider["provider_id"],
