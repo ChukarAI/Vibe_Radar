@@ -642,6 +642,18 @@ def run_adapters(state: dict, catalog: dict, deadline: float | None = None) -> d
         if not adapter.configured():
             log.info("%s: skipped (not configured)", pid)
             if pid in previous:
+                # Stated spec fields always reflect the current spec,
+                # even when the entry itself is carried untouched
+                # (OrcaRouter kept requires_key=false from its
+                # catalog-only era after promotion to a keyed adapter).
+                previous[pid].update({
+                    "name": spec.name,
+                    "trust_tier": spec.trust_tier,
+                    "access_section": spec.access_section,
+                    "requires_key": spec.requires_key,
+                    "claim_url": spec.claim_url,
+                    "wire_format": spec.wire_format,
+                })
                 _apply_freshness(previous[pid], False, now)
                 providers[pid] = previous[pid]
             continue
