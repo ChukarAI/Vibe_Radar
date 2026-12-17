@@ -36,8 +36,9 @@ jobs:
               print("models:", models[:30])
           else:
               print("body:", json.dumps(payload)[:300])
-          if models:
-              mid = models[0]
+          targets = [m for m in models if isinstance(m, str) and m.endswith("-free")] or models[:1]
+          print("free targets:", targets)
+          for mid in targets:
               status2, payload2 = call("POST", "https://router.bynara.id/v1/chat/completions",
                   {"model": mid, "max_tokens": 5,
                    "messages": [{"role": "user", "content": "ping"}]})
