@@ -1,50 +1,6 @@
 {
-  "generated_at": 1797534091,
+  "generated_at": 1797534283,
   "provider_models": [
-    {
-      "id": "google/gemma-4-31b-it:free",
-      "provider": "google",
-      "model_id": "gemma-4-31b-it",
-      "deal_type": "free_tier",
-      "context_length": 262144,
-      "supports_tools": true,
-      "claim_url": "https://openrouter.ai/google/gemma-4-31b-it:free",
-      "summary": "Google: Gemma 4 31B (free) is now free on OpenRouter (262,144 ctx, tools: yes).",
-      "added_at": 1797438540,
-      "last_verified": 1797438523,
-      "billing": {
-        "offer_type": "free_tier",
-        "requires_card": null,
-        "requires_deposit": null,
-        "deposit_amount_usd": null,
-        "discount_percent": null,
-        "promo_code": null
-      },
-      "tiers": [],
-      "limits": {
-        "limit_basis": "unknown",
-        "rpm": null,
-        "rpd": null,
-        "rpw": null,
-        "rpmo": null,
-        "tpm": null,
-        "tpd": null,
-        "tpw": null,
-        "tpmo": null,
-        "concurrency": null,
-        "reset_window": null,
-        "limit_source": null
-      },
-      "category": "llm_api",
-      "direct_url": "https://openrouter.ai/google/gemma-4-31b-it:free",
-      "has_affiliate": false,
-      "canonical_id": "gemma-4-31b-it",
-      "free": true,
-      "price_micros": 0,
-      "latency_p50_ms": null,
-      "samples": 0,
-      "success_rate": null
-    },
     {
       "id": "liquid/lfm-3-1.7b:free",
       "provider": "liquid",
@@ -526,7 +482,7 @@
       ],
       "notes": "OpenAI-compatible, no key required. Rate limited; community funded.",
       "added_at": 1795110617,
-      "last_verified": 1797534058
+      "last_verified": 1797534256
     },
     {
       "name": "Kilo Gateway",
@@ -620,7 +576,7 @@
       ],
       "notes": "Keyless free models via Kilo Gateway; an optional API key raises limits.",
       "added_at": 1796200728,
-      "last_verified": 1797534061,
+      "last_verified": 1797534257,
       "source": "adapter"
     },
     {
@@ -655,7 +611,7 @@
       ],
       "notes": "Keyless free models via LLM7; an optional API key raises limits.",
       "added_at": 1797374305,
-      "last_verified": 1797534061,
+      "last_verified": 1797534257,
       "source": "adapter"
     }
   ],
@@ -673,7 +629,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1797534061,
+      "last_discovery_at": 1797534257,
       "models": [
         {
           "id": "gpt-oss-120b",
@@ -828,7 +784,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1797534061,
+      "last_discovery_at": 1797534257,
       "models": [
         {
           "id": "google/gemma-4-26b-a4b-it:free",
@@ -1305,7 +1261,7 @@
       "category": "llm_api",
       "wire_format": "cloudflare_workers_ai",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797534061,
+      "last_discovery_at": 1797534257,
       "models": [
         {
           "id": "@cf/ai4bharat/indictrans2-en-indic-1B",
@@ -3070,7 +3026,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797534061,
+      "last_discovery_at": 1797534257,
       "models": [
         {
           "id": "gemini-3.1-flash-lite",
@@ -3317,7 +3273,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797534061,
+      "last_discovery_at": 1797534257,
       "models": [
         {
           "id": "allam-2-7b",
@@ -3686,7 +3642,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797534061,
+      "last_discovery_at": 1797534257,
       "models": [
         {
           "id": "minimaxai/minimax-m3.1-flash",
@@ -4209,7 +4165,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1797534061,
+      "last_discovery_at": 1797534257,
       "models": [
         {
           "id": "beam",
@@ -5514,54 +5470,8 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797534061,
+      "last_discovery_at": 1797534257,
       "models": [
-        {
-          "id": "google/gemma-4-31b-it:free",
-          "canonical_id": "gemma-4-31b-it",
-          "context_length": 262144,
-          "supports_tools": true,
-          "role_hint": "chat",
-          "category": "llm_api",
-          "billing": {
-            "offer_type": "free_tier",
-            "requires_card": null,
-            "requires_deposit": null,
-            "deposit_amount_usd": null,
-            "discount_percent": null,
-            "promo_code": null
-          },
-          "tiers": [],
-          "limits": {
-            "limit_basis": "unknown",
-            "rpm": null,
-            "rpd": null,
-            "rpw": null,
-            "rpmo": null,
-            "tpm": null,
-            "tpd": null,
-            "tpw": null,
-            "tpmo": null,
-            "concurrency": null,
-            "reset_window": null,
-            "limit_source": null
-          },
-          "identity": "verified",
-          "identity_checked_at": 1797438523,
-          "identity_notes": null,
-          "added_at": 1797438540,
-          "last_verified": 1797438523,
-          "latency_ms": null,
-          "latency_measured_at": null,
-          "latency_samples": [],
-          "probe_ok": 0,
-          "probe_total": 0,
-          "free": true,
-          "price_micros": 0,
-          "latency_p50_ms": null,
-          "samples": 0,
-          "success_rate": null
-        },
         {
           "id": "liquid/lfm-3-1.7b:free",
           "canonical_id": "lfm-3-1.7b",
@@ -5991,7 +5901,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1797534061,
+      "last_discovery_at": 1797534257,
       "models": [
         {
           "id": "GLM-5.3",
@@ -6192,7 +6102,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797534061,
+      "last_discovery_at": 1797534257,
       "models": [
         {
           "id": "glm-4.5-flash",
@@ -6349,7 +6259,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1797534061,
+      "last_discovery_at": 1797534257,
       "models": [
         {
           "id": "agents-a1-free",
@@ -8528,7 +8438,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1797534061,
+      "last_discovery_at": 1797534257,
       "models": [
         {
           "id": "Atria-Dawn",
@@ -8591,7 +8501,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797534061,
+      "last_discovery_at": 1797534257,
       "models": []
     },
     {
@@ -8607,7 +8517,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1797534061,
+      "last_discovery_at": 1797534257,
       "models": [
         {
           "id": "auto:free",
@@ -9084,7 +8994,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1797534061,
+      "last_discovery_at": 1797534257,
       "models": [
         {
           "id": "MiniMaxAI/MiniMax-M2.7",
@@ -9263,7 +9173,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797534061,
+      "last_discovery_at": 1797534257,
       "models": [
         {
           "id": "kilo-auto/free",
@@ -9578,8 +9488,8 @@
             "limit_source": null
           },
           "identity": "suspect",
-          "identity_checked_at": 1797534061,
-          "identity_notes": "echoed model 'recursive/flint-v1.1:free' != requested '~recursive/flint-latest:free'; echoed model 'recursive/flint-v1.1:free' != requested '~recursive/flint-latest:free'; canary answer missing 'carbon'; echoed model 'recursive/flint-v1.1:free' != requested '~recursive/flint-latest:free'; needle tes",
+          "identity_checked_at": 1797534257,
+          "identity_notes": "echoed model 'recursive/flint-v1.1:free' != requested '~recursive/flint-latest:free'; canary answer missing '63'; echoed model 'recursive/flint-v1.1:free' != requested '~recursive/flint-latest:free'; canary answer missing 'carbon'; echoed model 'recursive/flint-v1.1:free' != requested '~recursive/fl",
           "added_at": 1797519505,
           "last_verified": 1797519505,
           "latency_ms": 5057,
@@ -9608,7 +9518,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797534061,
+      "last_discovery_at": 1797534257,
       "models": [
         {
           "id": "gemma4:31b",
@@ -9709,8 +9619,8 @@
       "name": "OrcaRouter",
       "base_url": "https://api.orcarouter.ai/v1",
       "trust_tier": "B",
-      "access_section": "card_or_deposit",
-      "requires_key": false,
+      "access_section": "truly_free",
+      "requires_key": true,
       "claim_url": "https://orcarouter.ai",
       "direct_url": "https://orcarouter.ai",
       "has_affiliate": false,
@@ -9759,8 +9669,8 @@
           "latency_samples": [],
           "probe_ok": 0,
           "probe_total": 0,
-          "free": false,
-          "price_micros": null,
+          "free": true,
+          "price_micros": 0,
           "latency_p50_ms": null,
           "samples": 0,
           "success_rate": null
@@ -9805,8 +9715,8 @@
           "latency_samples": [],
           "probe_ok": 0,
           "probe_total": 0,
-          "free": false,
-          "price_micros": null,
+          "free": true,
+          "price_micros": 0,
           "latency_p50_ms": null,
           "samples": 0,
           "success_rate": null
@@ -9826,7 +9736,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797534061,
+      "last_discovery_at": 1797534257,
       "models": [
         {
           "id": "openai-fast",
@@ -9862,7 +9772,7 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1795110617,
-          "last_verified": 1797534058,
+          "last_verified": 1797534256,
           "latency_ms": null,
           "latency_measured_at": null,
           "latency_samples": [],
@@ -9889,7 +9799,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797534061,
+      "last_discovery_at": 1797534257,
       "models": [
         {
           "id": "google/gemma-4-31b-it",
@@ -10096,7 +10006,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797534061,
+      "last_discovery_at": 1797534257,
       "models": [
         {
           "id": "deepseek-v4-flash:free",
@@ -10372,18 +10282,12 @@
       ]
     }
   ],
-  "updated_at": "2026-12-17T19:01:31Z",
+  "updated_at": "2026-12-17T19:04:43Z",
   "providers": [
     {
       "id": "openrouter",
       "base_url": "https://openrouter.ai/api/v1/chat/completions",
       "models": [
-        {
-          "id": "google/gemma-4-31b-it:free",
-          "context": 262144,
-          "supports_tools": true,
-          "role_hint": "chat"
-        },
         {
           "id": "liquid/lfm-3-1.7b:free",
           "context": 262144,
@@ -10442,7 +10346,6 @@
     }
   ],
   "daily_free_chain": [
-    "openrouter/google/gemma-4-31b-it:free",
     "openrouter/liquid/lfm-3-1.7b:free",
     "openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
     "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",

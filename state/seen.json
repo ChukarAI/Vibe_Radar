@@ -657,9 +657,9 @@
       "baseline_done": false,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1797534061,
+      "last_promo_at": 1797534257,
       "pending": [],
-      "promo_cursor": 40,
+      "promo_cursor": 44,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -948,7 +948,5 @@
       "strikes": {}
     }
   },
-  "strikes": {
-    "google/gemma-4-31b-it:free": 2
-  }
+  "strikes": {}
 }

@@ -1,5 +1,5 @@
 {
-  "updated_at": 1797534091,
+  "updated_at": 1797534283,
   "deals": [
     {
       "key": "deepseek:deepseek-v4.1-flash-eco",
@@ -141,9 +141,9 @@
       "direct_url": "https://openrouter.ai/google/gemma-4-31b-it:free",
       "has_affiliate": false,
       "summary": "Google: Gemma 4 31B (free) is now free on OpenRouter (262,144 ctx, tools: yes).",
-      "status": "active",
+      "status": "expired",
       "added_at": 1797438640,
-      "expired_at": null,
+      "expired_at": 1797534256,
       "billing": {
         "offer_type": "free_tier",
         "requires_card": null,
@@ -171,7 +171,8 @@
       "context_length": 262144,
       "supports_tools": true,
       "social_post": "FREE on OpenRouter: google/gemma-4-31b-it:free - 262,144 context, tool calling supported. https://openrouter.ai/google/gemma-4-31b-it:free",
-      "source": "openrouter"
+      "source": "openrouter",
+      "reason": "repeated_failures"
     },
     {
       "key": "google:gemma-4-26b-a4b-it",
