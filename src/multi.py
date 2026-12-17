@@ -603,6 +603,7 @@ def _emit_keyless_endpoint(catalog: dict, spec, entry: dict, now: int) -> None:
     for endpoint in endpoints:
         if endpoint.get("name") == spec.keyless_name:
             endpoint["models"] = ids
+            endpoint["source"] = "adapter"
             endpoint["last_verified"] = now
             return
     endpoints.append({
