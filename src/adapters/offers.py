@@ -37,7 +37,8 @@ class AiHubMixAdapter(CatalogOnlyAdapter):
             base_url="https://aihubmix.com/v1",
             claim_url="https://aihubmix.com",
             access_section="card_or_deposit",
-            requires_key=False,
+            requires_key=True,  # calling needs an account key
+            keyless_fallback=True,  # public catalog sync only
             probe_mode="catalog_only",
             default_billing={
                 "offer_type": "free_tier",
@@ -79,7 +80,8 @@ class TokenRaAdapter(CatalogOnlyAdapter):
             base_url="https://tokenra.io/v1",
             claim_url="https://tokenra.io",
             access_section="card_or_deposit",
-            requires_key=False,
+            requires_key=True,  # calling needs an account key
+            keyless_fallback=True,  # public catalog sync only
             probe_mode="catalog_only",
             default_billing={
                 "offer_type": "free_tier",
@@ -110,7 +112,8 @@ class CerebrasAdapter(CatalogOnlyAdapter):
             base_url="https://api.cerebras.ai/v1",
             claim_url="https://cloud.cerebras.ai",
             access_section="card_or_deposit",
-            requires_key=False,
+            requires_key=True,  # calling needs an account key
+            keyless_fallback=True,  # public catalog sync only
             probe_mode="catalog_only",
             default_billing={"offer_type": "trial", "requires_card": True},
         )
@@ -140,7 +143,8 @@ class DahlAdapter(CatalogOnlyAdapter):
             base_url="https://inference.dahl.global/v1",
             claim_url="https://inference.dahl.global",
             access_section="credits_only",
-            requires_key=False,
+            requires_key=True,  # calling needs an account key
+            keyless_fallback=True,  # public catalog sync only
             probe_mode="catalog_only",
             default_billing={"offer_type": "free_credits"},
             default_tiers=[{

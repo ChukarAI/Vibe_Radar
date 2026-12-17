@@ -607,6 +607,7 @@ def _emit_keyless_endpoint(catalog: dict, spec, entry: dict, now: int) -> None:
             return
     endpoints.append({
         "name": spec.keyless_name,
+        "source": "adapter",  # models are live-probed by the adapter
         "base_url": spec.keyless_base_url,
         "check_url": spec.keyless_check_url,
         "models": ids,

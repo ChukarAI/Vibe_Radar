@@ -82,7 +82,7 @@ class BazaarLinkAdapter(OpenAICompatAdapter):
             provider_id="bazaarlink", name="BazaarLink",
             base_url="https://api.bazaarlink.ai/v1",
             claim_url="https://bazaarlink.ai",
-            requires_key=False,
+            requires_key=True,  # calling needs a key; keyless_fallback only syncs the public catalog
             key_env="BAZAARLINK_API_KEY",
             keyless_fallback=True,
             default_billing=dict(_FREE_BILLING),
@@ -123,7 +123,7 @@ class ClineAdapter(OpenAICompatAdapter):
             provider_id="cline", name="Cline",
             base_url="https://api.cline.bot/api/v1",
             claim_url="https://docs.cline.bot/api/overview",
-            requires_key=False,
+            requires_key=True,  # calling needs a key; keyless_fallback only syncs the public catalog
             key_env="CLINE_API_KEY",
             keyless_fallback=True,
             default_billing=dict(_FREE_BILLING),
@@ -293,7 +293,7 @@ class AtriaAdapter(OpenAICompatAdapter):
             provider_id="atria", name="Atria Dawn",
             base_url="https://api.atria-asi.ai/v1",
             claim_url="https://api.atria-asi.ai/docs",
-            requires_key=False,
+            requires_key=True,  # calling needs a key; keyless_fallback only syncs the public catalog
             key_env="ATRIA_API_KEY",
             keyless_fallback=True,
             default_billing=dict(_FREE_BILLING),

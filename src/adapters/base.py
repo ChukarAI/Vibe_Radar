@@ -102,7 +102,11 @@ class BaseAdapter:
 
     # -- configuration -----------------------------------------------------
     def configured(self) -> bool:
-        if self.spec.requires_key and not self.keys:
+        # requires_key is the published truth about CALLING the provider.
+        # keyless_fallback adapters may still sync a public catalog
+        # without a key; that never makes the provider keyless.
+        if self.spec.requires_key and not self.keys \
+                and not self.spec.keyless_fallback:
             return False
         return all(self.extras.get(name) for name in self.spec.extra_env)
 

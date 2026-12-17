@@ -378,8 +378,55 @@ def reverify_catalog(catalog: dict, state: dict, api_key, deadline: float | None
                 timeout=config.HTTP_TIMEOUT,
             )
             alive = resp.status_code == 200
-        except requests.RequestException:
-            alive = False
+            payload = resp.json() if alive else None
+        except (requests.RequestException, ValueError):
+            alive, payload = False, None
+        if alive and endpoint.get("source") != "adapter":
+            # Config-seeded endpoint: stated keyless must mean a real
+            # keyless chat call answers. Refresh the model list from
+            # the check payload when it names models, then chat-probe
+            # each one; 429 is alive-but-limited, anything else strikes.
+            listed = []
+            if isinstance(payload, list):
+                for row in payload:
+                    if isinstance(row, dict) and isinstance(row.get("name"), str) \
+                            and row.get("tier") in (None, "anonymous"):
+                        listed.append(row["name"])
+            current = [m if isinstance(m, str) else m.get("id")
+                       for m in endpoint.get("models", [])]
+            candidates = listed or [m for m in current if isinstance(m, str)]
+            kept = []
+            for mid in candidates[:5]:
+                mkey = f"{key}:{mid}"
+                try:
+                    probe = requests.post(
+                        endpoint["base_url"],
+                        headers={"User-Agent": config.USER_AGENT,
+                                 "Content-Type": "application/json"},
+                        json={"model": mid, "max_tokens": 5,
+                              "messages": [{"role": "user",
+                                            "content": "ping"}]},
+                        timeout=config.PROBE_TIMEOUT,
+                    )
+                    status = probe.status_code
+                except requests.RequestException:
+                    status = 0
+                if status in (200, 429):
+                    strikes.pop(mkey, None)
+                    kept.append(mid)
+                else:
+                    strikes[mkey] = strikes.get(mkey, 0) + 1
+                    log.info("Keyless %s model %s -> HTTP %s (strike %d)",
+                             endpoint["name"], mid, status, strikes[mkey])
+                    if strikes[mkey] < config.MAX_STRIKES:
+                        kept.append(mid)
+                    else:
+                        strikes.pop(mkey, None)
+                        log.info("Keyless %s model %s removed after %d "
+                                 "failed keyless probes",
+                                 endpoint["name"], mid, config.MAX_STRIKES)
+            endpoint["models"] = kept
+            alive = bool(kept)
         if alive:
             strikes.pop(key, None)
             endpoint["last_verified"] = int(time.time())

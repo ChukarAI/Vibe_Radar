@@ -170,7 +170,7 @@ KEYLESS_ENDPOINTS = [
         "name": "Pollinations Text",
         "base_url": "https://text.pollinations.ai/openai",
         "check_url": "https://text.pollinations.ai/models",
-        "models": ["openai", "mistral", "llama"],
+        "models": ["openai-fast"],  # refreshed from check_url + chat-probed each sweep
         "notes": "OpenAI-compatible, no key required. Rate limited; community funded.",
     },
 ]
