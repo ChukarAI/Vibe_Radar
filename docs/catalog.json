@@ -1,5 +1,5 @@
 {
-  "generated_at": 1797509044,
+  "generated_at": 1797519541,
   "provider_models": [
     {
       "id": "google/gemma-4-31b-it:free",
@@ -394,7 +394,7 @@
       ],
       "notes": "OpenAI-compatible, no key required. Rate limited; community funded.",
       "added_at": 1795110617,
-      "last_verified": 1797509011
+      "last_verified": 1797519505
     },
     {
       "name": "Kilo Gateway",
@@ -406,11 +406,12 @@
         "nvidia/nemotron-3-ultra-550b-a55b:free",
         "nvidia/nemotron-3.5-lightning:free",
         "nvidia/nemotron-3.5-super-vl:free",
-        "recursive/flint-v1.1:free"
+        "recursive/flint-v1.1:free",
+        "~recursive/flint-latest:free"
       ],
       "notes": "Keyless free models via Kilo Gateway; an optional API key raises limits.",
       "added_at": 1796200728,
-      "last_verified": 1797509012
+      "last_verified": 1797519505
     },
     {
       "name": "LLM7",
@@ -423,7 +424,7 @@
       ],
       "notes": "Keyless free models via LLM7; an optional API key raises limits.",
       "added_at": 1797374305,
-      "last_verified": 1797509012
+      "last_verified": 1797519505
     }
   ],
   "providers_catalog": [
@@ -440,10 +441,11 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1797509012,
+      "last_discovery_at": 1797519505,
       "models": [
         {
           "id": "gpt-oss-120b",
+          "canonical_id": "gpt-oss-120b",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -475,10 +477,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "inkling-2-small",
+          "canonical_id": "inkling-2-small",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -510,10 +515,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1797028699,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "qwen-3.8-27b",
+          "canonical_id": "qwen-3.8-27b",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -545,7 +553,9 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         }
       ]
     },
@@ -562,10 +572,11 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1797509012,
+      "last_discovery_at": 1797519505,
       "models": [
         {
           "id": "google/gemma-4-26b-a4b-it:free",
+          "canonical_id": "gemma-4-26b-a4b-it",
           "context_length": 262144,
           "supports_tools": true,
           "role_hint": "chat",
@@ -597,10 +608,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796951226,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "google/gemma-4-31b-it:free",
+          "canonical_id": "gemma-4-31b-it",
           "context_length": 262144,
           "supports_tools": true,
           "role_hint": "chat",
@@ -632,10 +646,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796951226,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "google/lyria-3-clip-preview",
+          "canonical_id": "lyria-3-clip-preview",
           "context_length": 1048576,
           "supports_tools": false,
           "role_hint": "chat",
@@ -667,10 +684,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796951226,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "google/lyria-3-pro-preview",
+          "canonical_id": "lyria-3-pro-preview",
           "context_length": 1048576,
           "supports_tools": false,
           "role_hint": "chat",
@@ -702,10 +722,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796951226,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "google/lyria-4",
+          "canonical_id": "lyria-4",
           "context_length": 1048576,
           "supports_tools": false,
           "role_hint": "chat",
@@ -737,10 +760,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1797398577,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "openrouter/free",
+          "canonical_id": "openrouter-free",
           "context_length": 200000,
           "supports_tools": true,
           "role_hint": "chat",
@@ -772,10 +798,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796211668,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "scaledown/toolcall-fast:free",
+          "canonical_id": "toolcall-fast",
           "context_length": 100000,
           "supports_tools": true,
           "role_hint": "chat",
@@ -807,10 +836,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1797374305,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "scaledown/toolcall:free",
+          "canonical_id": "toolcall",
           "context_length": 1000000,
           "supports_tools": true,
           "role_hint": "chat",
@@ -842,10 +874,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796211668,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "z-ai/glm-5.3:free",
+          "canonical_id": "glm-5.3",
           "context_length": 1048576,
           "supports_tools": true,
           "role_hint": "chat",
@@ -877,10 +912,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1797325627,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "~z-ai/glm-latest:free",
+          "canonical_id": "glm-latest",
           "context_length": 1048576,
           "supports_tools": true,
           "role_hint": "chat",
@@ -912,7 +950,9 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1797325627,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         }
       ]
     },
@@ -929,10 +969,11 @@
       "category": "llm_api",
       "wire_format": "cloudflare_workers_ai",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797509012,
+      "last_discovery_at": 1797519505,
       "models": [
         {
           "id": "@cf/ai4bharat/indictrans2-en-indic-1B",
+          "canonical_id": "indictrans2-en-indic-1b",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -964,10 +1005,13 @@
           "identity_checked_at": 1797438540,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1797438540
+          "last_verified": 1797438540,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "@cf/aisingapore/gemma-sea-lion-v4-27b-it",
+          "canonical_id": "gemma-sea-lion-v4-27b-it",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -999,10 +1043,13 @@
           "identity_checked_at": 1797438540,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1797438540
+          "last_verified": 1797438540,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "@cf/baai/bge-base-en-v1.5",
+          "canonical_id": "bge-base-en-v1.5",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -1034,10 +1081,13 @@
           "identity_checked_at": 1797438540,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1797438540
+          "last_verified": 1797438540,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "@cf/baai/bge-large-en-v1.5",
+          "canonical_id": "bge-large-en-v1.5",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -1069,10 +1119,13 @@
           "identity_checked_at": 1797438540,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1797438540
+          "last_verified": 1797438540,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "@cf/baai/bge-m3",
+          "canonical_id": "bge-m3",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -1104,10 +1157,13 @@
           "identity_checked_at": 1797438540,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1797438540
+          "last_verified": 1797438540,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "@cf/baai/bge-small-en-v1.5",
+          "canonical_id": "bge-small-en-v1.5",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -1139,10 +1195,13 @@
           "identity_checked_at": 1797438540,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1797438540
+          "last_verified": 1797438540,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "@cf/cloudflare/clairic",
+          "canonical_id": "clairic",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -1174,10 +1233,13 @@
           "identity_checked_at": 1797438540,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1797438540
+          "last_verified": 1797438540,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "@cf/cloudflare/clairic-flash",
+          "canonical_id": "clairic-flash",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -1209,10 +1271,13 @@
           "identity_checked_at": 1797438540,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1797438540
+          "last_verified": 1797438540,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "@cf/cloudflare/clef",
+          "canonical_id": "clef",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -1244,10 +1309,13 @@
           "identity_checked_at": 1797438540,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1797438540
+          "last_verified": 1797438540,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "@cf/cloudflare/clef-2",
+          "canonical_id": "clef-2",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -1279,10 +1347,13 @@
           "identity_checked_at": 1797438540,
           "identity_notes": null,
           "added_at": 1797080107,
-          "last_verified": 1797438540
+          "last_verified": 1797438540,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "@cf/cloudflare/clef-flash",
+          "canonical_id": "clef-flash",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -1314,10 +1385,13 @@
           "identity_checked_at": 1797438540,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1797438540
+          "last_verified": 1797438540,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "@cf/cloudflare/clef-omni",
+          "canonical_id": "clef-omni",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "vision",
@@ -1349,10 +1423,13 @@
           "identity_checked_at": 1797438540,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1797438540
+          "last_verified": 1797438540,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "@cf/daily-co/phonellm-mini-alpha-2",
+          "canonical_id": "phonellm-mini-alpha-2",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -1384,10 +1461,13 @@
           "identity_checked_at": 1797438540,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1797438540
+          "last_verified": 1797438540,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "@cf/deepgram/nova-3",
+          "canonical_id": "nova-3",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -1419,10 +1499,13 @@
           "identity_checked_at": 1797438540,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1797438540
+          "last_verified": 1797438540,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+          "canonical_id": "deepseek-v4.1-flash-1017",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -1454,10 +1537,13 @@
           "identity_checked_at": 1797438540,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1797438540
+          "last_verified": 1797438540,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+          "canonical_id": "deepseek-v4.1-flash-1214",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -1489,10 +1575,13 @@
           "identity_checked_at": 1797438540,
           "identity_notes": null,
           "added_at": 1797325627,
-          "last_verified": 1797438540
+          "last_verified": 1797438540,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "@cf/google/gemma-4-26b-a4b-it",
+          "canonical_id": "gemma-4-26b-a4b-it",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -1524,10 +1613,13 @@
           "identity_checked_at": 1797438540,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1797438540
+          "last_verified": 1797438540,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "@cf/huggingface/distilbert-sst-2-int8",
+          "canonical_id": "distilbert-sst-2-int8",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -1559,10 +1651,13 @@
           "identity_checked_at": 1797438540,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1797438540
+          "last_verified": 1797438540,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "@cf/ibm-granite/granite-4.0-h-micro",
+          "canonical_id": "granite-4.0-h-micro",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -1594,10 +1689,13 @@
           "identity_checked_at": 1797438540,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1797438540
+          "last_verified": 1797438540,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "@cf/leonardo/lucid-origin",
+          "canonical_id": "lucid-origin",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -1629,10 +1727,13 @@
           "identity_checked_at": 1797438540,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1797438540
+          "last_verified": 1797438540,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "@cf/meta/llama-3.2-11b-vision-instruct",
+          "canonical_id": "llama-3.2-11b-vision-instruct",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "vision",
@@ -1664,10 +1765,13 @@
           "identity_checked_at": 1797438540,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1797438540
+          "last_verified": 1797438540,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+          "canonical_id": "llama-3.3-70b-instruct-fp8-fast",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -1699,10 +1803,13 @@
           "identity_checked_at": 1797438540,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1797438540
+          "last_verified": 1797438540,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "@cf/meta/llama-4-scout-17b-16e-instruct",
+          "canonical_id": "llama-4-scout-17b-16e-instruct",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -1734,10 +1841,13 @@
           "identity_checked_at": 1797438540,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1797438540
+          "last_verified": 1797438540,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "@cf/meta/llama-guard-3-8b",
+          "canonical_id": "llama-guard-3-8b",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -1769,10 +1879,13 @@
           "identity_checked_at": 1797438540,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1797438540
+          "last_verified": 1797438540,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "@cf/meta/m2m100-1.2b",
+          "canonical_id": "m2m100-1.2b",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -1804,10 +1917,13 @@
           "identity_checked_at": 1797438540,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1797438540
+          "last_verified": 1797438540,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "@cf/mistral/mistral-7b-instruct-v0.2-lora",
+          "canonical_id": "mistral-7b-instruct-v0.2-lora",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -1839,10 +1955,13 @@
           "identity_checked_at": 1797438540,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1797438540
+          "last_verified": 1797438540,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+          "canonical_id": "mistral-small-3.1-24b-instruct",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -1874,10 +1993,13 @@
           "identity_checked_at": 1797438540,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1797438540
+          "last_verified": 1797438540,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "@cf/moondream/moondream3.1-9B-A2B",
+          "canonical_id": "moondream3.1-9b-a2b",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -1909,10 +2031,13 @@
           "identity_checked_at": 1797438540,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1797438540
+          "last_verified": 1797438540,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "@cf/openai/gpt-oss-120b",
+          "canonical_id": "gpt-oss-120b",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -1944,10 +2069,13 @@
           "identity_checked_at": 1797438540,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1797438540
+          "last_verified": 1797438540,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "@cf/openai/gpt-oss-20b",
+          "canonical_id": "gpt-oss-20b",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -1979,10 +2107,13 @@
           "identity_checked_at": 1797438540,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1797438540
+          "last_verified": 1797438540,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "@cf/pipecat-ai/smart-turn-v2",
+          "canonical_id": "smart-turn-v2",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -2014,10 +2145,13 @@
           "identity_checked_at": 1797438540,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1797438540
+          "last_verified": 1797438540,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "@cf/qwen/qwen2.5-coder-32b-instruct",
+          "canonical_id": "qwen2.5-coder-32b-instruct",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "code",
@@ -2049,10 +2183,13 @@
           "identity_checked_at": 1797438540,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1797438540
+          "last_verified": 1797438540,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "@cf/qwen/qwen3.8-27b",
+          "canonical_id": "qwen3.8-27b",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -2084,10 +2221,13 @@
           "identity_checked_at": 1797438540,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1797438540
+          "last_verified": 1797438540,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "@cf/swiss-ai/apertus-v1.5-8b",
+          "canonical_id": "apertus-v1.5-8b",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -2119,10 +2259,13 @@
           "identity_checked_at": 1797438540,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1797438540
+          "last_verified": 1797438540,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "@cf/thinkingmachines/inkling-2-small",
+          "canonical_id": "inkling-2-small",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -2154,10 +2297,13 @@
           "identity_checked_at": 1797438540,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1797438540
+          "last_verified": 1797438540,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "@cf/utter-project/eurollm-9b-it",
+          "canonical_id": "eurollm-9b-it",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -2189,10 +2335,13 @@
           "identity_checked_at": 1797438540,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1797438540
+          "last_verified": 1797438540,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "@cf/zai-org/glm-4.7-flash",
+          "canonical_id": "glm-4.7-flash",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -2224,10 +2373,13 @@
           "identity_checked_at": 1797438540,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1797438540
+          "last_verified": 1797438540,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "@cf/zai-org/glm-5.3",
+          "canonical_id": "glm-5.3",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -2259,7 +2411,9 @@
           "identity_checked_at": 1797438540,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1797438540
+          "last_verified": 1797438540,
+          "latency_ms": null,
+          "latency_measured_at": null
         }
       ]
     },
@@ -2276,10 +2430,11 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797509012,
+      "last_discovery_at": 1797519505,
       "models": [
         {
           "id": "gemini-3.1-flash-lite",
+          "canonical_id": "gemini-3.1-flash-lite",
           "context_length": 1048576,
           "supports_tools": null,
           "role_hint": "chat",
@@ -2311,10 +2466,13 @@
           "identity_checked_at": 1797438540,
           "identity_notes": null,
           "added_at": 1796952483,
-          "last_verified": 1797438540
+          "last_verified": 1797438540,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "gemini-3.5-flash-lite",
+          "canonical_id": "gemini-3.5-flash-lite",
           "context_length": 1048576,
           "supports_tools": null,
           "role_hint": "chat",
@@ -2346,10 +2504,13 @@
           "identity_checked_at": 1797438540,
           "identity_notes": null,
           "added_at": 1796952483,
-          "last_verified": 1797438540
+          "last_verified": 1797438540,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "gemini-3.6-flash",
+          "canonical_id": "gemini-3.6-flash",
           "context_length": 1048576,
           "supports_tools": null,
           "role_hint": "chat",
@@ -2381,10 +2542,13 @@
           "identity_checked_at": 1797438540,
           "identity_notes": null,
           "added_at": 1796952483,
-          "last_verified": 1797438540
+          "last_verified": 1797438540,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "gemini-3.8-flash",
+          "canonical_id": "gemini-3.8-flash",
           "context_length": 1048576,
           "supports_tools": null,
           "role_hint": "chat",
@@ -2416,10 +2580,13 @@
           "identity_checked_at": 1797438540,
           "identity_notes": null,
           "added_at": 1796952483,
-          "last_verified": 1797438540
+          "last_verified": 1797438540,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "gemini-4-hydrogen",
+          "canonical_id": "gemini-4-hydrogen",
           "context_length": 1048576,
           "supports_tools": null,
           "role_hint": "chat",
@@ -2451,7 +2618,9 @@
           "identity_checked_at": 1797438540,
           "identity_notes": null,
           "added_at": 1796952483,
-          "last_verified": 1797438540
+          "last_verified": 1797438540,
+          "latency_ms": null,
+          "latency_measured_at": null
         }
       ]
     },
@@ -2468,10 +2637,11 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797509012,
+      "last_discovery_at": 1797519505,
       "models": [
         {
           "id": "allam-2-7b",
+          "canonical_id": "allam-2-7b",
           "context_length": 4096,
           "supports_tools": null,
           "role_hint": "chat",
@@ -2503,10 +2673,13 @@
           "identity_checked_at": 1797438540,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1797438540
+          "last_verified": 1797438540,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "meta-llama/llama-prompt-guard-2-22m",
+          "canonical_id": "llama-prompt-guard-2-22m",
           "context_length": 512,
           "supports_tools": null,
           "role_hint": "chat",
@@ -2538,10 +2711,13 @@
           "identity_checked_at": 1797438540,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1797438540
+          "last_verified": 1797438540,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "meta-llama/llama-prompt-guard-2-86m",
+          "canonical_id": "llama-prompt-guard-2-86m",
           "context_length": 512,
           "supports_tools": null,
           "role_hint": "chat",
@@ -2573,10 +2749,13 @@
           "identity_checked_at": 1797438540,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1797438540
+          "last_verified": 1797438540,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "openai/gpt-oss-120b",
+          "canonical_id": "gpt-oss-120b",
           "context_length": 131072,
           "supports_tools": true,
           "role_hint": "chat",
@@ -2608,10 +2787,13 @@
           "identity_checked_at": 1797438540,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1797438540
+          "last_verified": 1797438540,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "openai/gpt-oss-20b",
+          "canonical_id": "gpt-oss-20b",
           "context_length": 131072,
           "supports_tools": true,
           "role_hint": "chat",
@@ -2643,10 +2825,13 @@
           "identity_checked_at": 1797438540,
           "identity_notes": null,
           "added_at": 1796211668,
-          "last_verified": 1797438540
+          "last_verified": 1797438540,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "openai/gpt-oss-safeguard-20b",
+          "canonical_id": "gpt-oss-safeguard-20b",
           "context_length": 131072,
           "supports_tools": true,
           "role_hint": "chat",
@@ -2678,10 +2863,13 @@
           "identity_checked_at": 1797438540,
           "identity_notes": null,
           "added_at": 1796211668,
-          "last_verified": 1797438540
+          "last_verified": 1797438540,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "qwen/qwen3.8-27b",
+          "canonical_id": "qwen3.8-27b",
           "context_length": 131072,
           "supports_tools": true,
           "role_hint": "chat",
@@ -2713,7 +2901,9 @@
           "identity_checked_at": 1797438540,
           "identity_notes": null,
           "added_at": 1796211668,
-          "last_verified": 1797438540
+          "last_verified": 1797438540,
+          "latency_ms": null,
+          "latency_measured_at": null
         }
       ]
     },
@@ -2746,10 +2936,11 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797509012,
+      "last_discovery_at": 1797519505,
       "models": [
         {
           "id": "minimaxai/minimax-m3.1-flash",
+          "canonical_id": "minimax-m3.1-flash",
           "context_length": 0,
           "supports_tools": true,
           "role_hint": "chat",
@@ -2781,10 +2972,13 @@
           "identity_checked_at": 1797464344,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1797464344
+          "last_verified": 1797464344,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+          "canonical_id": "nemotron-3-nano-omni-30b-a3b-reasoning",
           "context_length": 0,
           "supports_tools": false,
           "role_hint": "vision",
@@ -2816,10 +3010,13 @@
           "identity_checked_at": 1797325627,
           "identity_notes": null,
           "added_at": 1796422498,
-          "last_verified": 1797325627
+          "last_verified": 1797325627,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "nvidia/nemotron-3-ultra-550b-a55b",
+          "canonical_id": "nemotron-3-ultra-550b-a55b",
           "context_length": 0,
           "supports_tools": true,
           "role_hint": "chat",
@@ -2851,10 +3048,13 @@
           "identity_checked_at": 1797325627,
           "identity_notes": null,
           "added_at": 1796447285,
-          "last_verified": 1797325627
+          "last_verified": 1797325627,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "nvidia/nemotron-3.5-bolt-e4b",
+          "canonical_id": "nemotron-3.5-bolt-e4b",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -2886,10 +3086,13 @@
           "identity_checked_at": 1797438861,
           "identity_notes": null,
           "added_at": 1797438861,
-          "last_verified": 1797438861
+          "last_verified": 1797438861,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "canonical_id": "nemotron-3.5-lightning-30b-a3b",
           "context_length": 0,
           "supports_tools": false,
           "role_hint": "chat",
@@ -2921,10 +3124,13 @@
           "identity_checked_at": 1797374305,
           "identity_notes": null,
           "added_at": 1796508344,
-          "last_verified": 1797374305
+          "last_verified": 1797374305,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+          "canonical_id": "nemotron-3.5-super-vl-120b-a12b",
           "context_length": 0,
           "supports_tools": false,
           "role_hint": "vision",
@@ -2956,10 +3162,13 @@
           "identity_checked_at": 1797438540,
           "identity_notes": null,
           "added_at": 1796532434,
-          "last_verified": 1797438540
+          "last_verified": 1797438540,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "poolside/laguna-xs-2.1",
+          "canonical_id": "laguna-xs-2.1",
           "context_length": 0,
           "supports_tools": true,
           "role_hint": "chat",
@@ -2991,10 +3200,13 @@
           "identity_checked_at": 1797438540,
           "identity_notes": null,
           "added_at": 1796877434,
-          "last_verified": 1797438540
+          "last_verified": 1797438540,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "qwen/qwen4-35b-a3b",
+          "canonical_id": "qwen4-35b-a3b",
           "context_length": 0,
           "supports_tools": true,
           "role_hint": "chat",
@@ -3026,10 +3238,13 @@
           "identity_checked_at": 1797325627,
           "identity_notes": null,
           "added_at": 1797325627,
-          "last_verified": 1797325627
+          "last_verified": 1797325627,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "thinkingmachines/inkling-2-mini",
+          "canonical_id": "inkling-2-mini",
           "context_length": 0,
           "supports_tools": true,
           "role_hint": "chat",
@@ -3061,10 +3276,13 @@
           "identity_checked_at": 1797464344,
           "identity_notes": null,
           "added_at": 1796893627,
-          "last_verified": 1797464344
+          "last_verified": 1797464344,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "thinkingmachines/inkling-2-small",
+          "canonical_id": "inkling-2-small",
           "context_length": 0,
           "supports_tools": true,
           "role_hint": "chat",
@@ -3096,10 +3314,13 @@
           "identity_checked_at": 1797509012,
           "identity_notes": null,
           "added_at": 1796951226,
-          "last_verified": 1797509012
+          "last_verified": 1797509012,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "z-ai/glm-5.3-flash",
+          "canonical_id": "glm-5.3-flash",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -3131,7 +3352,9 @@
           "identity_checked_at": 1797438861,
           "identity_notes": null,
           "added_at": 1797438861,
-          "last_verified": 1797438861
+          "last_verified": 1797438861,
+          "latency_ms": null,
+          "latency_measured_at": null
         }
       ]
     },
@@ -3148,10 +3371,11 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1797509012,
+      "last_discovery_at": 1797519505,
       "models": [
         {
           "id": "beam",
+          "canonical_id": "beam",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -3183,10 +3407,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "clef:27b",
+          "canonical_id": "clef:27b",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -3218,10 +3445,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "deepseek-v4-pro:0813",
+          "canonical_id": "deepseek-v4-pro:0813",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -3253,10 +3483,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "deepseek-v4.1-flash",
+          "canonical_id": "deepseek-v4.1-flash",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -3288,10 +3521,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "deepseek-v4.1-flash:1017",
+          "canonical_id": "deepseek-v4.1-flash:1017",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -3323,10 +3559,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "deepseek-v4.1-flash:1214",
+          "canonical_id": "deepseek-v4.1-flash:1214",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -3358,10 +3597,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1797325627,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "ergo",
+          "canonical_id": "ergo",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -3393,10 +3635,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796355845,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "gemma4:31b",
+          "canonical_id": "gemma4:31b",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -3428,10 +3673,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "glm-5.2",
+          "canonical_id": "glm-5.2",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -3463,10 +3711,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "glm-5.3",
+          "canonical_id": "glm-5.3",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -3498,10 +3749,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "glm-5.3-flash",
+          "canonical_id": "glm-5.3-flash",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -3533,10 +3787,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "glm-5.4",
+          "canonical_id": "glm-5.4",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -3568,10 +3825,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796260635,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "gpt-oss:120b",
+          "canonical_id": "gpt-oss:120b",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -3603,10 +3863,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "gpt-oss:20b",
+          "canonical_id": "gpt-oss:20b",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -3638,10 +3901,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "hy4",
+          "canonical_id": "hy4",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -3673,10 +3939,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "inkling-2-small",
+          "canonical_id": "inkling-2-small",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -3708,10 +3977,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "kimi-k2.6",
+          "canonical_id": "kimi-k2.6",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -3743,10 +4015,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "kimi-k2.7-code",
+          "canonical_id": "kimi-k2.7-code",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "code",
@@ -3778,10 +4053,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "kimi-k3",
+          "canonical_id": "kimi-k3",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -3813,10 +4091,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "kimi-k3.1-pro",
+          "canonical_id": "kimi-k3.1-pro",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -3848,10 +4129,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "mimo-v2.6-flash",
+          "canonical_id": "mimo-v2.6-flash",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -3883,10 +4167,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "mimo-v2.6-pro",
+          "canonical_id": "mimo-v2.6-pro",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -3918,10 +4205,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "minimax-m3",
+          "canonical_id": "minimax-m3",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -3953,10 +4243,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "minimax-m3.1-flash",
+          "canonical_id": "minimax-m3.1-flash",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -3988,10 +4281,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "mistral-large-4",
+          "canonical_id": "mistral-large-4",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -4023,10 +4319,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "muse-spark-open",
+          "canonical_id": "muse-spark-open",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -4058,10 +4357,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "nemotron-3-super",
+          "canonical_id": "nemotron-3-super",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -4093,10 +4395,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "nemotron-3-ultra",
+          "canonical_id": "nemotron-3-ultra",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -4128,7 +4433,9 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         }
       ]
     },
@@ -4145,10 +4452,11 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797509012,
+      "last_discovery_at": 1797519505,
       "models": [
         {
           "id": "google/gemma-4-31b-it:free",
+          "canonical_id": "gemma-4-31b-it",
           "context_length": 262144,
           "supports_tools": true,
           "role_hint": "chat",
@@ -4180,10 +4488,13 @@
           "identity_checked_at": 1797438523,
           "identity_notes": null,
           "added_at": 1797438540,
-          "last_verified": 1797438523
+          "last_verified": 1797438523,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "liquid/lfm-3-1.7b:free",
+          "canonical_id": "lfm-3-1.7b",
           "context_length": 262144,
           "supports_tools": false,
           "role_hint": "chat",
@@ -4215,10 +4526,13 @@
           "identity_checked_at": 1797438525,
           "identity_notes": null,
           "added_at": 1797080107,
-          "last_verified": 1797438525
+          "last_verified": 1797438525,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+          "canonical_id": "nemotron-3-nano-omni-30b-a3b-reasoning",
           "context_length": 256000,
           "supports_tools": false,
           "role_hint": "vision",
@@ -4250,10 +4564,13 @@
           "identity_checked_at": 1797438526,
           "identity_notes": null,
           "added_at": 1796158804,
-          "last_verified": 1797438526
+          "last_verified": 1797438526,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "canonical_id": "nemotron-3-ultra-550b-a55b",
           "context_length": 1000000,
           "supports_tools": true,
           "role_hint": "chat",
@@ -4285,10 +4602,13 @@
           "identity_checked_at": 1797438528,
           "identity_notes": null,
           "added_at": 1796159213,
-          "last_verified": 1797438528
+          "last_verified": 1797438528,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "nvidia/nemotron-3.5-lightning:free",
+          "canonical_id": "nemotron-3.5-lightning",
           "context_length": 1000000,
           "supports_tools": false,
           "role_hint": "chat",
@@ -4320,10 +4640,13 @@
           "identity_checked_at": 1797438531,
           "identity_notes": null,
           "added_at": 1796158804,
-          "last_verified": 1797438531
+          "last_verified": 1797438531,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "nvidia/nemotron-3.5-super-vl:free",
+          "canonical_id": "nemotron-3.5-super-vl",
           "context_length": 1000000,
           "supports_tools": false,
           "role_hint": "vision",
@@ -4355,10 +4678,13 @@
           "identity_checked_at": 1797438532,
           "identity_notes": null,
           "added_at": 1796158804,
-          "last_verified": 1797438532
+          "last_verified": 1797438532,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "recursive/flint-v1.1:free",
+          "canonical_id": "flint-v1.1",
           "context_length": 262144,
           "supports_tools": false,
           "role_hint": "chat",
@@ -4390,10 +4716,13 @@
           "identity_checked_at": 1797438535,
           "identity_notes": null,
           "added_at": 1796260635,
-          "last_verified": 1797438535
+          "last_verified": 1797438535,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "z-ai/glm-5.3:free",
+          "canonical_id": "glm-5.3",
           "context_length": 1048576,
           "supports_tools": true,
           "role_hint": "chat",
@@ -4425,10 +4754,13 @@
           "identity_checked_at": 1797439147,
           "identity_notes": null,
           "added_at": 1797439148,
-          "last_verified": 1797439147
+          "last_verified": 1797439147,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "~recursive/flint-latest:free",
+          "canonical_id": "flint-latest",
           "context_length": 262144,
           "supports_tools": false,
           "role_hint": "chat",
@@ -4460,10 +4792,13 @@
           "identity_checked_at": 1797438538,
           "identity_notes": null,
           "added_at": 1796260635,
-          "last_verified": 1797438538
+          "last_verified": 1797438538,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "~z-ai/glm-latest:free",
+          "canonical_id": "glm-latest",
           "context_length": 1048576,
           "supports_tools": true,
           "role_hint": "chat",
@@ -4495,7 +4830,9 @@
           "identity_checked_at": 1797439145,
           "identity_notes": null,
           "added_at": 1797439148,
-          "last_verified": 1797439145
+          "last_verified": 1797439145,
+          "latency_ms": null,
+          "latency_measured_at": null
         }
       ]
     },
@@ -4512,10 +4849,11 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1797509012,
+      "last_discovery_at": 1797519505,
       "models": [
         {
           "id": "GLM-5.3",
+          "canonical_id": "glm-5.3",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -4547,10 +4885,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "MiniMax-M3.1-Flash",
+          "canonical_id": "minimax-m3.1-flash",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -4582,10 +4923,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "gemma-4-31B-it",
+          "canonical_id": "gemma-4-31b-it",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -4617,10 +4961,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "gpt-oss-120b",
+          "canonical_id": "gpt-oss-120b",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -4652,7 +4999,9 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         }
       ]
     },
@@ -4669,10 +5018,11 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797509012,
+      "last_discovery_at": 1797519505,
       "models": [
         {
           "id": "glm-4.5-flash",
+          "canonical_id": "glm-4.5-flash",
           "context_length": 131072,
           "supports_tools": false,
           "role_hint": "chat",
@@ -4704,10 +5054,13 @@
           "identity_checked_at": 1797439148,
           "identity_notes": null,
           "added_at": 1796877724,
-          "last_verified": 1797439148
+          "last_verified": 1797439148,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "glm-4.6v-flash",
+          "canonical_id": "glm-4.6v-flash",
           "context_length": 131072,
           "supports_tools": false,
           "role_hint": "chat",
@@ -4739,10 +5092,13 @@
           "identity_checked_at": 1797489738,
           "identity_notes": null,
           "added_at": 1797489738,
-          "last_verified": 1797489738
+          "last_verified": 1797489738,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "glm-4.7-flash",
+          "canonical_id": "glm-4.7-flash",
           "context_length": 200000,
           "supports_tools": false,
           "role_hint": "chat",
@@ -4774,7 +5130,9 @@
           "identity_checked_at": 1797489738,
           "identity_notes": null,
           "added_at": 1797489738,
-          "last_verified": 1797489738
+          "last_verified": 1797489738,
+          "latency_ms": null,
+          "latency_measured_at": null
         }
       ]
     },
@@ -4791,10 +5149,11 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1797509012,
+      "last_discovery_at": 1797519505,
       "models": [
         {
           "id": "agents-a1-free",
+          "canonical_id": "agents-a1",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -4826,10 +5185,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "coding-glm-4.6-free",
+          "canonical_id": "coding-glm-4.6",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -4861,10 +5223,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "coding-glm-4.7-free",
+          "canonical_id": "coding-glm-4.7",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -4896,10 +5261,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "coding-glm-5-free",
+          "canonical_id": "coding-glm-5",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -4931,10 +5299,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "coding-glm-5-turbo-free",
+          "canonical_id": "coding-glm-5-turbo",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -4966,10 +5337,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "coding-glm-5.1-free",
+          "canonical_id": "coding-glm-5.1",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -5001,10 +5375,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "coding-glm-5.2-free",
+          "canonical_id": "coding-glm-5.2",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -5036,10 +5413,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "coding-glm-5.3-flash-free",
+          "canonical_id": "coding-glm-5.3-flash",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -5071,10 +5451,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "coding-glm-5.3-free",
+          "canonical_id": "coding-glm-5.3",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -5106,10 +5489,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "coding-glm-5.4-free",
+          "canonical_id": "coding-glm-5.4",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -5141,10 +5527,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "coding-minimax-m2-free",
+          "canonical_id": "coding-minimax-m2",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -5176,10 +5565,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "coding-minimax-m2.1-free",
+          "canonical_id": "coding-minimax-m2.1",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -5211,10 +5603,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "coding-minimax-m2.5-free",
+          "canonical_id": "coding-minimax-m2.5",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -5246,10 +5641,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "coding-minimax-m2.7-free",
+          "canonical_id": "coding-minimax-m2.7",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -5281,10 +5679,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "coding-minimax-m3-free",
+          "canonical_id": "coding-minimax-m3",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -5316,10 +5717,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "decision-model-preview",
+          "canonical_id": "decision-model-preview",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -5351,10 +5755,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "dots-3-note-preview-free",
+          "canonical_id": "dots-3-note-preview",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -5386,10 +5793,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "doubao-seedream-5-5",
+          "canonical_id": "doubao-seedream-5-5",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -5421,10 +5831,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "elephant-1-free",
+          "canonical_id": "elephant-1",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -5456,10 +5869,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "ernie-5.5-flash-preview-free",
+          "canonical_id": "ernie-5.5-flash-preview",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -5491,10 +5907,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "flint-latest-free",
+          "canonical_id": "flint-latest",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -5526,10 +5945,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796260635,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "flint-v1.0-free",
+          "canonical_id": "flint-v1.0",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -5561,10 +5983,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "flint-v1.1-free",
+          "canonical_id": "flint-v1.1",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -5596,10 +6021,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796260635,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "gemma-4-26b-a4b-it-free",
+          "canonical_id": "gemma-4-26b-a4b-it",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -5631,10 +6059,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "gemma-4-31b-it-free",
+          "canonical_id": "gemma-4-31b-it",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -5666,10 +6097,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "glm-4.7-flash-free",
+          "canonical_id": "glm-4.7-flash",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -5701,10 +6135,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "glm-5.3-free",
+          "canonical_id": "glm-5.3",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -5736,10 +6173,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1797325627,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "glm-latest-free",
+          "canonical_id": "glm-latest",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -5771,10 +6211,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1797325627,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "gpt-realtime-2.1",
+          "canonical_id": "gpt-realtime-2.1",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -5806,10 +6249,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "happywan",
+          "canonical_id": "happywan",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -5841,10 +6287,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796750750,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "happywan-prime",
+          "canonical_id": "happywan-prime",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -5876,10 +6325,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796893627,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "intern-s2-free",
+          "canonical_id": "intern-s2",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -5911,10 +6363,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "jina-ocr-v1",
+          "canonical_id": "jina-ocr-v1",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -5946,10 +6401,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "lfm-2.5-2.6b-free",
+          "canonical_id": "lfm-2.5-2.6b",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -5981,10 +6439,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "lfm-3-1.7b-free",
+          "canonical_id": "lfm-3-1.7b",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -6016,10 +6477,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "mammoth-1-free",
+          "canonical_id": "mammoth-1",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -6051,10 +6515,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "mimo-v2-flash-free",
+          "canonical_id": "mimo-v2-flash",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -6086,10 +6553,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "nemotron-3-nano-omni-30b-a3b-reasoning-free",
+          "canonical_id": "nemotron-3-nano-omni-30b-a3b-reasoning",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "vision",
@@ -6121,10 +6591,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "nemotron-3-ultra-550b-a55b-free",
+          "canonical_id": "nemotron-3-ultra-550b-a55b",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -6156,10 +6629,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "nemotron-3.5-lightning-free",
+          "canonical_id": "nemotron-3.5-lightning",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -6191,10 +6667,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "nemotron-3.5-super-vl-free",
+          "canonical_id": "nemotron-3.5-super-vl",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "vision",
@@ -6226,10 +6705,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "north-mini-code-free",
+          "canonical_id": "north-mini-code",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "code",
@@ -6261,10 +6743,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "particle-1-free",
+          "canonical_id": "particle-1",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -6296,10 +6781,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "qwen3.6-plus-preview-free",
+          "canonical_id": "qwen3.6-plus-preview",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -6331,10 +6819,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "span-01-lite-free",
+          "canonical_id": "span-01-lite",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -6366,10 +6857,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "xiaomi-mimo-v2.6-flash-free",
+          "canonical_id": "xiaomi-mimo-v2.6-flash",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -6401,10 +6895,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "xiaomi-mimo-v2.6-pro-free",
+          "canonical_id": "xiaomi-mimo-v2.6-pro",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -6436,7 +6933,9 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         }
       ]
     },
@@ -6453,10 +6952,11 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1797509012,
+      "last_discovery_at": 1797519505,
       "models": [
         {
           "id": "Atria-Dawn",
+          "canonical_id": "atria-dawn",
           "context_length": 524288,
           "supports_tools": null,
           "role_hint": "chat",
@@ -6488,7 +6988,9 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796211668,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         }
       ]
     },
@@ -6505,7 +7007,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797509012,
+      "last_discovery_at": 1797519505,
       "models": []
     },
     {
@@ -6521,10 +7023,11 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1797509012,
+      "last_discovery_at": 1797519505,
       "models": [
         {
           "id": "auto:free",
+          "canonical_id": "auto",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -6556,10 +7059,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796211668,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "beam-contributor",
+          "canonical_id": "beam-contributor",
           "context_length": 1048576,
           "supports_tools": null,
           "role_hint": "chat",
@@ -6591,10 +7097,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796211668,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "deepseek/deepseek-flash-free:free",
+          "canonical_id": "deepseek-flash-free",
           "context_length": 1048576,
           "supports_tools": null,
           "role_hint": "chat",
@@ -6626,10 +7135,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796211668,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "deepseek/deepseek-v4-flash-0731free:free",
+          "canonical_id": "deepseek-v4-flash-0731free",
           "context_length": 1048576,
           "supports_tools": null,
           "role_hint": "chat",
@@ -6661,10 +7173,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796211668,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "glyph-cluster",
+          "canonical_id": "glyph-cluster",
           "context_length": 256000,
           "supports_tools": null,
           "role_hint": "chat",
@@ -6696,10 +7211,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796211668,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "nemotron-3.5-lightning-free",
+          "canonical_id": "nemotron-3.5-lightning",
           "context_length": 1000000,
           "supports_tools": null,
           "role_hint": "chat",
@@ -6731,10 +7249,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796211668,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "nvidia/nemotron-3.5-lightning-free:free",
+          "canonical_id": "nemotron-3.5-lightning-free",
           "context_length": 1000000,
           "supports_tools": null,
           "role_hint": "chat",
@@ -6766,10 +7287,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796211668,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "qwen/qwen3.7-flash:free",
+          "canonical_id": "qwen3.7-flash",
           "context_length": 1000000,
           "supports_tools": null,
           "role_hint": "chat",
@@ -6801,10 +7325,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796211668,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "reflection/beam-contributor:free",
+          "canonical_id": "beam-contributor",
           "context_length": 1048576,
           "supports_tools": null,
           "role_hint": "chat",
@@ -6836,10 +7363,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796211668,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "stealth/glyph-cluster:free",
+          "canonical_id": "glyph-cluster",
           "context_length": 256000,
           "supports_tools": null,
           "role_hint": "chat",
@@ -6871,7 +7401,9 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796211668,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         }
       ]
     },
@@ -6888,10 +7420,11 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1797509012,
+      "last_discovery_at": 1797519505,
       "models": [
         {
           "id": "MiniMaxAI/MiniMax-M2.7",
+          "canonical_id": "minimax-m2.7",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -6931,10 +7464,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "canonical_id": "deepseek-v4-flash-0731",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -6974,10 +7510,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "zai-org/GLM-5.3-Flash",
+          "canonical_id": "glm-5.3-flash",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -7017,7 +7556,9 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         }
       ]
     },
@@ -7034,10 +7575,11 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797509012,
+      "last_discovery_at": 1797519505,
       "models": [
         {
           "id": "kilo-auto/free",
+          "canonical_id": "kilo-auto-free",
           "context_length": 256000,
           "supports_tools": false,
           "role_hint": "chat",
@@ -7069,10 +7611,13 @@
           "identity_checked_at": 1797080107,
           "identity_notes": null,
           "added_at": 1796986504,
-          "last_verified": 1797464344
+          "last_verified": 1797464344,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+          "canonical_id": "nemotron-3-nano-omni-30b-a3b-reasoning",
           "context_length": 256000,
           "supports_tools": false,
           "role_hint": "vision",
@@ -7104,10 +7649,13 @@
           "identity_checked_at": 1797438540,
           "identity_notes": null,
           "added_at": 1796845155,
-          "last_verified": 1797438540
+          "last_verified": 1797438540,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "canonical_id": "nemotron-3-ultra-550b-a55b",
           "context_length": 1000000,
           "supports_tools": true,
           "role_hint": "chat",
@@ -7139,10 +7687,13 @@
           "identity_checked_at": 1797464344,
           "identity_notes": null,
           "added_at": 1797239869,
-          "last_verified": 1797464344
+          "last_verified": 1797464344,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "nvidia/nemotron-3.5-lightning:free",
+          "canonical_id": "nemotron-3.5-lightning",
           "context_length": 1000000,
           "supports_tools": false,
           "role_hint": "chat",
@@ -7174,10 +7725,13 @@
           "identity_checked_at": 1797438540,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1797438540
+          "last_verified": 1797438540,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "nvidia/nemotron-3.5-super-vl:free",
+          "canonical_id": "nemotron-3.5-super-vl",
           "context_length": 1000000,
           "supports_tools": false,
           "role_hint": "vision",
@@ -7209,10 +7763,13 @@
           "identity_checked_at": 1797438540,
           "identity_notes": null,
           "added_at": 1796211668,
-          "last_verified": 1797438540
+          "last_verified": 1797438540,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "recursive/flint-v1.1:free",
+          "canonical_id": "flint-v1.1",
           "context_length": 262144,
           "supports_tools": true,
           "role_hint": "chat",
@@ -7244,7 +7801,47 @@
           "identity_checked_at": 1797464344,
           "identity_notes": null,
           "added_at": 1797239869,
-          "last_verified": 1797464344
+          "last_verified": 1797464344,
+          "latency_ms": null,
+          "latency_measured_at": null
+        },
+        {
+          "id": "~recursive/flint-latest:free",
+          "canonical_id": "flint-latest",
+          "context_length": 262144,
+          "supports_tools": false,
+          "role_hint": "chat",
+          "category": "llm_api",
+          "billing": {
+            "offer_type": "free_tier",
+            "requires_card": false,
+            "requires_deposit": false,
+            "deposit_amount_usd": null,
+            "discount_percent": null,
+            "promo_code": null
+          },
+          "tiers": [],
+          "limits": {
+            "limit_basis": "unknown",
+            "rpm": null,
+            "rpd": null,
+            "rpw": null,
+            "rpmo": null,
+            "tpm": null,
+            "tpd": null,
+            "tpw": null,
+            "tpmo": null,
+            "concurrency": null,
+            "reset_window": null,
+            "limit_source": null
+          },
+          "identity": "suspect",
+          "identity_checked_at": 1797519505,
+          "identity_notes": "echoed model 'recursive/flint-v1.1:free' != requested '~recursive/flint-latest:free'; echoed model 'recursive/flint-v1.1:free' != requested '~recursive/flint-latest:free'; echoed model 'recursive/flint-v1.1:free' != requested '~recursive/flint-latest:free'; needle test failed for claimed >=128K cont",
+          "added_at": 1797519505,
+          "last_verified": 1797519505,
+          "latency_ms": 5057,
+          "latency_measured_at": 1797519505
         }
       ]
     },
@@ -7261,10 +7858,11 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797509012,
+      "last_discovery_at": 1797519505,
       "models": [
         {
           "id": "gemma4:31b",
+          "canonical_id": "gemma4:31b",
           "context_length": 256000,
           "supports_tools": true,
           "role_hint": "chat",
@@ -7296,10 +7894,13 @@
           "identity_checked_at": 1797464344,
           "identity_notes": null,
           "added_at": 1797374305,
-          "last_verified": 1797464344
+          "last_verified": 1797464344,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "gpt-oss:20b",
+          "canonical_id": "gpt-oss:20b",
           "context_length": 128000,
           "supports_tools": true,
           "role_hint": "chat",
@@ -7331,10 +7932,13 @@
           "identity_checked_at": 1797489738,
           "identity_notes": null,
           "added_at": 1797398577,
-          "last_verified": 1797489738
+          "last_verified": 1797489738,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "minimax-m2.7",
+          "canonical_id": "minimax-m2.7",
           "context_length": 180000,
           "supports_tools": true,
           "role_hint": "chat",
@@ -7366,7 +7970,9 @@
           "identity_checked_at": 1797438540,
           "identity_notes": null,
           "added_at": 1797438540,
-          "last_verified": 1797438540
+          "last_verified": 1797438540,
+          "latency_ms": null,
+          "latency_measured_at": null
         }
       ]
     },
@@ -7387,6 +7993,7 @@
       "models": [
         {
           "id": "deepseek/deepseek-v4.1-flash-1214-free",
+          "canonical_id": "deepseek-v4.1-flash-1214",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -7418,10 +8025,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1797438540,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "z-ai/glm-5.3-flash-free",
+          "canonical_id": "glm-5.3-flash",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -7453,7 +8063,9 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": null
+          "last_verified": null,
+          "latency_ms": null,
+          "latency_measured_at": null
         }
       ]
     },
@@ -7470,10 +8082,11 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797509012,
+      "last_discovery_at": 1797519505,
       "models": [
         {
           "id": "llama",
+          "canonical_id": "llama",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -7505,10 +8118,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1795110617,
-          "last_verified": 1797509011
+          "last_verified": 1797519505,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "mistral",
+          "canonical_id": "mistral",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -7540,10 +8156,13 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1795110617,
-          "last_verified": 1797509011
+          "last_verified": 1797519505,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "openai",
+          "canonical_id": "openai",
           "context_length": 0,
           "supports_tools": null,
           "role_hint": "chat",
@@ -7575,7 +8194,9 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1795110617,
-          "last_verified": 1797509011
+          "last_verified": 1797519505,
+          "latency_ms": null,
+          "latency_measured_at": null
         }
       ]
     },
@@ -7592,10 +8213,11 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797509012,
+      "last_discovery_at": 1797519505,
       "models": [
         {
           "id": "google/gemma-4-31b-it",
+          "canonical_id": "gemma-4-31b-it",
           "context_length": 0,
           "supports_tools": false,
           "role_hint": "chat",
@@ -7627,10 +8249,13 @@
           "identity_checked_at": 1797438540,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1797438540
+          "last_verified": 1797438540,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+          "canonical_id": "nemotron-3-nano-omni-30b-a3b-reasoning",
           "context_length": 0,
           "supports_tools": false,
           "role_hint": "vision",
@@ -7662,10 +8287,13 @@
           "identity_checked_at": 1797438540,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1797438540
+          "last_verified": 1797438540,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "nvidia/nemotron-3-ultra-550b-a55b",
+          "canonical_id": "nemotron-3-ultra-550b-a55b",
           "context_length": 0,
           "supports_tools": true,
           "role_hint": "chat",
@@ -7697,10 +8325,13 @@
           "identity_checked_at": 1797438540,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1797438540
+          "last_verified": 1797438540,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "canonical_id": "nemotron-3.5-lightning-30b-a3b",
           "context_length": 0,
           "supports_tools": false,
           "role_hint": "chat",
@@ -7732,7 +8363,9 @@
           "identity_checked_at": 1797464344,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1797464344
+          "last_verified": 1797464344,
+          "latency_ms": null,
+          "latency_measured_at": null
         }
       ]
     },
@@ -7749,10 +8382,11 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797509012,
+      "last_discovery_at": 1797519505,
       "models": [
         {
           "id": "deepseek-v4-flash:free",
+          "canonical_id": "deepseek-v4-flash",
           "context_length": 1000000,
           "supports_tools": true,
           "role_hint": "chat",
@@ -7784,10 +8418,13 @@
           "identity_checked_at": 1797438540,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1797438540
+          "last_verified": 1797438540,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "deepseek-v4.1-flash:free",
+          "canonical_id": "deepseek-v4.1-flash",
           "context_length": 1048576,
           "supports_tools": true,
           "role_hint": "chat",
@@ -7819,10 +8456,13 @@
           "identity_checked_at": 1797438540,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1797438540
+          "last_verified": 1797438540,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "mimo-v2.5:free",
+          "canonical_id": "mimo-v2.5",
           "context_length": 1048576,
           "supports_tools": true,
           "role_hint": "chat",
@@ -7854,10 +8494,13 @@
           "identity_checked_at": 1797438540,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1797438540
+          "last_verified": 1797438540,
+          "latency_ms": null,
+          "latency_measured_at": null
         },
         {
           "id": "mimo-v2.6-flash:free",
+          "canonical_id": "mimo-v2.6-flash",
           "context_length": 1048576,
           "supports_tools": null,
           "role_hint": "chat",
@@ -7889,7 +8532,9 @@
           "identity_checked_at": 1797438540,
           "identity_notes": null,
           "added_at": 1796750750,
-          "last_verified": 1797438540
+          "last_verified": 1797438540,
+          "latency_ms": null,
+          "latency_measured_at": null
         }
       ]
     },
@@ -7926,6 +8571,7 @@
       "models": [
         {
           "id": "deepseek/deepseek-v4.1-flash-1017-free",
+          "canonical_id": "deepseek-v4.1-flash-1017",
           "context_length": 0,
           "supports_tools": true,
           "role_hint": "chat",
@@ -7957,12 +8603,14 @@
           "identity_checked_at": 1797140759,
           "identity_notes": "echoed model 'deepseek-v4.1-flash' != requested 'deepseek/deepseek-v4.1-flash-1017-free'; echoed model 'deepseek-v4.1-flash' != requested 'deepseek/deepseek-v4.1-flash-1017-free'; echoed model 'deepseek-v4.1-flash' != requested 'deepseek/deepseek-v4.1-flash-1017-free'",
           "added_at": 1796893627,
-          "last_verified": 1797080107
+          "last_verified": 1797080107,
+          "latency_ms": null,
+          "latency_measured_at": null
         }
       ]
     }
   ],
-  "updated_at": "2026-12-17T12:04:04Z",
+  "updated_at": "2026-12-17T14:59:01Z",
   "providers": [
     {
       "id": "openrouter",

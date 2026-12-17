@@ -316,6 +316,15 @@
     "hn:50933779": 1797509011,
     "hn:50934382": 1797509011,
     "hn:50934456": 1797509011,
+    "hn:50934826": 1797519504,
+    "hn:50934887": 1797519505,
+    "hn:50934993": 1797519504,
+    "hn:50935015": 1797519505,
+    "hn:50935747": 1797519504,
+    "hn:50936068": 1797519504,
+    "hn:50936289": 1797519505,
+    "hn:50936318": 1797519504,
+    "hn:50936654": 1797519505,
     "rss:cloudflare:https://blog.cloudflare.com/1111-withdrawal-from-belgium/": 1797239863,
     "rss:cloudflare:https://blog.cloudflare.com/adapting-to-ai-penetration-testing-orchestrators/": 1795155400,
     "rss:cloudflare:https://blog.cloudflare.com/ai-discovery/": 1796893627,
@@ -632,9 +641,9 @@
       "baseline_done": false,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1797509012,
+      "last_promo_at": 1797519505,
       "pending": [],
-      "promo_cursor": 24,
+      "promo_cursor": 28,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -781,8 +790,8 @@
           1796965084
         ],
         "minimax-m2.7": [
-          1,
-          1797509012
+          2,
+          1797519505
         ],
         "mistral-Nemo-Instruct-2407": [
           3,
@@ -835,8 +844,8 @@
           1797080107
         ],
         "stepfun-ai/step-5-preview": [
-          2,
-          1797509012
+          3,
+          1797519505
         ]
       }
     },
