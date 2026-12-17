@@ -171,16 +171,20 @@ class TestWave2Markers(unittest.TestCase):
             adapter.probe("m2")
         self.assertTrue(any(s >= 60 for s in sleeps))
 
-    def test_nararouter_entitlement_no_suffix_filter(self):
+    def test_nararouter_free_suffix_marker(self):
+        # Live-verified 2026-12-17: /v1/models returns the whole
+        # catalog; only -free ids can be free (paid ids answer 402).
         payload = {"data": [
-            {"id": "qwen/qwen3.8-flash"},           # no -free suffix, still entitled
-            {"id": "deepseek/deepseek-v4-flash"},
+            {"id": "glm-5.3-flash-free"},
+            {"id": "mistral-medium-free"},
+            {"id": "claude-haiku-5.5"},
+            {"id": "deepseek-v4.1-flash"},
         ]}
         with mock.patch.dict(os.environ, {"NARAROUTER_API_KEY": "k"}):
             adapter = NaraRouterAdapter()
         with mock.patch.object(adapter, "get_json", return_value=(200, payload)):
             ids = [m["id"] for m in adapter.discover()]
-        self.assertEqual(ids, ["qwen/qwen3.8-flash", "deepseek/deepseek-v4-flash"])
+        self.assertEqual(ids, ["glm-5.3-flash-free", "mistral-medium-free"])
         entry = multi._model_entry(adapter.spec, {"id": ids[0], "context_length": 0,
                                                   "supports_tools": None}, NOW)
         self.assertEqual(entry["billing"]["requires_card"], False)

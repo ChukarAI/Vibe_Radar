@@ -45,6 +45,16 @@ def payload_outcome(status, payload) -> str:
                 body = str(err.get("message", ""))
             elif err:
                 body = str(err)
+        lowered = body.lower()
+        if status in (402, 403) and any(
+                phrase in lowered for phrase in (
+                    "insufficient credits", "usage tier",
+                    "payment_required", "top up")):
+            # Per-model paywall on a free-marker model (byNara 2026-12-17:
+            # -free id gated behind a top-up tier; paid ids 402). Not a
+            # credential failure — this model is simply not free for
+            # this account, so it must not auth-hold the whole provider.
+            return "dead"
         return _classify(status, body)
     if not isinstance(payload, dict):
         return "transient"

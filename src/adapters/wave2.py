@@ -251,9 +251,11 @@ class SiliconFlowAdapter(OpenAICompatAdapter):
 
 
 class NaraRouterAdapter(OpenAICompatAdapter):
-    """Entitlement discovery: a free key's /v1/models returns EXACTLY its
-    free set — do NOT filter by the -free suffix (it is unreliable both
-    ways). Documented plan facts are attached to every model."""
+    """Free marker = -free suffix. Live-verified 2026-12-17: /v1/models
+    returns the whole 40-model catalog (not just the free set, contrary
+    to the original entitlement assumption); paid ids answer 402 and
+    some -free ids are top-up-tier gated (403) — the probe classifies
+    those dead per-model. Documented plan facts attach to every model."""
 
     def __init__(self):
         spec = ProviderSpec(
@@ -277,7 +279,8 @@ class NaraRouterAdapter(OpenAICompatAdapter):
             spec,
             "https://router.bynara.id/v1/models",
             "https://router.bynara.id/v1/chat/completions",
-            lambda raw: isinstance(raw.get("id"), str),
+            lambda raw: isinstance(raw.get("id"), str)
+            and raw["id"].endswith("-free"),
         )
 
 
