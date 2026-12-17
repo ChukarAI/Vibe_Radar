@@ -335,9 +335,16 @@ def reverify_catalog(catalog: dict, state: dict, api_key, deadline: float | None
         if outcome == "ok":
             strikes.pop(entry["id"], None)
             entry["last_verified"] = int(time.time())
+            entry["probe_ok"] = int(entry.get("probe_ok") or 0) + 1
+            entry["probe_total"] = int(entry.get("probe_total") or 0) + 1
             if isinstance(probe.get("latency_ms"), (int, float)):
                 entry["latency_ms"] = int(round(probe["latency_ms"]))
                 entry["latency_measured_at"] = entry["last_verified"]
+                samples = entry.get("latency_samples")
+                if not isinstance(samples, list):
+                    samples = []
+                samples.append(entry["latency_ms"])
+                entry["latency_samples"] = samples[-20:]
             if probe["supports_tools"] is not None:
                 entry["supports_tools"] = probe["supports_tools"]
             if probe.get("measured_limits"):

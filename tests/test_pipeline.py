@@ -293,9 +293,15 @@ class TestCatalogSchema(unittest.TestCase):
             self.assertEqual(remote_models[model_id]["role_hint"], "code")
             self.assertIsInstance(remote_models[model_id]["supports_tools"], bool)
 
-        # Legacy fields and endpoint URLs remain unchanged for the portal.
+        # Keyless models publish as objects (Router contract); endpoint
+        # URLs and notes remain unchanged for the portal.
         self.assertIn("provider_models", out)
-        self.assertEqual(out["keyless_endpoints"], keyless_endpoints)
+        self.assertEqual(
+            [m["id"] for m in out["keyless_endpoints"][0]["models"]],
+            ["openai", "mistral"])
+        self.assertTrue(all(
+            m["free"] is True and m["price_micros"] == 0
+            for ep in out["keyless_endpoints"] for m in ep["models"]))
         self.assertEqual(out["keyless_endpoints"][0]["base_url"], "https://text.pollinations.ai/openai")
         self.assertEqual(out["keyless_endpoints"][1]["base_url"], "https://example.test/v1/")
 

@@ -166,6 +166,29 @@ def _remote_model(model_id: str, context: int, supports_tools: bool = False) -> 
     }
 
 
+def _probe_stats(m: dict) -> dict:
+    """Router-facing probe statistics, derived from the rolling window
+    stored on the entry. Honest nulls when nothing was measured yet."""
+    samples = [s for s in (m.get("latency_samples") or [])
+               if isinstance(s, (int, float))]
+    if samples:
+        ordered = sorted(samples)
+        mid = len(ordered) // 2
+        p50 = (ordered[mid] if len(ordered) % 2
+               else int(round((ordered[mid - 1] + ordered[mid]) / 2)))
+    elif isinstance(m.get("latency_ms"), (int, float)):
+        p50, samples = int(m["latency_ms"]), [m["latency_ms"]]
+    else:
+        p50 = None
+    total = int(m.get("probe_total") or 0)
+    ok = int(m.get("probe_ok") or 0)
+    return {
+        "latency_p50_ms": p50,
+        "samples": len(samples),
+        "success_rate": round(ok / total, 4) if total else None,
+    }
+
+
 def write_catalog(catalog: dict, affiliates: dict) -> None:
     generated_at = int(time.time())
     provider_models = []
@@ -174,6 +197,10 @@ def write_catalog(catalog: dict, affiliates: dict) -> None:
         merged = apply_affiliate(original, affiliates)
         provider_models.append({
             **m,
+            "canonical_id": m.get("canonical_id") or canonical_model_id(m["id"]),
+            "free": True,
+            "price_micros": 0,
+            **_probe_stats(m),
             "category": m.get("category", config.CATEGORY_LLM_API),
             "claim_url": merged,
             "direct_url": m.get("direct_url", original),
@@ -182,7 +209,36 @@ def write_catalog(catalog: dict, affiliates: dict) -> None:
             "tiers": normalize_tiers(m.get("tiers")),
             "limits": normalize_limits(m.get("limits")),
         })
-    keyless = catalog.get("keyless_endpoints", [])
+    # Keyless endpoints: models as objects (Router contract), enriched
+    # with probe stats from the matching providers_catalog entry.
+    _entry_by_model = {}
+    for _provider in catalog.get("providers_catalog", []):
+        if isinstance(_provider, dict):
+            for _m in _provider.get("models", []):
+                if isinstance(_m, dict) and isinstance(_m.get("id"), str):
+                    _entry_by_model.setdefault(_m["id"], _m)
+    keyless = []
+    for endpoint in catalog.get("keyless_endpoints", []):
+        if not isinstance(endpoint, dict):
+            continue
+        models = []
+        for item in endpoint.get("models", []):
+            mid = item if isinstance(item, str) else (
+                item.get("id") if isinstance(item, dict) else None)
+            if not isinstance(mid, str):
+                continue
+            entry = _entry_by_model.get(mid, {})
+            models.append({
+                "id": mid,
+                "canonical_id": canonical_model_id(mid),
+                "free": True,
+                "price_micros": 0,
+                "supports_tools": entry.get("supports_tools"),
+                "context_length": entry.get("context_length", 0),
+                "latency_ms": entry.get("latency_ms"),
+                **_probe_stats(entry),
+            })
+        keyless.append({**endpoint, "models": models})
 
     # Vibe Router RemoteCatalog schema (consumed by sync_remote_catalog).
     providers = []
@@ -232,6 +288,14 @@ def write_catalog(catalog: dict, affiliates: dict) -> None:
                 "last_verified": m.get("last_verified"),
                 "latency_ms": m.get("latency_ms"),
                 "latency_measured_at": m.get("latency_measured_at"),
+                # Raw probe window/counters round-trip through the
+                # catalog; stripping them would reset stats each sweep.
+                "latency_samples": m.get("latency_samples") or [],
+                "probe_ok": int(m.get("probe_ok") or 0),
+                "probe_total": int(m.get("probe_total") or 0),
+                "free": provider.get("access_section") == "truly_free",
+                "price_micros": 0 if provider.get("access_section") == "truly_free" else None,
+                **_probe_stats(m),
             })
         provider_out = {
             "provider_id": provider["provider_id"],
@@ -689,6 +753,9 @@ def _router_provider_card(provider: dict, affiliates: dict) -> dict:
             "last_verified": m.get("last_verified"),
             "latency_ms": m.get("latency_ms"),
             "latency_measured_at": m.get("latency_measured_at"),
+            "free": provider.get("access_section") == "truly_free",
+            "price_micros": 0 if provider.get("access_section") == "truly_free" else None,
+            **_probe_stats(m),
         })
     return {
         "provider_id": provider["provider_id"],

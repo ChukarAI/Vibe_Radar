@@ -147,6 +147,9 @@ def _model_entry(spec, model: dict, now: int) -> dict:
         "last_verified": None,
         "latency_ms": None,
         "latency_measured_at": None,
+        "latency_samples": [],
+        "probe_ok": 0,
+        "probe_total": 0,
     }
 
 
@@ -171,9 +174,16 @@ def _apply_probe_identity(entry: dict, spec, probe: dict, now: int) -> None:
 
 def _refresh_from_probe(entry: dict, spec, probe: dict, now: int) -> None:
     entry["last_verified"] = now
+    entry["probe_ok"] = int(entry.get("probe_ok") or 0) + 1
+    entry["probe_total"] = int(entry.get("probe_total") or 0) + 1
     if isinstance(probe.get("latency_ms"), (int, float)):
         entry["latency_ms"] = int(round(probe["latency_ms"]))
         entry["latency_measured_at"] = now
+        samples = entry.get("latency_samples")
+        if not isinstance(samples, list):
+            samples = []
+        samples.append(entry["latency_ms"])
+        entry["latency_samples"] = samples[-20:]
     if probe.get("supports_tools") is not None:
         entry["supports_tools"] = probe["supports_tools"]
     if probe.get("measured_limits"):
@@ -264,6 +274,9 @@ def _run_canary(adapter, entry: dict, pstate: dict, discovered: list[dict], now:
             # per-model latency instead of blanking it every sweep.
             fresh["latency_ms"] = old["latency_ms"]
             fresh["latency_measured_at"] = old.get("latency_measured_at")
+            fresh["latency_samples"] = old.get("latency_samples") or []
+            fresh["probe_ok"] = old.get("probe_ok") or 0
+            fresh["probe_total"] = old.get("probe_total") or 0
         models.append(fresh)
     entry["models"] = sorted(models, key=lambda m: m["id"])
 
@@ -347,6 +360,10 @@ def _run_live(adapter, entry: dict, pstate: dict, discovered: list[dict],
             existing.pop(mid)
             log.info("%s: model %s dead on reverify; removed", pid, mid)
         else:
+            # Transient reverify failure: counts against success_rate
+            # while the entry survives (auth/dead remove or hold, and
+            # are credential/upstream events, not model unreliability).
+            model_entry["probe_total"] = int(model_entry.get("probe_total") or 0) + 1
             if _strike(pstate, mid, now) >= config.MAX_STRIKES:
                 pstate["strikes"].pop(mid, None)
                 existing.pop(mid)
@@ -548,7 +565,11 @@ def _keyless_provider_entries(catalog: dict, now: int) -> list[dict]:
                 "identity_notes": None,
                 "added_at": endpoint.get("added_at", now),
                 "last_verified": endpoint.get("last_verified"),
-            } for mid in endpoint.get("models", []) if isinstance(mid, str)]
+            } for mid in (
+                item if isinstance(item, str)
+                else item.get("id") if isinstance(item, dict) else None
+                for item in endpoint.get("models", [])
+            ) if isinstance(mid, str)]
             entries.append({
                 "provider_id": "pollinations",
                 "name": "Pollinations",

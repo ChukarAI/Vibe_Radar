@@ -248,7 +248,10 @@
     row.appendChild(btn);
     card.appendChild(row);
     if (Array.isArray(endpoint.models) && endpoint.models.length) {
-      card.appendChild(el("div", "card-meta", "MODELS: " + endpoint.models.join(", ")));
+      var names = endpoint.models.map(function (m) {
+        return typeof m === "string" ? m : (m && m.id) || "";
+      }).filter(Boolean);
+      card.appendChild(el("div", "card-meta", "MODELS: " + names.join(", ")));
     }
     return card;
   }
