@@ -626,9 +626,9 @@
       "baseline_done": false,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1797479504,
+      "last_promo_at": 1797489738,
       "pending": [],
-      "promo_cursor": 16,
+      "promo_cursor": 20,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -806,13 +806,16 @@
       },
       "last_canary_at": 0,
       "last_promo_at": 0,
-      "pending": [],
+      "pending": [
+        "moonshotai/kimi-k3.1-pro",
+        "stepfun-ai/step-5-preview"
+      ],
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {
         "moonshotai/kimi-k3.1-pro": [
-          4,
-          1796877118
+          5,
+          1797489738
         ],
         "nvidia/ai-synthetic-video-detector": [
           4,
@@ -823,8 +826,8 @@
           1797080107
         ],
         "stepfun-ai/step-5-preview": [
-          2,
-          1797479504
+          1,
+          1797489738
         ]
       }
     },
@@ -914,16 +917,7 @@
       "pending": [],
       "promo_cursor": 0,
       "snapshot_taken": true,
-      "strikes": {
-        "glm-4.6v-flash": [
-          4,
-          1796877118
-        ],
-        "glm-4.7-flash": [
-          3,
-          1796877118
-        ]
-      }
+      "strikes": {}
     }
   },
   "strikes": {}
