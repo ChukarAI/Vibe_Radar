@@ -703,9 +703,9 @@
       "baseline_done": false,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1797613384,
+      "last_promo_at": 1797613459,
       "pending": [],
-      "promo_cursor": 49,
+      "promo_cursor": 53,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -835,10 +835,6 @@
         "z-ai/glm-5.3:free": [
           3,
           1797398577
-        ],
-        "~z-ai/glm-latest:free": [
-          2,
-          1797613384
         ]
       }
     },
