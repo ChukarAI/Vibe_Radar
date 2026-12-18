@@ -25,6 +25,7 @@ from .extractor import (
 )
 
 from .benchmarks import quality_for
+from .infra import infra_catalog
 from .model_identity import canonical_model_id
 
 log = logging.getLogger(__name__)
@@ -335,6 +336,9 @@ def write_catalog(catalog: dict, affiliates: dict) -> None:
         "provider_models": provider_models,
         "keyless_endpoints": keyless,
         "providers_catalog": providers_catalog,
+        # Free-infra discovery for Vibe Agent (additive; researched
+        # snapshot, verification flagged per entry).
+        "infra_catalog": infra_catalog(),
         # Vibe Router RemoteCatalog compatibility
         "updated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(generated_at)),
         "providers": providers,
@@ -785,7 +789,7 @@ def _router_provider_card(provider: dict, affiliates: dict) -> dict:
 def build_router_feed(catalog: dict, affiliates: dict) -> dict:
     """Assemble the v2 router feed from the in-memory catalog."""
     generated_at = int(time.time())
-    free, offers = [], []
+    free, offers, free_unverified = [], [], []
     for provider in catalog.get("providers_catalog", []):
         if not isinstance(provider, dict) or not isinstance(provider.get("provider_id"), str):
             continue
@@ -798,15 +802,24 @@ def build_router_feed(catalog: dict, affiliates: dict) -> dict:
         section = provider.get("access_section")
         if section == "truly_free" and provider.get("verification_status") == "live_probed":
             free.append(card)
+        elif section == "truly_free":
+            # Free on paper, not live-probed (no key yet): visible in
+            # their own section instead of silently invisible (audit
+            # finding 7, 2026-12-16). Router decides whether to route.
+            free_unverified.append(card)
         elif section in ("card_or_deposit", "credits_only"):
             offers.append(card)
+    log.info("Router feed sections: free=%d free_unverified=%d offers=%d",
+             len(free), len(free_unverified), len(offers))
     return {
         "schema_version": 2,
         "generated_at": generated_at,
         "updated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(generated_at)),
-        "sections": {"free": free, "offers": offers},
+        "sections": {"free": free, "free_unverified": free_unverified,
+                     "offers": offers},
         "legacy_openrouter_models": catalog.get("provider_models", []),
         "keyless_endpoints": catalog.get("keyless_endpoints", []),
+        "infra_catalog": infra_catalog(),
     }
 
 
