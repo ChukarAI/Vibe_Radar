@@ -35,6 +35,34 @@ def role_hint(model_id: str) -> str:
     return "chat"
 
 
+def payload_shape(items) -> list:
+    """Sorted key-shape of catalog rows, for sweep-log diagnostics.
+
+    Names only, never values: top-level keys, one level of nested dict
+    keys as ``key.sub``, and ``properties[].property_id`` values (those
+    are schema names, e.g. Cloudflare Workers AI). Lets a sweep log show
+    exactly which stated-metadata shapes a provider sends, so parser
+    gaps are fixed from evidence instead of guessed.
+    """
+    shape = set()
+    for item in items or []:
+        if not isinstance(item, dict):
+            continue
+        for key, value in item.items():
+            if not isinstance(key, str):
+                continue
+            shape.add(key)
+            if isinstance(value, dict):
+                shape.update(f"{key}.{sub}" for sub in value
+                             if isinstance(sub, str))
+            elif key == "properties" and isinstance(value, list):
+                for prop in value:
+                    if isinstance(prop, dict) and isinstance(
+                            prop.get("property_id"), str):
+                        shape.add(f"properties:{prop['property_id']}")
+    return sorted(shape)
+
+
 def empty_probe() -> dict:
     return {
         "outcome": "transient",

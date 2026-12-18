@@ -10,7 +10,7 @@ import time
 
 from .. import config
 from ..verifier import _classify, _measured_limits
-from .base import BaseAdapter, ProviderSpec, empty_probe
+from .base import BaseAdapter, ProviderSpec, empty_probe, payload_shape
 
 log = logging.getLogger(__name__)
 
@@ -216,13 +216,18 @@ class OpenAICompatAdapter(BaseAdapter):
 
     def discover(self) -> list[dict]:
         out = []
+        marked = []
         for raw in self.fetch_models_payload():
             if not self._marker(raw):
                 continue
+            marked.append(raw)
             model = self.normalize_model(raw)
             if model:
                 out.append(model)
         log.info("%s: %d free models discovered", self.spec.provider_id, len(out))
+        if marked:
+            log.info("%s: payload shape %s", self.spec.provider_id,
+                     ",".join(payload_shape(marked)))
         return out
 
     # -- probing -------------------------------------------------------------

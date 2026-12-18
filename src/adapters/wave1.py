@@ -7,7 +7,7 @@ checks of 2026-12-01/02 — see the Neon briefing doc.
 import logging
 
 from .. import config
-from .base import BaseAdapter, ProviderSpec, empty_probe
+from .base import BaseAdapter, ProviderSpec, empty_probe, payload_shape
 from .openai_compat import OpenAICompatAdapter, payload_outcome
 
 log = logging.getLogger(__name__)
@@ -271,6 +271,10 @@ class CloudflareAdapter(BaseAdapter):
                 continue
             out.append({"id": name, **_cloudflare_stated(item)})
         log.info("cloudflare: %d chat models discovered", len(out))
+        items = [i for i in payload.get("result") or [] if isinstance(i, dict)]
+        if items:
+            log.info("cloudflare: payload shape %s",
+                     ",".join(payload_shape(items)))
         return out
 
     def probe(self, model_id: str) -> dict:

@@ -9,7 +9,7 @@ verification_status stays "catalog_listed" and identity stays "unknown".
 import logging
 
 from .. import config
-from .base import BaseAdapter, ProviderSpec, empty_probe
+from .base import BaseAdapter, ProviderSpec, empty_probe, payload_shape
 from .openai_compat import stated_metadata
 
 log = logging.getLogger(__name__)
@@ -173,6 +173,9 @@ class DahlAdapter(CatalogOnlyAdapter):
             if isinstance(raw, dict) and isinstance(raw.get("id"), str):
                 out.append(stated_metadata(raw, raw["id"]))
         log.info("dahl: %d offer models", len(out))
+        rows = [r for r in payload.get("data") or [] if isinstance(r, dict)]
+        if rows:
+            log.info("dahl: payload shape %s", ",".join(payload_shape(rows)))
         return out
 
 
@@ -206,6 +209,9 @@ class SambaNovaOfferAdapter(CatalogOnlyAdapter):
             if isinstance(raw, dict) and isinstance(raw.get("id"), str):
                 out.append(stated_metadata(raw, raw["id"]))
         log.info("sambanova: %d offer models", len(out))
+        rows = [r for r in payload.get("data") or [] if isinstance(r, dict)]
+        if rows:
+            log.info("sambanova: payload shape %s", ",".join(payload_shape(rows)))
         return out
 
 
@@ -238,4 +244,7 @@ class OllamaOfferAdapter(CatalogOnlyAdapter):
             if isinstance(raw, dict) and isinstance(raw.get("id"), str):
                 out.append(stated_metadata(raw, raw["id"]))
         log.info("ollama: %d offer models", len(out))
+        rows = [r for r in payload.get("data") or [] if isinstance(r, dict)]
+        if rows:
+            log.info("ollama: payload shape %s", ",".join(payload_shape(rows)))
         return out
