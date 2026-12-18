@@ -408,6 +408,16 @@ def update_feed(new_deals: list[dict], expired_entries: list[dict], affiliates: 
             deals.append(record)
             by_key[record["key"]] = record
 
+    # Deals never expire on their own (audit 2026-12-16): an active deal
+    # not refreshed for 45 days is stale news, mark it expired. Refreshed
+    # deals get a fresh added_at from _deal_record, so live offers stay.
+    for deal in deals:
+        if (deal.get("status") == "active"
+                and now - int(deal.get("added_at") or now) > 45 * 86400):
+            deal["status"] = "expired"
+            deal["expired_at"] = now
+            deal["reason"] = "stale_45d"
+
     deals.sort(key=lambda d: d.get("added_at", 0), reverse=True)
     feed = {
         "updated_at": now,

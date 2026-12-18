@@ -11,6 +11,7 @@ concurrency:
 
 permissions:
   contents: write
+  issues: write
 
 jobs:
   sweep:
@@ -85,4 +86,17 @@ jobs:
           else
             git commit -m "radar: sweep $(date -u +%Y-%m-%dT%H:%MZ)"
             git push
+          fi
+      - name: Alert on sweep failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="Radar sweep failing"
+          body="Sweep run ${{ github.run_id }} failed at $(date -u +%Y-%m-%dT%H:%MZ). Logs: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          existing=$(gh issue list --state open --search "$title in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body "$body"
+          else
+            gh issue create --title "$title" --body "$body"
           fi
