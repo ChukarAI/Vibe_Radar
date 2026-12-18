@@ -215,10 +215,12 @@ class OpenAICompatAdapter(BaseAdapter):
             status, payload = self.get_json(self.models_url, key=self.key)
             if status in (401, 402, 403) and self.rotate_key():
                 continue
-            if status != 200 or not isinstance(payload, dict):
+            if status != 200:
                 log.info("%s: models fetch -> %s", self.spec.provider_id, status)
                 return []
-            data = payload.get("data")
+            # Typhoon answers 200 with a bare list, not {"data": [...]}
+            # (sweep 50343437500); accept both shapes.
+            data = payload.get("data") if isinstance(payload, dict) else payload
             return [m for m in data if isinstance(m, dict)] if isinstance(data, list) else []
         return []
 
@@ -279,11 +281,15 @@ class OpenAICompatAdapter(BaseAdapter):
             rid = raw.get("id")
             if isinstance(rid, str) and rid:
                 by_id[rid] = raw
-                # Gemini native ids arrive as "models/<id>".
+                # Gemini native ids arrive as "models/<id>"; Z.ai lists
+                # capitalized ids (13 rows, 0 exact matches, sweep
+                # 50343437500), so match case-insensitively too.
                 by_id.setdefault(rid.rsplit("/", 1)[-1], raw)
+                by_id.setdefault(rid.lower(), raw)
+                by_id.setdefault(rid.rsplit("/", 1)[-1].lower(), raw)
         matched = []
         for model in out:
-            raw = by_id.get(model["id"])
+            raw = by_id.get(model["id"]) or by_id.get(model["id"].lower())
             if raw is None:
                 continue
             matched.append(raw)
@@ -295,6 +301,12 @@ class OpenAICompatAdapter(BaseAdapter):
                     model[field] = stated[field]
         log.info("%s: fixed set %d, /models rows %d, matched %d",
                  self.spec.provider_id, len(out), len(rows), len(matched))
+        if len(matched) < len(out):
+            # Public catalog ids only: shows why a fixed id missed
+            # (renamed/capitalized) instead of guessing next wave.
+            log.info("%s: row id sample %s", self.spec.provider_id,
+                     [r.get("id") for r in rows[:15]
+                      if isinstance(r.get("id"), str)])
         self._log_payload_shape(matched or rows)
         return out
 

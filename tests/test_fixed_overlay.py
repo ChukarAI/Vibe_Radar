@@ -47,6 +47,11 @@ class DiscoverFixedTest(unittest.TestCase):
         out = self._adapter(rows).discover_fixed(FIXED)
         self.assertEqual(out[0]["context_length"], 1048576)
 
+    def test_case_insensitive_id_match(self):
+        rows = [{"id": "M-A", "context_length": 777}]
+        out = self._adapter(rows).discover_fixed(FIXED)
+        self.assertEqual(out[0]["context_length"], 777)
+
     def test_fetch_failure_returns_plain_fixed(self):
         adapter = SeaLionAdapter()
 
