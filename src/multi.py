@@ -632,10 +632,9 @@ def _refresh_stated_model_fields(entry: dict, spec) -> None:
         if not isinstance(m, dict):
             continue
         old = m.get("limits") or {}
-        m["limits"] = merge_measured_limits(
-            spec.default_limits,
-            {k: v for k, v in old.items() if v is not None}
-            | {"limit_source": "measured"})
+        measured = ({k: v for k, v in old.items() if v is not None}
+                    if old.get("limit_source") == "measured" else {})
+        m["limits"] = merge_measured_limits(spec.default_limits, measured)
         m["billing"] = normalize_billing(spec.default_billing)
         m["tiers"] = normalize_tiers(spec.default_tiers)
 

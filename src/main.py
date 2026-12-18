@@ -71,10 +71,11 @@ def _refresh_metadata(catalog: dict, models: list[dict]) -> None:
             if m.get("supports_vision") is not None:
                 entry["supports_vision"] = m["supports_vision"]
         # Stated docs limits refresh every sweep; measured fills gaps.
+        _old = entry.get("limits") or {}
         entry["limits"] = merge_measured_limits(
             config.OPENROUTER_FREE_LIMITS,
-            {k: v for k, v in (entry.get("limits") or {}).items()
-             if v is not None} | {"limit_source": "measured"})
+            {k: v for k, v in _old.items() if v is not None}
+            if _old.get("limit_source") == "measured" else {})
 
 
 def _snapshot_baseline(state: dict, models: list[dict]) -> None:
