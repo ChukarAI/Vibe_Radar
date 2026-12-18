@@ -22,6 +22,7 @@ from .extractor import (
     normalize_billing,
     normalize_limits,
     normalize_tiers,
+    refresh_openrouter_text,
 )
 
 from .benchmarks import quality_for
@@ -76,6 +77,7 @@ def _deal_record(deal: dict, affiliates: dict) -> dict:
     # Transparent affiliates: claim_url keeps the affiliate-merged URL for
     # backward compatibility, while direct_url is guaranteed to be the
     # clean original and has_affiliate says plainly whether a ref was added.
+    refresh_openrouter_text(deal)
     direct_url = deal["claim_url"]
     url = apply_affiliate(direct_url, affiliates)
     social = deal.get("social_post", "")
@@ -191,10 +193,76 @@ def _probe_stats(m: dict) -> dict:
     }
 
 
+def audit_catalog(out: dict) -> list[str]:
+    """Hard invariants of the published catalog; [] means publishable.
+
+    Checked on the exact object about to be written, so a corrupted
+    sweep fails (and alerts) instead of replacing the last good
+    catalog. Soft gaps (unknown context/tools, zero-model providers
+    awaiting keys) are honest states, not audit failures.
+    """
+    problems: list[str] = []
+
+    def check_model(where: str, m: dict) -> None:
+        if not isinstance(m.get("canonical_id"), str) or not m["canonical_id"]:
+            problems.append(f"{where}: missing canonical_id")
+        free, price = m.get("free"), m.get("price_micros")
+        if free is True and price != 0:
+            problems.append(f"{where}: free but price_micros={price!r}")
+        if free is False and price is not None:
+            problems.append(f"{where}: not free but price_micros={price!r}")
+        context = m.get("context_length", 0)
+        if not isinstance(context, int) or isinstance(context, bool) \
+                or context < 0:
+            problems.append(f"{where}: bad context_length={context!r}")
+        for field in ("supports_tools", "supports_vision"):
+            if m.get(field) not in (True, False, None):
+                problems.append(f"{where}: bad {field}={m.get(field)!r}")
+        for rating, source in (("quality_score", "quality_source"),
+                               ("coding_rating", "coding_source"),
+                               ("webdev_rating", "webdev_source")):
+            if m.get(rating) is not None and not m.get(source):
+                problems.append(f"{where}: {rating} without {source}")
+        if m.get("quality_score") is not None and not m.get("tier"):
+            problems.append(f"{where}: quality_score without tier")
+        summary, tools = m.get("summary"), m.get("supports_tools")
+        if isinstance(summary, str) and isinstance(tools, bool):
+            if ("tools: yes" in summary) != tools and "tools:" in summary:
+                problems.append(f"{where}: summary tools clause stale")
+
+    seen: set = set()
+    for m in out.get("provider_models", []):
+        if m.get("id") in seen:
+            problems.append(f"provider_models: duplicate {m.get('id')}")
+        seen.add(m.get("id"))
+        check_model(f"provider_models/{m.get('id')}", m)
+    chain = [f"openrouter/{m['id']}" for m in out.get("provider_models", [])]
+    if out.get("daily_free_chain") != chain:
+        problems.append("daily_free_chain does not match provider_models")
+    for endpoint in out.get("keyless_endpoints", []):
+        for m in endpoint.get("models", []):
+            check_model(f"keyless/{endpoint.get('name')}/{m.get('id')}", m)
+    provider_ids: set = set()
+    for provider in out.get("providers_catalog", []):
+        pid = provider.get("provider_id")
+        if pid in provider_ids:
+            problems.append(f"providers_catalog: duplicate provider {pid}")
+        provider_ids.add(pid)
+        model_ids: set = set()
+        for m in provider.get("models", []):
+            if m.get("id") in model_ids:
+                problems.append(f"{pid}: duplicate model {m.get('id')}")
+            model_ids.add(m.get("id"))
+            check_model(f"{pid}/{m.get('id')}", m)
+    return problems
+
+
 def write_catalog(catalog: dict, affiliates: dict) -> None:
     generated_at = int(time.time())
     provider_models = []
     for m in sorted(catalog.get("provider_models", []), key=lambda m: m["id"]):
+        # Repair summaries persisted before a probe flipped supports_tools.
+        m = refresh_openrouter_text({**m})
         original = m.get("claim_url", "")
         merged = apply_affiliate(original, affiliates)
         provider_models.append({
@@ -345,6 +413,11 @@ def write_catalog(catalog: dict, affiliates: dict) -> None:
         "providers": providers,
         "daily_free_chain": [f"openrouter/{m['id']}" for m in provider_models],
     }
+    problems = audit_catalog(out)
+    if problems:
+        raise ValueError(
+            "catalog audit failed, keeping last good catalog: "
+            + "; ".join(problems[:20]))
     config.DOCS_DIR.mkdir(parents=True, exist_ok=True)
     tmp_path = config.CATALOG_PATH.with_suffix(".json.tmp")
     with open(tmp_path, "w", encoding="utf-8") as fh:

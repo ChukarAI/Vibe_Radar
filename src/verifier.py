@@ -18,6 +18,7 @@ from .extractor import (
     merge_measured_limits,
     normalize_billing,
     normalize_tiers,
+    refresh_openrouter_text,
 )
 
 log = logging.getLogger(__name__)
@@ -262,6 +263,7 @@ def verify_new_deals(deals: list[dict], api_key, deadline: float | None = None) 
         elif outcome == "ok":
             if probe["supports_tools"] is not None:
                 deal["supports_tools"] = probe["supports_tools"]
+                refresh_openrouter_text(deal)
             deal["last_verified"] = int(time.time())
             verified.append(deal)
         else:
@@ -349,6 +351,7 @@ def reverify_catalog(catalog: dict, state: dict, api_key, deadline: float | None
                 entry["latency_samples"] = samples[-20:]
             if probe["supports_tools"] is not None:
                 entry["supports_tools"] = probe["supports_tools"]
+                refresh_openrouter_text(entry)
             if probe.get("measured_limits"):
                 entry["limits"] = merge_measured_limits(entry.get("limits"), probe["measured_limits"])
             kept_models.append(entry)

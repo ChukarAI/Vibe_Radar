@@ -404,6 +404,45 @@ def enrich_posts(posts: list[dict]) -> list[dict]:
     return [enrich_post(post) for post in posts]
 
 
+_OR_SUMMARY_RE = re.compile(
+    r"^(?P<head>.* is now free on OpenRouter \()"
+    r"[\d,]+ ctx, tools: (?:yes|no)\)\.$")
+_OR_SOCIAL_RE = re.compile(
+    r"^(?P<head>FREE on OpenRouter: \S+ - )"
+    r"[\d,]+ context, tool calling (?:supported|not supported)\.")
+
+
+def refresh_openrouter_text(entry: dict) -> dict:
+    """Keep the generated OpenRouter summary/social clause in sync with
+    the entry's current context_length/supports_tools.
+
+    The text is generated once from /models metadata, but a later live
+    probe can flip supports_tools (probe-verified wins) and context can
+    change upstream; without this the published summary kept claiming
+    "tools: yes" for models the probe had proven tool-less (4 live
+    entries, 2026-12-18). Only the exact generated shapes are touched;
+    any other summary is left alone. Unknown (None) tools state makes
+    no claim, so the text is left unchanged then.
+    """
+    tools = entry.get("supports_tools")
+    context = entry.get("context_length")
+    if not isinstance(tools, bool) or not isinstance(context, int):
+        return entry
+    summary = entry.get("summary")
+    if isinstance(summary, str):
+        entry["summary"] = _OR_SUMMARY_RE.sub(
+            lambda m: (f"{m['head']}{context:,} ctx, "
+                       f"tools: {'yes' if tools else 'no'})."),
+            summary)
+    social = entry.get("social_post")
+    if isinstance(social, str):
+        entry["social_post"] = _OR_SOCIAL_RE.sub(
+            lambda m: (f"{m['head']}{context:,} context, tool calling "
+                       f"{'supported' if tools else 'not supported'}."),
+            social)
+    return entry
+
+
 def openrouter_deals(models: list[dict], catalog: dict, state: dict) -> list[dict]:
     """New :free models become deals directly from factual API metadata."""
     known = {m["id"] for m in catalog.get("provider_models", [])}
