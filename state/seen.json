@@ -362,6 +362,9 @@
     "hn:50953529": 1797613080,
     "hn:50953568": 1797613080,
     "hn:50953720": 1797613080,
+    "hn:50954805": 1797623389,
+    "hn:50955234": 1797623389,
+    "hn:50956252": 1797623389,
     "rss:cloudflare:https://blog.cloudflare.com/1111-withdrawal-from-belgium/": 1797239863,
     "rss:cloudflare:https://blog.cloudflare.com/adapting-to-ai-penetration-testing-orchestrators/": 1795155400,
     "rss:cloudflare:https://blog.cloudflare.com/ai-discovery/": 1796893627,
@@ -424,8 +427,10 @@
     "rss:google_ai:https://developers.googleblog.com/securing-machine-to-machine-access-to-gemini-enterprise-agents/": 1797239863,
     "rss:google_ai:https://developers.googleblog.com/securing-your-agents-a-hands-on-guide-to-agent-anomaly-detection/": 1795195516,
     "rss:google_ai:https://developers.googleblog.com/self-evolving-ai-in-practice-six-emerging-enterprise-patterns/": 1797601756,
+    "rss:google_ai:https://developers.googleblog.com/thinking-less-answering-faster-rl-fine-tuning-gemma-4-for-bigquery-conversational-analytics-with-tunix-on-tpus/": 1797623389,
     "rss:google_ai:https://developers.googleblog.com/tpu-model-design-considerations-and-optimization-guide/": 1795110620,
     "rss:google_ai:https://developers.googleblog.com/tuning-evaluation-metrics-to-your-agents-domain/": 1797439538,
+    "rss:google_ai:https://developers.googleblog.com/upgrading-from-tensorflow-lite-to-litert-for-faster-smaller-more-capable-apps/": 1797623389,
     "rss:google_ai:https://developers.googleblog.com/whats-new-in-tensorflow-222/": 1797438859,
     "rss:huggingface:https://huggingface.co/blog/Arm/edge-ai-in-wonderland": 1796211667,
     "rss:huggingface:https://huggingface.co/blog/Dharma-AI/lenovo-nvidia-hackathon-thinkstation-pgx": 1796965077,
@@ -526,6 +531,7 @@
     "rss:openai:https://openai.com/index/honoring-human-rights-defenders": 1797239863,
     "rss:openai:https://openai.com/index/how-much-water-and-electricity-does-ai-use": 1796965077,
     "rss:openai:https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast": 1795433336,
+    "rss:openai:https://openai.com/index/how-we-built-intelligent-ui": 1797623389,
     "rss:openai:https://openai.com/index/how-we-measure-alignment": 1796750738,
     "rss:openai:https://openai.com/index/inside-the-codex-sandbox": 1795110620,
     "rss:openai:https://openai.com/index/introducing-gpt-6-3-astra": 1797239863,
@@ -538,6 +544,7 @@
     "rss:openai:https://openai.com/index/joint-statement-recent-advances-cryptography": 1796893627,
     "rss:openai:https://openai.com/index/le-groupe-figaro-and-openai-announce-partnership": 1795110620,
     "rss:openai:https://openai.com/index/managing-frontier-ai-risk": 1795110620,
+    "rss:openai:https://openai.com/index/market-beyond-your-means": 1797623389,
     "rss:openai:https://openai.com/index/mazda-openai-automotive-design-astra": 1796965077,
     "rss:openai:https://openai.com/index/meet-skydive": 1797398575,
     "rss:openai:https://openai.com/index/millennium-expands-openai-access": 1796893627,
@@ -565,6 +572,7 @@
     "rss:together:https://www.together.ai/blog/kimi-k3-1-pro-api": 1797439538,
     "rss:together:https://www.together.ai/blog/making-open-models-work-for-long-horizon-agentic-workloads": 1795293788,
     "rss:together:https://www.together.ai/blog/meta-muse-spark-open": 1797443395,
+    "rss:together:https://www.together.ai/blog/multi-cluster-fine-tuning": 1797623389,
     "rss:together:https://www.together.ai/blog/multi-teacher-on-policy-distillation": 1797464343,
     "rss:together:https://www.together.ai/blog/polymorphic-inference": 1795132807,
     "rss:together:https://www.together.ai/blog/qwen3-tts": 1796568802,
@@ -703,9 +711,9 @@
       "baseline_done": false,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1797613459,
+      "last_promo_at": 1797623405,
       "pending": [],
-      "promo_cursor": 53,
+      "promo_cursor": 57,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -746,7 +754,7 @@
       "auth_holds": {},
       "baseline_done": false,
       "dead": {},
-      "last_canary_at": 1797533733,
+      "last_canary_at": 1797623405,
       "last_promo_at": 0,
       "pending": [],
       "promo_cursor": 0,
@@ -768,7 +776,7 @@
       "auth_holds": {},
       "baseline_done": false,
       "dead": {},
-      "last_canary_at": 1797533733,
+      "last_canary_at": 1797623405,
       "last_promo_at": 0,
       "pending": [],
       "promo_cursor": 0,
@@ -983,7 +991,9 @@
       "strikes": {}
     },
     "tokenharbor": {
-      "auth_holds": {},
+      "auth_holds": {
+        "mimo-v2.6-flash:free": 1
+      },
       "baseline_done": true,
       "dead": {},
       "last_canary_at": 0,
@@ -1038,5 +1048,8 @@
       "strikes": {}
     }
   },
-  "strikes": {}
+  "strikes": {
+    "z-ai/glm-5.3:free": 1,
+    "~z-ai/glm-latest:free": 1
+  }
 }
