@@ -365,6 +365,10 @@
     "hn:50954805": 1797623389,
     "hn:50955234": 1797623389,
     "hn:50956252": 1797623389,
+    "hn:50957717": 1797634924,
+    "hn:50957742": 1797634924,
+    "hn:50958206": 1797634924,
+    "hn:50958480": 1797634924,
     "rss:cloudflare:https://blog.cloudflare.com/1111-withdrawal-from-belgium/": 1797239863,
     "rss:cloudflare:https://blog.cloudflare.com/adapting-to-ai-penetration-testing-orchestrators/": 1795155400,
     "rss:cloudflare:https://blog.cloudflare.com/ai-discovery/": 1796893627,
@@ -526,6 +530,7 @@
     "rss:openai:https://openai.com/index/enterprise-ai-in-2027": 1797438859,
     "rss:openai:https://openai.com/index/expanding-ai-access-california-government": 1796845147,
     "rss:openai:https://openai.com/index/expanding-our-salesforce-partnership": 1796393561,
+    "rss:openai:https://openai.com/index/faster-inference-with-etched": 1797634924,
     "rss:openai:https://openai.com/index/global-post-election-report": 1797533713,
     "rss:openai:https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities": 1796211667,
     "rss:openai:https://openai.com/index/honoring-human-rights-defenders": 1797239863,
@@ -712,9 +717,9 @@
       "baseline_done": false,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1797629109,
+      "last_promo_at": 1797634926,
       "pending": [],
-      "promo_cursor": 61,
+      "promo_cursor": 65,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -828,10 +833,6 @@
         "google/gemma-4-31b-it:free": [
           3,
           1796785347
-        ],
-        "liquid/lfm-3-1.7b:free": [
-          3,
-          1796845155
         ],
         "scaledown/toolcall-fast:free": [
           3,
@@ -992,11 +993,11 @@
       "strikes": {}
     },
     "tokenharbor": {
-      "auth_holds": {
-        "mimo-v2.6-flash:free": 2
-      },
+      "auth_holds": {},
       "baseline_done": true,
-      "dead": {},
+      "dead": {
+        "mimo-v2.6-flash:free": 1797634926
+      },
       "last_canary_at": 0,
       "last_promo_at": 0,
       "pending": [],
@@ -1049,8 +1050,5 @@
       "strikes": {}
     }
   },
-  "strikes": {
-    "z-ai/glm-5.3:free": 2,
-    "~z-ai/glm-latest:free": 2
-  }
+  "strikes": {}
 }

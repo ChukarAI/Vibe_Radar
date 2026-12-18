@@ -1,5 +1,5 @@
 {
-  "updated_at": 1797629141,
+  "updated_at": 1797634945,
   "deals": [
     {
       "key": "deepseek:deepseek-v4.1-flash-eco",
@@ -60,9 +60,9 @@
       "summary": "Z.ai: GLM Latest (free) is now free on OpenRouter (1,048,576 ctx, tools: yes).",
       "social_post": "FREE on OpenRouter: ~z-ai/glm-latest:free - 1,048,576 context, tool calling supported. https://openrouter.ai/~z-ai/glm-latest:free",
       "source": "openrouter",
-      "status": "active",
+      "status": "expired",
       "added_at": 1797439163,
-      "expired_at": null,
+      "expired_at": 1797634925,
       "billing": {
         "offer_type": "free_tier",
         "requires_card": null,
@@ -85,7 +85,8 @@
         "concurrency": null,
         "reset_window": null,
         "limit_source": null
-      }
+      },
+      "reason": "repeated_failures"
     },
     {
       "key": "z-ai:glm-5.3",
@@ -103,9 +104,9 @@
       "summary": "Z.ai: GLM 5.3 (free) is now free on OpenRouter (1,048,576 ctx, tools: yes).",
       "social_post": "FREE on OpenRouter: z-ai/glm-5.3:free - 1,048,576 context, tool calling supported. https://openrouter.ai/z-ai/glm-5.3:free",
       "source": "openrouter",
-      "status": "active",
+      "status": "expired",
       "added_at": 1797439163,
-      "expired_at": null,
+      "expired_at": 1797634925,
       "billing": {
         "offer_type": "free_tier",
         "requires_card": null,
@@ -128,7 +129,8 @@
         "concurrency": null,
         "reset_window": null,
         "limit_source": null
-      }
+      },
+      "reason": "repeated_failures"
     },
     {
       "key": "google:gemma-4-31b-it",

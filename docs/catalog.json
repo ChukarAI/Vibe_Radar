@@ -1,5 +1,5 @@
 {
-  "generated_at": 1797629141,
+  "generated_at": 1797634945,
   "provider_models": [
     {
       "id": "liquid/lfm-3-1.7b:free",
@@ -362,65 +362,6 @@
       "webdev_source": null
     },
     {
-      "id": "z-ai/glm-5.3:free",
-      "provider": "z-ai",
-      "model_id": "glm-5.3",
-      "deal_type": "free_tier",
-      "context_length": 1048576,
-      "supports_tools": true,
-      "claim_url": "https://openrouter.ai/z-ai/glm-5.3:free",
-      "summary": "Z.ai: GLM 5.3 (free) is now free on OpenRouter (1,048,576 ctx, tools: yes).",
-      "added_at": 1797439148,
-      "last_verified": 1797533728,
-      "billing": {
-        "offer_type": "free_tier",
-        "requires_card": null,
-        "requires_deposit": null,
-        "deposit_amount_usd": null,
-        "discount_percent": null,
-        "promo_code": null
-      },
-      "tiers": [],
-      "limits": {
-        "limit_basis": "requests",
-        "rpm": 20,
-        "rpd": 50,
-        "rpw": null,
-        "rpmo": null,
-        "tpm": null,
-        "tpd": null,
-        "tpw": null,
-        "tpmo": null,
-        "concurrency": null,
-        "reset_window": "daily 00:00 UTC",
-        "limit_source": "docs"
-      },
-      "category": "llm_api",
-      "direct_url": "https://openrouter.ai/z-ai/glm-5.3:free",
-      "has_affiliate": false,
-      "canonical_id": "glm-5.3",
-      "free": true,
-      "price_micros": 0,
-      "latency_p50_ms": 678,
-      "samples": 1,
-      "success_rate": 1.0,
-      "probe_ok": 1,
-      "probe_total": 1,
-      "latency_ms": 678,
-      "latency_measured_at": 1797533728,
-      "latency_samples": [
-        678
-      ],
-      "supports_vision": false,
-      "tier": "strong",
-      "quality_score": 0.6152,
-      "quality_source": "lmarena:text_style_control/overall@2026-12-15",
-      "coding_rating": 1522.6,
-      "coding_source": "lmarena:text_style_control/coding@2026-12-15",
-      "webdev_rating": 1621.7,
-      "webdev_source": "lmarena:webdev/overall@2026-12-15"
-    },
-    {
       "id": "~recursive/flint-latest:free",
       "provider": "~recursive",
       "model_id": "flint-latest",
@@ -479,65 +420,6 @@
       "coding_source": null,
       "webdev_rating": null,
       "webdev_source": null
-    },
-    {
-      "id": "~z-ai/glm-latest:free",
-      "provider": "~z-ai",
-      "model_id": "glm-latest",
-      "deal_type": "free_tier",
-      "context_length": 1048576,
-      "supports_tools": true,
-      "claim_url": "https://openrouter.ai/~z-ai/glm-latest:free",
-      "summary": "Z.ai: GLM Latest (free) is now free on OpenRouter (1,048,576 ctx, tools: yes).",
-      "added_at": 1797439148,
-      "last_verified": 1797534057,
-      "billing": {
-        "offer_type": "free_tier",
-        "requires_card": null,
-        "requires_deposit": null,
-        "deposit_amount_usd": null,
-        "discount_percent": null,
-        "promo_code": null
-      },
-      "tiers": [],
-      "limits": {
-        "limit_basis": "requests",
-        "rpm": 20,
-        "rpd": 50,
-        "rpw": null,
-        "rpmo": null,
-        "tpm": null,
-        "tpd": null,
-        "tpw": null,
-        "tpmo": null,
-        "concurrency": null,
-        "reset_window": "daily 00:00 UTC",
-        "limit_source": "docs"
-      },
-      "category": "llm_api",
-      "direct_url": "https://openrouter.ai/~z-ai/glm-latest:free",
-      "has_affiliate": false,
-      "canonical_id": "glm-latest",
-      "free": true,
-      "price_micros": 0,
-      "latency_p50_ms": 1110,
-      "samples": 1,
-      "success_rate": 1.0,
-      "probe_ok": 1,
-      "probe_total": 1,
-      "latency_ms": 1110,
-      "latency_measured_at": 1797534057,
-      "latency_samples": [
-        1110
-      ],
-      "supports_vision": false,
-      "tier": null,
-      "quality_score": null,
-      "quality_source": null,
-      "coding_rating": null,
-      "coding_source": null,
-      "webdev_rating": null,
-      "webdev_source": null
     }
   ],
   "keyless_endpoints": [
@@ -569,7 +451,7 @@
       ],
       "notes": "OpenAI-compatible, no key required. Rate limited; community funded.",
       "added_at": 1795110617,
-      "last_verified": 1797629108,
+      "last_verified": 1797634926,
       "model_metadata": {
         "openai-fast": {
           "supports_tools": true,
@@ -594,6 +476,26 @@
           "latency_p50_ms": 842,
           "samples": 1,
           "success_rate": 1.0,
+          "tier": null,
+          "quality_score": null,
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
+        },
+        {
+          "id": "liquid/lfm-3-1.7b:free",
+          "canonical_id": "lfm-3-1.7b",
+          "free": true,
+          "price_micros": 0,
+          "supports_tools": false,
+          "supports_vision": false,
+          "context_length": 262144,
+          "latency_ms": null,
+          "latency_p50_ms": null,
+          "samples": 0,
+          "success_rate": null,
           "tier": null,
           "quality_score": null,
           "quality_source": null,
@@ -725,7 +627,7 @@
       ],
       "notes": "Keyless free models via Kilo Gateway; an optional API key raises limits.",
       "added_at": 1796200728,
-      "last_verified": 1797629109,
+      "last_verified": 1797634926,
       "source": "adapter"
     },
     {
@@ -776,7 +678,7 @@
       ],
       "notes": "Keyless free models via LLM7; an optional API key raises limits.",
       "added_at": 1797374305,
-      "last_verified": 1797629109,
+      "last_verified": 1797634926,
       "source": "adapter"
     }
   ],
@@ -794,7 +696,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1797629109,
+      "last_discovery_at": 1797634926,
       "models": [
         {
           "id": "gpt-oss-120b",
@@ -802,6 +704,7 @@
           "context_length": 131072,
           "supports_tools": true,
           "supports_vision": false,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -857,6 +760,7 @@
           "context_length": 262144,
           "supports_tools": true,
           "supports_vision": true,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -912,6 +816,7 @@
           "context_length": 65536,
           "supports_tools": true,
           "supports_vision": true,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -976,7 +881,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1797629109,
+      "last_discovery_at": 1797634926,
       "models": [
         {
           "id": "google/gemma-4-26b-a4b-it:free",
@@ -984,6 +889,7 @@
           "context_length": 262144,
           "supports_tools": true,
           "supports_vision": true,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -1039,6 +945,7 @@
           "context_length": 262144,
           "supports_tools": true,
           "supports_vision": true,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -1094,6 +1001,7 @@
           "context_length": 1048576,
           "supports_tools": false,
           "supports_vision": true,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -1149,6 +1057,7 @@
           "context_length": 1048576,
           "supports_tools": false,
           "supports_vision": true,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -1204,6 +1113,7 @@
           "context_length": 1048576,
           "supports_tools": false,
           "supports_vision": false,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -1259,6 +1169,7 @@
           "context_length": 200000,
           "supports_tools": true,
           "supports_vision": true,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -1314,6 +1225,7 @@
           "context_length": 100000,
           "supports_tools": true,
           "supports_vision": false,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -1369,6 +1281,7 @@
           "context_length": 1000000,
           "supports_tools": true,
           "supports_vision": false,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -1424,6 +1337,7 @@
           "context_length": 1048576,
           "supports_tools": true,
           "supports_vision": false,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -1479,6 +1393,7 @@
           "context_length": 1048576,
           "supports_tools": true,
           "supports_vision": false,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -1543,7 +1458,7 @@
       "category": "llm_api",
       "wire_format": "cloudflare_workers_ai",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797629109,
+      "last_discovery_at": 1797634926,
       "models": [
         {
           "id": "@cf/ai4bharat/indictrans2-en-indic-1B",
@@ -1551,6 +1466,7 @@
           "context_length": 0,
           "supports_tools": null,
           "supports_vision": null,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -1606,6 +1522,7 @@
           "context_length": 128000,
           "supports_tools": null,
           "supports_vision": null,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -1661,6 +1578,7 @@
           "context_length": 153600,
           "supports_tools": null,
           "supports_vision": null,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -1716,6 +1634,7 @@
           "context_length": 0,
           "supports_tools": null,
           "supports_vision": null,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -1771,6 +1690,7 @@
           "context_length": 60000,
           "supports_tools": null,
           "supports_vision": null,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -1826,6 +1746,7 @@
           "context_length": 0,
           "supports_tools": null,
           "supports_vision": null,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -1881,6 +1802,7 @@
           "context_length": 65536,
           "supports_tools": null,
           "supports_vision": true,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -1936,6 +1858,7 @@
           "context_length": 65536,
           "supports_tools": null,
           "supports_vision": true,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -1991,6 +1914,7 @@
           "context_length": 65536,
           "supports_tools": null,
           "supports_vision": true,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -2046,6 +1970,7 @@
           "context_length": 65536,
           "supports_tools": null,
           "supports_vision": true,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -2101,6 +2026,7 @@
           "context_length": 24576,
           "supports_tools": null,
           "supports_vision": true,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -2156,6 +2082,7 @@
           "context_length": 65536,
           "supports_tools": null,
           "supports_vision": true,
+          "upstream_listed": null,
           "role_hint": "vision",
           "category": "llm_api",
           "billing": {
@@ -2211,6 +2138,7 @@
           "context_length": 262140,
           "supports_tools": true,
           "supports_vision": null,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -2266,6 +2194,7 @@
           "context_length": 0,
           "supports_tools": null,
           "supports_vision": null,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -2321,6 +2250,7 @@
           "context_length": 1048576,
           "supports_tools": true,
           "supports_vision": true,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -2376,6 +2306,7 @@
           "context_length": 1048576,
           "supports_tools": true,
           "supports_vision": true,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -2431,6 +2362,7 @@
           "context_length": 256000,
           "supports_tools": true,
           "supports_vision": true,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -2486,6 +2418,7 @@
           "context_length": 0,
           "supports_tools": null,
           "supports_vision": null,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -2541,6 +2474,7 @@
           "context_length": 131000,
           "supports_tools": true,
           "supports_vision": null,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -2596,6 +2530,7 @@
           "context_length": 0,
           "supports_tools": null,
           "supports_vision": null,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -2651,6 +2586,7 @@
           "context_length": 128000,
           "supports_tools": null,
           "supports_vision": true,
+          "upstream_listed": null,
           "role_hint": "vision",
           "category": "llm_api",
           "billing": {
@@ -2706,6 +2642,7 @@
           "context_length": 24000,
           "supports_tools": true,
           "supports_vision": null,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -2761,6 +2698,7 @@
           "context_length": 131000,
           "supports_tools": true,
           "supports_vision": true,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -2816,6 +2754,7 @@
           "context_length": 131072,
           "supports_tools": null,
           "supports_vision": null,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -2871,6 +2810,7 @@
           "context_length": 0,
           "supports_tools": null,
           "supports_vision": null,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -2926,6 +2866,7 @@
           "context_length": 15000,
           "supports_tools": null,
           "supports_vision": null,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -2981,6 +2922,7 @@
           "context_length": 128000,
           "supports_tools": true,
           "supports_vision": true,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -3036,6 +2978,7 @@
           "context_length": 0,
           "supports_tools": null,
           "supports_vision": true,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -3091,6 +3034,7 @@
           "context_length": 128000,
           "supports_tools": true,
           "supports_vision": null,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -3146,6 +3090,7 @@
           "context_length": 128000,
           "supports_tools": true,
           "supports_vision": null,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -3201,6 +3146,7 @@
           "context_length": 0,
           "supports_tools": null,
           "supports_vision": null,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -3256,6 +3202,7 @@
           "context_length": 32768,
           "supports_tools": null,
           "supports_vision": null,
+          "upstream_listed": null,
           "role_hint": "code",
           "category": "llm_api",
           "billing": {
@@ -3311,6 +3258,7 @@
           "context_length": 262144,
           "supports_tools": true,
           "supports_vision": true,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -3366,6 +3314,7 @@
           "context_length": 262144,
           "supports_tools": true,
           "supports_vision": true,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -3421,6 +3370,7 @@
           "context_length": 1048576,
           "supports_tools": true,
           "supports_vision": true,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -3476,6 +3426,7 @@
           "context_length": 32000,
           "supports_tools": true,
           "supports_vision": null,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -3531,6 +3482,7 @@
           "context_length": 131072,
           "supports_tools": true,
           "supports_vision": null,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -3586,6 +3538,7 @@
           "context_length": 1048576,
           "supports_tools": true,
           "supports_vision": null,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -3650,7 +3603,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797629109,
+      "last_discovery_at": 1797634926,
       "models": [
         {
           "id": "gemini-3.1-flash-lite",
@@ -3658,6 +3611,7 @@
           "context_length": 1048576,
           "supports_tools": null,
           "supports_vision": null,
+          "upstream_listed": true,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -3713,6 +3667,7 @@
           "context_length": 1048576,
           "supports_tools": null,
           "supports_vision": null,
+          "upstream_listed": true,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -3768,6 +3723,7 @@
           "context_length": 1048576,
           "supports_tools": null,
           "supports_vision": null,
+          "upstream_listed": true,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -3823,6 +3779,7 @@
           "context_length": 1048576,
           "supports_tools": null,
           "supports_vision": null,
+          "upstream_listed": true,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -3878,6 +3835,7 @@
           "context_length": 1048576,
           "supports_tools": null,
           "supports_vision": null,
+          "upstream_listed": true,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -3942,7 +3900,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797629109,
+      "last_discovery_at": 1797634926,
       "models": [
         {
           "id": "allam-2-7b",
@@ -3950,6 +3908,7 @@
           "context_length": 4096,
           "supports_tools": null,
           "supports_vision": false,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -4008,6 +3967,7 @@
           "context_length": 512,
           "supports_tools": null,
           "supports_vision": false,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -4066,6 +4026,7 @@
           "context_length": 512,
           "supports_tools": null,
           "supports_vision": false,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -4124,6 +4085,7 @@
           "context_length": 131072,
           "supports_tools": true,
           "supports_vision": false,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -4182,6 +4144,7 @@
           "context_length": 131072,
           "supports_tools": true,
           "supports_vision": false,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -4240,6 +4203,7 @@
           "context_length": 131072,
           "supports_tools": true,
           "supports_vision": false,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -4298,6 +4262,7 @@
           "context_length": 131072,
           "supports_tools": true,
           "supports_vision": true,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -4381,7 +4346,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797629109,
+      "last_discovery_at": 1797634926,
       "models": [
         {
           "id": "minimaxai/minimax-m3.1-flash",
@@ -4389,6 +4354,7 @@
           "context_length": 0,
           "supports_tools": true,
           "supports_vision": null,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -4444,6 +4410,7 @@
           "context_length": 0,
           "supports_tools": false,
           "supports_vision": null,
+          "upstream_listed": null,
           "role_hint": "vision",
           "category": "llm_api",
           "billing": {
@@ -4501,6 +4468,7 @@
           "context_length": 0,
           "supports_tools": true,
           "supports_vision": null,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -4558,6 +4526,7 @@
           "context_length": 0,
           "supports_tools": null,
           "supports_vision": null,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -4613,6 +4582,7 @@
           "context_length": 0,
           "supports_tools": false,
           "supports_vision": null,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -4639,21 +4609,23 @@
             "limit_source": "docs"
           },
           "identity": "verified",
-          "identity_checked_at": 1797374305,
+          "identity_checked_at": 1797634926,
           "identity_attempted_at": null,
           "identity_notes": null,
           "added_at": 1796508344,
-          "last_verified": 1797374305,
-          "latency_ms": null,
-          "latency_measured_at": null,
-          "latency_samples": [],
-          "probe_ok": 0,
-          "probe_total": 0,
+          "last_verified": 1797634926,
+          "latency_ms": 322,
+          "latency_measured_at": 1797634926,
+          "latency_samples": [
+            322
+          ],
+          "probe_ok": 1,
+          "probe_total": 1,
           "free": true,
           "price_micros": 0,
-          "latency_p50_ms": null,
-          "samples": 0,
-          "success_rate": null,
+          "latency_p50_ms": 322,
+          "samples": 1,
+          "success_rate": 1.0,
           "tier": "standard",
           "quality_score": 0.4302,
           "quality_source": "lmarena:text_style_control/overall@2026-12-15",
@@ -4668,6 +4640,7 @@
           "context_length": 0,
           "supports_tools": false,
           "supports_vision": null,
+          "upstream_listed": null,
           "role_hint": "vision",
           "category": "llm_api",
           "billing": {
@@ -4723,6 +4696,7 @@
           "context_length": 0,
           "supports_tools": true,
           "supports_vision": null,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -4778,6 +4752,7 @@
           "context_length": 1048576,
           "supports_tools": true,
           "supports_vision": null,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -4835,6 +4810,7 @@
           "context_length": 0,
           "supports_tools": true,
           "supports_vision": null,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -4890,6 +4866,7 @@
           "context_length": 0,
           "supports_tools": true,
           "supports_vision": null,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -4945,6 +4922,7 @@
           "context_length": 0,
           "supports_tools": null,
           "supports_vision": null,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -5009,7 +4987,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1797629109,
+      "last_discovery_at": 1797634926,
       "models": [
         {
           "id": "beam",
@@ -5017,6 +4995,7 @@
           "context_length": 0,
           "supports_tools": null,
           "supports_vision": null,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -5072,6 +5051,7 @@
           "context_length": 0,
           "supports_tools": null,
           "supports_vision": null,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -5127,6 +5107,7 @@
           "context_length": 0,
           "supports_tools": null,
           "supports_vision": null,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -5182,6 +5163,7 @@
           "context_length": 0,
           "supports_tools": null,
           "supports_vision": null,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -5237,6 +5219,7 @@
           "context_length": 0,
           "supports_tools": null,
           "supports_vision": null,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -5292,6 +5275,7 @@
           "context_length": 0,
           "supports_tools": null,
           "supports_vision": null,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -5347,6 +5331,7 @@
           "context_length": 0,
           "supports_tools": null,
           "supports_vision": null,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -5402,6 +5387,7 @@
           "context_length": 0,
           "supports_tools": null,
           "supports_vision": null,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -5457,6 +5443,7 @@
           "context_length": 0,
           "supports_tools": null,
           "supports_vision": null,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -5512,6 +5499,7 @@
           "context_length": 0,
           "supports_tools": null,
           "supports_vision": null,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -5567,6 +5555,7 @@
           "context_length": 0,
           "supports_tools": null,
           "supports_vision": null,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -5622,6 +5611,7 @@
           "context_length": 0,
           "supports_tools": null,
           "supports_vision": null,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -5677,6 +5667,7 @@
           "context_length": 0,
           "supports_tools": null,
           "supports_vision": null,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -5732,6 +5723,7 @@
           "context_length": 0,
           "supports_tools": null,
           "supports_vision": null,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -5787,6 +5779,7 @@
           "context_length": 0,
           "supports_tools": null,
           "supports_vision": null,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -5842,6 +5835,7 @@
           "context_length": 0,
           "supports_tools": null,
           "supports_vision": null,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -5897,6 +5891,7 @@
           "context_length": 0,
           "supports_tools": null,
           "supports_vision": null,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -5952,6 +5947,7 @@
           "context_length": 0,
           "supports_tools": null,
           "supports_vision": null,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -6007,6 +6003,7 @@
           "context_length": 0,
           "supports_tools": null,
           "supports_vision": null,
+          "upstream_listed": null,
           "role_hint": "code",
           "category": "llm_api",
           "billing": {
@@ -6062,6 +6059,7 @@
           "context_length": 0,
           "supports_tools": null,
           "supports_vision": null,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -6117,6 +6115,7 @@
           "context_length": 0,
           "supports_tools": null,
           "supports_vision": null,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -6172,6 +6171,7 @@
           "context_length": 0,
           "supports_tools": null,
           "supports_vision": null,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -6227,6 +6227,7 @@
           "context_length": 0,
           "supports_tools": null,
           "supports_vision": null,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -6282,6 +6283,7 @@
           "context_length": 0,
           "supports_tools": null,
           "supports_vision": null,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -6337,6 +6339,7 @@
           "context_length": 0,
           "supports_tools": null,
           "supports_vision": null,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -6392,6 +6395,7 @@
           "context_length": 0,
           "supports_tools": null,
           "supports_vision": null,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -6447,6 +6451,7 @@
           "context_length": 0,
           "supports_tools": null,
           "supports_vision": null,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -6502,6 +6507,7 @@
           "context_length": 0,
           "supports_tools": null,
           "supports_vision": null,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -6557,6 +6563,7 @@
           "context_length": 0,
           "supports_tools": null,
           "supports_vision": null,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -6621,7 +6628,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797629109,
+      "last_discovery_at": 1797634926,
       "models": [
         {
           "id": "liquid/lfm-3-1.7b:free",
@@ -6629,6 +6636,7 @@
           "context_length": 262144,
           "supports_tools": false,
           "supports_vision": false,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -6684,6 +6692,7 @@
           "context_length": 256000,
           "supports_tools": false,
           "supports_vision": true,
+          "upstream_listed": null,
           "role_hint": "vision",
           "category": "llm_api",
           "billing": {
@@ -6739,6 +6748,7 @@
           "context_length": 1000000,
           "supports_tools": true,
           "supports_vision": false,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -6794,6 +6804,7 @@
           "context_length": 1000000,
           "supports_tools": false,
           "supports_vision": false,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -6849,6 +6860,7 @@
           "context_length": 1000000,
           "supports_tools": false,
           "supports_vision": true,
+          "upstream_listed": null,
           "role_hint": "vision",
           "category": "llm_api",
           "billing": {
@@ -6904,6 +6916,7 @@
           "context_length": 262144,
           "supports_tools": true,
           "supports_vision": false,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -6954,66 +6967,12 @@
           "webdev_source": null
         },
         {
-          "id": "z-ai/glm-5.3:free",
-          "canonical_id": "glm-5.3",
-          "context_length": 1048576,
-          "supports_tools": true,
-          "supports_vision": false,
-          "role_hint": "chat",
-          "category": "llm_api",
-          "billing": {
-            "offer_type": "free_tier",
-            "requires_card": null,
-            "requires_deposit": null,
-            "deposit_amount_usd": null,
-            "discount_percent": null,
-            "promo_code": null
-          },
-          "tiers": [],
-          "limits": {
-            "limit_basis": "requests",
-            "rpm": 20,
-            "rpd": 50,
-            "rpw": null,
-            "rpmo": null,
-            "tpm": null,
-            "tpd": null,
-            "tpw": null,
-            "tpmo": null,
-            "concurrency": null,
-            "reset_window": "daily 00:00 UTC",
-            "limit_source": "docs"
-          },
-          "identity": "verified",
-          "identity_checked_at": 1797533728,
-          "identity_attempted_at": null,
-          "identity_notes": null,
-          "added_at": 1797439148,
-          "last_verified": 1797533728,
-          "latency_ms": null,
-          "latency_measured_at": null,
-          "latency_samples": [],
-          "probe_ok": 0,
-          "probe_total": 0,
-          "free": true,
-          "price_micros": 0,
-          "latency_p50_ms": null,
-          "samples": 0,
-          "success_rate": null,
-          "tier": "strong",
-          "quality_score": 0.6152,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
-          "coding_rating": 1522.6,
-          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
-          "webdev_rating": 1621.7,
-          "webdev_source": "lmarena:webdev/overall@2026-12-15"
-        },
-        {
           "id": "~recursive/flint-latest:free",
           "canonical_id": "flint-latest",
           "context_length": 262144,
           "supports_tools": true,
           "supports_vision": false,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -7062,61 +7021,6 @@
           "coding_source": null,
           "webdev_rating": null,
           "webdev_source": null
-        },
-        {
-          "id": "~z-ai/glm-latest:free",
-          "canonical_id": "glm-latest",
-          "context_length": 1048576,
-          "supports_tools": true,
-          "supports_vision": false,
-          "role_hint": "chat",
-          "category": "llm_api",
-          "billing": {
-            "offer_type": "free_tier",
-            "requires_card": null,
-            "requires_deposit": null,
-            "deposit_amount_usd": null,
-            "discount_percent": null,
-            "promo_code": null
-          },
-          "tiers": [],
-          "limits": {
-            "limit_basis": "requests",
-            "rpm": 20,
-            "rpd": 50,
-            "rpw": null,
-            "rpmo": null,
-            "tpm": null,
-            "tpd": null,
-            "tpw": null,
-            "tpmo": null,
-            "concurrency": null,
-            "reset_window": "daily 00:00 UTC",
-            "limit_source": "docs"
-          },
-          "identity": "verified",
-          "identity_checked_at": 1797534057,
-          "identity_attempted_at": null,
-          "identity_notes": null,
-          "added_at": 1797439148,
-          "last_verified": 1797534057,
-          "latency_ms": null,
-          "latency_measured_at": null,
-          "latency_samples": [],
-          "probe_ok": 0,
-          "probe_total": 0,
-          "free": true,
-          "price_micros": 0,
-          "latency_p50_ms": null,
-          "samples": 0,
-          "success_rate": null,
-          "tier": null,
-          "quality_score": null,
-          "quality_source": null,
-          "coding_rating": null,
-          "coding_source": null,
-          "webdev_rating": null,
-          "webdev_source": null
         }
       ]
     },
@@ -7133,7 +7037,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1797629109,
+      "last_discovery_at": 1797634926,
       "models": [
         {
           "id": "GLM-5.3",
@@ -7141,6 +7045,7 @@
           "context_length": 1048576,
           "supports_tools": null,
           "supports_vision": null,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -7196,6 +7101,7 @@
           "context_length": 1048576,
           "supports_tools": null,
           "supports_vision": null,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -7251,6 +7157,7 @@
           "context_length": 131072,
           "supports_tools": null,
           "supports_vision": null,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -7306,6 +7213,7 @@
           "context_length": 131072,
           "supports_tools": null,
           "supports_vision": null,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -7370,7 +7278,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1797629109,
+      "last_discovery_at": 1797634926,
       "models": [
         {
           "id": "aisingapore/Llama-SEA-LION-v3.5-70B-R",
@@ -7378,6 +7286,7 @@
           "context_length": 0,
           "supports_tools": null,
           "supports_vision": null,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -7433,6 +7342,7 @@
           "context_length": 0,
           "supports_tools": null,
           "supports_vision": null,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -7497,7 +7407,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1797629109,
+      "last_discovery_at": 1797634926,
       "models": [
         {
           "id": "typhoon-v2.1-12b-instruct",
@@ -7505,6 +7415,7 @@
           "context_length": 57344,
           "supports_tools": null,
           "supports_vision": null,
+          "upstream_listed": false,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -7560,6 +7471,7 @@
           "context_length": 131072,
           "supports_tools": null,
           "supports_vision": null,
+          "upstream_listed": true,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -7624,7 +7536,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797629109,
+      "last_discovery_at": 1797634926,
       "models": [
         {
           "id": "glm-4.5-flash",
@@ -7632,6 +7544,7 @@
           "context_length": 131072,
           "supports_tools": false,
           "supports_vision": null,
+          "upstream_listed": false,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -7690,6 +7603,7 @@
           "context_length": 131072,
           "supports_tools": null,
           "supports_vision": null,
+          "upstream_listed": false,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -7747,6 +7661,7 @@
           "context_length": 200000,
           "supports_tools": false,
           "supports_vision": null,
+          "upstream_listed": false,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -7813,7 +7728,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1797629109,
+      "last_discovery_at": 1797634926,
       "models": [
         {
           "id": "agents-a1-free",
@@ -7821,6 +7736,7 @@
           "context_length": 262144,
           "supports_tools": null,
           "supports_vision": true,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -7876,6 +7792,7 @@
           "context_length": 200000,
           "supports_tools": true,
           "supports_vision": false,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -7931,6 +7848,7 @@
           "context_length": 200000,
           "supports_tools": true,
           "supports_vision": false,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -7986,6 +7904,7 @@
           "context_length": 200000,
           "supports_tools": true,
           "supports_vision": false,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -8041,6 +7960,7 @@
           "context_length": 204800,
           "supports_tools": true,
           "supports_vision": false,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -8096,6 +8016,7 @@
           "context_length": 200000,
           "supports_tools": true,
           "supports_vision": false,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -8151,6 +8072,7 @@
           "context_length": 1000000,
           "supports_tools": true,
           "supports_vision": false,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -8206,6 +8128,7 @@
           "context_length": 1000000,
           "supports_tools": true,
           "supports_vision": true,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -8261,6 +8184,7 @@
           "context_length": 1048576,
           "supports_tools": true,
           "supports_vision": false,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -8316,6 +8240,7 @@
           "context_length": 1048576,
           "supports_tools": true,
           "supports_vision": true,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -8371,6 +8296,7 @@
           "context_length": 204800,
           "supports_tools": true,
           "supports_vision": false,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -8426,6 +8352,7 @@
           "context_length": 204800,
           "supports_tools": true,
           "supports_vision": false,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -8481,6 +8408,7 @@
           "context_length": 204800,
           "supports_tools": true,
           "supports_vision": false,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -8536,6 +8464,7 @@
           "context_length": 204800,
           "supports_tools": true,
           "supports_vision": false,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -8591,6 +8520,7 @@
           "context_length": 1000000,
           "supports_tools": true,
           "supports_vision": true,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -8646,6 +8576,7 @@
           "context_length": 64000,
           "supports_tools": null,
           "supports_vision": false,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -8701,6 +8632,7 @@
           "context_length": 524288,
           "supports_tools": true,
           "supports_vision": true,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -8756,6 +8688,7 @@
           "context_length": 0,
           "supports_tools": null,
           "supports_vision": true,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -8811,6 +8744,7 @@
           "context_length": 0,
           "supports_tools": null,
           "supports_vision": false,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -8866,6 +8800,7 @@
           "context_length": 0,
           "supports_tools": null,
           "supports_vision": false,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -8921,6 +8856,7 @@
           "context_length": 0,
           "supports_tools": null,
           "supports_vision": false,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -8976,6 +8912,7 @@
           "context_length": 0,
           "supports_tools": null,
           "supports_vision": false,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -9031,6 +8968,7 @@
           "context_length": 0,
           "supports_tools": null,
           "supports_vision": false,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -9086,6 +9024,7 @@
           "context_length": 262144,
           "supports_tools": true,
           "supports_vision": true,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -9141,6 +9080,7 @@
           "context_length": 262144,
           "supports_tools": true,
           "supports_vision": true,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -9196,6 +9136,7 @@
           "context_length": 200000,
           "supports_tools": true,
           "supports_vision": false,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -9251,6 +9192,7 @@
           "context_length": 0,
           "supports_tools": null,
           "supports_vision": false,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -9306,6 +9248,7 @@
           "context_length": 0,
           "supports_tools": null,
           "supports_vision": false,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -9361,6 +9304,7 @@
           "context_length": 0,
           "supports_tools": null,
           "supports_vision": true,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -9416,6 +9360,7 @@
           "context_length": 0,
           "supports_tools": null,
           "supports_vision": true,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -9471,6 +9416,7 @@
           "context_length": 262144,
           "supports_tools": null,
           "supports_vision": true,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -9526,6 +9472,7 @@
           "context_length": 32000,
           "supports_tools": null,
           "supports_vision": true,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -9581,6 +9528,7 @@
           "context_length": 131072,
           "supports_tools": true,
           "supports_vision": false,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -9636,6 +9584,7 @@
           "context_length": 0,
           "supports_tools": null,
           "supports_vision": false,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -9691,6 +9640,7 @@
           "context_length": 0,
           "supports_tools": null,
           "supports_vision": false,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -9746,6 +9696,7 @@
           "context_length": 256000,
           "supports_tools": null,
           "supports_vision": false,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -9801,6 +9752,7 @@
           "context_length": 0,
           "supports_tools": null,
           "supports_vision": true,
+          "upstream_listed": null,
           "role_hint": "vision",
           "category": "llm_api",
           "billing": {
@@ -9856,6 +9808,7 @@
           "context_length": 0,
           "supports_tools": null,
           "supports_vision": true,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -9911,6 +9864,7 @@
           "context_length": 262144,
           "supports_tools": true,
           "supports_vision": true,
+          "upstream_listed": null,
           "role_hint": "vision",
           "category": "llm_api",
           "billing": {
@@ -9966,6 +9920,7 @@
           "context_length": 1048576,
           "supports_tools": true,
           "supports_vision": false,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -10021,6 +9976,7 @@
           "context_length": 1048576,
           "supports_tools": true,
           "supports_vision": false,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -10076,6 +10032,7 @@
           "context_length": 0,
           "supports_tools": null,
           "supports_vision": true,
+          "upstream_listed": null,
           "role_hint": "vision",
           "category": "llm_api",
           "billing": {
@@ -10131,6 +10088,7 @@
           "context_length": 256000,
           "supports_tools": true,
           "supports_vision": false,
+          "upstream_listed": null,
           "role_hint": "code",
           "category": "llm_api",
           "billing": {
@@ -10186,6 +10144,7 @@
           "context_length": 0,
           "supports_tools": null,
           "supports_vision": true,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -10241,6 +10200,7 @@
           "context_length": 1000000,
           "supports_tools": true,
           "supports_vision": false,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -10296,6 +10256,7 @@
           "context_length": 0,
           "supports_tools": null,
           "supports_vision": false,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -10351,6 +10312,7 @@
           "context_length": 1048576,
           "supports_tools": true,
           "supports_vision": true,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -10406,6 +10368,7 @@
           "context_length": 1048576,
           "supports_tools": true,
           "supports_vision": true,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -10486,7 +10449,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1797629109,
+      "last_discovery_at": 1797634926,
       "models": [
         {
           "id": "Atria-Dawn",
@@ -10494,6 +10457,7 @@
           "context_length": 524288,
           "supports_tools": null,
           "supports_vision": null,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -10558,7 +10522,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797629109,
+      "last_discovery_at": 1797634926,
       "models": []
     },
     {
@@ -10574,7 +10538,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1797629109,
+      "last_discovery_at": 1797634926,
       "models": [
         {
           "id": "auto:free",
@@ -10582,6 +10546,7 @@
           "context_length": 0,
           "supports_tools": null,
           "supports_vision": false,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -10637,6 +10602,7 @@
           "context_length": 1048576,
           "supports_tools": null,
           "supports_vision": false,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -10692,6 +10658,7 @@
           "context_length": 1048576,
           "supports_tools": null,
           "supports_vision": false,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -10742,66 +10709,12 @@
           "webdev_source": null
         },
         {
-          "id": "deepseek/deepseek-v4-flash-0731free:free",
-          "canonical_id": "deepseek-v4-flash-0731free",
-          "context_length": 1048576,
-          "supports_tools": null,
-          "supports_vision": false,
-          "role_hint": "chat",
-          "category": "llm_api",
-          "billing": {
-            "offer_type": "free_tier",
-            "requires_card": false,
-            "requires_deposit": false,
-            "deposit_amount_usd": null,
-            "discount_percent": null,
-            "promo_code": null
-          },
-          "tiers": [],
-          "limits": {
-            "limit_basis": "both",
-            "rpm": 10,
-            "rpd": 60,
-            "rpw": null,
-            "rpmo": null,
-            "tpm": null,
-            "tpd": null,
-            "tpw": null,
-            "tpmo": null,
-            "concurrency": 2,
-            "reset_window": "daily 00:00 UTC",
-            "limit_source": "docs"
-          },
-          "identity": "unknown",
-          "identity_checked_at": null,
-          "identity_attempted_at": null,
-          "identity_notes": null,
-          "added_at": 1796211668,
-          "last_verified": null,
-          "latency_ms": null,
-          "latency_measured_at": null,
-          "latency_samples": [],
-          "probe_ok": 0,
-          "probe_total": 0,
-          "free": true,
-          "price_micros": 0,
-          "latency_p50_ms": null,
-          "samples": 0,
-          "success_rate": null,
-          "tier": "standard",
-          "quality_score": 0.5511,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
-          "coding_rating": 1483.9,
-          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
-          "webdev_rating": 1582.4,
-          "webdev_source": "lmarena:webdev/overall@2026-12-15"
-        },
-        {
           "id": "glyph-cluster",
           "canonical_id": "glyph-cluster",
           "context_length": 256000,
           "supports_tools": null,
           "supports_vision": false,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -10857,6 +10770,7 @@
           "context_length": 1000000,
           "supports_tools": null,
           "supports_vision": false,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -10912,6 +10826,7 @@
           "context_length": 1000000,
           "supports_tools": null,
           "supports_vision": false,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -10967,6 +10882,7 @@
           "context_length": 1000000,
           "supports_tools": null,
           "supports_vision": true,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -11022,6 +10938,7 @@
           "context_length": 1048576,
           "supports_tools": null,
           "supports_vision": false,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -11077,6 +10994,7 @@
           "context_length": 256000,
           "supports_tools": null,
           "supports_vision": false,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -11141,7 +11059,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1797629109,
+      "last_discovery_at": 1797634926,
       "models": [
         {
           "id": "MiniMaxAI/MiniMax-M2.7",
@@ -11149,6 +11067,7 @@
           "context_length": 0,
           "supports_tools": null,
           "supports_vision": null,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -11212,6 +11131,7 @@
           "context_length": 0,
           "supports_tools": null,
           "supports_vision": null,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -11275,6 +11195,7 @@
           "context_length": 0,
           "supports_tools": null,
           "supports_vision": null,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -11347,7 +11268,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1797629109,
+      "last_discovery_at": 1797634926,
       "models": [
         {
           "id": "beam-1-0-contributor:free",
@@ -11355,6 +11276,7 @@
           "context_length": 1048576,
           "supports_tools": true,
           "supports_vision": false,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -11410,6 +11332,7 @@
           "context_length": 128000,
           "supports_tools": true,
           "supports_vision": true,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -11465,6 +11388,7 @@
           "context_length": 200000,
           "supports_tools": true,
           "supports_vision": false,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -11520,6 +11444,7 @@
           "context_length": 262144,
           "supports_tools": true,
           "supports_vision": false,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -11575,6 +11500,7 @@
           "context_length": 262144,
           "supports_tools": true,
           "supports_vision": false,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -11630,6 +11556,7 @@
           "context_length": 1000000,
           "supports_tools": true,
           "supports_vision": false,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -11685,6 +11612,7 @@
           "context_length": 1000000,
           "supports_tools": true,
           "supports_vision": true,
+          "upstream_listed": null,
           "role_hint": "vision",
           "category": "llm_api",
           "billing": {
@@ -11740,6 +11668,7 @@
           "context_length": 256000,
           "supports_tools": true,
           "supports_vision": true,
+          "upstream_listed": null,
           "role_hint": "vision",
           "category": "llm_api",
           "billing": {
@@ -11795,6 +11724,7 @@
           "context_length": 1000000,
           "supports_tools": true,
           "supports_vision": false,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -11850,6 +11780,7 @@
           "context_length": 524288,
           "supports_tools": true,
           "supports_vision": false,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -11914,7 +11845,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797629109,
+      "last_discovery_at": 1797634926,
       "models": [
         {
           "id": "kilo-auto/free",
@@ -11922,6 +11853,7 @@
           "context_length": 256000,
           "supports_tools": false,
           "supports_vision": false,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -11974,11 +11906,70 @@
           "webdev_source": null
         },
         {
+          "id": "liquid/lfm-3-1.7b:free",
+          "canonical_id": "lfm-3-1.7b",
+          "context_length": 262144,
+          "supports_tools": false,
+          "supports_vision": false,
+          "upstream_listed": null,
+          "role_hint": "chat",
+          "category": "llm_api",
+          "billing": {
+            "offer_type": "free_tier",
+            "requires_card": false,
+            "requires_deposit": false,
+            "deposit_amount_usd": null,
+            "discount_percent": null,
+            "promo_code": null
+          },
+          "tiers": [],
+          "limits": {
+            "limit_basis": "requests",
+            "rpm": null,
+            "rpd": null,
+            "rpw": null,
+            "rpmo": null,
+            "tpm": null,
+            "tpd": null,
+            "tpw": null,
+            "tpmo": null,
+            "concurrency": null,
+            "reset_window": "hourly",
+            "limit_source": "docs"
+          },
+          "identity": "verified",
+          "identity_checked_at": 1797634926,
+          "identity_attempted_at": null,
+          "identity_notes": null,
+          "added_at": 1797634926,
+          "last_verified": 1797634926,
+          "latency_ms": 776,
+          "latency_measured_at": 1797634926,
+          "latency_samples": [
+            776
+          ],
+          "probe_ok": 1,
+          "probe_total": 1,
+          "free": true,
+          "price_micros": 0,
+          "latency_p50_ms": 776,
+          "samples": 1,
+          "success_rate": 1.0,
+          "tier": null,
+          "quality_score": null,
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
+        },
+        {
           "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
           "canonical_id": "nemotron-3-nano-omni-30b-a3b-reasoning",
           "context_length": 256000,
           "supports_tools": false,
           "supports_vision": true,
+          "upstream_listed": null,
           "role_hint": "vision",
           "category": "llm_api",
           "billing": {
@@ -12037,6 +12028,7 @@
           "context_length": 1000000,
           "supports_tools": true,
           "supports_vision": false,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -12094,6 +12086,7 @@
           "context_length": 1000000,
           "supports_tools": false,
           "supports_vision": false,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -12152,6 +12145,7 @@
           "context_length": 1000000,
           "supports_tools": false,
           "supports_vision": true,
+          "upstream_listed": null,
           "role_hint": "vision",
           "category": "llm_api",
           "billing": {
@@ -12210,6 +12204,7 @@
           "context_length": 262144,
           "supports_tools": true,
           "supports_vision": false,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -12267,6 +12262,7 @@
           "context_length": 262144,
           "supports_tools": false,
           "supports_vision": false,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -12333,7 +12329,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797629109,
+      "last_discovery_at": 1797634926,
       "models": [
         {
           "id": "gemma4:31b",
@@ -12341,6 +12337,7 @@
           "context_length": 256000,
           "supports_tools": true,
           "supports_vision": true,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -12398,6 +12395,7 @@
           "context_length": 128000,
           "supports_tools": true,
           "supports_vision": false,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -12464,7 +12462,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797629109,
+      "last_discovery_at": 1797634926,
       "models": [
         {
           "id": "glm-5.3-flash-free",
@@ -12472,6 +12470,7 @@
           "context_length": 256000,
           "supports_tools": true,
           "supports_vision": true,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -12530,6 +12529,7 @@
           "context_length": 256000,
           "supports_tools": true,
           "supports_vision": true,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -12597,7 +12597,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1797629109,
+      "last_discovery_at": 1797634926,
       "models": [
         {
           "id": "deepseek/deepseek-v4.1-flash-1214-free",
@@ -12605,6 +12605,7 @@
           "context_length": 0,
           "supports_tools": null,
           "supports_vision": null,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -12660,6 +12661,7 @@
           "context_length": 0,
           "supports_tools": null,
           "supports_vision": null,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -12724,7 +12726,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797629109,
+      "last_discovery_at": 1797634926,
       "models": [
         {
           "id": "openai-fast",
@@ -12732,6 +12734,7 @@
           "context_length": 0,
           "supports_tools": true,
           "supports_vision": false,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -12762,7 +12765,7 @@
           "identity_attempted_at": null,
           "identity_notes": null,
           "added_at": 1795110617,
-          "last_verified": 1797629108,
+          "last_verified": 1797634926,
           "latency_ms": null,
           "latency_measured_at": null,
           "latency_samples": [],
@@ -12796,7 +12799,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797629109,
+      "last_discovery_at": 1797634926,
       "models": [
         {
           "id": "google/gemma-4-31b-it",
@@ -12804,6 +12807,7 @@
           "context_length": 262144,
           "supports_tools": false,
           "supports_vision": true,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -12862,6 +12866,7 @@
           "context_length": 131072,
           "supports_tools": false,
           "supports_vision": false,
+          "upstream_listed": null,
           "role_hint": "vision",
           "category": "llm_api",
           "billing": {
@@ -12920,6 +12925,7 @@
           "context_length": 1048576,
           "supports_tools": true,
           "supports_vision": false,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -12978,6 +12984,7 @@
           "context_length": 1048576,
           "supports_tools": false,
           "supports_vision": false,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -13044,7 +13051,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797629109,
+      "last_discovery_at": 1797634926,
       "models": [
         {
           "id": "deepseek-v4-flash:free",
@@ -13052,6 +13059,7 @@
           "context_length": 1000000,
           "supports_tools": true,
           "supports_vision": null,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -13110,6 +13118,7 @@
           "context_length": 1048576,
           "supports_tools": true,
           "supports_vision": null,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -13168,6 +13177,7 @@
           "context_length": 1048576,
           "supports_tools": true,
           "supports_vision": null,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -13219,63 +13229,6 @@
           "coding_source": "lmarena:text_style_control/coding@2026-12-15",
           "webdev_rating": 1438.4,
           "webdev_source": "lmarena:webdev/overall@2026-12-15"
-        },
-        {
-          "id": "mimo-v2.6-flash:free",
-          "canonical_id": "mimo-v2.6-flash",
-          "context_length": 1048576,
-          "supports_tools": true,
-          "supports_vision": null,
-          "role_hint": "chat",
-          "category": "llm_api",
-          "billing": {
-            "offer_type": "free_tier",
-            "requires_card": false,
-            "requires_deposit": false,
-            "deposit_amount_usd": null,
-            "discount_percent": null,
-            "promo_code": null
-          },
-          "tiers": [],
-          "limits": {
-            "limit_basis": "credits",
-            "rpm": 60,
-            "rpd": null,
-            "rpw": null,
-            "rpmo": null,
-            "tpm": null,
-            "tpd": null,
-            "tpw": null,
-            "tpmo": null,
-            "concurrency": null,
-            "reset_window": "rolling 7d",
-            "limit_source": "docs"
-          },
-          "identity": "verified",
-          "identity_checked_at": 1797533733,
-          "identity_attempted_at": null,
-          "identity_notes": null,
-          "added_at": 1796750750,
-          "last_verified": 1797533733,
-          "latency_ms": 231,
-          "latency_measured_at": 1797533733,
-          "latency_samples": [
-            231
-          ],
-          "probe_ok": 1,
-          "probe_total": 1,
-          "free": true,
-          "price_micros": 0,
-          "latency_p50_ms": 231,
-          "samples": 1,
-          "success_rate": 1.0,
-          "tier": "standard",
-          "quality_score": 0.5712,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
-          "coding_rating": 1513.3,
-          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
-          "webdev_rating": 1635.1,
-          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         }
       ]
     },
@@ -13316,6 +13269,7 @@
           "context_length": 0,
           "supports_tools": true,
           "supports_vision": null,
+          "upstream_listed": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -13748,7 +13702,7 @@
       "verification": "researched_unverified"
     }
   ],
-  "updated_at": "2026-12-18T21:25:41Z",
+  "updated_at": "2026-12-18T23:02:25Z",
   "providers": [
     {
       "id": "openrouter",
@@ -13791,20 +13745,8 @@
           "role_hint": "chat"
         },
         {
-          "id": "z-ai/glm-5.3:free",
-          "context": 1048576,
-          "supports_tools": true,
-          "role_hint": "chat"
-        },
-        {
           "id": "~recursive/flint-latest:free",
           "context": 262144,
-          "supports_tools": true,
-          "role_hint": "chat"
-        },
-        {
-          "id": "~z-ai/glm-latest:free",
-          "context": 1048576,
           "supports_tools": true,
           "role_hint": "chat"
         }
@@ -13818,8 +13760,6 @@
     "openrouter/nvidia/nemotron-3.5-lightning:free",
     "openrouter/nvidia/nemotron-3.5-super-vl:free",
     "openrouter/recursive/flint-v1.1:free",
-    "openrouter/z-ai/glm-5.3:free",
-    "openrouter/~recursive/flint-latest:free",
-    "openrouter/~z-ai/glm-latest:free"
+    "openrouter/~recursive/flint-latest:free"
   ]
 }
