@@ -268,11 +268,11 @@ def write_catalog(catalog: dict, affiliates: dict) -> None:
         merged = apply_affiliate(original, affiliates)
         provider_models.append({
             **m,
-            "canonical_id": m.get("canonical_id") or canonical_model_id(m["id"]),
+            "canonical_id": canonical_model_id(m["id"]),
             "free": True,
             "price_micros": 0,
             **_probe_stats(m),
-            **quality_for(m.get("canonical_id") or canonical_model_id(m["id"])),
+            **quality_for(canonical_model_id(m["id"])),
             "category": m.get("category", config.CATEGORY_LLM_API),
             "claim_url": merged,
             "direct_url": m.get("direct_url", original),
@@ -347,7 +347,7 @@ def write_catalog(catalog: dict, affiliates: dict) -> None:
                 "id": m["id"],
                 # Derived at publish time so every entry carries it,
                 # including ones loaded from an older catalog.
-                "canonical_id": m.get("canonical_id") or canonical_model_id(m["id"]),
+                "canonical_id": canonical_model_id(m["id"]),
                 "context_length": m.get("context_length", 0),
                 "supports_tools": m.get("supports_tools"),
                 "supports_vision": m.get("supports_vision"),
@@ -371,10 +371,13 @@ def write_catalog(catalog: dict, affiliates: dict) -> None:
                 "latency_samples": m.get("latency_samples") or [],
                 "probe_ok": int(m.get("probe_ok") or 0),
                 "probe_total": int(m.get("probe_total") or 0),
+                "last_probe_at": m.get("last_probe_at"),
+                "last_probe_outcome": m.get("last_probe_outcome")
+                if m.get("last_probe_outcome") in ("ok", "transient", "auth", "dead") else None,
                 "free": provider.get("access_section") == "truly_free",
                 "price_micros": 0 if provider.get("access_section") == "truly_free" else None,
                 **_probe_stats(m),
-                **quality_for(m.get("canonical_id") or canonical_model_id(m["id"])),
+                **quality_for(canonical_model_id(m["id"])),
             })
         provider_out = {
             "provider_id": provider["provider_id"],
@@ -836,7 +839,7 @@ def _router_provider_card(provider: dict, affiliates: dict) -> dict:
             continue
         models.append({
             "id": m["id"],
-            "canonical_id": m.get("canonical_id") or canonical_model_id(m["id"]),
+            "canonical_id": canonical_model_id(m["id"]),
             "context_length": m.get("context_length", 0),
             "supports_tools": m.get("supports_tools"),
             "supports_vision": m.get("supports_vision"),
@@ -849,12 +852,15 @@ def _router_provider_card(provider: dict, affiliates: dict) -> dict:
             "identity_checked_at": m.get("identity_checked_at"),
             "identity_notes": m.get("identity_notes"),
             "last_verified": m.get("last_verified"),
+            "last_probe_at": m.get("last_probe_at"),
+            "last_probe_outcome": m.get("last_probe_outcome")
+            if m.get("last_probe_outcome") in ("ok", "transient", "auth", "dead") else None,
             "latency_ms": m.get("latency_ms"),
             "latency_measured_at": m.get("latency_measured_at"),
             "free": provider.get("access_section") == "truly_free",
             "price_micros": 0 if provider.get("access_section") == "truly_free" else None,
             **_probe_stats(m),
-            **quality_for(m.get("canonical_id") or canonical_model_id(m["id"])),
+            **quality_for(canonical_model_id(m["id"])),
         })
     return {
         "provider_id": provider["provider_id"],

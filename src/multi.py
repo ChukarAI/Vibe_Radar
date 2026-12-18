@@ -156,6 +156,11 @@ def _model_entry(spec, model: dict, now: int) -> dict:
         "latency_samples": [],
         "probe_ok": 0,
         "probe_total": 0,
+        # Upstream health (Assembly ask 2026-12-19): last probe attempt
+        # and its outcome, so Router can avoid assigning a dead model
+        # instead of learning from a failed completion.
+        "last_probe_at": None,
+        "last_probe_outcome": None,
     }
 
 
@@ -180,6 +185,8 @@ def _apply_probe_identity(entry: dict, spec, probe: dict, now: int) -> None:
 
 def _refresh_from_probe(entry: dict, spec, probe: dict, now: int) -> None:
     entry["last_verified"] = now
+    entry["last_probe_at"] = now
+    entry["last_probe_outcome"] = "ok"
     entry["probe_ok"] = int(entry.get("probe_ok") or 0) + 1
     entry["probe_total"] = int(entry.get("probe_total") or 0) + 1
     if isinstance(probe.get("latency_ms"), (int, float)):
@@ -224,6 +231,17 @@ def _carry_stated(fresh: dict, old: dict | None) -> None:
     for field in ("supports_tools", "supports_vision", "upstream_listed"):
         if fresh.get(field) is None and old.get(field) is not None:
             fresh[field] = old[field]
+    # Last known probe health survives a catalog-only sync (timestamped,
+    # so staleness is visible rather than blanked).
+    for field in ("last_probe_at", "last_probe_outcome", "latency_ms",
+                  "latency_measured_at"):
+        if fresh.get(field) is None and old.get(field) is not None:
+            fresh[field] = old[field]
+    if not fresh.get("latency_samples") and old.get("latency_samples"):
+        fresh["latency_samples"] = old["latency_samples"]
+    if not fresh.get("probe_total") and old.get("probe_total"):
+        fresh["probe_ok"] = old.get("probe_ok") or 0
+        fresh["probe_total"] = old["probe_total"]
 
 
 def _run_catalog_only(adapter, entry: dict, discovered: list[dict], now: int) -> None:
@@ -304,6 +322,8 @@ def _run_canary(adapter, entry: dict, pstate: dict, discovered: list[dict], now:
             fresh["latency_samples"] = old.get("latency_samples") or []
             fresh["probe_ok"] = old.get("probe_ok") or 0
             fresh["probe_total"] = old.get("probe_total") or 0
+            fresh["last_probe_at"] = old.get("last_probe_at")
+            fresh["last_probe_outcome"] = old.get("last_probe_outcome")
         models.append(fresh)
     entry["models"] = sorted(models, key=lambda m: m["id"])
 
@@ -393,6 +413,8 @@ def _run_live(adapter, entry: dict, pstate: dict, discovered: list[dict],
             pstate["auth_holds"].pop(mid, None)
             _refresh_from_probe(model_entry, spec, probe, now)
         elif outcome == "auth":
+            model_entry["last_probe_at"] = now
+            model_entry["last_probe_outcome"] = "auth"
             if _auth_block(pstate, mid, now):
                 auth_hold = True
                 log.warning("%s: auth failure during reverify; holding provider", pid)
@@ -410,6 +432,8 @@ def _run_live(adapter, entry: dict, pstate: dict, discovered: list[dict],
             # Transient reverify failure: counts against success_rate
             # while the entry survives (auth/dead remove or hold, and
             # are credential/upstream events, not model unreliability).
+            model_entry["last_probe_at"] = now
+            model_entry["last_probe_outcome"] = "transient"
             model_entry["probe_total"] = int(model_entry.get("probe_total") or 0) + 1
             if _strike(pstate, mid, now) >= config.MAX_STRIKES:
                 pstate["strikes"].pop(mid, None)

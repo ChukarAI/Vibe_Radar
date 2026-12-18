@@ -22,8 +22,15 @@ def canonical_model_id(model_id: str) -> str:
     if "/" in s:
         s = s.rsplit("/", 1)[-1]
     s = _FREE_SUFFIX_RE.sub("", s)
-    s = s.replace("_", "-").replace(" ", "-")
+    # Ollama-style size tags (gpt-oss:20b, gemma4:31b) are the same
+    # model as the dashed spelling (gpt-oss-20b) elsewhere.
+    s = s.replace("_", "-").replace(" ", "-").replace(":", "-")
     s = re.sub(r"-+", "-", s).strip("-")
+    if s in ("auto", "free", "default", "latest", "chat", "fast"):
+        # Generic router aliases must never fold across providers
+        # (Assembly/Router bug: google/flash merged with deepseek/flash
+        # class). Keep the full id as its own key.
+        s = ""
     if not s:
         # Auto-router alias like "openrouter/free": the last segment was
         # the whole name. Keep the full id, normalized, as its own key.
