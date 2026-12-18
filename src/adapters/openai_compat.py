@@ -268,6 +268,14 @@ class OpenAICompatAdapter(BaseAdapter):
         values the provider itself states. Shape is logged either way
         so parser gaps are visible in the sweep log (fixed-set
         providers previously never fetched, so nothing was stated).
+
+        When the fetch returns rows, each fixed model is also stamped
+        upstream_listed True/False: a fixed id the provider no longer
+        lists (typhoon-v2.1-12b-instruct, absent from /models while
+        docs still claim it, 2026-12-18/19) must be visible in the
+        catalog instead of silently riding the fixed set forever.
+        No rows (fetch failed / auth) leaves the stamp unset (None):
+        absence of evidence is never published as delisting.
         """
         out = [dict(m) for m in fixed]
         try:
@@ -290,6 +298,7 @@ class OpenAICompatAdapter(BaseAdapter):
         matched = []
         for model in out:
             raw = by_id.get(model["id"]) or by_id.get(model["id"].lower())
+            model["upstream_listed"] = raw is not None
             if raw is None:
                 continue
             matched.append(raw)
@@ -302,6 +311,9 @@ class OpenAICompatAdapter(BaseAdapter):
         log.info("%s: fixed set %d, /models rows %d, matched %d",
                  self.spec.provider_id, len(out), len(rows), len(matched))
         if len(matched) < len(out):
+            log.info("%s: fixed ids not listed upstream %s",
+                     self.spec.provider_id,
+                     [m["id"] for m in out if not m["upstream_listed"]])
             # Public catalog ids only: shows why a fixed id missed
             # (renamed/capitalized) instead of guessing next wave.
             log.info("%s: row id sample %s", self.spec.provider_id,

@@ -94,3 +94,52 @@ class GeminiDiscoverTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class UpstreamListedTest(unittest.TestCase):
+    """Fixed ids absent from a fetched /models are stamped False so a
+    delisted fixed model (typhoon-v2.1-12b-instruct) is visible in
+    the catalog; a failed fetch stamps nothing (unknown, not dead)."""
+
+    def _adapter(self, rows):
+        adapter = SeaLionAdapter()
+        adapter.fetch_models_payload = lambda: rows
+        return adapter
+
+    def test_stamp_true_and_false_when_rows_fetched(self):
+        out = self._adapter([{"id": "m-a"}]).discover_fixed(FIXED)
+        self.assertIs(out[0]["upstream_listed"], True)
+        self.assertIs(out[1]["upstream_listed"], False)
+        self.assertIs(out[2]["upstream_listed"], False)
+
+    def test_no_stamp_when_fetch_empty_or_fails(self):
+        out = self._adapter([]).discover_fixed(FIXED)
+        self.assertNotIn("upstream_listed", out[0])
+        adapter = SeaLionAdapter()
+
+        def boom():
+            raise RuntimeError("network down")
+
+        adapter.fetch_models_payload = boom
+        out = adapter.discover_fixed(FIXED)
+        self.assertNotIn("upstream_listed", out[0])
+
+    def test_stamp_flows_through_entry_refresh_and_carry(self):
+        from src import multi
+        adapter = SeaLionAdapter()
+        entry = multi._model_entry(
+            adapter.spec,
+            {"id": "m-a", "context_length": 0, "upstream_listed": False},
+            0)
+        self.assertIs(entry["upstream_listed"], False)
+        # Fresh False wins over a previous True; unknown (None) keeps it.
+        entry["upstream_listed"] = True
+        multi._refresh_stated_from_discovery(
+            entry, {"id": "m-a", "upstream_listed": False})
+        self.assertIs(entry["upstream_listed"], False)
+        multi._refresh_stated_from_discovery(
+            entry, {"id": "m-a", "upstream_listed": None})
+        self.assertIs(entry["upstream_listed"], False)
+        fresh = {"id": "m-a", "context_length": 5, "upstream_listed": None}
+        multi._carry_stated(fresh, entry)
+        self.assertIs(fresh["upstream_listed"], False)

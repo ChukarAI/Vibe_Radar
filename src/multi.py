@@ -136,6 +136,10 @@ def _model_entry(spec, model: dict, now: int) -> dict:
         "context_length": model.get("context_length", 0),
         "supports_tools": model.get("supports_tools"),
         "supports_vision": model.get("supports_vision"),
+        # Fixed-set upstream presence (True/False when /models was
+        # fetched, None when unknown); non-fixed models stay None.
+        "upstream_listed": model.get("upstream_listed")
+        if isinstance(model.get("upstream_listed"), bool) else None,
         "role_hint": role_hint(model["id"]),
         "category": config.CATEGORY_LLM_API,
         "billing": normalize_billing(spec.default_billing),
@@ -217,7 +221,7 @@ def _carry_stated(fresh: dict, old: dict | None) -> None:
         return
     if not fresh.get("context_length") and old.get("context_length"):
         fresh["context_length"] = old["context_length"]
-    for field in ("supports_tools", "supports_vision"):
+    for field in ("supports_tools", "supports_vision", "upstream_listed"):
         if fresh.get(field) is None and old.get(field) is not None:
             fresh[field] = old[field]
 
@@ -348,6 +352,11 @@ def _refresh_stated_from_discovery(model_entry: dict, discovered: dict) -> None:
         model_entry["supports_tools"] = discovered.get("supports_tools")
     if discovered.get("supports_vision") is not None:
         model_entry["supports_vision"] = discovered["supports_vision"]
+    # Fresh presence verdict wins, including False (delisted fixed id);
+    # a sweep that could not fetch /models states None and must not
+    # erase the last known verdict.
+    if isinstance(discovered.get("upstream_listed"), bool):
+        model_entry["upstream_listed"] = discovered["upstream_listed"]
 
 
 def _run_live(adapter, entry: dict, pstate: dict, discovered: list[dict],

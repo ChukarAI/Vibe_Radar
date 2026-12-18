@@ -99,6 +99,14 @@ class TestWriteCatalogRepairsAndAudits(unittest.TestCase):
         self.assertTrue(any("summary tools clause" in p for p in problems))
         self.assertTrue(any("coding_rating without" in p for p in problems))
 
+    def test_audit_catches_bad_upstream_listed(self):
+        out = self._write({"provider_models": [{**STALE}],
+                           "keyless_endpoints": [],
+                           "providers_catalog": []})
+        out["provider_models"][0]["upstream_listed"] = "yes"
+        problems = publishers.audit_catalog(out)
+        self.assertTrue(any("upstream_listed" in p for p in problems))
+
 
 class TestProbeFlipRefreshesText(unittest.TestCase):
     def test_reverify_flip_updates_summary(self):

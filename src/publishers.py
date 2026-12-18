@@ -215,7 +215,8 @@ def audit_catalog(out: dict) -> list[str]:
         if not isinstance(context, int) or isinstance(context, bool) \
                 or context < 0:
             problems.append(f"{where}: bad context_length={context!r}")
-        for field in ("supports_tools", "supports_vision"):
+        for field in ("supports_tools", "supports_vision",
+                      "upstream_listed"):
             if m.get(field) not in (True, False, None):
                 problems.append(f"{where}: bad {field}={m.get(field)!r}")
         for rating, source in (("quality_score", "quality_source"),
@@ -350,6 +351,8 @@ def write_catalog(catalog: dict, affiliates: dict) -> None:
                 "context_length": m.get("context_length", 0),
                 "supports_tools": m.get("supports_tools"),
                 "supports_vision": m.get("supports_vision"),
+                "upstream_listed": m.get("upstream_listed")
+                if isinstance(m.get("upstream_listed"), bool) else None,
                 "role_hint": m.get("role_hint", "chat"),
                 "category": m.get("category", config.CATEGORY_LLM_API),
                 "billing": normalize_billing(m.get("billing")),
