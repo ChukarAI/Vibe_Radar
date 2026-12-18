@@ -345,6 +345,7 @@
     "hn:50946743": 1797568214,
     "hn:50946942": 1797568215,
     "hn:50947039": 1797569275,
+    "hn:50947108": 1797570890,
     "rss:cloudflare:https://blog.cloudflare.com/1111-withdrawal-from-belgium/": 1797239863,
     "rss:cloudflare:https://blog.cloudflare.com/adapting-to-ai-penetration-testing-orchestrators/": 1795155400,
     "rss:cloudflare:https://blog.cloudflare.com/ai-discovery/": 1796893627,
@@ -449,6 +450,7 @@
     "rss:huggingface:https://huggingface.co/blog/nvidia/building-on-nemotron-35-parse-open-data-fine-tunin": 1796042207,
     "rss:huggingface:https://huggingface.co/blog/nvidia/microduck-obstacle-avoidance": 1795655888,
     "rss:huggingface:https://huggingface.co/blog/nvidia/nemotron-decide-handoff": 1797552052,
+    "rss:huggingface:https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts": 1797570890,
     "rss:huggingface:https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model": 1797439538,
     "rss:huggingface:https://huggingface.co/blog/nvidia/open-data-behind-nemotron-models": 1797325609,
     "rss:huggingface:https://huggingface.co/blog/nvidia/simready-assets-robot-pick-and-place": 1795155400,
@@ -669,9 +671,9 @@
       "baseline_done": false,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1797569276,
+      "last_promo_at": 1797570892,
       "pending": [],
-      "promo_cursor": 9,
+      "promo_cursor": 13,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -761,13 +763,26 @@
         ]
       }
     },
+    "kenari": {
+      "auth_holds": {},
+      "baseline_done": false,
+      "dead": {},
+      "last_canary_at": 0,
+      "last_promo_at": 0,
+      "pending": [],
+      "promo_cursor": 0,
+      "snapshot_taken": false,
+      "strikes": {}
+    },
     "kilo": {
       "auth_holds": {},
       "baseline_done": true,
       "dead": {},
       "last_canary_at": 0,
       "last_promo_at": 0,
-      "pending": [],
+      "pending": [
+        "scaledown/toolcall:free"
+      ],
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {
@@ -784,8 +799,8 @@
           1797438540
         ],
         "scaledown/toolcall:free": [
-          4,
-          1796965084
+          5,
+          1797570892
         ],
         "z-ai/glm-5.3:free": [
           3,
@@ -860,7 +875,9 @@
       },
       "last_canary_at": 0,
       "last_promo_at": 0,
-      "pending": [],
+      "pending": [
+        "nvidia/ai-synthetic-video-detector"
+      ],
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {
@@ -869,8 +886,8 @@
           1797489738
         ],
         "nvidia/ai-synthetic-video-detector": [
-          4,
-          1796965084
+          5,
+          1797570892
         ],
         "nvidia/llama-3.1-nemoguard-8b-topic-control": [
           4,
