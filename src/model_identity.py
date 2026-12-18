@@ -35,6 +35,6 @@ def canonical_model_id(model_id: str) -> str:
         # Auto-router alias like "openrouter/free": the last segment was
         # the whole name. Keep the full id, normalized, as its own key.
         s = model_id.strip().lower().lstrip("~")
-        s = s.replace("/", "-").replace("_", "-").replace(" ", "-")
+        s = s.replace("/", "-").replace("_", "-").replace(" ", "-").replace(":", "-")
         s = re.sub(r"-+", "-", s).strip("-")
     return s
