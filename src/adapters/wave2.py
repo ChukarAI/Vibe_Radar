@@ -99,6 +99,40 @@ class BazaarLinkAdapter(OpenAICompatAdapter):
         )
 
 
+class KenariAdapter(OpenAICompatAdapter):
+    """Kenari (kenari.id, Indonesia): public no-key /v1/models verified
+    live 2026-12-18; free marker pricing.free == true (ids end :free).
+    Free tier 5 RPM / 50 RPD from public pricing endpoint. Keyless ->
+    catalog sync; keyed -> live probes."""
+
+    @staticmethod
+    def _is_free(raw: dict) -> bool:
+        pricing = raw.get("pricing")
+        if isinstance(pricing, dict) and pricing.get("free") is True:
+            return True
+        mid = raw.get("id")
+        return isinstance(mid, str) and mid.endswith(":free")
+
+    def __init__(self):
+        spec = ProviderSpec(
+            provider_id="kenari", name="Kenari",
+            base_url="https://kenari.id/v1",
+            claim_url="https://kenari.id",
+            requires_key=True,
+            key_env="KENARI_API_KEY",
+            keyless_fallback=True,
+            default_billing=dict(_FREE_BILLING),
+            default_limits={"limit_basis": "requests", "rpm": 5, "rpd": 50,
+                            "reset_window": "daily", "limit_source": "docs"},
+        )
+        super().__init__(
+            spec,
+            "https://kenari.id/v1/models",
+            "https://kenari.id/v1/chat/completions",
+            self._is_free,
+        )
+
+
 class ClineAdapter(OpenAICompatAdapter):
     """Main public models feed ONLY — the recommended-models feed
     currently carries NO free tags (round-3 correction). Free marker:

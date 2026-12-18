@@ -87,3 +87,17 @@ class Wave2bLimits(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class KenariAdapterTest(unittest.TestCase):
+    def test_marker_and_limits(self):
+        from src.adapters.wave2 import KenariAdapter
+        self.assertTrue(KenariAdapter._is_free(
+            {"id": "x:free", "pricing": {"free": True}}))
+        self.assertFalse(KenariAdapter._is_free(
+            {"id": "claude-fable-5", "pricing": {"free": False}}))
+        spec = SPECS["kenari"]
+        self.assertTrue(spec.requires_key)
+        self.assertTrue(spec.keyless_fallback)
+        self.assertEqual(limits("kenari")["rpm"], 5)
+        self.assertEqual(limits("kenari")["rpd"], 50)

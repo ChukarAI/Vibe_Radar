@@ -146,6 +146,7 @@ DOMAIN_ALLOWLIST = [
     "moonshot.ai",
     "minimax.io",
     "bazaarlink.ai",
+    "kenari.id",
     "cline.bot",
     "api.airforce",
     "agnes-ai.com",
@@ -236,6 +237,7 @@ TRUST_TIERS = {
     "nararouter": "B",
     "atria": "B",
     "bai": "B",
+    "kenari": "B",
     # Wave 3 (Mohmmad-approved, Round C)
     "gemini": "A",
 }

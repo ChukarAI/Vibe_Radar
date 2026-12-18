@@ -29,6 +29,7 @@ from .wave2 import (
     BaiPromoWatchAdapter,
     BazaarLinkAdapter,
     ClineAdapter,
+    KenariAdapter,
     NaraRouterAdapter,
     NovitaAdapter,
     OrcaRouterAdapter,
@@ -52,6 +53,7 @@ def build_adapters() -> list:
         # Wave 2 — live-probed, truly free
         NovitaAdapter(),
         BazaarLinkAdapter(),
+        KenariAdapter(),
         ClineAdapter(),
         AirforceAdapter(),
         AgnesAdapter(),

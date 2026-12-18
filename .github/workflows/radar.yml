@@ -49,6 +49,8 @@ jobs:
           LLM7_API_KEY: ${{ secrets.LLM7_API_KEY }}
           NOVITA_API_KEY: ${{ secrets.NOVITA_API_KEY }}
           BAZAARLINK_API_KEY: ${{ secrets.BAZAARLINK_API_KEY }}
+
+          KENARI_API_KEY: ${{ secrets.KENARI_API_KEY }}
           CLINE_API_KEY: ${{ secrets.CLINE_API_KEY }}
           AIRFORCE_API_KEY: ${{ secrets.AIRFORCE_API_KEY }}
           AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
