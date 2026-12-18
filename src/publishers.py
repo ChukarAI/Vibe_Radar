@@ -289,6 +289,7 @@ def write_catalog(catalog: dict, affiliates: dict) -> None:
                 "limits": normalize_limits(m.get("limits")),
                 "identity": m.get("identity") if m.get("identity") in ("verified", "suspect", "unknown") else "unknown",
                 "identity_checked_at": m.get("identity_checked_at"),
+                "identity_attempted_at": m.get("identity_attempted_at"),
                 "identity_notes": m.get("identity_notes"),
                 "added_at": m.get("added_at", generated_at),
                 "last_verified": m.get("last_verified"),

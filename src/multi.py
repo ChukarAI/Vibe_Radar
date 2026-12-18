@@ -143,6 +143,7 @@ def _model_entry(spec, model: dict, now: int) -> dict:
         "limits": normalize_limits(spec.default_limits),
         "identity": "unknown",
         "identity_checked_at": None,
+        "identity_attempted_at": None,
         "identity_notes": None,
         "added_at": now,
         "last_verified": None,
@@ -446,14 +447,24 @@ def _run_live(adapter, entry: dict, pstate: dict, discovered: list[dict],
         for model_entry in entry["models"]:
             checked = model_entry.get("identity_checked_at")
             stale = not isinstance(checked, (int, float)) or now - int(checked) >= config.IDENTITY_RECHECK_SECS
-            anomaly = model_entry.get("identity") == "suspect"
-            if stale or anomaly:
+            # Suspects get a daily recheck, not every sweep: anomaly-first
+            # ordering let one suspect eat the whole budget forever and
+            # starve weekly checks (audit 2026-12-16). Same for attempts
+            # that returned "unknown" — stamp and back off a day.
+            attempted = model_entry.get("identity_attempted_at")
+            recent_attempt = isinstance(attempted, (int, float)) and now - int(attempted) < 86400
+            anomaly = (model_entry.get("identity") == "suspect"
+                       and isinstance(checked, (int, float))
+                       and now - int(checked) >= 86400)
+            if (stale or anomaly) and not recent_attempt:
                 candidates.append(model_entry)
-        candidates.sort(key=lambda m: (m.get("identity") != "suspect", m.get("identity_checked_at") or 0))
+        # Fair rotation: oldest check first, no suspect priority.
+        candidates.sort(key=lambda m: m.get("identity_checked_at") or 0)
         for model_entry in candidates:
             if identity_budget["remaining"] <= 0 or over_deadline():
                 break
             identity_budget["remaining"] -= 1
+            model_entry["identity_attempted_at"] = now
             status, notes = identity_phase2(
                 adapter, model_entry["id"], model_entry.get("context_length", 0)
             )
