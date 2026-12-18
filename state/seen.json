@@ -350,6 +350,9 @@
     "hn:50948957": 1797591663,
     "hn:50949810": 1797594304,
     "hn:50949988": 1797594304,
+    "hn:50950890": 1797601756,
+    "hn:50951233": 1797601756,
+    "hn:50951396": 1797601756,
     "rss:cloudflare:https://blog.cloudflare.com/1111-withdrawal-from-belgium/": 1797239863,
     "rss:cloudflare:https://blog.cloudflare.com/adapting-to-ai-penetration-testing-orchestrators/": 1795155400,
     "rss:cloudflare:https://blog.cloudflare.com/ai-discovery/": 1796893627,
@@ -409,6 +412,7 @@
     "rss:google_ai:https://developers.googleblog.com/run-gemma-4-faster-on-desktop-with-new-litert-accelerators/": 1797533713,
     "rss:google_ai:https://developers.googleblog.com/securing-machine-to-machine-access-to-gemini-enterprise-agents/": 1797239863,
     "rss:google_ai:https://developers.googleblog.com/securing-your-agents-a-hands-on-guide-to-agent-anomaly-detection/": 1795195516,
+    "rss:google_ai:https://developers.googleblog.com/self-evolving-ai-in-practice-six-emerging-enterprise-patterns/": 1797601756,
     "rss:google_ai:https://developers.googleblog.com/tpu-model-design-considerations-and-optimization-guide/": 1795110620,
     "rss:google_ai:https://developers.googleblog.com/tuning-evaluation-metrics-to-your-agents-domain/": 1797439538,
     "rss:google_ai:https://developers.googleblog.com/whats-new-in-tensorflow-222/": 1797438859,
@@ -464,6 +468,7 @@
     "rss:huggingface:https://huggingface.co/blog/qvac/transcribepsy2": 1797239863,
     "rss:huggingface:https://huggingface.co/blog/qvac/visionpsy2-blog": 1796785331,
     "rss:huggingface:https://huggingface.co/blog/qwen4": 1796785331,
+    "rss:huggingface:https://huggingface.co/blog/qwen4-harness-adapters": 1797601756,
     "rss:huggingface:https://huggingface.co/blog/recall-eval": 1796893627,
     "rss:huggingface:https://huggingface.co/blog/rumble-2-flash": 1795433336,
     "rss:huggingface:https://huggingface.co/blog/smolswarm": 1797533713,
@@ -686,9 +691,9 @@
       "baseline_done": false,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1797594306,
+      "last_promo_at": 1797601758,
       "pending": [],
-      "promo_cursor": 29,
+      "promo_cursor": 33,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -1015,22 +1020,10 @@
       "dead": {},
       "last_canary_at": 0,
       "last_promo_at": 0,
-      "pending": [
-        "glm-4.6v-flash",
-        "glm-4.7-flash"
-      ],
+      "pending": [],
       "promo_cursor": 0,
       "snapshot_taken": true,
-      "strikes": {
-        "glm-4.6v-flash": [
-          1,
-          1797594306
-        ],
-        "glm-4.7-flash": [
-          1,
-          1797594306
-        ]
-      }
+      "strikes": {}
     }
   },
   "strikes": {}
