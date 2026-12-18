@@ -346,6 +346,8 @@
     "hn:50946942": 1797568215,
     "hn:50947039": 1797569275,
     "hn:50947108": 1797570890,
+    "hn:50948887": 1797591663,
+    "hn:50948957": 1797591663,
     "rss:cloudflare:https://blog.cloudflare.com/1111-withdrawal-from-belgium/": 1797239863,
     "rss:cloudflare:https://blog.cloudflare.com/adapting-to-ai-penetration-testing-orchestrators/": 1795155400,
     "rss:cloudflare:https://blog.cloudflare.com/ai-discovery/": 1796893627,
@@ -655,6 +657,17 @@
       "snapshot_taken": false,
       "strikes": {}
     },
+    "airforce": {
+      "auth_holds": {},
+      "baseline_done": false,
+      "dead": {},
+      "last_canary_at": 0,
+      "last_promo_at": 0,
+      "pending": [],
+      "promo_cursor": 0,
+      "snapshot_taken": false,
+      "strikes": {}
+    },
     "atria": {
       "auth_holds": {},
       "baseline_done": false,
@@ -671,9 +684,9 @@
       "baseline_done": false,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1797580335,
+      "last_promo_at": 1797591664,
       "pending": [],
-      "promo_cursor": 21,
+      "promo_cursor": 25,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -889,6 +902,10 @@
           4,
           1797080107
         ],
+        "qwen/qwen4-35b-a3b": [
+          1,
+          1797591664
+        ],
         "stepfun-ai/step-5-preview": [
           3,
           1797519505
@@ -1005,12 +1022,12 @@
       "snapshot_taken": true,
       "strikes": {
         "glm-4.6v-flash": [
-          1,
-          1797580335
+          2,
+          1797591664
         ],
         "glm-4.7-flash": [
-          1,
-          1797580335
+          2,
+          1797591664
         ]
       }
     }
