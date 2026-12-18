@@ -58,10 +58,11 @@ class GeminiAdapter(OpenAICompatAdapter):
             probe_mode="canary",
             canary_limit=2,
             default_billing=dict(_FREE_BILLING),
+            # Numeric free limits are not published in docs (signed-in
+            # AI Studio only); nulls are the honest value.
             default_limits={
-                "limit_basis": "tokens",
-                "rpm": 10,
-                "rpd": 1500,
+                "limit_basis": "both",
+                "reset_window": "daily 00:00 Pacific",
                 "limit_source": "reported",
             },
         )

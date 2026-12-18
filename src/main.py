@@ -8,6 +8,7 @@ from .extractor import (
     entity_key,
     extract_deals,
     load_state,
+    merge_measured_limits,
     mark_entities,
     mark_posts_seen,
     openrouter_deals,
@@ -67,6 +68,13 @@ def _refresh_metadata(catalog: dict, models: list[dict]) -> None:
             # /models metadata may only fill it when it was never probed.
             if entry.get("supports_tools") is None:
                 entry["supports_tools"] = m["supports_tools"]
+            if m.get("supports_vision") is not None:
+                entry["supports_vision"] = m["supports_vision"]
+        # Stated docs limits refresh every sweep; measured fills gaps.
+        entry["limits"] = merge_measured_limits(
+            config.OPENROUTER_FREE_LIMITS,
+            {k: v for k, v in (entry.get("limits") or {}).items()
+             if v is not None} | {"limit_source": "measured"})
 
 
 def _snapshot_baseline(state: dict, models: list[dict]) -> None:

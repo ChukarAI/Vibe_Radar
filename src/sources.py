@@ -40,6 +40,16 @@ def _int_value(value, default: int = 0) -> int:
         return default
 
 
+def _supports_vision(raw: dict):
+    """True/False only when metadata states input modalities; else None."""
+    arch = raw.get("architecture")
+    if isinstance(arch, dict):
+        mods = arch.get("input_modalities")
+        if isinstance(mods, list) and mods:
+            return "image" in mods
+    return None
+
+
 def fetch_openrouter_free_models() -> list[dict]:
     """Return every currently listed :free model with real metadata."""
     try:
@@ -72,6 +82,7 @@ def fetch_openrouter_free_models() -> list[dict]:
                 "name": name if isinstance(name, str) else mid,
                 "context_length": _int_value(m.get("context_length")),
                 "supports_tools": "tools" in params,
+                "supports_vision": _supports_vision(m),
                 "created": _int_value(m.get("created")),
             }
         )

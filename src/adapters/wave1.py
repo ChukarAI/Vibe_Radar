@@ -35,6 +35,8 @@ class TokenHarborAdapter(OpenAICompatAdapter):
             claim_url="https://tokenharbor.ai",
             key_env="TOKENHARBOR_API_KEY",
             default_billing=dict(_FREE_BILLING),
+
+            default_limits={"limit_basis": "credits", "rpm": 60, "reset_window": "rolling 7d", "limit_source": "docs"},
         )
         super().__init__(
             spec,
@@ -62,6 +64,8 @@ class RequestyAdapter(OpenAICompatAdapter):
             claim_url="https://requesty.ai",
             key_env="REQUESTY_API_KEY",
             default_billing=dict(_FREE_BILLING),
+
+            default_limits={"limit_basis": "requests", "rpm": 20, "rpd": 200, "reset_window": "daily", "limit_source": "docs"},
         )
         super().__init__(
             spec,
@@ -167,6 +171,8 @@ class GroqAdapter(OpenAICompatAdapter):
             key_env="GROQ_API_KEY",
             user_agent=config.BROWSER_USER_AGENT,
             default_billing=dict(_FREE_BILLING),
+
+            default_limits={"limit_basis": "both", "rpm": 10, "rpd": 100, "tpm": 8000, "tpd": 200000, "reset_window": "daily 00:00 UTC", "limit_source": "docs"},
         )
         super().__init__(
             spec,
@@ -195,6 +201,8 @@ class CloudflareAdapter(BaseAdapter):
             canary_limit=2,
             wire_format="cloudflare_workers_ai",
             default_billing=dict(_FREE_BILLING),
+
+            default_limits={"limit_basis": "credits", "rpm": 300, "reset_window": "daily 00:00 UTC", "limit_source": "docs"},
         )
         super().__init__(spec)
 
@@ -307,6 +315,8 @@ class NvidiaAdapter(OpenAICompatAdapter):
             key_env="NVIDIA_API_KEY",
             reverify_interval_secs=config.REVERIFY_INTERVAL_LARGE_SECS,
             default_billing=dict(_FREE_BILLING),
+
+            default_limits={"limit_basis": "requests", "rpm": 40, "limit_source": "docs"},
         )
         super().__init__(
             spec,
@@ -330,6 +340,8 @@ class KiloAdapter(OpenAICompatAdapter):
             keyless_base_url="https://api.kilo.ai/api/gateway",
             keyless_check_url="https://api.kilo.ai/api/gateway/models",
             default_billing=dict(_FREE_BILLING),
+
+            default_limits={"limit_basis": "requests", "reset_window": "hourly", "limit_source": "docs"},
         )
         super().__init__(
             spec,

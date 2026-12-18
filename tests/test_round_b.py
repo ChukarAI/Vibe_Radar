@@ -188,8 +188,8 @@ class TestWave2Markers(unittest.TestCase):
         entry = multi._model_entry(adapter.spec, {"id": ids[0], "context_length": 0,
                                                   "supports_tools": None}, NOW)
         self.assertEqual(entry["billing"]["requires_card"], False)
-        self.assertEqual(entry["limits"]["rpm"], 15)
-        self.assertEqual(entry["limits"]["tpd"], 7000000)
+        self.assertEqual(entry["limits"]["rpm"], 30)  # Tier 0 docs 2026-12-18
+        self.assertEqual(entry["limits"]["tpd"], 3000000)
         self.assertEqual(entry["limits"]["limit_source"], "docs")
 
     def test_atria_fixed_entry_keyless_and_keyed(self):

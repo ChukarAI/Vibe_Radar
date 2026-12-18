@@ -53,6 +53,8 @@ class NovitaAdapter(OpenAICompatAdapter):
             claim_url="https://novita.ai",
             key_env="NOVITA_API_KEY",
             default_billing=dict(_FREE_BILLING),
+
+            default_limits={"limit_basis": "both", "rpm": 30, "tpm": 50000000, "limit_source": "reported"},
         )
         super().__init__(
             spec,
@@ -86,6 +88,8 @@ class BazaarLinkAdapter(OpenAICompatAdapter):
             key_env="BAZAARLINK_API_KEY",
             keyless_fallback=True,
             default_billing=dict(_FREE_BILLING),
+
+            default_limits={"limit_basis": "both", "rpm": 10, "rpd": 60, "concurrency": 2, "reset_window": "daily 00:00 UTC", "limit_source": "docs"},
         )
         super().__init__(
             spec,
@@ -121,6 +125,7 @@ class ClineAdapter(OpenAICompatAdapter):
     def __init__(self):
         spec = ProviderSpec(
             provider_id="cline", name="Cline",
+            access_section="credits_only",  # free usage is IDE/CLI only, not via API
             base_url="https://api.cline.bot/api/v1",
             claim_url="https://docs.cline.bot/api/overview",
             requires_key=True,  # calling needs a key; keyless_fallback only syncs the public catalog
@@ -165,6 +170,8 @@ class AirforceAdapter(OpenAICompatAdapter):
             probe_pacing_secs=61,
             reverify_interval_secs=172800,
             default_billing=dict(_FREE_BILLING),
+
+            default_limits={"limit_basis": "requests", "rpm": 1, "rpd": 1000, "reset_window": "daily", "limit_source": "docs"},
         )
         super().__init__(
             spec,
@@ -211,6 +218,8 @@ class AgnesAdapter(OpenAICompatAdapter):
             claim_url="https://agnes-ai.com",
             key_env="AGNES_API_KEY",
             default_billing=dict(_FREE_BILLING),
+
+            default_limits={"limit_basis": "requests", "rpm": 20, "limit_source": "docs"},
         )
         super().__init__(
             spec,
@@ -241,6 +250,8 @@ class SiliconFlowAdapter(OpenAICompatAdapter):
             claim_url="https://siliconflow.cn",
             key_env="SILICONFLOW_API_KEY",
             default_billing=dict(_FREE_BILLING),
+
+            default_limits={"limit_basis": "both", "limit_source": "docs"},
         )
         super().__init__(
             spec,
@@ -269,9 +280,11 @@ class NaraRouterAdapter(OpenAICompatAdapter):
                 "requires_deposit": False,
             },
             default_limits={
-                "limit_basis": "tokens",
-                "rpm": 15,
-                "tpd": 7000000,
+                "limit_basis": "both",
+                "rpm": 30,
+                "tpd": 3000000,
+                "concurrency": 2,
+                "reset_window": "daily",
                 "limit_source": "docs",
             },
         )
@@ -300,6 +313,8 @@ class AtriaAdapter(OpenAICompatAdapter):
             key_env="ATRIA_API_KEY",
             keyless_fallback=True,
             default_billing=dict(_FREE_BILLING),
+
+            default_limits={"limit_basis": "tokens", "limit_source": "reported"},
         )
         super().__init__(
             spec,
@@ -328,6 +343,8 @@ class BaiPromoWatchAdapter(OpenAICompatAdapter):
             key_env="BAI_API_KEY",
             probe_mode="promo_watch",
             default_billing=dict(_FREE_BILLING),
+
+            default_limits={"limit_basis": "credits", "limit_source": "reported"},
         )
         super().__init__(
             spec,

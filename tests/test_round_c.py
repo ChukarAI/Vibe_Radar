@@ -52,8 +52,9 @@ class TestGeminiAdapter(unittest.TestCase):
         self.assertEqual(spec.default_billing["offer_type"], "free_tier")
         self.assertFalse(spec.default_billing["requires_card"])
         self.assertFalse(spec.default_billing["requires_deposit"])
-        self.assertEqual(spec.default_limits["rpm"], 10)
-        self.assertEqual(spec.default_limits["rpd"], 1500)
+        # Numeric free limits unpublished in docs (2026-12-18): honest nulls.
+        self.assertNotIn("rpm", spec.default_limits)
+        self.assertNotIn("rpd", spec.default_limits)
         self.assertEqual(spec.default_limits["limit_source"], "reported")
 
     def test_trust_tier_a_and_registry(self):

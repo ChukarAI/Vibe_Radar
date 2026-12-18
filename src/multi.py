@@ -135,6 +135,7 @@ def _model_entry(spec, model: dict, now: int) -> dict:
         "canonical_id": canonical_model_id(model["id"]),
         "context_length": model.get("context_length", 0),
         "supports_tools": model.get("supports_tools"),
+        "supports_vision": model.get("supports_vision"),
         "role_hint": role_hint(model["id"]),
         "category": config.CATEGORY_LLM_API,
         "billing": normalize_billing(spec.default_billing),
@@ -344,6 +345,8 @@ def _run_live(adapter, entry: dict, pstate: dict, discovered: list[dict],
                 model_entry["context_length"] = discovered_by_id[mid]["context_length"]
             if model_entry.get("supports_tools") is None:
                 model_entry["supports_tools"] = discovered_by_id[mid].get("supports_tools")
+            if discovered_by_id[mid].get("supports_vision") is not None:
+                model_entry["supports_vision"] = discovered_by_id[mid]["supports_vision"]
             _refresh_from_probe(model_entry, spec, probe, now)
         elif outcome == "auth":
             if _auth_block(pstate, mid, now):
@@ -518,6 +521,7 @@ def _openrouter_entry(catalog: dict, now: int) -> dict | None:
             "id": m["id"],
             "context_length": m.get("context_length", 0),
             "supports_tools": bool(m.get("supports_tools")),
+            "supports_vision": m.get("supports_vision"),
             "role_hint": role_hint(m["id"]),
             "category": config.CATEGORY_LLM_API,
             "billing": normalize_billing(m.get("billing")),
@@ -555,11 +559,12 @@ def _keyless_provider_entries(catalog: dict, now: int) -> list[dict]:
                 "id": mid,
                 "context_length": 0,
                 "supports_tools": None,
+                "supports_vision": None,
                 "role_hint": role_hint(mid),
                 "category": config.CATEGORY_LLM_API,
                 "billing": normalize_billing({"offer_type": "free_tier", "requires_card": False, "requires_deposit": False}),
                 "tiers": [],
-                "limits": default_limits(),
+                "limits": normalize_limits(config.POLLINATIONS_ANON_LIMITS),
                 "identity": "unknown",
                 "identity_checked_at": None,
                 "identity_notes": None,

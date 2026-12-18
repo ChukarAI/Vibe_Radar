@@ -45,6 +45,8 @@ class AiHubMixAdapter(CatalogOnlyAdapter):
                 "requires_deposit": True,
                 "deposit_amount_usd": 1,
             },
+
+            default_limits={"limit_basis": "both", "rpm": 10, "rpd": 100, "tpd": 1000000, "reset_window": "daily 00:00 UTC", "limit_source": "reported"},
         )
         super().__init__(spec)
 
@@ -116,6 +118,8 @@ class CerebrasAdapter(CatalogOnlyAdapter):
             keyless_fallback=True,  # public catalog sync only
             probe_mode="catalog_only",
             default_billing={"offer_type": "trial", "requires_card": True},
+
+            default_limits={"limit_basis": "both", "tpd": 1000000, "reset_window": "rolling", "limit_source": "docs"},
         )
         super().__init__(spec)
 
@@ -147,6 +151,8 @@ class DahlAdapter(CatalogOnlyAdapter):
             keyless_fallback=True,  # public catalog sync only
             probe_mode="catalog_only",
             default_billing={"offer_type": "free_credits"},
+
+            default_limits={"limit_basis": "tokens", "limit_source": "docs"},
             default_tiers=[{
                 "condition": "Signup token pool (100M tokens, burns after 7 idle days)",
                 "credits_usd": None, "rpm": None, "rpd": None, "notes": None,
@@ -182,6 +188,8 @@ class SambaNovaOfferAdapter(CatalogOnlyAdapter):
             key_env="SAMBANOVA_API_KEY",
             probe_mode="catalog_only",
             default_billing={"offer_type": "free_tier", "requires_card": True},
+
+            default_limits={"limit_basis": "both", "rpm": 20, "rpd": 20, "tpd": 200000, "limit_source": "reported"},
         )
         super().__init__(spec)
 
@@ -214,6 +222,8 @@ class OllamaOfferAdapter(CatalogOnlyAdapter):
             probe_mode="catalog_only",
             user_agent=config.BROWSER_USER_AGENT,
             default_billing={"offer_type": "free_credits"},
+
+            default_limits={"limit_basis": "credits", "concurrency": 3, "limit_source": "docs"},
         )
         super().__init__(spec)
 

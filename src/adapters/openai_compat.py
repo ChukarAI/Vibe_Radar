@@ -14,6 +14,28 @@ from .base import BaseAdapter, ProviderSpec, empty_probe
 
 log = logging.getLogger(__name__)
 
+
+def _supports_vision(raw: dict):
+    """True/False only when provider metadata states it; else None.
+
+    Shapes seen: architecture.input_modalities (OpenRouter-style),
+    input_modalities/modalities lists, vision/supports_vision booleans
+    (Pollinations-style). Name-based guessing is never used.
+    """
+    arch = raw.get("architecture")
+    if isinstance(arch, dict):
+        mods = arch.get("input_modalities")
+        if isinstance(mods, list) and mods:
+            return "image" in mods
+    for key in ("input_modalities", "modalities"):
+        mods = raw.get(key)
+        if isinstance(mods, list) and mods:
+            return "image" in mods
+    for key in ("supports_vision", "vision"):
+        if isinstance(raw.get(key), bool):
+            return raw[key]
+    return None
+
 _TOOL_DEF = [
     {
         "type": "function",
@@ -119,6 +141,7 @@ class OpenAICompatAdapter(BaseAdapter):
                 raw.get("context_length", raw.get("context", raw.get("max_context_length")))
             ),
             "supports_tools": tools,
+            "supports_vision": _supports_vision(raw),
         }
 
     def discover(self) -> list[dict]:

@@ -285,7 +285,9 @@ def _entry_from_deal(deal: dict) -> dict:
         "last_verified": deal.get("last_verified", now),
         "billing": normalize_billing(deal.get("billing")),
         "tiers": normalize_tiers(deal.get("tiers")),
-        "limits": merge_measured_limits(deal.get("limits"), deal.get("measured_limits")),
+        "supports_vision": deal.get("supports_vision"),
+        "limits": merge_measured_limits(
+            config.OPENROUTER_FREE_LIMITS, deal.get("measured_limits")),
     }
 
 

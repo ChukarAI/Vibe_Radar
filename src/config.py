@@ -26,6 +26,17 @@ PROBE_TIME_BUDGET_SECS = 600
 
 OPENROUTER_MODELS_URL = "https://openrouter.ai/api/v1/models"
 OPENROUTER_CHAT_URL = "https://openrouter.ai/api/v1/chat/completions"
+# Docs-verified 2026-12-18: :free models 20 RPM / 50 RPD (1,000 RPD after
+# $10 lifetime credits). Stated on every OpenRouter catalog entry.
+OPENROUTER_FREE_LIMITS = {
+    "limit_basis": "requests", "rpm": 20, "rpd": 50,
+    "reset_window": "daily 00:00 UTC", "limit_source": "docs",
+}
+# Pollinations Classic anonymous tier (docs 2026-12-18).
+POLLINATIONS_ANON_LIMITS = {
+    "limit_basis": "requests", "rpd": 100, "concurrency": 1,
+    "reset_window": "daily 00:00 UTC", "limit_source": "docs",
+}
 HN_SEARCH_URL = "https://hn.algolia.com/api/v1/search_by_date"
 
 # Benchmark-aligned extractor chains (Round B, hallucination & quality
