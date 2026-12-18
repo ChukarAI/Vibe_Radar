@@ -1,5 +1,9 @@
 {
+<<<<<<< Updated upstream
   "generated_at": 1797636603,
+=======
+  "generated_at": 1797636656,
+>>>>>>> Stashed changes
   "provider_models": [
     {
       "id": "liquid/lfm-3-1.7b:free",
@@ -451,7 +455,11 @@
       ],
       "notes": "OpenAI-compatible, no key required. Rate limited; community funded.",
       "added_at": 1795110617,
+<<<<<<< Updated upstream
       "last_verified": 1797636583,
+=======
+      "last_verified": 1797636641,
+>>>>>>> Stashed changes
       "model_metadata": {
         "openai-fast": {
           "supports_tools": true,
@@ -627,7 +635,11 @@
       ],
       "notes": "Keyless free models via Kilo Gateway; an optional API key raises limits.",
       "added_at": 1796200728,
+<<<<<<< Updated upstream
       "last_verified": 1797636584,
+=======
+      "last_verified": 1797636642,
+>>>>>>> Stashed changes
       "source": "adapter"
     },
     {
@@ -678,7 +690,11 @@
       ],
       "notes": "Keyless free models via LLM7; an optional API key raises limits.",
       "added_at": 1797374305,
+<<<<<<< Updated upstream
       "last_verified": 1797636584,
+=======
+      "last_verified": 1797636642,
+>>>>>>> Stashed changes
       "source": "adapter"
     }
   ],
@@ -696,7 +712,11 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
+<<<<<<< Updated upstream
       "last_discovery_at": 1797636584,
+=======
+      "last_discovery_at": 1797636642,
+>>>>>>> Stashed changes
       "models": [
         {
           "id": "gpt-oss-120b",
@@ -887,7 +907,11 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
+<<<<<<< Updated upstream
       "last_discovery_at": 1797636584,
+=======
+      "last_discovery_at": 1797636642,
+>>>>>>> Stashed changes
       "models": [
         {
           "id": "google/gemma-4-26b-a4b-it:free",
@@ -1484,7 +1508,11 @@
       "category": "llm_api",
       "wire_format": "cloudflare_workers_ai",
       "verification_status": "live_probed",
+<<<<<<< Updated upstream
       "last_discovery_at": 1797636584,
+=======
+      "last_discovery_at": 1797636642,
+>>>>>>> Stashed changes
       "models": [
         {
           "id": "@cf/ai4bharat/indictrans2-en-indic-1B",
@@ -3705,7 +3733,11 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
+<<<<<<< Updated upstream
       "last_discovery_at": 1797636584,
+=======
+      "last_discovery_at": 1797636642,
+>>>>>>> Stashed changes
       "models": [
         {
           "id": "gemini-3.1-flash-lite",
@@ -4012,7 +4044,11 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
+<<<<<<< Updated upstream
       "last_discovery_at": 1797636584,
+=======
+      "last_discovery_at": 1797636642,
+>>>>>>> Stashed changes
       "models": [
         {
           "id": "allam-2-7b",
@@ -4472,7 +4508,11 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
+<<<<<<< Updated upstream
       "last_discovery_at": 1797636584,
+=======
+      "last_discovery_at": 1797636642,
+>>>>>>> Stashed changes
       "models": [
         {
           "id": "minimaxai/minimax-m3.1-flash",
@@ -5135,7 +5175,11 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
+<<<<<<< Updated upstream
       "last_discovery_at": 1797636584,
+=======
+      "last_discovery_at": 1797636642,
+>>>>>>> Stashed changes
       "models": [
         {
           "id": "beam",
@@ -6834,7 +6878,11 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
+<<<<<<< Updated upstream
       "last_discovery_at": 1797636584,
+=======
+      "last_discovery_at": 1797636642,
+>>>>>>> Stashed changes
       "models": [
         {
           "id": "liquid/lfm-3-1.7b:free",
@@ -7257,7 +7305,11 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
+<<<<<<< Updated upstream
       "last_discovery_at": 1797636584,
+=======
+      "last_discovery_at": 1797636642,
+>>>>>>> Stashed changes
       "models": [
         {
           "id": "GLM-5.3",
@@ -7506,7 +7558,11 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
+<<<<<<< Updated upstream
       "last_discovery_at": 1797636584,
+=======
+      "last_discovery_at": 1797636642,
+>>>>>>> Stashed changes
       "models": [
         {
           "id": "aisingapore/Llama-SEA-LION-v3.5-70B-R",
@@ -7639,7 +7695,11 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
+<<<<<<< Updated upstream
       "last_discovery_at": 1797636584,
+=======
+      "last_discovery_at": 1797636642,
+>>>>>>> Stashed changes
       "models": [
         {
           "id": "typhoon-v2.1-12b-instruct",
@@ -7772,7 +7832,11 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
+<<<<<<< Updated upstream
       "last_discovery_at": 1797636584,
+=======
+      "last_discovery_at": 1797636642,
+>>>>>>> Stashed changes
       "models": [
         {
           "id": "glm-4.5-flash",
@@ -7970,7 +8034,11 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
+<<<<<<< Updated upstream
       "last_discovery_at": 1797636584,
+=======
+      "last_discovery_at": 1797636642,
+>>>>>>> Stashed changes
       "models": [
         {
           "id": "agents-a1-free",
@@ -10787,7 +10855,11 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
+<<<<<<< Updated upstream
       "last_discovery_at": 1797636584,
+=======
+      "last_discovery_at": 1797636642,
+>>>>>>> Stashed changes
       "models": [
         {
           "id": "Atria-Dawn",
@@ -10862,7 +10934,11 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
+<<<<<<< Updated upstream
       "last_discovery_at": 1797636584,
+=======
+      "last_discovery_at": 1797636642,
+>>>>>>> Stashed changes
       "models": []
     },
     {
@@ -10878,11 +10954,19 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
+<<<<<<< Updated upstream
       "last_discovery_at": 1797636584,
       "models": [
         {
           "id": "auto:free",
           "canonical_id": "auto:free",
+=======
+      "last_discovery_at": 1797636642,
+      "models": [
+        {
+          "id": "auto:free",
+          "canonical_id": "auto-free",
+>>>>>>> Stashed changes
           "context_length": 0,
           "supports_tools": null,
           "supports_vision": false,
@@ -11417,7 +11501,11 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
+<<<<<<< Updated upstream
       "last_discovery_at": 1797636584,
+=======
+      "last_discovery_at": 1797636642,
+>>>>>>> Stashed changes
       "models": [
         {
           "id": "MiniMaxAI/MiniMax-M2.7",
@@ -11632,7 +11720,11 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
+<<<<<<< Updated upstream
       "last_discovery_at": 1797636584,
+=======
+      "last_discovery_at": 1797636642,
+>>>>>>> Stashed changes
       "models": [
         {
           "id": "beam-1-0-contributor:free",
@@ -12229,7 +12321,11 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
+<<<<<<< Updated upstream
       "last_discovery_at": 1797636584,
+=======
+      "last_discovery_at": 1797636642,
+>>>>>>> Stashed changes
       "models": [
         {
           "id": "kilo-auto/free",
@@ -12729,7 +12825,11 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
+<<<<<<< Updated upstream
       "last_discovery_at": 1797636584,
+=======
+      "last_discovery_at": 1797636642,
+>>>>>>> Stashed changes
       "models": [
         {
           "id": "gemma4:31b",
@@ -12866,7 +12966,11 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
+<<<<<<< Updated upstream
       "last_discovery_at": 1797636584,
+=======
+      "last_discovery_at": 1797636642,
+>>>>>>> Stashed changes
       "models": [
         {
           "id": "glm-5.3-flash-free",
@@ -13005,7 +13109,11 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
+<<<<<<< Updated upstream
       "last_discovery_at": 1797636584,
+=======
+      "last_discovery_at": 1797636642,
+>>>>>>> Stashed changes
       "models": [
         {
           "id": "deepseek/deepseek-v4.1-flash-1214-free",
@@ -13138,7 +13246,11 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
+<<<<<<< Updated upstream
       "last_discovery_at": 1797636584,
+=======
+      "last_discovery_at": 1797636642,
+>>>>>>> Stashed changes
       "models": [
         {
           "id": "openai-fast",
@@ -13177,7 +13289,11 @@
           "identity_attempted_at": null,
           "identity_notes": null,
           "added_at": 1795110617,
+<<<<<<< Updated upstream
           "last_verified": 1797636583,
+=======
+          "last_verified": 1797636641,
+>>>>>>> Stashed changes
           "latency_ms": null,
           "latency_measured_at": null,
           "latency_samples": [],
@@ -13213,7 +13329,11 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
+<<<<<<< Updated upstream
       "last_discovery_at": 1797636584,
+=======
+      "last_discovery_at": 1797636642,
+>>>>>>> Stashed changes
       "models": [
         {
           "id": "google/gemma-4-31b-it",
@@ -13473,7 +13593,11 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
+<<<<<<< Updated upstream
       "last_discovery_at": 1797636584,
+=======
+      "last_discovery_at": 1797636642,
+>>>>>>> Stashed changes
       "models": [
         {
           "id": "deepseek-v4-flash:free",
@@ -14132,7 +14256,11 @@
       "verification": "researched_unverified"
     }
   ],
+<<<<<<< Updated upstream
   "updated_at": "2026-12-18T23:30:03Z",
+=======
+  "updated_at": "2026-12-18T23:30:56Z",
+>>>>>>> Stashed changes
   "providers": [
     {
       "id": "openrouter",

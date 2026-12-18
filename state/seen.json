@@ -717,7 +717,11 @@
       "baseline_done": false,
       "dead": {},
       "last_canary_at": 0,
+<<<<<<< Updated upstream
       "last_promo_at": 1797636584,
+=======
+      "last_promo_at": 1797636642,
+>>>>>>> Stashed changes
       "pending": [],
       "promo_cursor": 69,
       "snapshot_taken": false,
