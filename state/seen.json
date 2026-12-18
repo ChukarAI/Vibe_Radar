@@ -353,9 +353,19 @@
     "hn:50950890": 1797601756,
     "hn:50951233": 1797601756,
     "hn:50951396": 1797601756,
+    "hn:50951707": 1797613080,
+    "hn:50952334": 1797613080,
+    "hn:50952781": 1797613080,
+    "hn:50953086": 1797613080,
+    "hn:50953091": 1797613080,
+    "hn:50953295": 1797613080,
+    "hn:50953529": 1797613080,
+    "hn:50953568": 1797613080,
+    "hn:50953720": 1797613080,
     "rss:cloudflare:https://blog.cloudflare.com/1111-withdrawal-from-belgium/": 1797239863,
     "rss:cloudflare:https://blog.cloudflare.com/adapting-to-ai-penetration-testing-orchestrators/": 1795155400,
     "rss:cloudflare:https://blog.cloudflare.com/ai-discovery/": 1796893627,
+    "rss:cloudflare:https://blog.cloudflare.com/bgp-during-rpki-outage/": 1797613080,
     "rss:cloudflare:https://blog.cloudflare.com/consent-aware-rum-zaraz/": 1796986503,
     "rss:cloudflare:https://blog.cloudflare.com/crawler-waste-freshness/": 1797439538,
     "rss:cloudflare:https://blog.cloudflare.com/freedom-on-the-net/": 1796965077,
@@ -518,6 +528,7 @@
     "rss:openai:https://openai.com/index/how-we-measure-alignment": 1796750738,
     "rss:openai:https://openai.com/index/inside-the-codex-sandbox": 1795110620,
     "rss:openai:https://openai.com/index/introducing-gpt-6-3-astra": 1797239863,
+    "rss:openai:https://openai.com/index/introducing-gpt-live-1-2": 1797613080,
     "rss:openai:https://openai.com/index/introducing-medchembench": 1795505461,
     "rss:openai:https://openai.com/index/introducing-shirudo": 1796042207,
     "rss:openai:https://openai.com/index/investing-in-san-francisco-housing": 1797239863,
@@ -691,9 +702,9 @@
       "baseline_done": false,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1797602286,
+      "last_promo_at": 1797613081,
       "pending": [],
-      "promo_cursor": 41,
+      "promo_cursor": 45,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -823,6 +834,10 @@
         "z-ai/glm-5.3:free": [
           3,
           1797398577
+        ],
+        "~z-ai/glm-latest:free": [
+          1,
+          1797613081
         ]
       }
     },
