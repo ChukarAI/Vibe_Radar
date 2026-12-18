@@ -336,6 +336,10 @@
     "hn:50940680": 1797534054,
     "hn:50940685": 1797534053,
     "hn:50941258": 1797539102,
+    "hn:50942296": 1797552052,
+    "hn:50942974": 1797552052,
+    "hn:50943180": 1797552052,
+    "hn:50943407": 1797552052,
     "rss:cloudflare:https://blog.cloudflare.com/1111-withdrawal-from-belgium/": 1797239863,
     "rss:cloudflare:https://blog.cloudflare.com/adapting-to-ai-penetration-testing-orchestrators/": 1795155400,
     "rss:cloudflare:https://blog.cloudflare.com/ai-discovery/": 1796893627,
@@ -439,6 +443,7 @@
     "rss:huggingface:https://huggingface.co/blog/nvidia/autofa": 1796260622,
     "rss:huggingface:https://huggingface.co/blog/nvidia/building-on-nemotron-35-parse-open-data-fine-tunin": 1796042207,
     "rss:huggingface:https://huggingface.co/blog/nvidia/microduck-obstacle-avoidance": 1795655888,
+    "rss:huggingface:https://huggingface.co/blog/nvidia/nemotron-decide-handoff": 1797552052,
     "rss:huggingface:https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model": 1797439538,
     "rss:huggingface:https://huggingface.co/blog/nvidia/open-data-behind-nemotron-models": 1797325609,
     "rss:huggingface:https://huggingface.co/blog/nvidia/simready-assets-robot-pick-and-place": 1795155400,
@@ -659,9 +664,9 @@
       "baseline_done": false,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1797539103,
+      "last_promo_at": 1797552054,
       "pending": [],
-      "promo_cursor": 52,
+      "promo_cursor": 56,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -754,12 +759,12 @@
     "kilo": {
       "auth_holds": {},
       "baseline_done": true,
-      "dead": {
-        "~z-ai/glm-latest:free": 1797374305
-      },
+      "dead": {},
       "last_canary_at": 0,
       "last_promo_at": 0,
-      "pending": [],
+      "pending": [
+        "~z-ai/glm-latest:free"
+      ],
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {
@@ -782,6 +787,10 @@
         "z-ai/glm-5.3:free": [
           3,
           1797398577
+        ],
+        "~z-ai/glm-latest:free": [
+          1,
+          1797552054
         ]
       }
     },
@@ -841,18 +850,20 @@
       "auth_holds": {},
       "baseline_done": true,
       "dead": {
-        "bigcode/starcoder2-15b": 1797374305,
-        "google/gemma-3-12b-it": 1797374305,
-        "google/gemma-3-4b-it": 1797374305,
-        "nvidia/cosmos-reason2-8b": 1797374305,
+        "bigcode/starcoder2-15b": 1797552054,
+        "google/gemma-3-12b-it": 1797552054,
+        "google/gemma-3-4b-it": 1797552054,
+        "nvidia/cosmos-reason2-8b": 1797552054,
         "nvidia/ising-calibration-1.5-31b": 1797464344,
-        "nvidia/llama-3.1-nemotron-safety-guard-8b-v3": 1797374305,
-        "nvidia/nemotron-3.5-decision-8b": 1797374305,
-        "perplexity-ai/pplx-decider-v1.3": 1797374305
+        "nvidia/llama-3.1-nemotron-safety-guard-8b-v3": 1797552054,
+        "nvidia/nemotron-3.5-decision-8b": 1797552054
       },
       "last_canary_at": 0,
       "last_promo_at": 0,
-      "pending": [],
+      "pending": [
+        "perplexity-ai/pplx-decider-v1.3",
+        "stepfun-ai/step-5-preview"
+      ],
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {
