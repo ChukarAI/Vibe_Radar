@@ -209,6 +209,19 @@ def _provider_skeleton(spec, base_url: str) -> dict:
     }
 
 
+def _carry_stated(fresh: dict, old: dict | None) -> None:
+    """Fresh stated metadata wins; the previous stated value is only a
+    fallback for sweeps where the payload states nothing (a catalog sync
+    must not blank context/tools/vision it already knew)."""
+    if not old:
+        return
+    if not fresh.get("context_length") and old.get("context_length"):
+        fresh["context_length"] = old["context_length"]
+    for field in ("supports_tools", "supports_vision"):
+        if fresh.get(field) is None and old.get(field) is not None:
+            fresh[field] = old[field]
+
+
 def _run_catalog_only(adapter, entry: dict, discovered: list[dict], now: int) -> None:
     """Offer sync: replace the model list with the fresh public catalog.
 
@@ -225,8 +238,7 @@ def _run_catalog_only(adapter, entry: dict, discovered: list[dict], now: int) ->
         fresh = _model_entry(adapter.spec, model, old["added_at"] if old else now)
         fresh["identity"] = "unknown"
         fresh["last_verified"] = None
-        if old and old.get("context_length"):
-            fresh["context_length"] = old["context_length"]
+        _carry_stated(fresh, old)
         models.append(fresh)
     entry["models"] = sorted(models, key=lambda m: m["id"])
 
@@ -269,8 +281,7 @@ def _run_canary(adapter, entry: dict, pstate: dict, discovered: list[dict], now:
         fresh["identity"] = "verified"  # Tier A: provider health is the proof
         fresh["identity_checked_at"] = now
         fresh["last_verified"] = now
-        if old and old.get("supports_tools") is not None:
-            fresh["supports_tools"] = old["supports_tools"]
+        _carry_stated(fresh, old)
         if old and old.get("latency_ms") is not None:
             # Canary models ride provider health; carry the last real
             # per-model latency instead of blanking it every sweep.

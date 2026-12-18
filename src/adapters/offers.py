@@ -10,6 +10,7 @@ import logging
 
 from .. import config
 from .base import BaseAdapter, ProviderSpec, empty_probe
+from .openai_compat import stated_metadata
 
 log = logging.getLogger(__name__)
 
@@ -68,7 +69,7 @@ class AiHubMixAdapter(CatalogOnlyAdapter):
             pricing = raw.get("pricing") if isinstance(raw.get("pricing"), dict) else {}
             zero = _num(pricing.get("input")) == 0 and _num(pricing.get("output")) == 0
             if zero or mid.endswith("-free"):
-                out.append({"id": mid, "context_length": 0, "supports_tools": None})
+                out.append(stated_metadata(raw, mid))
         log.info("aihubmix: %d free offer models", len(out))
         return out
 
@@ -133,7 +134,7 @@ class CerebrasAdapter(CatalogOnlyAdapter):
         out = []
         for raw in payload.get("data") or []:
             if isinstance(raw, dict) and isinstance(raw.get("id"), str):
-                out.append({"id": raw["id"], "context_length": 0, "supports_tools": None})
+                out.append(stated_metadata(raw, raw["id"]))
         log.info("cerebras: %d offer models", len(out))
         return out
 
@@ -170,7 +171,7 @@ class DahlAdapter(CatalogOnlyAdapter):
         out = []
         for raw in payload.get("data") or []:
             if isinstance(raw, dict) and isinstance(raw.get("id"), str):
-                out.append({"id": raw["id"], "context_length": 0, "supports_tools": None})
+                out.append(stated_metadata(raw, raw["id"]))
         log.info("dahl: %d offer models", len(out))
         return out
 
@@ -203,7 +204,7 @@ class SambaNovaOfferAdapter(CatalogOnlyAdapter):
         out = []
         for raw in payload.get("data") or []:
             if isinstance(raw, dict) and isinstance(raw.get("id"), str):
-                out.append({"id": raw["id"], "context_length": 0, "supports_tools": None})
+                out.append(stated_metadata(raw, raw["id"]))
         log.info("sambanova: %d offer models", len(out))
         return out
 
@@ -235,6 +236,6 @@ class OllamaOfferAdapter(CatalogOnlyAdapter):
         out = []
         for raw in payload.get("data") or []:
             if isinstance(raw, dict) and isinstance(raw.get("id"), str):
-                out.append({"id": raw["id"], "context_length": 0, "supports_tools": None})
+                out.append(stated_metadata(raw, raw["id"]))
         log.info("ollama: %d offer models", len(out))
         return out

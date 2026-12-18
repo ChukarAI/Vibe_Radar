@@ -182,6 +182,41 @@ class GroqAdapter(OpenAICompatAdapter):
         )
 
 
+def _cloudflare_stated(item: dict) -> dict:
+    """Stated metadata from a Workers AI models/search item.
+
+    The catalog item carries a properties list of {property_id, value}
+    pairs (values often strings). Only stated values are read —
+    context_window, function_calling, vision; anything absent or in an
+    unrecognised shape stays 0/None, never guessed from the model name.
+    """
+    props = {}
+    raw_props = item.get("properties")
+    if isinstance(raw_props, list):
+        for prop in raw_props:
+            if isinstance(prop, dict) and isinstance(prop.get("property_id"), str):
+                props[prop["property_id"]] = prop.get("value")
+    elif isinstance(raw_props, dict):
+        props = raw_props
+
+    def _bool(value):
+        if isinstance(value, bool):
+            return value
+        if isinstance(value, str) and value.strip().lower() in ("true", "false"):
+            return value.strip().lower() == "true"
+        return None
+
+    try:
+        context = int(str(props.get("context_window")).replace(",", ""))
+    except (TypeError, ValueError):
+        context = 0
+    return {
+        "context_length": context if context > 0 else 0,
+        "supports_tools": _bool(props.get("function_calling")),
+        "supports_vision": _bool(props.get("vision")),
+    }
+
+
 class CloudflareAdapter(BaseAdapter):
     """Workers AI: full catalog discovery, canary probing only.
 
@@ -234,7 +269,7 @@ class CloudflareAdapter(BaseAdapter):
                 continue
             if any(marker in name.lower() for marker in self._SKIP):
                 continue
-            out.append({"id": name, "context_length": 0, "supports_tools": None})
+            out.append({"id": name, **_cloudflare_stated(item)})
         log.info("cloudflare: %d chat models discovered", len(out))
         return out
 

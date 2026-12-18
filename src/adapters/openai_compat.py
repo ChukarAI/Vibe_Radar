@@ -15,26 +15,103 @@ from .base import BaseAdapter, ProviderSpec, empty_probe
 log = logging.getLogger(__name__)
 
 
+def _modalities(value) -> list | None:
+    """Modality list from a list or a comma/plus string (AiHubMix states
+    input_modalities as "text,image"); None when nothing is stated."""
+    if isinstance(value, list):
+        mods = [m.strip().lower() for m in value if isinstance(m, str) and m.strip()]
+        return mods or None
+    if isinstance(value, str) and value.strip():
+        mods = [m.strip().lower() for m in value.replace("+", ",").split(",")
+                if m.strip()]
+        return mods or None
+    return None
+
+
 def _supports_vision(raw: dict):
     """True/False only when provider metadata states it; else None.
 
-    Shapes seen: architecture.input_modalities (OpenRouter-style),
-    input_modalities/modalities lists, vision/supports_vision booleans
-    (Pollinations-style). Name-based guessing is never used.
+    Shapes seen live: architecture.input_modalities (OpenRouter-style),
+    architecture.modality "text+vision" (Cerebras), input_modalities as a
+    list or comma string (AiHubMix), capabilities.vision and
+    vision/supports_vision booleans. Name-based guessing is never used.
     """
     arch = raw.get("architecture")
     if isinstance(arch, dict):
-        mods = arch.get("input_modalities")
-        if isinstance(mods, list) and mods:
+        mods = _modalities(arch.get("input_modalities"))
+        if mods:
             return "image" in mods
+        mods = _modalities(arch.get("modality"))
+        if mods:
+            return "image" in mods or "vision" in mods
     for key in ("input_modalities", "modalities"):
-        mods = raw.get(key)
-        if isinstance(mods, list) and mods:
+        mods = _modalities(raw.get(key))
+        if mods:
             return "image" in mods
+    caps = raw.get("capabilities")
+    if isinstance(caps, dict) and isinstance(caps.get("vision"), bool):
+        return caps["vision"]
     for key in ("supports_vision", "vision"):
         if isinstance(raw.get(key), bool):
             return raw[key]
     return None
+
+
+def _supports_tools(raw: dict):
+    """True/False only when provider metadata states it; else None.
+
+    Shapes seen live: supported_parameters list (OpenRouter-style; absence
+    from the stated list is a stated False), tool_call boolean (AiHubMix),
+    tools_calling boolean (LLM7), capabilities.tools/function_calling
+    booleans (Cerebras). A supported_parameters dict (Cerebras) only counts
+    when it carries an explicit boolean tools entry.
+    """
+    params = raw.get("supported_parameters")
+    if isinstance(params, list):
+        return "tools" in params
+    if isinstance(params, dict) and isinstance(params.get("tools"), bool):
+        return params["tools"]
+    for key in ("tool_call", "tools_calling", "supports_tools"):
+        if isinstance(raw.get(key), bool):
+            return raw[key]
+    caps = raw.get("capabilities")
+    if isinstance(caps, dict):
+        for key in ("tools", "function_calling"):
+            if isinstance(caps.get(key), bool):
+                return caps[key]
+    return None
+
+
+def _context_length(raw: dict) -> int:
+    """Stated context window in tokens; 0 when nothing is stated.
+
+    Shapes seen live: context_length/context/max_context_length,
+    limits.max_context_length (Cerebras), context_window as an int or a
+    {"tokens": n} dict (LLM7).
+    """
+    candidates = [raw.get("context_length"), raw.get("context"),
+                  raw.get("max_context_length")]
+    limits = raw.get("limits")
+    if isinstance(limits, dict):
+        candidates += [limits.get("max_context_length"),
+                       limits.get("context_length")]
+    window = raw.get("context_window")
+    candidates.append(window.get("tokens") if isinstance(window, dict) else window)
+    for value in candidates:
+        parsed = _int_value(value)
+        if parsed > 0:
+            return parsed
+    return 0
+
+
+def stated_metadata(raw: dict, model_id: str) -> dict:
+    """Discovery entry carrying only metadata the provider itself states."""
+    return {
+        "id": model_id,
+        "context_length": _context_length(raw),
+        "supports_tools": _supports_tools(raw),
+        "supports_vision": _supports_vision(raw),
+    }
 
 _TOOL_DEF = [
     {
@@ -133,16 +210,7 @@ class OpenAICompatAdapter(BaseAdapter):
         mid = raw.get("id")
         if not isinstance(mid, str) or not mid:
             return None
-        params = raw.get("supported_parameters")
-        tools = ("tools" in params) if isinstance(params, list) else None
-        return {
-            "id": mid,
-            "context_length": _int_value(
-                raw.get("context_length", raw.get("context", raw.get("max_context_length")))
-            ),
-            "supports_tools": tools,
-            "supports_vision": _supports_vision(raw),
-        }
+        return stated_metadata(raw, mid)
 
     def discover(self) -> list[dict]:
         out = []
