@@ -623,6 +623,22 @@ def _emit_keyless_endpoint(catalog: dict, spec, entry: dict, now: int) -> None:
     })
 
 
+def _refresh_stated_model_fields(entry: dict, spec) -> None:
+    """Stated spec truth (limits/billing/tiers) refreshes every sweep on
+    every model, including carried entries — a corrected limit must not
+    wait for a re-probe to reach the catalog (Gemini/NaraRouter stale
+    limits, 2026-12-18). Probe-measured values still fill spec nulls."""
+    for m in entry.get("models", []):
+        if not isinstance(m, dict):
+            continue
+        old = m.get("limits") or {}
+        m["limits"] = merge_measured_limits(
+            spec.default_limits,
+            {k: v for k, v in old.items() if v is not None}
+            | {"limit_source": "measured"})
+        m["billing"] = normalize_billing(spec.default_billing)
+        m["tiers"] = normalize_tiers(spec.default_tiers)
+
 def run_adapters(state: dict, catalog: dict, deadline: float | None = None) -> dict:
     """Run every Round A adapter; returns a per-provider summary dict."""
     now = int(time.time())
@@ -659,6 +675,7 @@ def run_adapters(state: dict, catalog: dict, deadline: float | None = None) -> d
                     "claim_url": spec.claim_url,
                     "wire_format": spec.wire_format,
                 })
+                _refresh_stated_model_fields(previous[pid], spec)
                 _apply_freshness(previous[pid], False, now)
                 providers[pid] = previous[pid]
             continue
@@ -695,6 +712,7 @@ def run_adapters(state: dict, catalog: dict, deadline: float | None = None) -> d
                 _run_live(adapter, entry, pstate, discovered, now, deadline, identity_budget)
         except Exception as exc:  # noqa: BLE001
             log.warning("%s: runner crashed (non-fatal): %s", pid, exc)
+        _refresh_stated_model_fields(entry, spec)
         _apply_freshness(entry, bool(discovered), now)
         providers[pid] = entry
         if spec.keyless_name:
