@@ -666,9 +666,9 @@
       "baseline_done": false,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1797562329,
+      "last_promo_at": 1797562550,
       "pending": [],
-      "promo_cursor": 60,
+      "promo_cursor": 64,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -764,9 +764,7 @@
       "dead": {},
       "last_canary_at": 0,
       "last_promo_at": 0,
-      "pending": [
-        "~z-ai/glm-latest:free"
-      ],
+      "pending": [],
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {
@@ -789,10 +787,6 @@
         "z-ai/glm-5.3:free": [
           3,
           1797398577
-        ],
-        "~z-ai/glm-latest:free": [
-          2,
-          1797562329
         ]
       }
     },
