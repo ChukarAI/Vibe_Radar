@@ -192,14 +192,34 @@ class ClineAdapter(OpenAICompatAdapter):
 
 class AirforceAdapter(OpenAICompatAdapter):
     """1 RPM free tier: max 2 new probes per sweep, 61s pacing, 48h
-    reverify. $0 rows in the keyed /models payload."""
+    reverify. The /models list is public (verified keyless 2026-12-18:
+    673 rows); the free marker is NOT a zero price (price fields carry
+    the official per-million price even on free rows, so the old
+    zero-price marker matched 0) — it is access_tiers containing "free"
+    on a chat model the provider does not itself report down /
+    major_outage. tier == "free" alone is not enough: two rows carried
+    it with access_tiers ["paid_only"]. Keyless -> catalog sync;
+    keyed -> live probes."""
+
+    @staticmethod
+    def _is_free(raw: dict) -> bool:
+        if raw.get("supports_chat") is not True:
+            return False
+        if raw.get("status") in ("down", "major_outage"):
+            return False
+        access = raw.get("access_tiers")
+        if isinstance(access, list):
+            return "free" in access
+        return raw.get("tier") == "free"
 
     def __init__(self):
         spec = ProviderSpec(
             provider_id="airforce", name="Api.Airforce",
             base_url="https://api.airforce/v1",
             claim_url="https://api.airforce",
+            requires_key=True,  # calling needs a key; keyless_fallback only syncs the public catalog
             key_env="AIRFORCE_API_KEY",
+            keyless_fallback=True,
             max_new_probes_per_run=2,
             probe_pacing_secs=61,
             reverify_interval_secs=172800,
@@ -211,14 +231,7 @@ class AirforceAdapter(OpenAICompatAdapter):
             spec,
             "https://api.airforce/v1/models",
             "https://api.airforce/v1/chat/completions",
-            lambda raw: _zero_price_fields(raw, "price", "input_price", "output_price")
-            or (
-                isinstance(raw.get("pricing"), dict)
-                and _zero_price_fields(
-                    raw["pricing"], "prompt", "completion", "input", "output",
-                    "input_price", "output_price",
-                )
-            ),
+            self._is_free,
         )
 
 
@@ -441,6 +454,10 @@ class OrcaRouterAdapter(OpenAICompatAdapter):
     small against the 50/day allowance. Context length is not published
     in /v1/models, so it stays 0 (unknown) — which also keeps the
     identity needle test (and its prompt-cap 400) out of the way.
+    The /models list itself is public (verified keyless 2026-12-18:
+    216 rows, the two -free rows match the marker), so without a key
+    the adapter catalog-syncs instead of being skipped with a stale
+    carried entry; a key switches it to live probes.
     """
 
     def __init__(self):
@@ -448,7 +465,9 @@ class OrcaRouterAdapter(OpenAICompatAdapter):
             provider_id="orcarouter", name="OrcaRouter",
             base_url="https://api.orcarouter.ai/v1",
             claim_url="https://orcarouter.ai",
+            requires_key=True,  # calling needs a key; keyless_fallback only syncs the public catalog
             key_env="ORCAROUTER_API_KEY",
+            keyless_fallback=True,
             max_new_probes_per_run=4,
             default_billing=dict(_FREE_BILLING),
             default_limits={

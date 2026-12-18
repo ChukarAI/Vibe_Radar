@@ -62,16 +62,18 @@ def _supports_tools(raw: dict):
 
     Shapes seen live: supported_parameters list (OpenRouter-style; absence
     from the stated list is a stated False), tool_call boolean (AiHubMix),
-    tools_calling boolean (LLM7), capabilities.tools/function_calling
-    booleans (Cerebras). A supported_parameters dict (Cerebras) only counts
-    when it carries an explicit boolean tools entry.
+    tools_calling boolean (LLM7), supports_tool_calling boolean (Requesty,
+    2026-12-18), tools boolean (Pollinations), capabilities.tools/
+    function_calling booleans (Cerebras). A supported_parameters dict
+    (Cerebras) only counts when it carries an explicit boolean tools entry.
     """
     params = raw.get("supported_parameters")
     if isinstance(params, list):
         return "tools" in params
     if isinstance(params, dict) and isinstance(params.get("tools"), bool):
         return params["tools"]
-    for key in ("tool_call", "tools_calling", "supports_tools"):
+    for key in ("tool_call", "tools_calling", "supports_tools",
+                "supports_tool_calling", "tools"):
         if isinstance(raw.get(key), bool):
             return raw[key]
     caps = raw.get("capabilities")

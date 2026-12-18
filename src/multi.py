@@ -324,6 +324,22 @@ def _auth_block(pstate: dict, model_id: str, now: int) -> bool:
     return True
 
 
+def _refresh_stated_from_discovery(model_entry: dict, discovered: dict) -> None:
+    """Fresh provider-stated context/vision win; stated tools only fill
+    a gap (a probe-measured tools verdict outranks the catalog claim).
+    Applied every sweep, not only on a due reverify probe: stated
+    metadata is free to refresh and must not wait out the 24h reverify
+    cadence — or a transient probe — to reach the catalog (Requesty
+    context/vision stayed 0/None after the stated harvest landed
+    because its models were not due that sweep, 2026-12-18)."""
+    if discovered.get("context_length"):
+        model_entry["context_length"] = discovered["context_length"]
+    if model_entry.get("supports_tools") is None:
+        model_entry["supports_tools"] = discovered.get("supports_tools")
+    if discovered.get("supports_vision") is not None:
+        model_entry["supports_vision"] = discovered["supports_vision"]
+
+
 def _run_live(adapter, entry: dict, pstate: dict, discovered: list[dict],
               now: int, deadline: float | None, identity_budget: dict) -> None:
     spec = adapter.spec
@@ -333,6 +349,9 @@ def _run_live(adapter, entry: dict, pstate: dict, discovered: list[dict],
     pstate.setdefault("auth_holds", {})
     existing = {m["id"]: m for m in entry.get("models", [])}
     discovered_by_id = {m["id"]: m for m in discovered}
+    for mid, model_entry in existing.items():
+        if mid in discovered_by_id:
+            _refresh_stated_from_discovery(model_entry, discovered_by_id[mid])
     auth_hold = False
 
     def over_deadline() -> bool:
@@ -353,12 +372,6 @@ def _run_live(adapter, entry: dict, pstate: dict, discovered: list[dict],
         if outcome == "ok":
             pstate["strikes"].pop(mid, None)
             pstate["auth_holds"].pop(mid, None)
-            if discovered_by_id[mid].get("context_length"):
-                model_entry["context_length"] = discovered_by_id[mid]["context_length"]
-            if model_entry.get("supports_tools") is None:
-                model_entry["supports_tools"] = discovered_by_id[mid].get("supports_tools")
-            if discovered_by_id[mid].get("supports_vision") is not None:
-                model_entry["supports_vision"] = discovered_by_id[mid]["supports_vision"]
             _refresh_from_probe(model_entry, spec, probe, now)
         elif outcome == "auth":
             if _auth_block(pstate, mid, now):
@@ -577,11 +590,12 @@ def _keyless_provider_entries(catalog: dict, now: int) -> list[dict]:
     for endpoint in catalog.get("keyless_endpoints", []):
         name = endpoint.get("name", "")
         if name == "Pollinations Text":
+            stated = endpoint.get("model_metadata") or {}
             models = [{
                 "id": mid,
                 "context_length": 0,
-                "supports_tools": None,
-                "supports_vision": None,
+                "supports_tools": (stated.get(mid) or {}).get("supports_tools"),
+                "supports_vision": (stated.get(mid) or {}).get("supports_vision"),
                 "role_hint": role_hint(mid),
                 "category": config.CATEGORY_LLM_API,
                 "billing": normalize_billing({"offer_type": "free_tier", "requires_card": False, "requires_deposit": False}),

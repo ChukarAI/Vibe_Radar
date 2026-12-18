@@ -389,11 +389,24 @@ def reverify_catalog(catalog: dict, state: dict, api_key, deadline: float | None
             # the check payload when it names models, then chat-probe
             # each one; 429 is alive-but-limited, anything else strikes.
             listed = []
+            stated = {}
             if isinstance(payload, list):
                 for row in payload:
                     if isinstance(row, dict) and isinstance(row.get("name"), str) \
                             and row.get("tier") in (None, "anonymous"):
                         listed.append(row["name"])
+                        # Provider-stated capability flags ride along so
+                        # the catalog entry is not stuck at None
+                        # (Pollinations states tools/vision per model).
+                        meta = {}
+                        if isinstance(row.get("tools"), bool):
+                            meta["supports_tools"] = row["tools"]
+                        if isinstance(row.get("vision"), bool):
+                            meta["supports_vision"] = row["vision"]
+                        if meta:
+                            stated[row["name"]] = meta
+            if stated:
+                endpoint["model_metadata"] = stated
             current = [m if isinstance(m, str) else m.get("id")
                        for m in endpoint.get("models", [])]
             candidates = listed or [m for m in current if isinstance(m, str)]

@@ -3,9 +3,11 @@
 Free marker per docs.orcarouter.ai/routing/free-models: pricing block
 with a single zero per-request entry and no per-token prices.
 """
+import os
 import sys
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
@@ -38,7 +40,10 @@ class TestOrcaFreeMarker(unittest.TestCase):
 
 class TestOrcaSpec(unittest.TestCase):
     def test_spec_is_live_truly_free(self):
-        spec = OrcaRouterAdapter().spec
+        # Keyed: live probing. Keyless: catalog sync of the public
+        # /models list (verified 2026-12-18), never a stale carry.
+        with mock.patch.dict(os.environ, {"ORCAROUTER_API_KEY": "test-key"}):
+            spec = OrcaRouterAdapter().spec
         self.assertEqual(spec.provider_id, "orcarouter")
         self.assertEqual(spec.access_section, "truly_free")
         self.assertEqual(spec.probe_mode, "live")
