@@ -164,7 +164,8 @@ main {
 .card-title {
   font-size: 15px;
   font-weight: 700;
-  word-break: break-all;
+  word-break: normal;
+  overflow-wrap: break-word;
 }
 
 .badges { display: flex; flex-wrap: wrap; gap: 6px; }

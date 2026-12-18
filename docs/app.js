@@ -14,6 +14,8 @@
     providersSection: document.getElementById("providers-section"),
     providers: document.getElementById("providers"),
     providersEmpty: document.getElementById("providers-empty"),
+    infraSection: document.getElementById("infra-section"),
+    infra: document.getElementById("infra"),
     updated: document.getElementById("status-updated"),
     counts: document.getElementById("status-counts"),
     toast: document.getElementById("toast")
@@ -430,6 +432,50 @@
       keyless.forEach(function (ep) { els.keyless.appendChild(keylessCard(ep)); });
       els.keylessSection.hidden = false;
     }
+    var rawInfra = state.catalog && state.catalog.infra_catalog;
+    var infra = Array.isArray(rawInfra)
+      ? rawInfra.filter(function (e) { return e && typeof e === "object"; })
+          .slice().sort(function (a, b) { return (a.rank || 999) - (b.rank || 999); })
+      : [];
+    els.infra.textContent = "";
+    if (infra.length) {
+      infra.forEach(function (e) { els.infra.appendChild(infraCard(e)); });
+      els.infraSection.hidden = false;
+    }
+  }
+
+  function infraCard(entry) {
+    var card = el("article", "card provider-card");
+    var head = el("div", "card-head");
+    head.appendChild(el("div", "card-title", entry.name || entry.id));
+    var badges = el("div", "badges");
+    badges.appendChild(el("span", "badge fact", "#" + (entry.rank || "?") + " " + String(entry.category || "host").toUpperCase()));
+    badges.appendChild(el("span", "badge status-catalog", "RESEARCHED · UNVERIFIED"));
+    if (entry.card === false) badges.appendChild(el("span", "badge fact", "NO CARD"));
+    if (entry.kyc === false) badges.appendChild(el("span", "badge fact", "NO KYC"));
+    if (entry.phone === false) badges.appendChild(el("span", "badge fact", "NO PHONE"));
+    if (entry.commercial === true) badges.appendChild(el("span", "badge fact", "COMMERCIAL OK"));
+    if (entry.commercial === false) badges.appendChild(el("span", "badge fact", "NON-COMMERCIAL"));
+    head.appendChild(badges);
+    card.appendChild(head);
+    var specs = [];
+    if (entry.vcpu) specs.push(entry.vcpu + " vCPU");
+    if (entry.ram_mb) specs.push(entry.ram_mb >= 1024 ? (entry.ram_mb / 1024) + " GB RAM" : entry.ram_mb + " MB RAM");
+    if (entry.storage_gb) specs.push(entry.storage_gb + " GB storage");
+    if (entry.monthly_limit) specs.push(entry.monthly_limit);
+    if (specs.length) card.appendChild(el("p", "card-summary", specs.join(" · ")));
+    if (entry.sleep) card.appendChild(el("p", "card-summary", "Sleep: " + entry.sleep));
+    if (entry.wake) card.appendChild(el("p", "card-summary", "Wake: " + entry.wake));
+    var actions = el("div", "card-actions");
+    var url = safeUrl(entry.claim_url);
+    if (url) {
+      var link = el("a", "claim-link", "GET ACCESS ↗");
+      link.href = url; link.target = "_blank"; link.rel = "noopener noreferrer";
+      actions.appendChild(link);
+    }
+    if (entry.checked_at) actions.appendChild(el("span", "card-meta", "CHECKED " + entry.checked_at));
+    card.appendChild(actions);
+    return card;
   }
 
   function buildDeals(feed, catalog) {
