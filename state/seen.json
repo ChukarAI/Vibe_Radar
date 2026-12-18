@@ -411,6 +411,7 @@
     "rss:google_ai:https://developers.googleblog.com/evaluating-sandbox-agents-with-harbor-on-gemini-platform/": 1797464343,
     "rss:google_ai:https://developers.googleblog.com/from-files-to-cited-answers-in-one-api-call-managed-ingestion-and-searchdocuments-in-agent-retrieval/": 1796709210,
     "rss:google_ai:https://developers.googleblog.com/gemini-hydrogen-for-robotics/": 1795195516,
+    "rss:google_ai:https://developers.googleblog.com/go-agentic-across-robotics-domains-with-gemini-helium-and-google-antigravity/": 1797613383,
     "rss:google_ai:https://developers.googleblog.com/how-payermax-lifted-checkout-conversion-by-63-and-payment-success-rate-by-38-with-the-dynamic-google-pay-button/": 1796750738,
     "rss:google_ai:https://developers.googleblog.com/how-to-handle-user-connector-and-agent-auth-in-gemini-enterprise-with-a-custom-ui/": 1796211667,
     "rss:google_ai:https://developers.googleblog.com/how-to-securely-connect-internal-cloud-run-mcp-servers-to-gemini-enterprise/": 1796568802,
@@ -702,9 +703,9 @@
       "baseline_done": false,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1797613081,
+      "last_promo_at": 1797613384,
       "pending": [],
-      "promo_cursor": 45,
+      "promo_cursor": 49,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -836,8 +837,8 @@
           1797398577
         ],
         "~z-ai/glm-latest:free": [
-          1,
-          1797613081
+          2,
+          1797613384
         ]
       }
     },
