@@ -1,5 +1,5 @@
 {
-  "generated_at": 1797568248,
+  "generated_at": 1797569302,
   "provider_models": [
     {
       "id": "liquid/lfm-3-1.7b:free",
@@ -54,7 +54,11 @@
       "supports_vision": false,
       "tier": null,
       "quality_score": null,
-      "quality_source": null
+      "quality_source": null,
+      "coding_rating": null,
+      "coding_source": null,
+      "webdev_rating": null,
+      "webdev_source": null
     },
     {
       "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
@@ -109,7 +113,11 @@
       "supports_vision": true,
       "tier": null,
       "quality_score": null,
-      "quality_source": null
+      "quality_source": null,
+      "coding_rating": null,
+      "coding_source": null,
+      "webdev_rating": null,
+      "webdev_source": null
     },
     {
       "id": "nvidia/nemotron-3-ultra-550b-a55b:free",
@@ -164,7 +172,11 @@
       "supports_vision": false,
       "tier": "standard",
       "quality_score": 0.5385,
-      "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+      "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+      "coding_rating": 1473.8,
+      "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+      "webdev_rating": null,
+      "webdev_source": null
     },
     {
       "id": "nvidia/nemotron-3.5-lightning:free",
@@ -219,7 +231,11 @@
       "supports_vision": false,
       "tier": "standard",
       "quality_score": 0.4302,
-      "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+      "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+      "coding_rating": 1427.3,
+      "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+      "webdev_rating": null,
+      "webdev_source": null
     },
     {
       "id": "nvidia/nemotron-3.5-super-vl:free",
@@ -274,7 +290,11 @@
       "supports_vision": true,
       "tier": "standard",
       "quality_score": 0.5217,
-      "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+      "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+      "coding_rating": 1460.8,
+      "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+      "webdev_rating": 1404.2,
+      "webdev_source": "lmarena:webdev/overall@2026-12-15"
     },
     {
       "id": "recursive/flint-v1.1:free",
@@ -329,7 +349,11 @@
       "supports_vision": false,
       "tier": null,
       "quality_score": null,
-      "quality_source": null
+      "quality_source": null,
+      "coding_rating": null,
+      "coding_source": null,
+      "webdev_rating": null,
+      "webdev_source": null
     },
     {
       "id": "z-ai/glm-5.3:free",
@@ -384,7 +408,11 @@
       "supports_vision": false,
       "tier": "strong",
       "quality_score": 0.6152,
-      "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+      "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+      "coding_rating": 1522.6,
+      "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+      "webdev_rating": 1621.7,
+      "webdev_source": "lmarena:webdev/overall@2026-12-15"
     },
     {
       "id": "~recursive/flint-latest:free",
@@ -439,7 +467,11 @@
       "supports_vision": false,
       "tier": null,
       "quality_score": null,
-      "quality_source": null
+      "quality_source": null,
+      "coding_rating": null,
+      "coding_source": null,
+      "webdev_rating": null,
+      "webdev_source": null
     },
     {
       "id": "~z-ai/glm-latest:free",
@@ -494,7 +526,11 @@
       "supports_vision": false,
       "tier": null,
       "quality_score": null,
-      "quality_source": null
+      "quality_source": null,
+      "coding_rating": null,
+      "coding_source": null,
+      "webdev_rating": null,
+      "webdev_source": null
     }
   ],
   "keyless_endpoints": [
@@ -517,12 +553,16 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         }
       ],
       "notes": "OpenAI-compatible, no key required. Rate limited; community funded.",
       "added_at": 1795110617,
-      "last_verified": 1797568215
+      "last_verified": 1797569275
     },
     {
       "name": "Kilo Gateway",
@@ -543,7 +583,11 @@
           "success_rate": 1.0,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
@@ -559,7 +603,11 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "nvidia/nemotron-3-ultra-550b-a55b:free",
@@ -575,7 +623,11 @@
           "success_rate": null,
           "tier": "standard",
           "quality_score": 0.5385,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1473.8,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "nvidia/nemotron-3.5-lightning:free",
@@ -591,7 +643,11 @@
           "success_rate": null,
           "tier": "standard",
           "quality_score": 0.4302,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1427.3,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "nvidia/nemotron-3.5-super-vl:free",
@@ -607,7 +663,11 @@
           "success_rate": null,
           "tier": "standard",
           "quality_score": 0.5217,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1460.8,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": 1404.2,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         },
         {
           "id": "recursive/flint-v1.1:free",
@@ -623,7 +683,11 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "~recursive/flint-latest:free",
@@ -639,7 +703,11 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "~z-ai/glm-latest:free",
@@ -655,12 +723,16 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         }
       ],
       "notes": "Keyless free models via Kilo Gateway; an optional API key raises limits.",
       "added_at": 1796200728,
-      "last_verified": 1797568216,
+      "last_verified": 1797569276,
       "source": "adapter"
     },
     {
@@ -682,7 +754,11 @@
           "success_rate": null,
           "tier": "strong",
           "quality_score": 0.5748,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1502.3,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": 1371.1,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         },
         {
           "id": "gpt-oss:20b",
@@ -698,12 +774,16 @@
           "success_rate": null,
           "tier": "weak",
           "quality_score": 0.3835,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1367.9,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": null,
+          "webdev_source": null
         }
       ],
       "notes": "Keyless free models via LLM7; an optional API key raises limits.",
       "added_at": 1797374305,
-      "last_verified": 1797568216,
+      "last_verified": 1797569276,
       "source": "adapter"
     }
   ],
@@ -721,7 +801,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1797568216,
+      "last_discovery_at": 1797569276,
       "models": [
         {
           "id": "gpt-oss-120b",
@@ -771,7 +851,11 @@
           "success_rate": null,
           "tier": "standard",
           "quality_score": 0.4309,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1389.4,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "inkling-2-small",
@@ -821,7 +905,11 @@
           "success_rate": null,
           "tier": "standard",
           "quality_score": 0.5168,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1487.0,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": 1639.1,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         },
         {
           "id": "qwen-3.8-27b",
@@ -871,7 +959,11 @@
           "success_rate": null,
           "tier": "standard",
           "quality_score": 0.5501,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1498.9,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": 1590.5,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         }
       ]
     },
@@ -888,7 +980,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1797568216,
+      "last_discovery_at": 1797569276,
       "models": [
         {
           "id": "google/gemma-4-26b-a4b-it:free",
@@ -938,7 +1030,11 @@
           "success_rate": null,
           "tier": "standard",
           "quality_score": 0.5543,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1483.3,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": 1358.0,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         },
         {
           "id": "google/gemma-4-31b-it:free",
@@ -988,7 +1084,11 @@
           "success_rate": null,
           "tier": "strong",
           "quality_score": 0.5748,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1502.3,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": 1371.1,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         },
         {
           "id": "google/lyria-3-clip-preview",
@@ -1038,7 +1138,11 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "google/lyria-3-pro-preview",
@@ -1088,7 +1192,11 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "google/lyria-4",
@@ -1138,7 +1246,11 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "openrouter/free",
@@ -1188,7 +1300,11 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "scaledown/toolcall-fast:free",
@@ -1238,7 +1354,11 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "scaledown/toolcall:free",
@@ -1288,7 +1408,11 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "z-ai/glm-5.3:free",
@@ -1338,7 +1462,11 @@
           "success_rate": null,
           "tier": "strong",
           "quality_score": 0.6152,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1522.6,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": 1621.7,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         },
         {
           "id": "~z-ai/glm-latest:free",
@@ -1388,7 +1516,11 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         }
       ]
     },
@@ -1405,7 +1537,7 @@
       "category": "llm_api",
       "wire_format": "cloudflare_workers_ai",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797568216,
+      "last_discovery_at": 1797569276,
       "models": [
         {
           "id": "@cf/ai4bharat/indictrans2-en-indic-1B",
@@ -1455,7 +1587,11 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "@cf/aisingapore/gemma-sea-lion-v4-27b-it",
@@ -1505,7 +1641,11 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "@cf/baai/bge-base-en-v1.5",
@@ -1555,7 +1695,11 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "@cf/baai/bge-large-en-v1.5",
@@ -1605,7 +1749,11 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "@cf/baai/bge-m3",
@@ -1655,7 +1803,11 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "@cf/baai/bge-small-en-v1.5",
@@ -1705,7 +1857,11 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "@cf/cloudflare/clairic",
@@ -1755,7 +1911,11 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "@cf/cloudflare/clairic-flash",
@@ -1805,7 +1965,11 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "@cf/cloudflare/clef",
@@ -1855,7 +2019,11 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "@cf/cloudflare/clef-2",
@@ -1905,7 +2073,11 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "@cf/cloudflare/clef-flash",
@@ -1955,7 +2127,11 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "@cf/cloudflare/clef-omni",
@@ -2005,7 +2181,11 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "@cf/daily-co/phonellm-mini-alpha-2",
@@ -2055,7 +2235,11 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "@cf/deepgram/nova-3",
@@ -2105,7 +2289,11 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
@@ -2153,9 +2341,13 @@
           "latency_p50_ms": null,
           "samples": 0,
           "success_rate": null,
-          "tier": null,
-          "quality_score": null,
-          "quality_source": null
+          "tier": "strong",
+          "quality_score": 0.6171,
+          "quality_source": "epoch:eci@2026-12-18",
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": 1656.2,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         },
         {
           "id": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
@@ -2203,9 +2395,13 @@
           "latency_p50_ms": null,
           "samples": 0,
           "success_rate": null,
-          "tier": null,
-          "quality_score": null,
-          "quality_source": null
+          "tier": "strong",
+          "quality_score": 0.603,
+          "quality_source": "epoch:eci@2026-12-18",
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": 1709.6,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         },
         {
           "id": "@cf/google/gemma-4-26b-a4b-it",
@@ -2255,7 +2451,11 @@
           "success_rate": null,
           "tier": "standard",
           "quality_score": 0.5543,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1483.3,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": 1358.0,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         },
         {
           "id": "@cf/huggingface/distilbert-sst-2-int8",
@@ -2305,7 +2505,11 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "@cf/ibm-granite/granite-4.0-h-micro",
@@ -2355,7 +2559,11 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "@cf/leonardo/lucid-origin",
@@ -2405,7 +2613,11 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "@cf/meta/llama-3.2-11b-vision-instruct",
@@ -2455,7 +2667,11 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
@@ -2505,7 +2721,11 @@
           "success_rate": null,
           "tier": "weak",
           "quality_score": 0.3844,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1345.7,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "@cf/meta/llama-4-scout-17b-16e-instruct",
@@ -2555,7 +2775,11 @@
           "success_rate": null,
           "tier": "weak",
           "quality_score": 0.3888,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1361.9,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "@cf/meta/llama-guard-3-8b",
@@ -2605,7 +2829,11 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "@cf/meta/m2m100-1.2b",
@@ -2655,7 +2883,11 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "@cf/mistral/mistral-7b-instruct-v0.2-lora",
@@ -2705,7 +2937,11 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "@cf/mistralai/mistral-small-3.1-24b-instruct",
@@ -2755,7 +2991,11 @@
           "success_rate": null,
           "tier": "weak",
           "quality_score": 0.3634,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1360.7,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "@cf/moondream/moondream3.1-9B-A2B",
@@ -2805,7 +3045,11 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "@cf/openai/gpt-oss-120b",
@@ -2855,7 +3099,11 @@
           "success_rate": null,
           "tier": "standard",
           "quality_score": 0.4309,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1389.4,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "@cf/openai/gpt-oss-20b",
@@ -2905,7 +3153,11 @@
           "success_rate": null,
           "tier": "weak",
           "quality_score": 0.3835,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1367.9,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "@cf/pipecat-ai/smart-turn-v2",
@@ -2955,7 +3207,11 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "@cf/qwen/qwen2.5-coder-32b-instruct",
@@ -3005,7 +3261,11 @@
           "success_rate": null,
           "tier": "weak",
           "quality_score": 0.3221,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1341.8,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "@cf/qwen/qwen3.8-27b",
@@ -3055,7 +3315,11 @@
           "success_rate": null,
           "tier": "standard",
           "quality_score": 0.5501,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1498.9,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": 1590.5,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         },
         {
           "id": "@cf/swiss-ai/apertus-v1.5-8b",
@@ -3105,7 +3369,11 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "@cf/thinkingmachines/inkling-2-small",
@@ -3155,7 +3423,11 @@
           "success_rate": null,
           "tier": "standard",
           "quality_score": 0.5168,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1487.0,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": 1639.1,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         },
         {
           "id": "@cf/utter-project/eurollm-9b-it",
@@ -3205,7 +3477,11 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "@cf/zai-org/glm-4.7-flash",
@@ -3255,7 +3531,11 @@
           "success_rate": null,
           "tier": "standard",
           "quality_score": 0.4497,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1422.4,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "@cf/zai-org/glm-5.3",
@@ -3305,7 +3585,11 @@
           "success_rate": null,
           "tier": "strong",
           "quality_score": 0.6152,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1522.6,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": 1621.7,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         }
       ]
     },
@@ -3322,7 +3606,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797568216,
+      "last_discovery_at": 1797569276,
       "models": [
         {
           "id": "gemini-3.1-flash-lite",
@@ -3372,7 +3656,11 @@
           "success_rate": null,
           "tier": "standard",
           "quality_score": 0.5473,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1457.4,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": 1256.1,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         },
         {
           "id": "gemini-3.5-flash-lite",
@@ -3422,7 +3710,11 @@
           "success_rate": null,
           "tier": "strong",
           "quality_score": 0.5785,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1502.4,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": 1434.7,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         },
         {
           "id": "gemini-3.6-flash",
@@ -3472,7 +3764,11 @@
           "success_rate": null,
           "tier": "strong",
           "quality_score": 0.6163,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1517.8,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": 1537.7,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         },
         {
           "id": "gemini-3.8-flash",
@@ -3522,7 +3818,11 @@
           "success_rate": null,
           "tier": "strong",
           "quality_score": 0.6351,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1530.2,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": 1584.5,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         },
         {
           "id": "gemini-4-hydrogen",
@@ -3572,7 +3872,11 @@
           "success_rate": null,
           "tier": "strong",
           "quality_score": 0.6333,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1515.7,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": 1700.5,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         }
       ]
     },
@@ -3589,7 +3893,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797568216,
+      "last_discovery_at": 1797569276,
       "models": [
         {
           "id": "allam-2-7b",
@@ -3641,7 +3945,11 @@
           "success_rate": 1.0,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "meta-llama/llama-prompt-guard-2-22m",
@@ -3693,7 +4001,11 @@
           "success_rate": 1.0,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "meta-llama/llama-prompt-guard-2-86m",
@@ -3745,7 +4057,11 @@
           "success_rate": 1.0,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "openai/gpt-oss-120b",
@@ -3797,7 +4113,11 @@
           "success_rate": 1.0,
           "tier": "standard",
           "quality_score": 0.4309,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1389.4,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "openai/gpt-oss-20b",
@@ -3849,7 +4169,11 @@
           "success_rate": 1.0,
           "tier": "weak",
           "quality_score": 0.3835,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1367.9,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "openai/gpt-oss-safeguard-20b",
@@ -3901,7 +4225,11 @@
           "success_rate": 1.0,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "qwen/qwen3.8-27b",
@@ -3953,7 +4281,11 @@
           "success_rate": 1.0,
           "tier": "standard",
           "quality_score": 0.5501,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1498.9,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": 1590.5,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         }
       ]
     },
@@ -3986,7 +4318,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797568216,
+      "last_discovery_at": 1797569276,
       "models": [
         {
           "id": "minimaxai/minimax-m3.1-flash",
@@ -4036,7 +4368,11 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": 1581.7,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         },
         {
           "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
@@ -4086,7 +4422,11 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "nvidia/nemotron-3-ultra-550b-a55b",
@@ -4136,7 +4476,11 @@
           "success_rate": null,
           "tier": "standard",
           "quality_score": 0.5385,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1473.8,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "nvidia/nemotron-3.5-bolt-e4b",
@@ -4186,7 +4530,11 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "nvidia/nemotron-3.5-lightning-30b-a3b",
@@ -4236,7 +4584,11 @@
           "success_rate": null,
           "tier": "standard",
           "quality_score": 0.4302,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1427.3,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "nvidia/nemotron-3.5-super-vl-120b-a12b",
@@ -4286,7 +4638,11 @@
           "success_rate": null,
           "tier": "standard",
           "quality_score": 0.5217,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1460.8,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": 1404.2,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         },
         {
           "id": "poolside/laguna-xs-2.1",
@@ -4336,7 +4692,11 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "qwen/qwen4-35b-a3b",
@@ -4384,9 +4744,13 @@
           "latency_p50_ms": null,
           "samples": 0,
           "success_rate": null,
-          "tier": null,
-          "quality_score": null,
-          "quality_source": null
+          "tier": "standard",
+          "quality_score": 0.5639,
+          "quality_source": "epoch:eci@2026-12-18",
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": 1564.8,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         },
         {
           "id": "thinkingmachines/inkling-2-mini",
@@ -4436,7 +4800,11 @@
           "success_rate": null,
           "tier": "standard",
           "quality_score": 0.4514,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1452.2,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": 1559.8,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         },
         {
           "id": "thinkingmachines/inkling-2-small",
@@ -4486,7 +4854,11 @@
           "success_rate": null,
           "tier": "standard",
           "quality_score": 0.5168,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1487.0,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": 1639.1,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         },
         {
           "id": "z-ai/glm-5.3-flash",
@@ -4536,7 +4908,11 @@
           "success_rate": null,
           "tier": "strong",
           "quality_score": 0.6055,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1527.3,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": 1612.7,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         }
       ]
     },
@@ -4553,7 +4929,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1797568216,
+      "last_discovery_at": 1797569276,
       "models": [
         {
           "id": "beam",
@@ -4603,7 +4979,11 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "clef-2:35b-a3b",
@@ -4653,7 +5033,11 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "clef:27b",
@@ -4703,7 +5087,11 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "deepseek-v4-pro:0813",
@@ -4753,7 +5141,11 @@
           "success_rate": null,
           "tier": "strong",
           "quality_score": 0.5908,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1503.2,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": 1581.8,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         },
         {
           "id": "deepseek-v4.1-flash",
@@ -4801,9 +5193,13 @@
           "latency_p50_ms": null,
           "samples": 0,
           "success_rate": null,
-          "tier": null,
-          "quality_score": null,
-          "quality_source": null
+          "tier": "strong",
+          "quality_score": 0.603,
+          "quality_source": "epoch:eci@2026-12-18",
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": 1709.6,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         },
         {
           "id": "deepseek-v4.1-flash:1017",
@@ -4851,9 +5247,13 @@
           "latency_p50_ms": null,
           "samples": 0,
           "success_rate": null,
-          "tier": null,
-          "quality_score": null,
-          "quality_source": null
+          "tier": "strong",
+          "quality_score": 0.6171,
+          "quality_source": "epoch:eci@2026-12-18",
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": 1656.2,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         },
         {
           "id": "deepseek-v4.1-flash:1214",
@@ -4901,9 +5301,13 @@
           "latency_p50_ms": null,
           "samples": 0,
           "success_rate": null,
-          "tier": null,
-          "quality_score": null,
-          "quality_source": null
+          "tier": "strong",
+          "quality_score": 0.603,
+          "quality_source": "epoch:eci@2026-12-18",
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": 1709.6,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         },
         {
           "id": "ergo",
@@ -4953,7 +5357,11 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": 1612.5,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         },
         {
           "id": "gemma4:31b",
@@ -5003,7 +5411,11 @@
           "success_rate": null,
           "tier": "strong",
           "quality_score": 0.5748,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1502.3,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": 1371.1,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         },
         {
           "id": "glm-5.2",
@@ -5053,7 +5465,11 @@
           "success_rate": null,
           "tier": "strong",
           "quality_score": 0.6066,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1515.2,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": 1607.9,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         },
         {
           "id": "glm-5.3",
@@ -5103,7 +5519,11 @@
           "success_rate": null,
           "tier": "strong",
           "quality_score": 0.6152,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1522.6,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": 1621.7,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         },
         {
           "id": "glm-5.3-flash",
@@ -5153,7 +5573,11 @@
           "success_rate": null,
           "tier": "strong",
           "quality_score": 0.6055,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1527.3,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": 1612.7,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         },
         {
           "id": "glm-5.4",
@@ -5201,9 +5625,13 @@
           "latency_p50_ms": null,
           "samples": 0,
           "success_rate": null,
-          "tier": null,
-          "quality_score": null,
-          "quality_source": null
+          "tier": "strong",
+          "quality_score": 0.6019,
+          "quality_source": "epoch:eci@2026-12-18",
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": 1690.7,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         },
         {
           "id": "gpt-oss:120b",
@@ -5253,7 +5681,11 @@
           "success_rate": null,
           "tier": "standard",
           "quality_score": 0.4309,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1389.4,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "gpt-oss:20b",
@@ -5303,7 +5735,11 @@
           "success_rate": null,
           "tier": "weak",
           "quality_score": 0.3835,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1367.9,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "hy4",
@@ -5353,7 +5789,11 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": 1651.7,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         },
         {
           "id": "inkling-2-small",
@@ -5403,7 +5843,11 @@
           "success_rate": null,
           "tier": "standard",
           "quality_score": 0.5168,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1487.0,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": 1639.1,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         },
         {
           "id": "kimi-k2.6",
@@ -5453,7 +5897,11 @@
           "success_rate": null,
           "tier": "strong",
           "quality_score": 0.5873,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1516.4,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": 1509.0,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         },
         {
           "id": "kimi-k2.7-code",
@@ -5501,9 +5949,13 @@
           "latency_p50_ms": null,
           "samples": 0,
           "success_rate": null,
-          "tier": null,
-          "quality_score": null,
-          "quality_source": null
+          "tier": "standard",
+          "quality_score": 0.5637,
+          "quality_source": "epoch:eci@2026-12-18",
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": 1474.5,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         },
         {
           "id": "kimi-k3",
@@ -5553,7 +6005,11 @@
           "success_rate": null,
           "tier": "strong",
           "quality_score": 0.6239,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1537.1,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": 1660.1,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         },
         {
           "id": "kimi-k3.1-pro",
@@ -5603,7 +6059,11 @@
           "success_rate": null,
           "tier": "strong",
           "quality_score": 0.6179,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1535.0,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": 1683.3,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         },
         {
           "id": "mimo-v2.6-flash",
@@ -5653,7 +6113,11 @@
           "success_rate": null,
           "tier": "standard",
           "quality_score": 0.5712,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1513.3,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": 1635.1,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         },
         {
           "id": "mimo-v2.6-pro",
@@ -5703,7 +6167,11 @@
           "success_rate": null,
           "tier": "strong",
           "quality_score": 0.6135,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1538.6,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": 1626.0,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         },
         {
           "id": "minimax-m3",
@@ -5753,7 +6221,11 @@
           "success_rate": null,
           "tier": "standard",
           "quality_score": 0.5466,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1490.2,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": 1484.4,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         },
         {
           "id": "minimax-m3.1-flash",
@@ -5803,7 +6275,11 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": 1581.7,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         },
         {
           "id": "mistral-large-4",
@@ -5853,7 +6329,11 @@
           "success_rate": null,
           "tier": "standard",
           "quality_score": 0.5353,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1488.7,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": 1571.6,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         },
         {
           "id": "muse-spark-open",
@@ -5901,9 +6381,13 @@
           "latency_p50_ms": null,
           "samples": 0,
           "success_rate": null,
-          "tier": null,
-          "quality_score": null,
-          "quality_source": null
+          "tier": "strong",
+          "quality_score": 0.5943,
+          "quality_source": "epoch:eci@2026-12-18",
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": 1523.8,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         },
         {
           "id": "nemotron-3-super",
@@ -5953,7 +6437,11 @@
           "success_rate": null,
           "tier": "standard",
           "quality_score": 0.4425,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1407.4,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "nemotron-3-ultra",
@@ -6003,7 +6491,11 @@
           "success_rate": null,
           "tier": "standard",
           "quality_score": 0.5385,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1473.8,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": null,
+          "webdev_source": null
         }
       ]
     },
@@ -6020,7 +6512,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797568216,
+      "last_discovery_at": 1797569276,
       "models": [
         {
           "id": "liquid/lfm-3-1.7b:free",
@@ -6070,7 +6562,11 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
@@ -6120,7 +6616,11 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "nvidia/nemotron-3-ultra-550b-a55b:free",
@@ -6170,7 +6670,11 @@
           "success_rate": null,
           "tier": "standard",
           "quality_score": 0.5385,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1473.8,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "nvidia/nemotron-3.5-lightning:free",
@@ -6220,7 +6724,11 @@
           "success_rate": null,
           "tier": "standard",
           "quality_score": 0.4302,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1427.3,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "nvidia/nemotron-3.5-super-vl:free",
@@ -6270,7 +6778,11 @@
           "success_rate": null,
           "tier": "standard",
           "quality_score": 0.5217,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1460.8,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": 1404.2,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         },
         {
           "id": "recursive/flint-v1.1:free",
@@ -6320,7 +6832,11 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "z-ai/glm-5.3:free",
@@ -6370,7 +6886,11 @@
           "success_rate": null,
           "tier": "strong",
           "quality_score": 0.6152,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1522.6,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": 1621.7,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         },
         {
           "id": "~recursive/flint-latest:free",
@@ -6420,7 +6940,11 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "~z-ai/glm-latest:free",
@@ -6470,7 +6994,11 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         }
       ]
     },
@@ -6487,7 +7015,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1797568216,
+      "last_discovery_at": 1797569276,
       "models": [
         {
           "id": "GLM-5.3",
@@ -6537,7 +7065,11 @@
           "success_rate": null,
           "tier": "strong",
           "quality_score": 0.6152,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1522.6,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": 1621.7,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         },
         {
           "id": "MiniMax-M3.1-Flash",
@@ -6587,7 +7119,11 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": 1581.7,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         },
         {
           "id": "gemma-4-31B-it",
@@ -6637,7 +7173,11 @@
           "success_rate": null,
           "tier": "strong",
           "quality_score": 0.5748,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1502.3,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": 1371.1,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         },
         {
           "id": "gpt-oss-120b",
@@ -6687,7 +7227,11 @@
           "success_rate": null,
           "tier": "standard",
           "quality_score": 0.4309,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1389.4,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": null,
+          "webdev_source": null
         }
       ]
     },
@@ -6704,7 +7248,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797568216,
+      "last_discovery_at": 1797569276,
       "models": [
         {
           "id": "glm-4.5-flash",
@@ -6756,7 +7300,11 @@
           "success_rate": 1.0,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "glm-4.6v-flash",
@@ -6806,7 +7354,11 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "glm-4.7-flash",
@@ -6856,7 +7408,11 @@
           "success_rate": null,
           "tier": "standard",
           "quality_score": 0.4497,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1422.4,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": null,
+          "webdev_source": null
         }
       ]
     },
@@ -6873,7 +7429,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1797568216,
+      "last_discovery_at": 1797569276,
       "models": [
         {
           "id": "agents-a1-free",
@@ -6923,7 +7479,11 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "coding-glm-4.6-free",
@@ -6973,7 +7533,11 @@
           "success_rate": null,
           "tier": "standard",
           "quality_score": 0.5349,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1458.1,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": 1342.0,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         },
         {
           "id": "coding-glm-4.7-free",
@@ -7023,7 +7587,11 @@
           "success_rate": null,
           "tier": "standard",
           "quality_score": 0.5594,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1484.0,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": 1435.7,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         },
         {
           "id": "coding-glm-5-free",
@@ -7073,7 +7641,11 @@
           "success_rate": null,
           "tier": "strong",
           "quality_score": 0.582,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1498.7,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": 1435.2,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         },
         {
           "id": "coding-glm-5-turbo-free",
@@ -7123,7 +7695,11 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "coding-glm-5.1-free",
@@ -7173,7 +7749,11 @@
           "success_rate": null,
           "tier": "strong",
           "quality_score": 0.5925,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1512.4,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": 1508.5,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         },
         {
           "id": "coding-glm-5.2-free",
@@ -7223,7 +7803,11 @@
           "success_rate": null,
           "tier": "strong",
           "quality_score": 0.6066,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1515.2,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": 1607.9,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         },
         {
           "id": "coding-glm-5.3-flash-free",
@@ -7273,7 +7857,11 @@
           "success_rate": null,
           "tier": "strong",
           "quality_score": 0.6055,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1527.3,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": 1612.7,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         },
         {
           "id": "coding-glm-5.3-free",
@@ -7323,7 +7911,11 @@
           "success_rate": null,
           "tier": "strong",
           "quality_score": 0.6152,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1522.6,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": 1621.7,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         },
         {
           "id": "coding-glm-5.4-free",
@@ -7371,9 +7963,13 @@
           "latency_p50_ms": null,
           "samples": 0,
           "success_rate": null,
-          "tier": null,
-          "quality_score": null,
-          "quality_source": null
+          "tier": "strong",
+          "quality_score": 0.6019,
+          "quality_source": "epoch:eci@2026-12-18",
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": 1690.7,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         },
         {
           "id": "coding-minimax-m2-free",
@@ -7423,7 +8019,11 @@
           "success_rate": null,
           "tier": "weak",
           "quality_score": 0.4191,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1383.0,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": 1299.1,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         },
         {
           "id": "coding-minimax-m2.1-free",
@@ -7473,7 +8073,11 @@
           "success_rate": null,
           "tier": "standard",
           "quality_score": 0.4777,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1438.1,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": 1384.2,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         },
         {
           "id": "coding-minimax-m2.5-free",
@@ -7523,7 +8127,11 @@
           "success_rate": null,
           "tier": "standard",
           "quality_score": 0.4868,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1446.3,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": 1386.0,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         },
         {
           "id": "coding-minimax-m2.7-free",
@@ -7573,7 +8181,11 @@
           "success_rate": null,
           "tier": "standard",
           "quality_score": 0.5211,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1480.1,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": 1398.4,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         },
         {
           "id": "coding-minimax-m3-free",
@@ -7623,7 +8235,11 @@
           "success_rate": null,
           "tier": "standard",
           "quality_score": 0.5466,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1490.2,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": 1484.4,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         },
         {
           "id": "decision-model-preview",
@@ -7673,7 +8289,11 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "dots-3-note-preview-free",
@@ -7723,7 +8343,11 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "doubao-seedream-5-5",
@@ -7773,7 +8397,11 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "elephant-1-free",
@@ -7823,7 +8451,11 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "ernie-5.5-flash-preview-free",
@@ -7873,7 +8505,11 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": 1617.0,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         },
         {
           "id": "flint-latest-free",
@@ -7923,7 +8559,11 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "flint-v1.0-free",
@@ -7973,7 +8613,11 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "flint-v1.1-free",
@@ -8023,7 +8667,11 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "gemma-4-26b-a4b-it-free",
@@ -8073,7 +8721,11 @@
           "success_rate": null,
           "tier": "standard",
           "quality_score": 0.5543,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1483.3,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": 1358.0,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         },
         {
           "id": "gemma-4-31b-it-free",
@@ -8123,7 +8775,11 @@
           "success_rate": null,
           "tier": "strong",
           "quality_score": 0.5748,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1502.3,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": 1371.1,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         },
         {
           "id": "glm-4.7-flash-free",
@@ -8173,7 +8829,11 @@
           "success_rate": null,
           "tier": "standard",
           "quality_score": 0.4497,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1422.4,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "glm-5.3-free",
@@ -8223,7 +8883,11 @@
           "success_rate": null,
           "tier": "strong",
           "quality_score": 0.6152,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1522.6,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": 1621.7,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         },
         {
           "id": "glm-latest-free",
@@ -8273,7 +8937,11 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "gpt-realtime-2.1",
@@ -8323,7 +8991,11 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "happywan",
@@ -8373,7 +9045,11 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "happywan-prime",
@@ -8423,7 +9099,11 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "intern-s2-free",
@@ -8473,7 +9153,11 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "jina-ocr-v1",
@@ -8523,7 +9207,11 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "lfm-2.5-2.6b-free",
@@ -8573,7 +9261,11 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "lfm-3-1.7b-free",
@@ -8623,7 +9315,11 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "mammoth-1-free",
@@ -8673,7 +9369,11 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "mimo-v2-flash-free",
@@ -8723,7 +9423,11 @@
           "success_rate": null,
           "tier": "standard",
           "quality_score": 0.4879,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1447.2,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": 1331.8,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         },
         {
           "id": "muse-image-2",
@@ -8773,7 +9477,11 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "muse-video-2",
@@ -8823,7 +9531,11 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "nemotron-3-nano-omni-30b-a3b-reasoning-free",
@@ -8873,7 +9585,11 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "nemotron-3-ultra-550b-a55b-free",
@@ -8923,7 +9639,11 @@
           "success_rate": null,
           "tier": "standard",
           "quality_score": 0.5385,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1473.8,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "nemotron-3.5-lightning-free",
@@ -8973,7 +9693,11 @@
           "success_rate": null,
           "tier": "standard",
           "quality_score": 0.4302,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1427.3,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "nemotron-3.5-super-vl-free",
@@ -9023,7 +9747,11 @@
           "success_rate": null,
           "tier": "standard",
           "quality_score": 0.5217,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1460.8,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": 1404.2,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         },
         {
           "id": "north-mini-code-free",
@@ -9073,7 +9801,11 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "particle-1-free",
@@ -9123,7 +9855,11 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "qwen3.6-plus-preview-free",
@@ -9173,7 +9909,11 @@
           "success_rate": null,
           "tier": "standard",
           "quality_score": 0.5617,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1496.5,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": 1462.3,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         },
         {
           "id": "span-01-lite-free",
@@ -9223,7 +9963,11 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "xiaomi-mimo-v2.6-flash-free",
@@ -9273,7 +10017,11 @@
           "success_rate": null,
           "tier": "standard",
           "quality_score": 0.5712,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1513.3,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": 1635.1,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         },
         {
           "id": "xiaomi-mimo-v2.6-pro-free",
@@ -9323,7 +10071,11 @@
           "success_rate": null,
           "tier": "strong",
           "quality_score": 0.6135,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1538.6,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": 1626.0,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         }
       ]
     },
@@ -9340,7 +10092,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1797568216,
+      "last_discovery_at": 1797569276,
       "models": [
         {
           "id": "Atria-Dawn",
@@ -9390,7 +10142,11 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         }
       ]
     },
@@ -9407,7 +10163,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797568216,
+      "last_discovery_at": 1797569276,
       "models": []
     },
     {
@@ -9423,7 +10179,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1797568216,
+      "last_discovery_at": 1797569276,
       "models": [
         {
           "id": "auto:free",
@@ -9473,7 +10229,11 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "beam-contributor",
@@ -9523,7 +10283,11 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "deepseek/deepseek-flash-free:free",
@@ -9573,7 +10337,11 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "deepseek/deepseek-v4-flash-0731free:free",
@@ -9623,7 +10391,11 @@
           "success_rate": null,
           "tier": "standard",
           "quality_score": 0.5511,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1483.9,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": 1582.4,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         },
         {
           "id": "glyph-cluster",
@@ -9673,7 +10445,11 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "nemotron-3.5-lightning-free",
@@ -9723,7 +10499,11 @@
           "success_rate": null,
           "tier": "standard",
           "quality_score": 0.4302,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1427.3,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "nvidia/nemotron-3.5-lightning-free:free",
@@ -9773,7 +10553,11 @@
           "success_rate": null,
           "tier": "standard",
           "quality_score": 0.4302,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1427.3,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "qwen/qwen3.7-flash:free",
@@ -9823,7 +10607,11 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "reflection/beam-contributor:free",
@@ -9873,7 +10661,11 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "stealth/glyph-cluster:free",
@@ -9923,7 +10715,11 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         }
       ]
     },
@@ -9940,7 +10736,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1797568216,
+      "last_discovery_at": 1797569276,
       "models": [
         {
           "id": "MiniMaxAI/MiniMax-M2.7",
@@ -9998,7 +10794,11 @@
           "success_rate": null,
           "tier": "standard",
           "quality_score": 0.5211,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1480.1,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": 1398.4,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         },
         {
           "id": "deepseek-ai/DeepSeek-V4-Flash-0731",
@@ -10056,7 +10856,11 @@
           "success_rate": null,
           "tier": "standard",
           "quality_score": 0.5511,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1483.9,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": 1582.4,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         },
         {
           "id": "zai-org/GLM-5.3-Flash",
@@ -10114,7 +10918,11 @@
           "success_rate": null,
           "tier": "strong",
           "quality_score": 0.6055,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1527.3,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": 1612.7,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         }
       ]
     },
@@ -10131,7 +10939,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797568216,
+      "last_discovery_at": 1797569276,
       "models": [
         {
           "id": "kilo-auto/free",
@@ -10183,7 +10991,11 @@
           "success_rate": 1.0,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
@@ -10235,7 +11047,11 @@
           "success_rate": 1.0,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "nvidia/nemotron-3-ultra-550b-a55b:free",
@@ -10287,7 +11103,11 @@
           "success_rate": 1.0,
           "tier": "standard",
           "quality_score": 0.5385,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1473.8,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "nvidia/nemotron-3.5-lightning:free",
@@ -10339,7 +11159,11 @@
           "success_rate": 1.0,
           "tier": "standard",
           "quality_score": 0.4302,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1427.3,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "nvidia/nemotron-3.5-super-vl:free",
@@ -10391,7 +11215,11 @@
           "success_rate": 1.0,
           "tier": "standard",
           "quality_score": 0.5217,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1460.8,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": 1404.2,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         },
         {
           "id": "recursive/flint-v1.1:free",
@@ -10443,7 +11271,11 @@
           "success_rate": 1.0,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "~recursive/flint-latest:free",
@@ -10477,8 +11309,8 @@
             "limit_source": "docs"
           },
           "identity": "suspect",
-          "identity_checked_at": 1797568216,
-          "identity_notes": "echoed model 'recursive/flint-v1.1:free' != requested '~recursive/flint-latest:free'; echoed model 'recursive/flint-v1.1:free' != requested '~recursive/flint-latest:free'; canary answer missing 'carbon'; echoed model 'recursive/flint-v1.1:free' != requested '~recursive/flint-latest:free'; needle tes",
+          "identity_checked_at": 1797569276,
+          "identity_notes": "echoed model 'recursive/flint-v1.1:free' != requested '~recursive/flint-latest:free'; canary answer missing '63'; echoed model 'recursive/flint-v1.1:free' != requested '~recursive/flint-latest:free'; canary answer missing 'carbon'; echoed model 'recursive/flint-v1.1:free' != requested '~recursive/fl",
           "added_at": 1797519505,
           "last_verified": 1797519505,
           "latency_ms": 5057,
@@ -10493,7 +11325,11 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "~z-ai/glm-latest:free",
@@ -10545,7 +11381,11 @@
           "success_rate": 1.0,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         }
       ]
     },
@@ -10562,7 +11402,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797568216,
+      "last_discovery_at": 1797569276,
       "models": [
         {
           "id": "gemma4:31b",
@@ -10614,7 +11454,11 @@
           "success_rate": 1.0,
           "tier": "strong",
           "quality_score": 0.5748,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1502.3,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": 1371.1,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         },
         {
           "id": "gpt-oss:20b",
@@ -10664,7 +11508,11 @@
           "success_rate": null,
           "tier": "weak",
           "quality_score": 0.3835,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1367.9,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": null,
+          "webdev_source": null
         }
       ]
     },
@@ -10681,7 +11529,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797568216,
+      "last_discovery_at": 1797569276,
       "models": [
         {
           "id": "glm-5.3-flash-free",
@@ -10733,7 +11581,11 @@
           "success_rate": 1.0,
           "tier": "strong",
           "quality_score": 0.6055,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1527.3,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": 1612.7,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         },
         {
           "id": "mistral-medium-free",
@@ -10785,7 +11637,11 @@
           "success_rate": 1.0,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         }
       ]
     },
@@ -10850,9 +11706,13 @@
           "latency_p50_ms": null,
           "samples": 0,
           "success_rate": null,
-          "tier": null,
-          "quality_score": null,
-          "quality_source": null
+          "tier": "strong",
+          "quality_score": 0.603,
+          "quality_source": "epoch:eci@2026-12-18",
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": 1709.6,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         },
         {
           "id": "z-ai/glm-5.3-flash-free",
@@ -10902,7 +11762,11 @@
           "success_rate": null,
           "tier": "strong",
           "quality_score": 0.6055,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1527.3,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": 1612.7,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         }
       ]
     },
@@ -10919,7 +11783,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797568216,
+      "last_discovery_at": 1797569276,
       "models": [
         {
           "id": "openai-fast",
@@ -10956,7 +11820,7 @@
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1795110617,
-          "last_verified": 1797568215,
+          "last_verified": 1797569275,
           "latency_ms": null,
           "latency_measured_at": null,
           "latency_samples": [],
@@ -10969,7 +11833,11 @@
           "success_rate": null,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         }
       ]
     },
@@ -10986,7 +11854,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797568216,
+      "last_discovery_at": 1797569276,
       "models": [
         {
           "id": "google/gemma-4-31b-it",
@@ -11038,7 +11906,11 @@
           "success_rate": 1.0,
           "tier": "strong",
           "quality_score": 0.5748,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1502.3,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": 1371.1,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         },
         {
           "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
@@ -11090,7 +11962,11 @@
           "success_rate": 1.0,
           "tier": null,
           "quality_score": null,
-          "quality_source": null
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "nvidia/nemotron-3-ultra-550b-a55b",
@@ -11142,7 +12018,11 @@
           "success_rate": 1.0,
           "tier": "standard",
           "quality_score": 0.5385,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1473.8,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": null,
+          "webdev_source": null
         },
         {
           "id": "nvidia/nemotron-3.5-lightning-30b-a3b",
@@ -11194,7 +12074,11 @@
           "success_rate": 1.0,
           "tier": "standard",
           "quality_score": 0.4302,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1427.3,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": null,
+          "webdev_source": null
         }
       ]
     },
@@ -11211,7 +12095,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797568216,
+      "last_discovery_at": 1797569276,
       "models": [
         {
           "id": "deepseek-v4-flash:free",
@@ -11263,7 +12147,11 @@
           "success_rate": 1.0,
           "tier": "standard",
           "quality_score": 0.5511,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1483.9,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": 1582.4,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         },
         {
           "id": "deepseek-v4.1-flash:free",
@@ -11313,9 +12201,13 @@
           "latency_p50_ms": 586,
           "samples": 1,
           "success_rate": 1.0,
-          "tier": null,
-          "quality_score": null,
-          "quality_source": null
+          "tier": "strong",
+          "quality_score": 0.603,
+          "quality_source": "epoch:eci@2026-12-18",
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": 1709.6,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         },
         {
           "id": "mimo-v2.5:free",
@@ -11367,7 +12259,11 @@
           "success_rate": 1.0,
           "tier": "standard",
           "quality_score": 0.5491,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1491.3,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": 1438.4,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         },
         {
           "id": "mimo-v2.6-flash:free",
@@ -11419,7 +12315,11 @@
           "success_rate": 1.0,
           "tier": "standard",
           "quality_score": 0.5712,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-15"
+          "quality_source": "lmarena:text_style_control/overall@2026-12-15",
+          "coding_rating": 1513.3,
+          "coding_source": "lmarena:text_style_control/coding@2026-12-15",
+          "webdev_rating": 1635.1,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         }
       ]
     },
@@ -11500,9 +12400,13 @@
           "latency_p50_ms": null,
           "samples": 0,
           "success_rate": null,
-          "tier": null,
-          "quality_score": null,
-          "quality_source": null
+          "tier": "strong",
+          "quality_score": 0.6171,
+          "quality_source": "epoch:eci@2026-12-18",
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": 1656.2,
+          "webdev_source": "lmarena:webdev/overall@2026-12-15"
         }
       ]
     }
@@ -11887,7 +12791,7 @@
       "verification": "researched_unverified"
     }
   ],
-  "updated_at": "2026-12-18T04:30:48Z",
+  "updated_at": "2026-12-18T04:48:22Z",
   "providers": [
     {
       "id": "openrouter",
