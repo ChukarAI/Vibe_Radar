@@ -87,12 +87,20 @@ jobs:
         run: |
           git config user.name "vibe-radar[bot]"
           git config user.email "actions@users.noreply.github.com"
-          git pull --rebase --autostash origin "${{ github.ref_name }}"
+          # Generated state must win wholesale on a race with a code
+          # push: autostash pop left conflict markers inside
+          # catalog.json and they were committed (2026-12-18 night).
+          # Commit first, rebase with the sweep commit winning
+          # (in a rebase, -X theirs = the commit being replayed),
+          # and validate JSON before anything is pushed.
+          python3 -c "import json; json.load(open('docs/catalog.json')); json.load(open('docs/feed.json')); json.load(open('state/seen.json'))"
           git add docs/catalog.json docs/feed.json state/seen.json
           if git diff --cached --quiet; then
             echo "No state changes this sweep."
           else
             git commit -m "radar: sweep $(date -u +%Y-%m-%dT%H:%MZ)"
+            git pull --rebase -X theirs origin "${{ github.ref_name }}"
+            python3 -c "import json; json.load(open('docs/catalog.json'))"
             git push
           fi
       - name: Alert on sweep failure
