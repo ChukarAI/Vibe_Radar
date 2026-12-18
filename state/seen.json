@@ -533,6 +533,7 @@
     "rss:openai:https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast": 1795433336,
     "rss:openai:https://openai.com/index/how-we-built-intelligent-ui": 1797623389,
     "rss:openai:https://openai.com/index/how-we-measure-alignment": 1796750738,
+    "rss:openai:https://openai.com/index/human-oversight-of-ai-research": 1797629107,
     "rss:openai:https://openai.com/index/inside-the-codex-sandbox": 1795110620,
     "rss:openai:https://openai.com/index/introducing-gpt-6-3-astra": 1797239863,
     "rss:openai:https://openai.com/index/introducing-gpt-live-1-2": 1797613080,
@@ -711,9 +712,9 @@
       "baseline_done": false,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1797623405,
+      "last_promo_at": 1797629109,
       "pending": [],
-      "promo_cursor": 57,
+      "promo_cursor": 61,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -992,7 +993,7 @@
     },
     "tokenharbor": {
       "auth_holds": {
-        "mimo-v2.6-flash:free": 1
+        "mimo-v2.6-flash:free": 2
       },
       "baseline_done": true,
       "dead": {},
@@ -1049,7 +1050,7 @@
     }
   },
   "strikes": {
-    "z-ai/glm-5.3:free": 1,
-    "~z-ai/glm-latest:free": 1
+    "z-ai/glm-5.3:free": 2,
+    "~z-ai/glm-latest:free": 2
   }
 }
