@@ -35,3 +35,37 @@ class Wave3Benchmarks(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Wave3bSupplement(unittest.TestCase):
+    def test_epoch_eci_fills_lmarena_gap(self):
+        from src.benchmarks import EPOCH_SOURCE
+        q = quality_for("glm-5.4")  # no LMArena overall; ECI 156.66
+        self.assertEqual(q["tier"], "strong")
+        self.assertEqual(q["quality_source"], EPOCH_SOURCE)
+        self.assertTrue(0.55 < q["quality_score"] < 0.65)
+        self.assertEqual(quality_for("kimi-k2.7-code")["tier"], "standard")
+
+    def test_lmarena_takes_precedence_over_epoch(self):
+        q = quality_for("glm-5.3")  # in both sources
+        self.assertEqual(q["quality_source"], QUALITY_SOURCE)
+
+    def test_coding_and_webdev_raw_ratings(self):
+        q = quality_for("glm-5.3")
+        self.assertEqual(q["coding_rating"], 1522.6)
+        self.assertEqual(q["webdev_rating"], 1621.7)
+        self.assertIn("2026-12-15", q["coding_source"])
+        self.assertIn("2026-12-15", q["webdev_source"])
+
+    def test_webdev_only_stays_tierless(self):
+        q = quality_for("ergo")  # webdev only: no tier invention
+        self.assertIsNone(q["tier"])
+        self.assertIsNone(q["quality_score"])
+        self.assertEqual(q["webdev_rating"], 1612.5)
+
+    def test_suspect_excluded_everywhere(self):
+        from src.benchmarks import (EPOCH_ECI, LMARENA_CODING_RATINGS,
+                                    LMARENA_WEBDEV_RATINGS)
+        for table in (EPOCH_ECI, LMARENA_CODING_RATINGS, LMARENA_WEBDEV_RATINGS):
+            self.assertNotIn("mistral-medium", table)
+        self.assertTrue(all(v is None for v in quality_for("mistral-medium").values()))
