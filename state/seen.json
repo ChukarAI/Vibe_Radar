@@ -671,9 +671,9 @@
       "baseline_done": false,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1797570892,
+      "last_promo_at": 1797571008,
       "pending": [],
-      "promo_cursor": 13,
+      "promo_cursor": 17,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -780,9 +780,7 @@
       "dead": {},
       "last_canary_at": 0,
       "last_promo_at": 0,
-      "pending": [
-        "scaledown/toolcall:free"
-      ],
+      "pending": [],
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {
@@ -875,9 +873,7 @@
       },
       "last_canary_at": 0,
       "last_promo_at": 0,
-      "pending": [
-        "nvidia/ai-synthetic-video-detector"
-      ],
+      "pending": [],
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {
@@ -943,6 +939,17 @@
       "snapshot_taken": false,
       "strikes": {}
     },
+    "sealion": {
+      "auth_holds": {},
+      "baseline_done": false,
+      "dead": {},
+      "last_canary_at": 0,
+      "last_promo_at": 0,
+      "pending": [],
+      "promo_cursor": 0,
+      "snapshot_taken": false,
+      "strikes": {}
+    },
     "tokenharbor": {
       "auth_holds": {},
       "baseline_done": true,
@@ -974,6 +981,17 @@
       "pending": [],
       "promo_cursor": 0,
       "snapshot_taken": true,
+      "strikes": {}
+    },
+    "typhoon": {
+      "auth_holds": {},
+      "baseline_done": false,
+      "dead": {},
+      "last_canary_at": 0,
+      "last_promo_at": 0,
+      "pending": [],
+      "promo_cursor": 0,
+      "snapshot_taken": false,
       "strikes": {}
     },
     "zai": {
