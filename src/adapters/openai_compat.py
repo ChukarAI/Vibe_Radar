@@ -87,6 +87,13 @@ def _supports_tools(raw: dict):
         for key in ("tools", "function_calling"):
             if isinstance(caps.get(key), bool):
                 return caps[key]
+    # Groq states supported_features: ["tools", "json_mode", ...]
+    # (sweep 50309264586). Presence is a stated True; absence from a
+    # highlights list is not a stated False, so it stays None.
+    features = raw.get("supported_features")
+    if isinstance(features, list) and (
+            "tools" in features or "function_calling" in features):
+        return True
     return None
 
 

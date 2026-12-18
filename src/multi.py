@@ -247,6 +247,16 @@ def _run_canary(adapter, entry: dict, pstate: dict, discovered: list[dict], now:
     """Neuron-budgeted providers: probe <= canary_limit models per 24h;
     the whole discovered catalog rides on a healthy canary."""
     spec = adapter.spec
+    # Stated metadata refreshes every sweep; it must not wait out the
+    # 24h canary cadence (Cloudflare context/vision stayed 0/None after
+    # the stated harvest landed because the canary was not due,
+    # 2026-12-18 — same class as the Requesty fix in _run_live).
+    if discovered:
+        by_id = {m["id"]: m for m in discovered}
+        for model_entry in entry.get("models", []):
+            if model_entry["id"] in by_id:
+                _refresh_stated_from_discovery(
+                    model_entry, by_id[model_entry["id"]])
     due = (
         now - int(pstate.get("last_canary_at") or 0) >= spec.reverify_interval_secs
         or not entry.get("models")
@@ -512,6 +522,12 @@ def _run_promo_watch(adapter, entry: dict, pstate: dict, discovered: list[dict],
     """
     spec = adapter.spec
     entry["verification_status"] = "live_probed"
+    if discovered:
+        by_id = {m["id"]: m for m in discovered}
+        for model_entry in entry.get("models", []):
+            if model_entry["id"] in by_id:
+                _refresh_stated_from_discovery(
+                    model_entry, by_id[model_entry["id"]])
     if now - int(pstate.get("last_promo_at") or 0) < 86400 and entry.get("models"):
         # Daily cadence; published promos were re-checked yesterday.
         return
@@ -539,8 +555,10 @@ def _run_promo_watch(adapter, entry: dict, pstate: dict, discovered: list[dict],
             break
         probe = adapter.probe(mid)
         if probe["outcome"] == "ok":
-            fresh = _model_entry(spec, {"id": mid, "context_length": 0,
-                                        "supports_tools": None}, now)
+            discovered_by_id = {m["id"]: m for m in discovered}
+            fresh = _model_entry(spec, discovered_by_id.get(
+                mid, {"id": mid, "context_length": 0,
+                      "supports_tools": None}), now)
             _refresh_from_probe(fresh, spec, probe, now)
             existing[mid] = fresh
     entry["models"] = sorted(existing.values(), key=lambda m: m["id"])

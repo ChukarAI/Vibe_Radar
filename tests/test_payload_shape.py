@@ -54,5 +54,39 @@ class ModalitiesDictTest(unittest.TestCase):
         self.assertIs(stated_metadata(raw, "m")["supports_tools"], True)
 
 
+class SupportedFeaturesTest(unittest.TestCase):
+    """Groq shape (sweep 50309264586): supported_features list."""
+
+    def test_tools_feature_is_stated_true(self):
+        raw = {"id": "m", "supported_features": ["tools", "json_mode"]}
+        self.assertIs(stated_metadata(raw, "m")["supports_tools"], True)
+
+    def test_absence_is_not_stated_false(self):
+        raw = {"id": "m", "supported_features": ["json_mode"]}
+        self.assertIsNone(stated_metadata(raw, "m")["supports_tools"])
+
+
+class CanaryStatedRefreshTest(unittest.TestCase):
+    """Stated metadata must not wait out the 24h canary cadence."""
+
+    def test_not_due_canary_still_refreshes_stated(self):
+        from src import multi
+        from src.adapters.wave1 import CloudflareAdapter
+
+        adapter = CloudflareAdapter()
+        now = 1_800_000_000
+        entry = {"models": [{
+            "id": "@cf/x/y", "context_length": 0,
+            "supports_tools": None, "supports_vision": None}]}
+        pstate = {"last_canary_at": now}  # just ran: not due
+        discovered = [{"id": "@cf/x/y", "context_length": 1048576,
+                       "supports_tools": True, "supports_vision": True}]
+        multi._run_canary(adapter, entry, pstate, discovered, now)
+        model = entry["models"][0]
+        self.assertEqual(model["context_length"], 1048576)
+        self.assertIs(model["supports_tools"], True)
+        self.assertIs(model["supports_vision"], True)
+
+
 if __name__ == "__main__":
     unittest.main()
