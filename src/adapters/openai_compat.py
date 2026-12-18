@@ -10,7 +10,8 @@ import time
 
 from .. import config
 from ..verifier import _classify, _measured_limits
-from .base import BaseAdapter, ProviderSpec, empty_probe, payload_shape
+from .base import (BaseAdapter, ProviderSpec, empty_probe,
+                   payload_shape, stated_samples)
 
 log = logging.getLogger(__name__)
 
@@ -45,7 +46,12 @@ def _supports_vision(raw: dict):
         if mods:
             return "image" in mods or "vision" in mods
     for key in ("input_modalities", "modalities"):
-        mods = _modalities(raw.get(key))
+        value = raw.get(key)
+        # Kenari/LLM7 state modalities as {"input": [...], "output": [...]}
+        # (payload shape, sweep 50308549677).
+        if isinstance(value, dict):
+            value = value.get("input")
+        mods = _modalities(value)
         if mods:
             return "image" in mods
     caps = raw.get("capabilities")
@@ -73,7 +79,7 @@ def _supports_tools(raw: dict):
     if isinstance(params, dict) and isinstance(params.get("tools"), bool):
         return params["tools"]
     for key in ("tool_call", "tools_calling", "supports_tools",
-                "supports_tool_calling", "tools"):
+                "supports_tool_calling", "tools", "function_call"):
         if isinstance(raw.get(key), bool):
             return raw[key]
     caps = raw.get("capabilities")
@@ -228,6 +234,13 @@ class OpenAICompatAdapter(BaseAdapter):
         if marked:
             log.info("%s: payload shape %s", self.spec.provider_id,
                      ",".join(payload_shape(marked)))
+            samples = stated_samples(marked, (
+                "context_window", "modalities", "endpoint_capabilities",
+                "supported_endpoint_types", "supported_features",
+                "function_call"))
+            if samples:
+                log.info("%s: stated samples %s", self.spec.provider_id,
+                         samples)
         return out
 
     # -- probing -------------------------------------------------------------

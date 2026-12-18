@@ -275,6 +275,20 @@ class CloudflareAdapter(BaseAdapter):
         if items:
             log.info("cloudflare: payload shape %s",
                      ",".join(payload_shape(items)))
+            samples = {}
+            for item in items:
+                props = item.get("properties")
+                if isinstance(props, list):
+                    for prop in props:
+                        if isinstance(prop, dict) and prop.get(
+                                "property_id") in ("context_window",
+                                                   "function_calling",
+                                                   "vision"):
+                            samples.setdefault(
+                                prop["property_id"],
+                                repr(prop)[:200])
+            if samples:
+                log.info("cloudflare: stated samples %s", samples)
         return out
 
     def probe(self, model_id: str) -> dict:

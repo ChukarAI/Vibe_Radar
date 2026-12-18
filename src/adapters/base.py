@@ -63,6 +63,24 @@ def payload_shape(items) -> list:
     return sorted(shape)
 
 
+def stated_samples(items, keys) -> dict:
+    """First sample value per key across catalog rows (truncated repr).
+
+    Catalog metadata only — callers pass an explicit allowlist of
+    stated-metadata keys, never credential-shaped fields. Used to learn
+    a provider's value format (e.g. "131072 tokens" vs 131072) from the
+    sweep log before broadening a parser.
+    """
+    samples = {}
+    for item in items or []:
+        if not isinstance(item, dict):
+            continue
+        for key in keys:
+            if key not in samples and item.get(key) is not None:
+                samples[key] = repr(item[key])[:160]
+    return samples
+
+
 def empty_probe() -> dict:
     return {
         "outcome": "transient",

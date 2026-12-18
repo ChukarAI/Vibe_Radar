@@ -9,7 +9,8 @@ verification_status stays "catalog_listed" and identity stays "unknown".
 import logging
 
 from .. import config
-from .base import BaseAdapter, ProviderSpec, empty_probe, payload_shape
+from .base import (BaseAdapter, ProviderSpec, empty_probe,
+                   payload_shape, stated_samples)
 from .openai_compat import stated_metadata
 
 log = logging.getLogger(__name__)
@@ -212,6 +213,8 @@ class SambaNovaOfferAdapter(CatalogOnlyAdapter):
         rows = [r for r in payload.get("data") or [] if isinstance(r, dict)]
         if rows:
             log.info("sambanova: payload shape %s", ",".join(payload_shape(rows)))
+            log.info("sambanova: stated samples %s",
+                     stated_samples(rows, ("sn_metadata", "context_length")))
         return out
 
 
