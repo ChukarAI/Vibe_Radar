@@ -24,6 +24,7 @@ from .extractor import (
     normalize_tiers,
 )
 
+from .benchmarks import quality_for
 from .model_identity import canonical_model_id
 
 log = logging.getLogger(__name__)
@@ -201,6 +202,7 @@ def write_catalog(catalog: dict, affiliates: dict) -> None:
             "free": True,
             "price_micros": 0,
             **_probe_stats(m),
+            **quality_for(m.get("canonical_id") or canonical_model_id(m["id"])),
             "category": m.get("category", config.CATEGORY_LLM_API),
             "claim_url": merged,
             "direct_url": m.get("direct_url", original),
@@ -238,6 +240,7 @@ def write_catalog(catalog: dict, affiliates: dict) -> None:
                 "context_length": entry.get("context_length", 0),
                 "latency_ms": entry.get("latency_ms"),
                 **_probe_stats(entry),
+                **quality_for(canonical_model_id(mid)),
             })
         keyless.append({**endpoint, "models": models})
 
@@ -298,6 +301,7 @@ def write_catalog(catalog: dict, affiliates: dict) -> None:
                 "free": provider.get("access_section") == "truly_free",
                 "price_micros": 0 if provider.get("access_section") == "truly_free" else None,
                 **_probe_stats(m),
+                **quality_for(m.get("canonical_id") or canonical_model_id(m["id"])),
             })
         provider_out = {
             "provider_id": provider["provider_id"],
@@ -759,6 +763,7 @@ def _router_provider_card(provider: dict, affiliates: dict) -> dict:
             "free": provider.get("access_section") == "truly_free",
             "price_micros": 0 if provider.get("access_section") == "truly_free" else None,
             **_probe_stats(m),
+            **quality_for(m.get("canonical_id") or canonical_model_id(m["id"])),
         })
     return {
         "provider_id": provider["provider_id"],
