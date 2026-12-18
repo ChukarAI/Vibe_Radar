@@ -1,5 +1,5 @@
 {
-  "generated_at": 1797552094,
+  "generated_at": 1797562353,
   "provider_models": [
     {
       "id": "liquid/lfm-3-1.7b:free",
@@ -22,9 +22,9 @@
       },
       "tiers": [],
       "limits": {
-        "limit_basis": "unknown",
-        "rpm": null,
-        "rpd": null,
+        "limit_basis": "requests",
+        "rpm": 20,
+        "rpd": 50,
         "rpw": null,
         "rpmo": null,
         "tpm": null,
@@ -32,8 +32,8 @@
         "tpw": null,
         "tpmo": null,
         "concurrency": null,
-        "reset_window": null,
-        "limit_source": null
+        "reset_window": "daily 00:00 UTC",
+        "limit_source": "docs"
       },
       "category": "llm_api",
       "direct_url": "https://openrouter.ai/liquid/lfm-3-1.7b:free",
@@ -50,7 +50,8 @@
       "latency_measured_at": 1797534054,
       "latency_samples": [
         301
-      ]
+      ],
+      "supports_vision": false
     },
     {
       "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
@@ -73,9 +74,9 @@
       },
       "tiers": [],
       "limits": {
-        "limit_basis": "unknown",
-        "rpm": null,
-        "rpd": null,
+        "limit_basis": "requests",
+        "rpm": 20,
+        "rpd": 50,
         "rpw": null,
         "rpmo": null,
         "tpm": null,
@@ -83,8 +84,8 @@
         "tpw": null,
         "tpmo": null,
         "concurrency": null,
-        "reset_window": null,
-        "limit_source": null
+        "reset_window": "daily 00:00 UTC",
+        "limit_source": "docs"
       },
       "direct_url": "https://openrouter.ai/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
       "has_affiliate": false,
@@ -101,7 +102,8 @@
       "latency_measured_at": 1797533715,
       "latency_samples": [
         275
-      ]
+      ],
+      "supports_vision": true
     },
     {
       "id": "nvidia/nemotron-3-ultra-550b-a55b:free",
@@ -124,9 +126,9 @@
       },
       "tiers": [],
       "limits": {
-        "limit_basis": "unknown",
-        "rpm": null,
-        "rpd": null,
+        "limit_basis": "requests",
+        "rpm": 20,
+        "rpd": 50,
         "rpw": null,
         "rpmo": null,
         "tpm": null,
@@ -134,8 +136,8 @@
         "tpw": null,
         "tpmo": null,
         "concurrency": null,
-        "reset_window": null,
-        "limit_source": null
+        "reset_window": "daily 00:00 UTC",
+        "limit_source": "docs"
       },
       "direct_url": "https://openrouter.ai/nvidia/nemotron-3-ultra-550b-a55b:free",
       "has_affiliate": false,
@@ -152,7 +154,8 @@
       "latency_measured_at": 1797533716,
       "latency_samples": [
         417
-      ]
+      ],
+      "supports_vision": false
     },
     {
       "id": "nvidia/nemotron-3.5-lightning:free",
@@ -175,9 +178,9 @@
       },
       "tiers": [],
       "limits": {
-        "limit_basis": "unknown",
-        "rpm": null,
-        "rpd": null,
+        "limit_basis": "requests",
+        "rpm": 20,
+        "rpd": 50,
         "rpw": null,
         "rpmo": null,
         "tpm": null,
@@ -185,8 +188,8 @@
         "tpw": null,
         "tpmo": null,
         "concurrency": null,
-        "reset_window": null,
-        "limit_source": null
+        "reset_window": "daily 00:00 UTC",
+        "limit_source": "docs"
       },
       "direct_url": "https://openrouter.ai/nvidia/nemotron-3.5-lightning:free",
       "has_affiliate": false,
@@ -203,7 +206,8 @@
       "latency_measured_at": 1797533717,
       "latency_samples": [
         228
-      ]
+      ],
+      "supports_vision": false
     },
     {
       "id": "nvidia/nemotron-3.5-super-vl:free",
@@ -226,9 +230,9 @@
       },
       "tiers": [],
       "limits": {
-        "limit_basis": "unknown",
-        "rpm": null,
-        "rpd": null,
+        "limit_basis": "requests",
+        "rpm": 20,
+        "rpd": 50,
         "rpw": null,
         "rpmo": null,
         "tpm": null,
@@ -236,8 +240,8 @@
         "tpw": null,
         "tpmo": null,
         "concurrency": null,
-        "reset_window": null,
-        "limit_source": null
+        "reset_window": "daily 00:00 UTC",
+        "limit_source": "docs"
       },
       "direct_url": "https://openrouter.ai/nvidia/nemotron-3.5-super-vl:free",
       "has_affiliate": false,
@@ -254,7 +258,8 @@
       "latency_measured_at": 1797533718,
       "latency_samples": [
         428
-      ]
+      ],
+      "supports_vision": true
     },
     {
       "id": "recursive/flint-v1.1:free",
@@ -277,9 +282,9 @@
       },
       "tiers": [],
       "limits": {
-        "limit_basis": "unknown",
-        "rpm": null,
-        "rpd": null,
+        "limit_basis": "requests",
+        "rpm": 20,
+        "rpd": 50,
         "rpw": null,
         "rpmo": null,
         "tpm": null,
@@ -287,8 +292,8 @@
         "tpw": null,
         "tpmo": null,
         "concurrency": null,
-        "reset_window": null,
-        "limit_source": null
+        "reset_window": "daily 00:00 UTC",
+        "limit_source": "docs"
       },
       "category": "llm_api",
       "direct_url": "https://openrouter.ai/recursive/flint-v1.1:free",
@@ -305,7 +310,8 @@
       "latency_measured_at": 1797533726,
       "latency_samples": [
         915
-      ]
+      ],
+      "supports_vision": false
     },
     {
       "id": "z-ai/glm-5.3:free",
@@ -328,9 +334,9 @@
       },
       "tiers": [],
       "limits": {
-        "limit_basis": "unknown",
-        "rpm": null,
-        "rpd": null,
+        "limit_basis": "requests",
+        "rpm": 20,
+        "rpd": 50,
         "rpw": null,
         "rpmo": null,
         "tpm": null,
@@ -338,8 +344,8 @@
         "tpw": null,
         "tpmo": null,
         "concurrency": null,
-        "reset_window": null,
-        "limit_source": null
+        "reset_window": "daily 00:00 UTC",
+        "limit_source": "docs"
       },
       "category": "llm_api",
       "direct_url": "https://openrouter.ai/z-ai/glm-5.3:free",
@@ -356,7 +362,8 @@
       "latency_measured_at": 1797533728,
       "latency_samples": [
         678
-      ]
+      ],
+      "supports_vision": false
     },
     {
       "id": "~recursive/flint-latest:free",
@@ -379,9 +386,9 @@
       },
       "tiers": [],
       "limits": {
-        "limit_basis": "unknown",
-        "rpm": null,
-        "rpd": null,
+        "limit_basis": "requests",
+        "rpm": 20,
+        "rpd": 50,
         "rpw": null,
         "rpmo": null,
         "tpm": null,
@@ -389,8 +396,8 @@
         "tpw": null,
         "tpmo": null,
         "concurrency": null,
-        "reset_window": null,
-        "limit_source": null
+        "reset_window": "daily 00:00 UTC",
+        "limit_source": "docs"
       },
       "category": "llm_api",
       "direct_url": "https://openrouter.ai/~recursive/flint-latest:free",
@@ -407,7 +414,8 @@
       "latency_measured_at": 1797533731,
       "latency_samples": [
         1621
-      ]
+      ],
+      "supports_vision": false
     },
     {
       "id": "~z-ai/glm-latest:free",
@@ -430,9 +438,9 @@
       },
       "tiers": [],
       "limits": {
-        "limit_basis": "unknown",
-        "rpm": null,
-        "rpd": null,
+        "limit_basis": "requests",
+        "rpm": 20,
+        "rpd": 50,
         "rpw": null,
         "rpmo": null,
         "tpm": null,
@@ -440,8 +448,8 @@
         "tpw": null,
         "tpmo": null,
         "concurrency": null,
-        "reset_window": null,
-        "limit_source": null
+        "reset_window": "daily 00:00 UTC",
+        "limit_source": "docs"
       },
       "category": "llm_api",
       "direct_url": "https://openrouter.ai/~z-ai/glm-latest:free",
@@ -458,7 +466,8 @@
       "latency_measured_at": 1797534057,
       "latency_samples": [
         1110
-      ]
+      ],
+      "supports_vision": false
     }
   ],
   "keyless_endpoints": [
@@ -473,6 +482,7 @@
           "free": true,
           "price_micros": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "context_length": 0,
           "latency_ms": null,
           "latency_p50_ms": null,
@@ -482,7 +492,7 @@
       ],
       "notes": "OpenAI-compatible, no key required. Rate limited; community funded.",
       "added_at": 1795110617,
-      "last_verified": 1797552053
+      "last_verified": 1797562329
     },
     {
       "name": "Kilo Gateway",
@@ -495,6 +505,7 @@
           "free": true,
           "price_micros": 0,
           "supports_tools": false,
+          "supports_vision": null,
           "context_length": 256000,
           "latency_ms": 842,
           "latency_p50_ms": 842,
@@ -507,6 +518,7 @@
           "free": true,
           "price_micros": 0,
           "supports_tools": false,
+          "supports_vision": true,
           "context_length": 256000,
           "latency_ms": null,
           "latency_p50_ms": null,
@@ -519,6 +531,7 @@
           "free": true,
           "price_micros": 0,
           "supports_tools": true,
+          "supports_vision": false,
           "context_length": 1000000,
           "latency_ms": null,
           "latency_p50_ms": null,
@@ -531,6 +544,7 @@
           "free": true,
           "price_micros": 0,
           "supports_tools": false,
+          "supports_vision": false,
           "context_length": 1000000,
           "latency_ms": null,
           "latency_p50_ms": null,
@@ -543,6 +557,7 @@
           "free": true,
           "price_micros": 0,
           "supports_tools": false,
+          "supports_vision": true,
           "context_length": 1000000,
           "latency_ms": null,
           "latency_p50_ms": null,
@@ -555,6 +570,7 @@
           "free": true,
           "price_micros": 0,
           "supports_tools": true,
+          "supports_vision": false,
           "context_length": 262144,
           "latency_ms": null,
           "latency_p50_ms": null,
@@ -567,6 +583,7 @@
           "free": true,
           "price_micros": 0,
           "supports_tools": true,
+          "supports_vision": false,
           "context_length": 262144,
           "latency_ms": null,
           "latency_p50_ms": null,
@@ -576,7 +593,7 @@
       ],
       "notes": "Keyless free models via Kilo Gateway; an optional API key raises limits.",
       "added_at": 1796200728,
-      "last_verified": 1797552054,
+      "last_verified": 1797562329,
       "source": "adapter"
     },
     {
@@ -590,6 +607,7 @@
           "free": true,
           "price_micros": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "context_length": 0,
           "latency_ms": null,
           "latency_p50_ms": null,
@@ -602,6 +620,7 @@
           "free": true,
           "price_micros": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "context_length": 0,
           "latency_ms": null,
           "latency_p50_ms": null,
@@ -611,7 +630,7 @@
       ],
       "notes": "Keyless free models via LLM7; an optional API key raises limits.",
       "added_at": 1797374305,
-      "last_verified": 1797552054,
+      "last_verified": 1797562329,
       "source": "adapter"
     }
   ],
@@ -629,13 +648,14 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1797552054,
+      "last_discovery_at": 1797562329,
       "models": [
         {
           "id": "gpt-oss-120b",
           "canonical_id": "gpt-oss-120b",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -648,18 +668,18 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
+            "limit_basis": "both",
             "rpm": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
             "tpm": null,
-            "tpd": null,
+            "tpd": 1000000,
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
-            "reset_window": null,
-            "limit_source": null
+            "reset_window": "rolling",
+            "limit_source": "docs"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -682,6 +702,7 @@
           "canonical_id": "inkling-2-small",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -694,18 +715,18 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
+            "limit_basis": "both",
             "rpm": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
             "tpm": null,
-            "tpd": null,
+            "tpd": 1000000,
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
-            "reset_window": null,
-            "limit_source": null
+            "reset_window": "rolling",
+            "limit_source": "docs"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -728,6 +749,7 @@
           "canonical_id": "qwen-3.8-27b",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -740,18 +762,18 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
+            "limit_basis": "both",
             "rpm": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
             "tpm": null,
-            "tpd": null,
+            "tpd": 1000000,
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
-            "reset_window": null,
-            "limit_source": null
+            "reset_window": "rolling",
+            "limit_source": "docs"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -776,7 +798,7 @@
       "name": "Cline",
       "base_url": "https://api.cline.bot/api/v1",
       "trust_tier": "A",
-      "access_section": "truly_free",
+      "access_section": "credits_only",
       "requires_key": true,
       "claim_url": "https://docs.cline.bot/api/overview",
       "direct_url": "https://docs.cline.bot/api/overview",
@@ -784,13 +806,14 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1797552054,
+      "last_discovery_at": 1797562329,
       "models": [
         {
           "id": "google/gemma-4-26b-a4b-it:free",
           "canonical_id": "gemma-4-26b-a4b-it",
           "context_length": 262144,
           "supports_tools": true,
+          "supports_vision": true,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -826,8 +849,8 @@
           "latency_samples": [],
           "probe_ok": 0,
           "probe_total": 0,
-          "free": true,
-          "price_micros": 0,
+          "free": false,
+          "price_micros": null,
           "latency_p50_ms": null,
           "samples": 0,
           "success_rate": null
@@ -837,6 +860,7 @@
           "canonical_id": "gemma-4-31b-it",
           "context_length": 262144,
           "supports_tools": true,
+          "supports_vision": true,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -872,8 +896,8 @@
           "latency_samples": [],
           "probe_ok": 0,
           "probe_total": 0,
-          "free": true,
-          "price_micros": 0,
+          "free": false,
+          "price_micros": null,
           "latency_p50_ms": null,
           "samples": 0,
           "success_rate": null
@@ -883,6 +907,7 @@
           "canonical_id": "lyria-3-clip-preview",
           "context_length": 1048576,
           "supports_tools": false,
+          "supports_vision": true,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -918,8 +943,8 @@
           "latency_samples": [],
           "probe_ok": 0,
           "probe_total": 0,
-          "free": true,
-          "price_micros": 0,
+          "free": false,
+          "price_micros": null,
           "latency_p50_ms": null,
           "samples": 0,
           "success_rate": null
@@ -929,6 +954,7 @@
           "canonical_id": "lyria-3-pro-preview",
           "context_length": 1048576,
           "supports_tools": false,
+          "supports_vision": true,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -964,8 +990,8 @@
           "latency_samples": [],
           "probe_ok": 0,
           "probe_total": 0,
-          "free": true,
-          "price_micros": 0,
+          "free": false,
+          "price_micros": null,
           "latency_p50_ms": null,
           "samples": 0,
           "success_rate": null
@@ -975,6 +1001,7 @@
           "canonical_id": "lyria-4",
           "context_length": 1048576,
           "supports_tools": false,
+          "supports_vision": false,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -1010,8 +1037,8 @@
           "latency_samples": [],
           "probe_ok": 0,
           "probe_total": 0,
-          "free": true,
-          "price_micros": 0,
+          "free": false,
+          "price_micros": null,
           "latency_p50_ms": null,
           "samples": 0,
           "success_rate": null
@@ -1021,6 +1048,7 @@
           "canonical_id": "openrouter-free",
           "context_length": 200000,
           "supports_tools": true,
+          "supports_vision": true,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -1056,8 +1084,8 @@
           "latency_samples": [],
           "probe_ok": 0,
           "probe_total": 0,
-          "free": true,
-          "price_micros": 0,
+          "free": false,
+          "price_micros": null,
           "latency_p50_ms": null,
           "samples": 0,
           "success_rate": null
@@ -1067,6 +1095,7 @@
           "canonical_id": "toolcall-fast",
           "context_length": 100000,
           "supports_tools": true,
+          "supports_vision": false,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -1102,8 +1131,8 @@
           "latency_samples": [],
           "probe_ok": 0,
           "probe_total": 0,
-          "free": true,
-          "price_micros": 0,
+          "free": false,
+          "price_micros": null,
           "latency_p50_ms": null,
           "samples": 0,
           "success_rate": null
@@ -1113,6 +1142,7 @@
           "canonical_id": "toolcall",
           "context_length": 1000000,
           "supports_tools": true,
+          "supports_vision": false,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -1148,8 +1178,8 @@
           "latency_samples": [],
           "probe_ok": 0,
           "probe_total": 0,
-          "free": true,
-          "price_micros": 0,
+          "free": false,
+          "price_micros": null,
           "latency_p50_ms": null,
           "samples": 0,
           "success_rate": null
@@ -1159,6 +1189,7 @@
           "canonical_id": "glm-5.3",
           "context_length": 1048576,
           "supports_tools": true,
+          "supports_vision": false,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -1194,8 +1225,8 @@
           "latency_samples": [],
           "probe_ok": 0,
           "probe_total": 0,
-          "free": true,
-          "price_micros": 0,
+          "free": false,
+          "price_micros": null,
           "latency_p50_ms": null,
           "samples": 0,
           "success_rate": null
@@ -1205,6 +1236,7 @@
           "canonical_id": "glm-latest",
           "context_length": 1048576,
           "supports_tools": true,
+          "supports_vision": false,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -1240,8 +1272,8 @@
           "latency_samples": [],
           "probe_ok": 0,
           "probe_total": 0,
-          "free": true,
-          "price_micros": 0,
+          "free": false,
+          "price_micros": null,
           "latency_p50_ms": null,
           "samples": 0,
           "success_rate": null
@@ -1261,13 +1293,14 @@
       "category": "llm_api",
       "wire_format": "cloudflare_workers_ai",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797552054,
+      "last_discovery_at": 1797562329,
       "models": [
         {
           "id": "@cf/ai4bharat/indictrans2-en-indic-1B",
           "canonical_id": "indictrans2-en-indic-1b",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -1314,6 +1347,7 @@
           "canonical_id": "gemma-sea-lion-v4-27b-it",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -1360,6 +1394,7 @@
           "canonical_id": "bge-base-en-v1.5",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -1406,6 +1441,7 @@
           "canonical_id": "bge-large-en-v1.5",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -1452,6 +1488,7 @@
           "canonical_id": "bge-m3",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -1498,6 +1535,7 @@
           "canonical_id": "bge-small-en-v1.5",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -1544,6 +1582,7 @@
           "canonical_id": "clairic",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -1590,6 +1629,7 @@
           "canonical_id": "clairic-flash",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -1636,6 +1676,7 @@
           "canonical_id": "clef",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -1682,6 +1723,7 @@
           "canonical_id": "clef-2",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -1728,6 +1770,7 @@
           "canonical_id": "clef-flash",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -1774,6 +1817,7 @@
           "canonical_id": "clef-omni",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "vision",
           "category": "llm_api",
           "billing": {
@@ -1820,6 +1864,7 @@
           "canonical_id": "phonellm-mini-alpha-2",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -1866,6 +1911,7 @@
           "canonical_id": "nova-3",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -1912,6 +1958,7 @@
           "canonical_id": "deepseek-v4.1-flash-1017",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -1958,6 +2005,7 @@
           "canonical_id": "deepseek-v4.1-flash-1214",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -2004,6 +2052,7 @@
           "canonical_id": "gemma-4-26b-a4b-it",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -2050,6 +2099,7 @@
           "canonical_id": "distilbert-sst-2-int8",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -2096,6 +2146,7 @@
           "canonical_id": "granite-4.0-h-micro",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -2142,6 +2193,7 @@
           "canonical_id": "lucid-origin",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -2188,6 +2240,7 @@
           "canonical_id": "llama-3.2-11b-vision-instruct",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "vision",
           "category": "llm_api",
           "billing": {
@@ -2234,6 +2287,7 @@
           "canonical_id": "llama-3.3-70b-instruct-fp8-fast",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -2280,6 +2334,7 @@
           "canonical_id": "llama-4-scout-17b-16e-instruct",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -2326,6 +2381,7 @@
           "canonical_id": "llama-guard-3-8b",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -2372,6 +2428,7 @@
           "canonical_id": "m2m100-1.2b",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -2418,6 +2475,7 @@
           "canonical_id": "mistral-7b-instruct-v0.2-lora",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -2464,6 +2522,7 @@
           "canonical_id": "mistral-small-3.1-24b-instruct",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -2510,6 +2569,7 @@
           "canonical_id": "moondream3.1-9b-a2b",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -2556,6 +2616,7 @@
           "canonical_id": "gpt-oss-120b",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -2602,6 +2663,7 @@
           "canonical_id": "gpt-oss-20b",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -2648,6 +2710,7 @@
           "canonical_id": "smart-turn-v2",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -2694,6 +2757,7 @@
           "canonical_id": "qwen2.5-coder-32b-instruct",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "code",
           "category": "llm_api",
           "billing": {
@@ -2740,6 +2804,7 @@
           "canonical_id": "qwen3.8-27b",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -2786,6 +2851,7 @@
           "canonical_id": "apertus-v1.5-8b",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -2832,6 +2898,7 @@
           "canonical_id": "inkling-2-small",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -2878,6 +2945,7 @@
           "canonical_id": "eurollm-9b-it",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -2924,6 +2992,7 @@
           "canonical_id": "glm-4.7-flash",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -2970,6 +3039,7 @@
           "canonical_id": "glm-5.3",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -3026,13 +3096,14 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797552054,
+      "last_discovery_at": 1797562329,
       "models": [
         {
           "id": "gemini-3.1-flash-lite",
           "canonical_id": "gemini-3.1-flash-lite",
           "context_length": 1048576,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -3079,6 +3150,7 @@
           "canonical_id": "gemini-3.5-flash-lite",
           "context_length": 1048576,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -3125,6 +3197,7 @@
           "canonical_id": "gemini-3.6-flash",
           "context_length": 1048576,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -3171,6 +3244,7 @@
           "canonical_id": "gemini-3.8-flash",
           "context_length": 1048576,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -3217,6 +3291,7 @@
           "canonical_id": "gemini-4-hydrogen",
           "context_length": 1048576,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -3273,13 +3348,14 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797552054,
+      "last_discovery_at": 1797562329,
       "models": [
         {
           "id": "allam-2-7b",
           "canonical_id": "allam-2-7b",
           "context_length": 4096,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -3328,6 +3404,7 @@
           "canonical_id": "llama-prompt-guard-2-22m",
           "context_length": 512,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -3376,6 +3453,7 @@
           "canonical_id": "llama-prompt-guard-2-86m",
           "context_length": 512,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -3424,6 +3502,7 @@
           "canonical_id": "gpt-oss-120b",
           "context_length": 131072,
           "supports_tools": true,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -3472,6 +3551,7 @@
           "canonical_id": "gpt-oss-20b",
           "context_length": 131072,
           "supports_tools": true,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -3520,6 +3600,7 @@
           "canonical_id": "gpt-oss-safeguard-20b",
           "context_length": 131072,
           "supports_tools": true,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -3568,6 +3649,7 @@
           "canonical_id": "qwen3.8-27b",
           "context_length": 131072,
           "supports_tools": true,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -3642,13 +3724,14 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797552054,
+      "last_discovery_at": 1797562329,
       "models": [
         {
           "id": "minimaxai/minimax-m3.1-flash",
           "canonical_id": "minimax-m3.1-flash",
           "context_length": 0,
           "supports_tools": true,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -3695,6 +3778,7 @@
           "canonical_id": "nemotron-3-nano-omni-30b-a3b-reasoning",
           "context_length": 0,
           "supports_tools": false,
+          "supports_vision": null,
           "role_hint": "vision",
           "category": "llm_api",
           "billing": {
@@ -3741,6 +3825,7 @@
           "canonical_id": "nemotron-3-ultra-550b-a55b",
           "context_length": 0,
           "supports_tools": true,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -3787,6 +3872,7 @@
           "canonical_id": "nemotron-3.5-bolt-e4b",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -3833,6 +3919,7 @@
           "canonical_id": "nemotron-3.5-lightning-30b-a3b",
           "context_length": 0,
           "supports_tools": false,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -3879,6 +3966,7 @@
           "canonical_id": "nemotron-3.5-super-vl-120b-a12b",
           "context_length": 0,
           "supports_tools": false,
+          "supports_vision": null,
           "role_hint": "vision",
           "category": "llm_api",
           "billing": {
@@ -3925,6 +4013,7 @@
           "canonical_id": "laguna-xs-2.1",
           "context_length": 0,
           "supports_tools": true,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -3971,6 +4060,7 @@
           "canonical_id": "qwen4-35b-a3b",
           "context_length": 0,
           "supports_tools": true,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -4017,6 +4107,7 @@
           "canonical_id": "inkling-2-mini",
           "context_length": 0,
           "supports_tools": true,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -4063,6 +4154,7 @@
           "canonical_id": "inkling-2-small",
           "context_length": 0,
           "supports_tools": true,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -4109,6 +4201,7 @@
           "canonical_id": "glm-5.3-flash",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -4165,13 +4258,14 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1797552054,
+      "last_discovery_at": 1797562329,
       "models": [
         {
           "id": "beam",
           "canonical_id": "beam",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -4184,7 +4278,7 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
+            "limit_basis": "credits",
             "rpm": null,
             "rpd": null,
             "rpw": null,
@@ -4193,9 +4287,9 @@
             "tpd": null,
             "tpw": null,
             "tpmo": null,
-            "concurrency": null,
+            "concurrency": 3,
             "reset_window": null,
-            "limit_source": null
+            "limit_source": "docs"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -4218,6 +4312,7 @@
           "canonical_id": "clef-2:35b-a3b",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -4230,7 +4325,7 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
+            "limit_basis": "credits",
             "rpm": null,
             "rpd": null,
             "rpw": null,
@@ -4239,9 +4334,9 @@
             "tpd": null,
             "tpw": null,
             "tpmo": null,
-            "concurrency": null,
+            "concurrency": 3,
             "reset_window": null,
-            "limit_source": null
+            "limit_source": "docs"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -4264,6 +4359,7 @@
           "canonical_id": "clef:27b",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -4276,7 +4372,7 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
+            "limit_basis": "credits",
             "rpm": null,
             "rpd": null,
             "rpw": null,
@@ -4285,9 +4381,9 @@
             "tpd": null,
             "tpw": null,
             "tpmo": null,
-            "concurrency": null,
+            "concurrency": 3,
             "reset_window": null,
-            "limit_source": null
+            "limit_source": "docs"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -4310,6 +4406,7 @@
           "canonical_id": "deepseek-v4-pro:0813",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -4322,7 +4419,7 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
+            "limit_basis": "credits",
             "rpm": null,
             "rpd": null,
             "rpw": null,
@@ -4331,9 +4428,9 @@
             "tpd": null,
             "tpw": null,
             "tpmo": null,
-            "concurrency": null,
+            "concurrency": 3,
             "reset_window": null,
-            "limit_source": null
+            "limit_source": "docs"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -4356,6 +4453,7 @@
           "canonical_id": "deepseek-v4.1-flash",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -4368,7 +4466,7 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
+            "limit_basis": "credits",
             "rpm": null,
             "rpd": null,
             "rpw": null,
@@ -4377,9 +4475,9 @@
             "tpd": null,
             "tpw": null,
             "tpmo": null,
-            "concurrency": null,
+            "concurrency": 3,
             "reset_window": null,
-            "limit_source": null
+            "limit_source": "docs"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -4402,6 +4500,7 @@
           "canonical_id": "deepseek-v4.1-flash:1017",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -4414,7 +4513,7 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
+            "limit_basis": "credits",
             "rpm": null,
             "rpd": null,
             "rpw": null,
@@ -4423,9 +4522,9 @@
             "tpd": null,
             "tpw": null,
             "tpmo": null,
-            "concurrency": null,
+            "concurrency": 3,
             "reset_window": null,
-            "limit_source": null
+            "limit_source": "docs"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -4448,6 +4547,7 @@
           "canonical_id": "deepseek-v4.1-flash:1214",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -4460,7 +4560,7 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
+            "limit_basis": "credits",
             "rpm": null,
             "rpd": null,
             "rpw": null,
@@ -4469,9 +4569,9 @@
             "tpd": null,
             "tpw": null,
             "tpmo": null,
-            "concurrency": null,
+            "concurrency": 3,
             "reset_window": null,
-            "limit_source": null
+            "limit_source": "docs"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -4494,6 +4594,7 @@
           "canonical_id": "ergo",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -4506,7 +4607,7 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
+            "limit_basis": "credits",
             "rpm": null,
             "rpd": null,
             "rpw": null,
@@ -4515,9 +4616,9 @@
             "tpd": null,
             "tpw": null,
             "tpmo": null,
-            "concurrency": null,
+            "concurrency": 3,
             "reset_window": null,
-            "limit_source": null
+            "limit_source": "docs"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -4540,6 +4641,7 @@
           "canonical_id": "gemma4:31b",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -4552,7 +4654,7 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
+            "limit_basis": "credits",
             "rpm": null,
             "rpd": null,
             "rpw": null,
@@ -4561,9 +4663,9 @@
             "tpd": null,
             "tpw": null,
             "tpmo": null,
-            "concurrency": null,
+            "concurrency": 3,
             "reset_window": null,
-            "limit_source": null
+            "limit_source": "docs"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -4586,6 +4688,7 @@
           "canonical_id": "glm-5.2",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -4598,7 +4701,7 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
+            "limit_basis": "credits",
             "rpm": null,
             "rpd": null,
             "rpw": null,
@@ -4607,9 +4710,9 @@
             "tpd": null,
             "tpw": null,
             "tpmo": null,
-            "concurrency": null,
+            "concurrency": 3,
             "reset_window": null,
-            "limit_source": null
+            "limit_source": "docs"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -4632,6 +4735,7 @@
           "canonical_id": "glm-5.3",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -4644,7 +4748,7 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
+            "limit_basis": "credits",
             "rpm": null,
             "rpd": null,
             "rpw": null,
@@ -4653,9 +4757,9 @@
             "tpd": null,
             "tpw": null,
             "tpmo": null,
-            "concurrency": null,
+            "concurrency": 3,
             "reset_window": null,
-            "limit_source": null
+            "limit_source": "docs"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -4678,6 +4782,7 @@
           "canonical_id": "glm-5.3-flash",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -4690,7 +4795,7 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
+            "limit_basis": "credits",
             "rpm": null,
             "rpd": null,
             "rpw": null,
@@ -4699,9 +4804,9 @@
             "tpd": null,
             "tpw": null,
             "tpmo": null,
-            "concurrency": null,
+            "concurrency": 3,
             "reset_window": null,
-            "limit_source": null
+            "limit_source": "docs"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -4724,6 +4829,7 @@
           "canonical_id": "glm-5.4",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -4736,7 +4842,7 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
+            "limit_basis": "credits",
             "rpm": null,
             "rpd": null,
             "rpw": null,
@@ -4745,9 +4851,9 @@
             "tpd": null,
             "tpw": null,
             "tpmo": null,
-            "concurrency": null,
+            "concurrency": 3,
             "reset_window": null,
-            "limit_source": null
+            "limit_source": "docs"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -4770,6 +4876,7 @@
           "canonical_id": "gpt-oss:120b",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -4782,7 +4889,7 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
+            "limit_basis": "credits",
             "rpm": null,
             "rpd": null,
             "rpw": null,
@@ -4791,9 +4898,9 @@
             "tpd": null,
             "tpw": null,
             "tpmo": null,
-            "concurrency": null,
+            "concurrency": 3,
             "reset_window": null,
-            "limit_source": null
+            "limit_source": "docs"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -4816,6 +4923,7 @@
           "canonical_id": "gpt-oss:20b",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -4828,7 +4936,7 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
+            "limit_basis": "credits",
             "rpm": null,
             "rpd": null,
             "rpw": null,
@@ -4837,9 +4945,9 @@
             "tpd": null,
             "tpw": null,
             "tpmo": null,
-            "concurrency": null,
+            "concurrency": 3,
             "reset_window": null,
-            "limit_source": null
+            "limit_source": "docs"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -4862,6 +4970,7 @@
           "canonical_id": "hy4",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -4874,7 +4983,7 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
+            "limit_basis": "credits",
             "rpm": null,
             "rpd": null,
             "rpw": null,
@@ -4883,9 +4992,9 @@
             "tpd": null,
             "tpw": null,
             "tpmo": null,
-            "concurrency": null,
+            "concurrency": 3,
             "reset_window": null,
-            "limit_source": null
+            "limit_source": "docs"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -4908,6 +5017,7 @@
           "canonical_id": "inkling-2-small",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -4920,7 +5030,7 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
+            "limit_basis": "credits",
             "rpm": null,
             "rpd": null,
             "rpw": null,
@@ -4929,9 +5039,9 @@
             "tpd": null,
             "tpw": null,
             "tpmo": null,
-            "concurrency": null,
+            "concurrency": 3,
             "reset_window": null,
-            "limit_source": null
+            "limit_source": "docs"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -4954,6 +5064,7 @@
           "canonical_id": "kimi-k2.6",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -4966,7 +5077,7 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
+            "limit_basis": "credits",
             "rpm": null,
             "rpd": null,
             "rpw": null,
@@ -4975,9 +5086,9 @@
             "tpd": null,
             "tpw": null,
             "tpmo": null,
-            "concurrency": null,
+            "concurrency": 3,
             "reset_window": null,
-            "limit_source": null
+            "limit_source": "docs"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -5000,6 +5111,7 @@
           "canonical_id": "kimi-k2.7-code",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "code",
           "category": "llm_api",
           "billing": {
@@ -5012,7 +5124,7 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
+            "limit_basis": "credits",
             "rpm": null,
             "rpd": null,
             "rpw": null,
@@ -5021,9 +5133,9 @@
             "tpd": null,
             "tpw": null,
             "tpmo": null,
-            "concurrency": null,
+            "concurrency": 3,
             "reset_window": null,
-            "limit_source": null
+            "limit_source": "docs"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -5046,6 +5158,7 @@
           "canonical_id": "kimi-k3",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -5058,7 +5171,7 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
+            "limit_basis": "credits",
             "rpm": null,
             "rpd": null,
             "rpw": null,
@@ -5067,9 +5180,9 @@
             "tpd": null,
             "tpw": null,
             "tpmo": null,
-            "concurrency": null,
+            "concurrency": 3,
             "reset_window": null,
-            "limit_source": null
+            "limit_source": "docs"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -5092,6 +5205,7 @@
           "canonical_id": "kimi-k3.1-pro",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -5104,7 +5218,7 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
+            "limit_basis": "credits",
             "rpm": null,
             "rpd": null,
             "rpw": null,
@@ -5113,9 +5227,9 @@
             "tpd": null,
             "tpw": null,
             "tpmo": null,
-            "concurrency": null,
+            "concurrency": 3,
             "reset_window": null,
-            "limit_source": null
+            "limit_source": "docs"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -5138,6 +5252,7 @@
           "canonical_id": "mimo-v2.6-flash",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -5150,7 +5265,7 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
+            "limit_basis": "credits",
             "rpm": null,
             "rpd": null,
             "rpw": null,
@@ -5159,9 +5274,9 @@
             "tpd": null,
             "tpw": null,
             "tpmo": null,
-            "concurrency": null,
+            "concurrency": 3,
             "reset_window": null,
-            "limit_source": null
+            "limit_source": "docs"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -5184,6 +5299,7 @@
           "canonical_id": "mimo-v2.6-pro",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -5196,7 +5312,7 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
+            "limit_basis": "credits",
             "rpm": null,
             "rpd": null,
             "rpw": null,
@@ -5205,9 +5321,9 @@
             "tpd": null,
             "tpw": null,
             "tpmo": null,
-            "concurrency": null,
+            "concurrency": 3,
             "reset_window": null,
-            "limit_source": null
+            "limit_source": "docs"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -5230,6 +5346,7 @@
           "canonical_id": "minimax-m3",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -5242,7 +5359,7 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
+            "limit_basis": "credits",
             "rpm": null,
             "rpd": null,
             "rpw": null,
@@ -5251,9 +5368,9 @@
             "tpd": null,
             "tpw": null,
             "tpmo": null,
-            "concurrency": null,
+            "concurrency": 3,
             "reset_window": null,
-            "limit_source": null
+            "limit_source": "docs"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -5276,6 +5393,7 @@
           "canonical_id": "minimax-m3.1-flash",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -5288,7 +5406,7 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
+            "limit_basis": "credits",
             "rpm": null,
             "rpd": null,
             "rpw": null,
@@ -5297,9 +5415,9 @@
             "tpd": null,
             "tpw": null,
             "tpmo": null,
-            "concurrency": null,
+            "concurrency": 3,
             "reset_window": null,
-            "limit_source": null
+            "limit_source": "docs"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -5322,6 +5440,7 @@
           "canonical_id": "mistral-large-4",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -5334,7 +5453,7 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
+            "limit_basis": "credits",
             "rpm": null,
             "rpd": null,
             "rpw": null,
@@ -5343,9 +5462,9 @@
             "tpd": null,
             "tpw": null,
             "tpmo": null,
-            "concurrency": null,
+            "concurrency": 3,
             "reset_window": null,
-            "limit_source": null
+            "limit_source": "docs"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -5368,6 +5487,7 @@
           "canonical_id": "muse-spark-open",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -5380,7 +5500,7 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
+            "limit_basis": "credits",
             "rpm": null,
             "rpd": null,
             "rpw": null,
@@ -5389,9 +5509,9 @@
             "tpd": null,
             "tpw": null,
             "tpmo": null,
-            "concurrency": null,
+            "concurrency": 3,
             "reset_window": null,
-            "limit_source": null
+            "limit_source": "docs"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -5414,6 +5534,7 @@
           "canonical_id": "nemotron-3-super",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -5426,7 +5547,7 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
+            "limit_basis": "credits",
             "rpm": null,
             "rpd": null,
             "rpw": null,
@@ -5435,9 +5556,9 @@
             "tpd": null,
             "tpw": null,
             "tpmo": null,
-            "concurrency": null,
+            "concurrency": 3,
             "reset_window": null,
-            "limit_source": null
+            "limit_source": "docs"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -5460,6 +5581,7 @@
           "canonical_id": "nemotron-3-ultra",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -5472,7 +5594,7 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
+            "limit_basis": "credits",
             "rpm": null,
             "rpd": null,
             "rpw": null,
@@ -5481,9 +5603,9 @@
             "tpd": null,
             "tpw": null,
             "tpmo": null,
-            "concurrency": null,
+            "concurrency": 3,
             "reset_window": null,
-            "limit_source": null
+            "limit_source": "docs"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -5516,13 +5638,14 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797552054,
+      "last_discovery_at": 1797562329,
       "models": [
         {
           "id": "liquid/lfm-3-1.7b:free",
           "canonical_id": "lfm-3-1.7b",
           "context_length": 262144,
           "supports_tools": false,
+          "supports_vision": false,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -5535,9 +5658,9 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
-            "rpm": null,
-            "rpd": null,
+            "limit_basis": "requests",
+            "rpm": 20,
+            "rpd": 50,
             "rpw": null,
             "rpmo": null,
             "tpm": null,
@@ -5545,8 +5668,8 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
-            "reset_window": null,
-            "limit_source": null
+            "reset_window": "daily 00:00 UTC",
+            "limit_source": "docs"
           },
           "identity": "verified",
           "identity_checked_at": 1797534054,
@@ -5569,6 +5692,7 @@
           "canonical_id": "nemotron-3-nano-omni-30b-a3b-reasoning",
           "context_length": 256000,
           "supports_tools": false,
+          "supports_vision": true,
           "role_hint": "vision",
           "category": "llm_api",
           "billing": {
@@ -5581,9 +5705,9 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
-            "rpm": null,
-            "rpd": null,
+            "limit_basis": "requests",
+            "rpm": 20,
+            "rpd": 50,
             "rpw": null,
             "rpmo": null,
             "tpm": null,
@@ -5591,8 +5715,8 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
-            "reset_window": null,
-            "limit_source": null
+            "reset_window": "daily 00:00 UTC",
+            "limit_source": "docs"
           },
           "identity": "verified",
           "identity_checked_at": 1797533715,
@@ -5615,6 +5739,7 @@
           "canonical_id": "nemotron-3-ultra-550b-a55b",
           "context_length": 1000000,
           "supports_tools": true,
+          "supports_vision": false,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -5627,9 +5752,9 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
-            "rpm": null,
-            "rpd": null,
+            "limit_basis": "requests",
+            "rpm": 20,
+            "rpd": 50,
             "rpw": null,
             "rpmo": null,
             "tpm": null,
@@ -5637,8 +5762,8 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
-            "reset_window": null,
-            "limit_source": null
+            "reset_window": "daily 00:00 UTC",
+            "limit_source": "docs"
           },
           "identity": "verified",
           "identity_checked_at": 1797533716,
@@ -5661,6 +5786,7 @@
           "canonical_id": "nemotron-3.5-lightning",
           "context_length": 1000000,
           "supports_tools": false,
+          "supports_vision": false,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -5673,9 +5799,9 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
-            "rpm": null,
-            "rpd": null,
+            "limit_basis": "requests",
+            "rpm": 20,
+            "rpd": 50,
             "rpw": null,
             "rpmo": null,
             "tpm": null,
@@ -5683,8 +5809,8 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
-            "reset_window": null,
-            "limit_source": null
+            "reset_window": "daily 00:00 UTC",
+            "limit_source": "docs"
           },
           "identity": "verified",
           "identity_checked_at": 1797533717,
@@ -5707,6 +5833,7 @@
           "canonical_id": "nemotron-3.5-super-vl",
           "context_length": 1000000,
           "supports_tools": false,
+          "supports_vision": true,
           "role_hint": "vision",
           "category": "llm_api",
           "billing": {
@@ -5719,9 +5846,9 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
-            "rpm": null,
-            "rpd": null,
+            "limit_basis": "requests",
+            "rpm": 20,
+            "rpd": 50,
             "rpw": null,
             "rpmo": null,
             "tpm": null,
@@ -5729,8 +5856,8 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
-            "reset_window": null,
-            "limit_source": null
+            "reset_window": "daily 00:00 UTC",
+            "limit_source": "docs"
           },
           "identity": "verified",
           "identity_checked_at": 1797533718,
@@ -5753,6 +5880,7 @@
           "canonical_id": "flint-v1.1",
           "context_length": 262144,
           "supports_tools": true,
+          "supports_vision": false,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -5765,9 +5893,9 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
-            "rpm": null,
-            "rpd": null,
+            "limit_basis": "requests",
+            "rpm": 20,
+            "rpd": 50,
             "rpw": null,
             "rpmo": null,
             "tpm": null,
@@ -5775,8 +5903,8 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
-            "reset_window": null,
-            "limit_source": null
+            "reset_window": "daily 00:00 UTC",
+            "limit_source": "docs"
           },
           "identity": "verified",
           "identity_checked_at": 1797533726,
@@ -5799,6 +5927,7 @@
           "canonical_id": "glm-5.3",
           "context_length": 1048576,
           "supports_tools": true,
+          "supports_vision": false,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -5811,9 +5940,9 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
-            "rpm": null,
-            "rpd": null,
+            "limit_basis": "requests",
+            "rpm": 20,
+            "rpd": 50,
             "rpw": null,
             "rpmo": null,
             "tpm": null,
@@ -5821,8 +5950,8 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
-            "reset_window": null,
-            "limit_source": null
+            "reset_window": "daily 00:00 UTC",
+            "limit_source": "docs"
           },
           "identity": "verified",
           "identity_checked_at": 1797533728,
@@ -5845,6 +5974,7 @@
           "canonical_id": "flint-latest",
           "context_length": 262144,
           "supports_tools": true,
+          "supports_vision": false,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -5857,9 +5987,9 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
-            "rpm": null,
-            "rpd": null,
+            "limit_basis": "requests",
+            "rpm": 20,
+            "rpd": 50,
             "rpw": null,
             "rpmo": null,
             "tpm": null,
@@ -5867,8 +5997,8 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
-            "reset_window": null,
-            "limit_source": null
+            "reset_window": "daily 00:00 UTC",
+            "limit_source": "docs"
           },
           "identity": "verified",
           "identity_checked_at": 1797533731,
@@ -5891,6 +6021,7 @@
           "canonical_id": "glm-latest",
           "context_length": 1048576,
           "supports_tools": true,
+          "supports_vision": false,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -5903,9 +6034,9 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
-            "rpm": null,
-            "rpd": null,
+            "limit_basis": "requests",
+            "rpm": 20,
+            "rpd": 50,
             "rpw": null,
             "rpmo": null,
             "tpm": null,
@@ -5913,8 +6044,8 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
-            "reset_window": null,
-            "limit_source": null
+            "reset_window": "daily 00:00 UTC",
+            "limit_source": "docs"
           },
           "identity": "verified",
           "identity_checked_at": 1797534057,
@@ -5947,13 +6078,14 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1797552054,
+      "last_discovery_at": 1797562329,
       "models": [
         {
           "id": "GLM-5.3",
           "canonical_id": "glm-5.3",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -5966,18 +6098,18 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
-            "rpm": null,
-            "rpd": null,
+            "limit_basis": "both",
+            "rpm": 20,
+            "rpd": 20,
             "rpw": null,
             "rpmo": null,
             "tpm": null,
-            "tpd": null,
+            "tpd": 200000,
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
             "reset_window": null,
-            "limit_source": null
+            "limit_source": "reported"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -6000,6 +6132,7 @@
           "canonical_id": "minimax-m3.1-flash",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -6012,18 +6145,18 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
-            "rpm": null,
-            "rpd": null,
+            "limit_basis": "both",
+            "rpm": 20,
+            "rpd": 20,
             "rpw": null,
             "rpmo": null,
             "tpm": null,
-            "tpd": null,
+            "tpd": 200000,
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
             "reset_window": null,
-            "limit_source": null
+            "limit_source": "reported"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -6046,6 +6179,7 @@
           "canonical_id": "gemma-4-31b-it",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -6058,18 +6192,18 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
-            "rpm": null,
-            "rpd": null,
+            "limit_basis": "both",
+            "rpm": 20,
+            "rpd": 20,
             "rpw": null,
             "rpmo": null,
             "tpm": null,
-            "tpd": null,
+            "tpd": 200000,
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
             "reset_window": null,
-            "limit_source": null
+            "limit_source": "reported"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -6092,6 +6226,7 @@
           "canonical_id": "gpt-oss-120b",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -6104,18 +6239,18 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
-            "rpm": null,
-            "rpd": null,
+            "limit_basis": "both",
+            "rpm": 20,
+            "rpd": 20,
             "rpw": null,
             "rpmo": null,
             "tpm": null,
-            "tpd": null,
+            "tpd": 200000,
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
             "reset_window": null,
-            "limit_source": null
+            "limit_source": "reported"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -6148,13 +6283,14 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797552054,
+      "last_discovery_at": 1797562329,
       "models": [
         {
           "id": "glm-4.5-flash",
           "canonical_id": "glm-4.5-flash",
           "context_length": 131072,
           "supports_tools": false,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -6203,6 +6339,7 @@
           "canonical_id": "glm-4.6v-flash",
           "context_length": 131072,
           "supports_tools": false,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -6249,6 +6386,7 @@
           "canonical_id": "glm-4.7-flash",
           "context_length": 200000,
           "supports_tools": false,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -6305,13 +6443,14 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1797552054,
+      "last_discovery_at": 1797562329,
       "models": [
         {
           "id": "agents-a1-free",
           "canonical_id": "agents-a1",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -6324,18 +6463,18 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
-            "rpm": null,
-            "rpd": null,
+            "limit_basis": "both",
+            "rpm": 10,
+            "rpd": 100,
             "rpw": null,
             "rpmo": null,
             "tpm": null,
-            "tpd": null,
+            "tpd": 1000000,
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
-            "reset_window": null,
-            "limit_source": null
+            "reset_window": "daily 00:00 UTC",
+            "limit_source": "reported"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -6358,6 +6497,7 @@
           "canonical_id": "coding-glm-4.6",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -6370,18 +6510,18 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
-            "rpm": null,
-            "rpd": null,
+            "limit_basis": "both",
+            "rpm": 10,
+            "rpd": 100,
             "rpw": null,
             "rpmo": null,
             "tpm": null,
-            "tpd": null,
+            "tpd": 1000000,
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
-            "reset_window": null,
-            "limit_source": null
+            "reset_window": "daily 00:00 UTC",
+            "limit_source": "reported"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -6404,6 +6544,7 @@
           "canonical_id": "coding-glm-4.7",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -6416,18 +6557,18 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
-            "rpm": null,
-            "rpd": null,
+            "limit_basis": "both",
+            "rpm": 10,
+            "rpd": 100,
             "rpw": null,
             "rpmo": null,
             "tpm": null,
-            "tpd": null,
+            "tpd": 1000000,
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
-            "reset_window": null,
-            "limit_source": null
+            "reset_window": "daily 00:00 UTC",
+            "limit_source": "reported"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -6450,6 +6591,7 @@
           "canonical_id": "coding-glm-5",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -6462,18 +6604,18 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
-            "rpm": null,
-            "rpd": null,
+            "limit_basis": "both",
+            "rpm": 10,
+            "rpd": 100,
             "rpw": null,
             "rpmo": null,
             "tpm": null,
-            "tpd": null,
+            "tpd": 1000000,
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
-            "reset_window": null,
-            "limit_source": null
+            "reset_window": "daily 00:00 UTC",
+            "limit_source": "reported"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -6496,6 +6638,7 @@
           "canonical_id": "coding-glm-5-turbo",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -6508,18 +6651,18 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
-            "rpm": null,
-            "rpd": null,
+            "limit_basis": "both",
+            "rpm": 10,
+            "rpd": 100,
             "rpw": null,
             "rpmo": null,
             "tpm": null,
-            "tpd": null,
+            "tpd": 1000000,
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
-            "reset_window": null,
-            "limit_source": null
+            "reset_window": "daily 00:00 UTC",
+            "limit_source": "reported"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -6542,6 +6685,7 @@
           "canonical_id": "coding-glm-5.1",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -6554,18 +6698,18 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
-            "rpm": null,
-            "rpd": null,
+            "limit_basis": "both",
+            "rpm": 10,
+            "rpd": 100,
             "rpw": null,
             "rpmo": null,
             "tpm": null,
-            "tpd": null,
+            "tpd": 1000000,
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
-            "reset_window": null,
-            "limit_source": null
+            "reset_window": "daily 00:00 UTC",
+            "limit_source": "reported"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -6588,6 +6732,7 @@
           "canonical_id": "coding-glm-5.2",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -6600,18 +6745,18 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
-            "rpm": null,
-            "rpd": null,
+            "limit_basis": "both",
+            "rpm": 10,
+            "rpd": 100,
             "rpw": null,
             "rpmo": null,
             "tpm": null,
-            "tpd": null,
+            "tpd": 1000000,
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
-            "reset_window": null,
-            "limit_source": null
+            "reset_window": "daily 00:00 UTC",
+            "limit_source": "reported"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -6634,6 +6779,7 @@
           "canonical_id": "coding-glm-5.3-flash",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -6646,18 +6792,18 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
-            "rpm": null,
-            "rpd": null,
+            "limit_basis": "both",
+            "rpm": 10,
+            "rpd": 100,
             "rpw": null,
             "rpmo": null,
             "tpm": null,
-            "tpd": null,
+            "tpd": 1000000,
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
-            "reset_window": null,
-            "limit_source": null
+            "reset_window": "daily 00:00 UTC",
+            "limit_source": "reported"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -6680,6 +6826,7 @@
           "canonical_id": "coding-glm-5.3",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -6692,18 +6839,18 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
-            "rpm": null,
-            "rpd": null,
+            "limit_basis": "both",
+            "rpm": 10,
+            "rpd": 100,
             "rpw": null,
             "rpmo": null,
             "tpm": null,
-            "tpd": null,
+            "tpd": 1000000,
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
-            "reset_window": null,
-            "limit_source": null
+            "reset_window": "daily 00:00 UTC",
+            "limit_source": "reported"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -6726,6 +6873,7 @@
           "canonical_id": "coding-glm-5.4",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -6738,18 +6886,18 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
-            "rpm": null,
-            "rpd": null,
+            "limit_basis": "both",
+            "rpm": 10,
+            "rpd": 100,
             "rpw": null,
             "rpmo": null,
             "tpm": null,
-            "tpd": null,
+            "tpd": 1000000,
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
-            "reset_window": null,
-            "limit_source": null
+            "reset_window": "daily 00:00 UTC",
+            "limit_source": "reported"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -6772,6 +6920,7 @@
           "canonical_id": "coding-minimax-m2",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -6784,18 +6933,18 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
-            "rpm": null,
-            "rpd": null,
+            "limit_basis": "both",
+            "rpm": 10,
+            "rpd": 100,
             "rpw": null,
             "rpmo": null,
             "tpm": null,
-            "tpd": null,
+            "tpd": 1000000,
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
-            "reset_window": null,
-            "limit_source": null
+            "reset_window": "daily 00:00 UTC",
+            "limit_source": "reported"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -6818,6 +6967,7 @@
           "canonical_id": "coding-minimax-m2.1",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -6830,18 +6980,18 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
-            "rpm": null,
-            "rpd": null,
+            "limit_basis": "both",
+            "rpm": 10,
+            "rpd": 100,
             "rpw": null,
             "rpmo": null,
             "tpm": null,
-            "tpd": null,
+            "tpd": 1000000,
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
-            "reset_window": null,
-            "limit_source": null
+            "reset_window": "daily 00:00 UTC",
+            "limit_source": "reported"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -6864,6 +7014,7 @@
           "canonical_id": "coding-minimax-m2.5",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -6876,18 +7027,18 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
-            "rpm": null,
-            "rpd": null,
+            "limit_basis": "both",
+            "rpm": 10,
+            "rpd": 100,
             "rpw": null,
             "rpmo": null,
             "tpm": null,
-            "tpd": null,
+            "tpd": 1000000,
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
-            "reset_window": null,
-            "limit_source": null
+            "reset_window": "daily 00:00 UTC",
+            "limit_source": "reported"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -6910,6 +7061,7 @@
           "canonical_id": "coding-minimax-m2.7",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -6922,18 +7074,18 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
-            "rpm": null,
-            "rpd": null,
+            "limit_basis": "both",
+            "rpm": 10,
+            "rpd": 100,
             "rpw": null,
             "rpmo": null,
             "tpm": null,
-            "tpd": null,
+            "tpd": 1000000,
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
-            "reset_window": null,
-            "limit_source": null
+            "reset_window": "daily 00:00 UTC",
+            "limit_source": "reported"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -6956,6 +7108,7 @@
           "canonical_id": "coding-minimax-m3",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -6968,18 +7121,18 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
-            "rpm": null,
-            "rpd": null,
+            "limit_basis": "both",
+            "rpm": 10,
+            "rpd": 100,
             "rpw": null,
             "rpmo": null,
             "tpm": null,
-            "tpd": null,
+            "tpd": 1000000,
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
-            "reset_window": null,
-            "limit_source": null
+            "reset_window": "daily 00:00 UTC",
+            "limit_source": "reported"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -7002,6 +7155,7 @@
           "canonical_id": "decision-model-preview",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -7014,18 +7168,18 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
-            "rpm": null,
-            "rpd": null,
+            "limit_basis": "both",
+            "rpm": 10,
+            "rpd": 100,
             "rpw": null,
             "rpmo": null,
             "tpm": null,
-            "tpd": null,
+            "tpd": 1000000,
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
-            "reset_window": null,
-            "limit_source": null
+            "reset_window": "daily 00:00 UTC",
+            "limit_source": "reported"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -7048,6 +7202,7 @@
           "canonical_id": "dots-3-note-preview",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -7060,18 +7215,18 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
-            "rpm": null,
-            "rpd": null,
+            "limit_basis": "both",
+            "rpm": 10,
+            "rpd": 100,
             "rpw": null,
             "rpmo": null,
             "tpm": null,
-            "tpd": null,
+            "tpd": 1000000,
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
-            "reset_window": null,
-            "limit_source": null
+            "reset_window": "daily 00:00 UTC",
+            "limit_source": "reported"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -7094,6 +7249,7 @@
           "canonical_id": "doubao-seedream-5-5",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -7106,18 +7262,18 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
-            "rpm": null,
-            "rpd": null,
+            "limit_basis": "both",
+            "rpm": 10,
+            "rpd": 100,
             "rpw": null,
             "rpmo": null,
             "tpm": null,
-            "tpd": null,
+            "tpd": 1000000,
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
-            "reset_window": null,
-            "limit_source": null
+            "reset_window": "daily 00:00 UTC",
+            "limit_source": "reported"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -7140,6 +7296,7 @@
           "canonical_id": "elephant-1",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -7152,18 +7309,18 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
-            "rpm": null,
-            "rpd": null,
+            "limit_basis": "both",
+            "rpm": 10,
+            "rpd": 100,
             "rpw": null,
             "rpmo": null,
             "tpm": null,
-            "tpd": null,
+            "tpd": 1000000,
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
-            "reset_window": null,
-            "limit_source": null
+            "reset_window": "daily 00:00 UTC",
+            "limit_source": "reported"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -7186,6 +7343,7 @@
           "canonical_id": "ernie-5.5-flash-preview",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -7198,18 +7356,18 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
-            "rpm": null,
-            "rpd": null,
+            "limit_basis": "both",
+            "rpm": 10,
+            "rpd": 100,
             "rpw": null,
             "rpmo": null,
             "tpm": null,
-            "tpd": null,
+            "tpd": 1000000,
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
-            "reset_window": null,
-            "limit_source": null
+            "reset_window": "daily 00:00 UTC",
+            "limit_source": "reported"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -7232,6 +7390,7 @@
           "canonical_id": "flint-latest",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -7244,18 +7403,18 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
-            "rpm": null,
-            "rpd": null,
+            "limit_basis": "both",
+            "rpm": 10,
+            "rpd": 100,
             "rpw": null,
             "rpmo": null,
             "tpm": null,
-            "tpd": null,
+            "tpd": 1000000,
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
-            "reset_window": null,
-            "limit_source": null
+            "reset_window": "daily 00:00 UTC",
+            "limit_source": "reported"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -7278,6 +7437,7 @@
           "canonical_id": "flint-v1.0",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -7290,18 +7450,18 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
-            "rpm": null,
-            "rpd": null,
+            "limit_basis": "both",
+            "rpm": 10,
+            "rpd": 100,
             "rpw": null,
             "rpmo": null,
             "tpm": null,
-            "tpd": null,
+            "tpd": 1000000,
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
-            "reset_window": null,
-            "limit_source": null
+            "reset_window": "daily 00:00 UTC",
+            "limit_source": "reported"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -7324,6 +7484,7 @@
           "canonical_id": "flint-v1.1",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -7336,18 +7497,18 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
-            "rpm": null,
-            "rpd": null,
+            "limit_basis": "both",
+            "rpm": 10,
+            "rpd": 100,
             "rpw": null,
             "rpmo": null,
             "tpm": null,
-            "tpd": null,
+            "tpd": 1000000,
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
-            "reset_window": null,
-            "limit_source": null
+            "reset_window": "daily 00:00 UTC",
+            "limit_source": "reported"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -7370,6 +7531,7 @@
           "canonical_id": "gemma-4-26b-a4b-it",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -7382,18 +7544,18 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
-            "rpm": null,
-            "rpd": null,
+            "limit_basis": "both",
+            "rpm": 10,
+            "rpd": 100,
             "rpw": null,
             "rpmo": null,
             "tpm": null,
-            "tpd": null,
+            "tpd": 1000000,
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
-            "reset_window": null,
-            "limit_source": null
+            "reset_window": "daily 00:00 UTC",
+            "limit_source": "reported"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -7416,6 +7578,7 @@
           "canonical_id": "gemma-4-31b-it",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -7428,18 +7591,18 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
-            "rpm": null,
-            "rpd": null,
+            "limit_basis": "both",
+            "rpm": 10,
+            "rpd": 100,
             "rpw": null,
             "rpmo": null,
             "tpm": null,
-            "tpd": null,
+            "tpd": 1000000,
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
-            "reset_window": null,
-            "limit_source": null
+            "reset_window": "daily 00:00 UTC",
+            "limit_source": "reported"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -7462,6 +7625,7 @@
           "canonical_id": "glm-4.7-flash",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -7474,18 +7638,18 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
-            "rpm": null,
-            "rpd": null,
+            "limit_basis": "both",
+            "rpm": 10,
+            "rpd": 100,
             "rpw": null,
             "rpmo": null,
             "tpm": null,
-            "tpd": null,
+            "tpd": 1000000,
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
-            "reset_window": null,
-            "limit_source": null
+            "reset_window": "daily 00:00 UTC",
+            "limit_source": "reported"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -7508,6 +7672,7 @@
           "canonical_id": "glm-5.3",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -7520,18 +7685,18 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
-            "rpm": null,
-            "rpd": null,
+            "limit_basis": "both",
+            "rpm": 10,
+            "rpd": 100,
             "rpw": null,
             "rpmo": null,
             "tpm": null,
-            "tpd": null,
+            "tpd": 1000000,
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
-            "reset_window": null,
-            "limit_source": null
+            "reset_window": "daily 00:00 UTC",
+            "limit_source": "reported"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -7554,6 +7719,7 @@
           "canonical_id": "glm-latest",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -7566,18 +7732,18 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
-            "rpm": null,
-            "rpd": null,
+            "limit_basis": "both",
+            "rpm": 10,
+            "rpd": 100,
             "rpw": null,
             "rpmo": null,
             "tpm": null,
-            "tpd": null,
+            "tpd": 1000000,
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
-            "reset_window": null,
-            "limit_source": null
+            "reset_window": "daily 00:00 UTC",
+            "limit_source": "reported"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -7600,6 +7766,7 @@
           "canonical_id": "gpt-realtime-2.1",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -7612,18 +7779,18 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
-            "rpm": null,
-            "rpd": null,
+            "limit_basis": "both",
+            "rpm": 10,
+            "rpd": 100,
             "rpw": null,
             "rpmo": null,
             "tpm": null,
-            "tpd": null,
+            "tpd": 1000000,
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
-            "reset_window": null,
-            "limit_source": null
+            "reset_window": "daily 00:00 UTC",
+            "limit_source": "reported"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -7646,6 +7813,7 @@
           "canonical_id": "happywan",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -7658,18 +7826,18 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
-            "rpm": null,
-            "rpd": null,
+            "limit_basis": "both",
+            "rpm": 10,
+            "rpd": 100,
             "rpw": null,
             "rpmo": null,
             "tpm": null,
-            "tpd": null,
+            "tpd": 1000000,
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
-            "reset_window": null,
-            "limit_source": null
+            "reset_window": "daily 00:00 UTC",
+            "limit_source": "reported"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -7692,6 +7860,7 @@
           "canonical_id": "happywan-prime",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -7704,18 +7873,18 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
-            "rpm": null,
-            "rpd": null,
+            "limit_basis": "both",
+            "rpm": 10,
+            "rpd": 100,
             "rpw": null,
             "rpmo": null,
             "tpm": null,
-            "tpd": null,
+            "tpd": 1000000,
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
-            "reset_window": null,
-            "limit_source": null
+            "reset_window": "daily 00:00 UTC",
+            "limit_source": "reported"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -7738,6 +7907,7 @@
           "canonical_id": "intern-s2",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -7750,18 +7920,18 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
-            "rpm": null,
-            "rpd": null,
+            "limit_basis": "both",
+            "rpm": 10,
+            "rpd": 100,
             "rpw": null,
             "rpmo": null,
             "tpm": null,
-            "tpd": null,
+            "tpd": 1000000,
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
-            "reset_window": null,
-            "limit_source": null
+            "reset_window": "daily 00:00 UTC",
+            "limit_source": "reported"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -7784,6 +7954,7 @@
           "canonical_id": "jina-ocr-v1",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -7796,18 +7967,18 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
-            "rpm": null,
-            "rpd": null,
+            "limit_basis": "both",
+            "rpm": 10,
+            "rpd": 100,
             "rpw": null,
             "rpmo": null,
             "tpm": null,
-            "tpd": null,
+            "tpd": 1000000,
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
-            "reset_window": null,
-            "limit_source": null
+            "reset_window": "daily 00:00 UTC",
+            "limit_source": "reported"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -7830,6 +8001,7 @@
           "canonical_id": "lfm-2.5-2.6b",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -7842,18 +8014,18 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
-            "rpm": null,
-            "rpd": null,
+            "limit_basis": "both",
+            "rpm": 10,
+            "rpd": 100,
             "rpw": null,
             "rpmo": null,
             "tpm": null,
-            "tpd": null,
+            "tpd": 1000000,
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
-            "reset_window": null,
-            "limit_source": null
+            "reset_window": "daily 00:00 UTC",
+            "limit_source": "reported"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -7876,6 +8048,7 @@
           "canonical_id": "lfm-3-1.7b",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -7888,18 +8061,18 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
-            "rpm": null,
-            "rpd": null,
+            "limit_basis": "both",
+            "rpm": 10,
+            "rpd": 100,
             "rpw": null,
             "rpmo": null,
             "tpm": null,
-            "tpd": null,
+            "tpd": 1000000,
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
-            "reset_window": null,
-            "limit_source": null
+            "reset_window": "daily 00:00 UTC",
+            "limit_source": "reported"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -7922,6 +8095,7 @@
           "canonical_id": "mammoth-1",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -7934,18 +8108,18 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
-            "rpm": null,
-            "rpd": null,
+            "limit_basis": "both",
+            "rpm": 10,
+            "rpd": 100,
             "rpw": null,
             "rpmo": null,
             "tpm": null,
-            "tpd": null,
+            "tpd": 1000000,
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
-            "reset_window": null,
-            "limit_source": null
+            "reset_window": "daily 00:00 UTC",
+            "limit_source": "reported"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -7968,6 +8142,7 @@
           "canonical_id": "mimo-v2-flash",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -7980,18 +8155,18 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
-            "rpm": null,
-            "rpd": null,
+            "limit_basis": "both",
+            "rpm": 10,
+            "rpd": 100,
             "rpw": null,
             "rpmo": null,
             "tpm": null,
-            "tpd": null,
+            "tpd": 1000000,
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
-            "reset_window": null,
-            "limit_source": null
+            "reset_window": "daily 00:00 UTC",
+            "limit_source": "reported"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -8014,6 +8189,7 @@
           "canonical_id": "nemotron-3-nano-omni-30b-a3b-reasoning",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "vision",
           "category": "llm_api",
           "billing": {
@@ -8026,18 +8202,18 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
-            "rpm": null,
-            "rpd": null,
+            "limit_basis": "both",
+            "rpm": 10,
+            "rpd": 100,
             "rpw": null,
             "rpmo": null,
             "tpm": null,
-            "tpd": null,
+            "tpd": 1000000,
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
-            "reset_window": null,
-            "limit_source": null
+            "reset_window": "daily 00:00 UTC",
+            "limit_source": "reported"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -8060,6 +8236,7 @@
           "canonical_id": "nemotron-3-ultra-550b-a55b",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -8072,18 +8249,18 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
-            "rpm": null,
-            "rpd": null,
+            "limit_basis": "both",
+            "rpm": 10,
+            "rpd": 100,
             "rpw": null,
             "rpmo": null,
             "tpm": null,
-            "tpd": null,
+            "tpd": 1000000,
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
-            "reset_window": null,
-            "limit_source": null
+            "reset_window": "daily 00:00 UTC",
+            "limit_source": "reported"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -8106,6 +8283,7 @@
           "canonical_id": "nemotron-3.5-lightning",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -8118,18 +8296,18 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
-            "rpm": null,
-            "rpd": null,
+            "limit_basis": "both",
+            "rpm": 10,
+            "rpd": 100,
             "rpw": null,
             "rpmo": null,
             "tpm": null,
-            "tpd": null,
+            "tpd": 1000000,
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
-            "reset_window": null,
-            "limit_source": null
+            "reset_window": "daily 00:00 UTC",
+            "limit_source": "reported"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -8152,6 +8330,7 @@
           "canonical_id": "nemotron-3.5-super-vl",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "vision",
           "category": "llm_api",
           "billing": {
@@ -8164,18 +8343,18 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
-            "rpm": null,
-            "rpd": null,
+            "limit_basis": "both",
+            "rpm": 10,
+            "rpd": 100,
             "rpw": null,
             "rpmo": null,
             "tpm": null,
-            "tpd": null,
+            "tpd": 1000000,
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
-            "reset_window": null,
-            "limit_source": null
+            "reset_window": "daily 00:00 UTC",
+            "limit_source": "reported"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -8198,6 +8377,7 @@
           "canonical_id": "north-mini-code",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "code",
           "category": "llm_api",
           "billing": {
@@ -8210,18 +8390,18 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
-            "rpm": null,
-            "rpd": null,
+            "limit_basis": "both",
+            "rpm": 10,
+            "rpd": 100,
             "rpw": null,
             "rpmo": null,
             "tpm": null,
-            "tpd": null,
+            "tpd": 1000000,
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
-            "reset_window": null,
-            "limit_source": null
+            "reset_window": "daily 00:00 UTC",
+            "limit_source": "reported"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -8244,6 +8424,7 @@
           "canonical_id": "particle-1",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -8256,18 +8437,18 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
-            "rpm": null,
-            "rpd": null,
+            "limit_basis": "both",
+            "rpm": 10,
+            "rpd": 100,
             "rpw": null,
             "rpmo": null,
             "tpm": null,
-            "tpd": null,
+            "tpd": 1000000,
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
-            "reset_window": null,
-            "limit_source": null
+            "reset_window": "daily 00:00 UTC",
+            "limit_source": "reported"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -8290,6 +8471,7 @@
           "canonical_id": "qwen3.6-plus-preview",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -8302,18 +8484,18 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
-            "rpm": null,
-            "rpd": null,
+            "limit_basis": "both",
+            "rpm": 10,
+            "rpd": 100,
             "rpw": null,
             "rpmo": null,
             "tpm": null,
-            "tpd": null,
+            "tpd": 1000000,
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
-            "reset_window": null,
-            "limit_source": null
+            "reset_window": "daily 00:00 UTC",
+            "limit_source": "reported"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -8336,6 +8518,7 @@
           "canonical_id": "span-01-lite",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -8348,18 +8531,18 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
-            "rpm": null,
-            "rpd": null,
+            "limit_basis": "both",
+            "rpm": 10,
+            "rpd": 100,
             "rpw": null,
             "rpmo": null,
             "tpm": null,
-            "tpd": null,
+            "tpd": 1000000,
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
-            "reset_window": null,
-            "limit_source": null
+            "reset_window": "daily 00:00 UTC",
+            "limit_source": "reported"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -8382,6 +8565,7 @@
           "canonical_id": "xiaomi-mimo-v2.6-flash",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -8394,18 +8578,18 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
-            "rpm": null,
-            "rpd": null,
+            "limit_basis": "both",
+            "rpm": 10,
+            "rpd": 100,
             "rpw": null,
             "rpmo": null,
             "tpm": null,
-            "tpd": null,
+            "tpd": 1000000,
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
-            "reset_window": null,
-            "limit_source": null
+            "reset_window": "daily 00:00 UTC",
+            "limit_source": "reported"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -8428,6 +8612,7 @@
           "canonical_id": "xiaomi-mimo-v2.6-pro",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -8440,18 +8625,18 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
-            "rpm": null,
-            "rpd": null,
+            "limit_basis": "both",
+            "rpm": 10,
+            "rpd": 100,
             "rpw": null,
             "rpmo": null,
             "tpm": null,
-            "tpd": null,
+            "tpd": 1000000,
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
-            "reset_window": null,
-            "limit_source": null
+            "reset_window": "daily 00:00 UTC",
+            "limit_source": "reported"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -8484,13 +8669,14 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1797552054,
+      "last_discovery_at": 1797562329,
       "models": [
         {
           "id": "Atria-Dawn",
           "canonical_id": "atria-dawn",
           "context_length": 524288,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -8503,7 +8689,7 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
+            "limit_basis": "tokens",
             "rpm": null,
             "rpd": null,
             "rpw": null,
@@ -8514,7 +8700,7 @@
             "tpmo": null,
             "concurrency": null,
             "reset_window": null,
-            "limit_source": null
+            "limit_source": "reported"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -8547,7 +8733,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797552054,
+      "last_discovery_at": 1797562329,
       "models": []
     },
     {
@@ -8563,13 +8749,14 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1797552054,
+      "last_discovery_at": 1797562329,
       "models": [
         {
           "id": "auto:free",
           "canonical_id": "auto",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": false,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -8582,18 +8769,18 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
-            "rpm": null,
-            "rpd": null,
+            "limit_basis": "both",
+            "rpm": 10,
+            "rpd": 60,
             "rpw": null,
             "rpmo": null,
             "tpm": null,
             "tpd": null,
             "tpw": null,
             "tpmo": null,
-            "concurrency": null,
-            "reset_window": null,
-            "limit_source": null
+            "concurrency": 2,
+            "reset_window": "daily 00:00 UTC",
+            "limit_source": "docs"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -8616,6 +8803,7 @@
           "canonical_id": "beam-contributor",
           "context_length": 1048576,
           "supports_tools": null,
+          "supports_vision": false,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -8628,18 +8816,18 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
-            "rpm": null,
-            "rpd": null,
+            "limit_basis": "both",
+            "rpm": 10,
+            "rpd": 60,
             "rpw": null,
             "rpmo": null,
             "tpm": null,
             "tpd": null,
             "tpw": null,
             "tpmo": null,
-            "concurrency": null,
-            "reset_window": null,
-            "limit_source": null
+            "concurrency": 2,
+            "reset_window": "daily 00:00 UTC",
+            "limit_source": "docs"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -8662,6 +8850,7 @@
           "canonical_id": "deepseek-flash-free",
           "context_length": 1048576,
           "supports_tools": null,
+          "supports_vision": false,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -8674,18 +8863,18 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
-            "rpm": null,
-            "rpd": null,
+            "limit_basis": "both",
+            "rpm": 10,
+            "rpd": 60,
             "rpw": null,
             "rpmo": null,
             "tpm": null,
             "tpd": null,
             "tpw": null,
             "tpmo": null,
-            "concurrency": null,
-            "reset_window": null,
-            "limit_source": null
+            "concurrency": 2,
+            "reset_window": "daily 00:00 UTC",
+            "limit_source": "docs"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -8708,6 +8897,7 @@
           "canonical_id": "deepseek-v4-flash-0731free",
           "context_length": 1048576,
           "supports_tools": null,
+          "supports_vision": false,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -8720,18 +8910,18 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
-            "rpm": null,
-            "rpd": null,
+            "limit_basis": "both",
+            "rpm": 10,
+            "rpd": 60,
             "rpw": null,
             "rpmo": null,
             "tpm": null,
             "tpd": null,
             "tpw": null,
             "tpmo": null,
-            "concurrency": null,
-            "reset_window": null,
-            "limit_source": null
+            "concurrency": 2,
+            "reset_window": "daily 00:00 UTC",
+            "limit_source": "docs"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -8754,6 +8944,7 @@
           "canonical_id": "glyph-cluster",
           "context_length": 256000,
           "supports_tools": null,
+          "supports_vision": false,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -8766,18 +8957,18 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
-            "rpm": null,
-            "rpd": null,
+            "limit_basis": "both",
+            "rpm": 10,
+            "rpd": 60,
             "rpw": null,
             "rpmo": null,
             "tpm": null,
             "tpd": null,
             "tpw": null,
             "tpmo": null,
-            "concurrency": null,
-            "reset_window": null,
-            "limit_source": null
+            "concurrency": 2,
+            "reset_window": "daily 00:00 UTC",
+            "limit_source": "docs"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -8800,6 +8991,7 @@
           "canonical_id": "nemotron-3.5-lightning",
           "context_length": 1000000,
           "supports_tools": null,
+          "supports_vision": false,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -8812,18 +9004,18 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
-            "rpm": null,
-            "rpd": null,
+            "limit_basis": "both",
+            "rpm": 10,
+            "rpd": 60,
             "rpw": null,
             "rpmo": null,
             "tpm": null,
             "tpd": null,
             "tpw": null,
             "tpmo": null,
-            "concurrency": null,
-            "reset_window": null,
-            "limit_source": null
+            "concurrency": 2,
+            "reset_window": "daily 00:00 UTC",
+            "limit_source": "docs"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -8846,6 +9038,7 @@
           "canonical_id": "nemotron-3.5-lightning-free",
           "context_length": 1000000,
           "supports_tools": null,
+          "supports_vision": false,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -8858,18 +9051,18 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
-            "rpm": null,
-            "rpd": null,
+            "limit_basis": "both",
+            "rpm": 10,
+            "rpd": 60,
             "rpw": null,
             "rpmo": null,
             "tpm": null,
             "tpd": null,
             "tpw": null,
             "tpmo": null,
-            "concurrency": null,
-            "reset_window": null,
-            "limit_source": null
+            "concurrency": 2,
+            "reset_window": "daily 00:00 UTC",
+            "limit_source": "docs"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -8892,6 +9085,7 @@
           "canonical_id": "qwen3.7-flash",
           "context_length": 1000000,
           "supports_tools": null,
+          "supports_vision": true,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -8904,18 +9098,18 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
-            "rpm": null,
-            "rpd": null,
+            "limit_basis": "both",
+            "rpm": 10,
+            "rpd": 60,
             "rpw": null,
             "rpmo": null,
             "tpm": null,
             "tpd": null,
             "tpw": null,
             "tpmo": null,
-            "concurrency": null,
-            "reset_window": null,
-            "limit_source": null
+            "concurrency": 2,
+            "reset_window": "daily 00:00 UTC",
+            "limit_source": "docs"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -8938,6 +9132,7 @@
           "canonical_id": "beam-contributor",
           "context_length": 1048576,
           "supports_tools": null,
+          "supports_vision": false,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -8950,18 +9145,18 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
-            "rpm": null,
-            "rpd": null,
+            "limit_basis": "both",
+            "rpm": 10,
+            "rpd": 60,
             "rpw": null,
             "rpmo": null,
             "tpm": null,
             "tpd": null,
             "tpw": null,
             "tpmo": null,
-            "concurrency": null,
-            "reset_window": null,
-            "limit_source": null
+            "concurrency": 2,
+            "reset_window": "daily 00:00 UTC",
+            "limit_source": "docs"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -8984,6 +9179,7 @@
           "canonical_id": "glyph-cluster",
           "context_length": 256000,
           "supports_tools": null,
+          "supports_vision": false,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -8996,18 +9192,18 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
-            "rpm": null,
-            "rpd": null,
+            "limit_basis": "both",
+            "rpm": 10,
+            "rpd": 60,
             "rpw": null,
             "rpmo": null,
             "tpm": null,
             "tpd": null,
             "tpw": null,
             "tpmo": null,
-            "concurrency": null,
-            "reset_window": null,
-            "limit_source": null
+            "concurrency": 2,
+            "reset_window": "daily 00:00 UTC",
+            "limit_source": "docs"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -9040,13 +9236,14 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1797552054,
+      "last_discovery_at": 1797562329,
       "models": [
         {
           "id": "MiniMaxAI/MiniMax-M2.7",
           "canonical_id": "minimax-m2.7",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -9067,7 +9264,7 @@
             }
           ],
           "limits": {
-            "limit_basis": "unknown",
+            "limit_basis": "tokens",
             "rpm": null,
             "rpd": null,
             "rpw": null,
@@ -9078,7 +9275,7 @@
             "tpmo": null,
             "concurrency": null,
             "reset_window": null,
-            "limit_source": null
+            "limit_source": "docs"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -9101,6 +9298,7 @@
           "canonical_id": "deepseek-v4-flash-0731",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -9121,7 +9319,7 @@
             }
           ],
           "limits": {
-            "limit_basis": "unknown",
+            "limit_basis": "tokens",
             "rpm": null,
             "rpd": null,
             "rpw": null,
@@ -9132,7 +9330,7 @@
             "tpmo": null,
             "concurrency": null,
             "reset_window": null,
-            "limit_source": null
+            "limit_source": "docs"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -9155,6 +9353,7 @@
           "canonical_id": "glm-5.3-flash",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -9175,7 +9374,7 @@
             }
           ],
           "limits": {
-            "limit_basis": "unknown",
+            "limit_basis": "tokens",
             "rpm": null,
             "rpd": null,
             "rpw": null,
@@ -9186,7 +9385,7 @@
             "tpmo": null,
             "concurrency": null,
             "reset_window": null,
-            "limit_source": null
+            "limit_source": "docs"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -9219,13 +9418,14 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797552054,
+      "last_discovery_at": 1797562329,
       "models": [
         {
           "id": "kilo-auto/free",
           "canonical_id": "kilo-auto-free",
           "context_length": 256000,
           "supports_tools": false,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -9274,6 +9474,7 @@
           "canonical_id": "nemotron-3-nano-omni-30b-a3b-reasoning",
           "context_length": 256000,
           "supports_tools": false,
+          "supports_vision": null,
           "role_hint": "vision",
           "category": "llm_api",
           "billing": {
@@ -9322,6 +9523,7 @@
           "canonical_id": "nemotron-3-ultra-550b-a55b",
           "context_length": 1000000,
           "supports_tools": true,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -9370,6 +9572,7 @@
           "canonical_id": "nemotron-3.5-lightning",
           "context_length": 1000000,
           "supports_tools": false,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -9418,6 +9621,7 @@
           "canonical_id": "nemotron-3.5-super-vl",
           "context_length": 1000000,
           "supports_tools": false,
+          "supports_vision": null,
           "role_hint": "vision",
           "category": "llm_api",
           "billing": {
@@ -9466,6 +9670,7 @@
           "canonical_id": "flint-v1.1",
           "context_length": 262144,
           "supports_tools": true,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -9514,6 +9719,7 @@
           "canonical_id": "flint-latest",
           "context_length": 262144,
           "supports_tools": false,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -9540,8 +9746,8 @@
             "limit_source": null
           },
           "identity": "suspect",
-          "identity_checked_at": 1797552054,
-          "identity_notes": "echoed model 'recursive/flint-v1.1:free' != requested '~recursive/flint-latest:free'; echoed model 'recursive/flint-v1.1:free' != requested '~recursive/flint-latest:free'; canary answer missing 'carbon'; echoed model 'recursive/flint-v1.1:free' != requested '~recursive/flint-latest:free'",
+          "identity_checked_at": 1797562329,
+          "identity_notes": "echoed model 'recursive/flint-v1.1:free' != requested '~recursive/flint-latest:free'; echoed model 'recursive/flint-v1.1:free' != requested '~recursive/flint-latest:free'; canary answer missing 'carbon'; echoed model 'recursive/flint-v1.1:free' != requested '~recursive/flint-latest:free'; needle tes",
           "added_at": 1797519505,
           "last_verified": 1797519505,
           "latency_ms": 5057,
@@ -9570,13 +9776,14 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797552054,
+      "last_discovery_at": 1797562329,
       "models": [
         {
           "id": "gemma4:31b",
           "canonical_id": "gemma4:31b",
           "context_length": 256000,
           "supports_tools": true,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -9625,6 +9832,7 @@
           "canonical_id": "gpt-oss:20b",
           "context_length": 128000,
           "supports_tools": true,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -9681,13 +9889,14 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797552054,
+      "last_discovery_at": 1797562329,
       "models": [
         {
           "id": "glm-5.3-flash-free",
           "canonical_id": "glm-5.3-flash",
           "context_length": 0,
           "supports_tools": true,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -9736,6 +9945,7 @@
           "canonical_id": "mistral-medium",
           "context_length": 0,
           "supports_tools": true,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -9801,6 +10011,7 @@
           "canonical_id": "deepseek-v4.1-flash-1214",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -9847,6 +10058,7 @@
           "canonical_id": "glm-5.3-flash",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -9903,13 +10115,14 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797552054,
+      "last_discovery_at": 1797562329,
       "models": [
         {
           "id": "openai-fast",
           "canonical_id": "openai-fast",
           "context_length": 0,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -9922,24 +10135,24 @@
           },
           "tiers": [],
           "limits": {
-            "limit_basis": "unknown",
+            "limit_basis": "requests",
             "rpm": null,
-            "rpd": null,
+            "rpd": 100,
             "rpw": null,
             "rpmo": null,
             "tpm": null,
             "tpd": null,
             "tpw": null,
             "tpmo": null,
-            "concurrency": null,
-            "reset_window": null,
-            "limit_source": null
+            "concurrency": 1,
+            "reset_window": "daily 00:00 UTC",
+            "limit_source": "docs"
           },
           "identity": "unknown",
           "identity_checked_at": null,
           "identity_notes": null,
           "added_at": 1795110617,
-          "last_verified": 1797552053,
+          "last_verified": 1797562329,
           "latency_ms": null,
           "latency_measured_at": null,
           "latency_samples": [],
@@ -9966,13 +10179,14 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797552054,
+      "last_discovery_at": 1797562329,
       "models": [
         {
           "id": "google/gemma-4-31b-it",
           "canonical_id": "gemma-4-31b-it",
           "context_length": 0,
           "supports_tools": false,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -10021,6 +10235,7 @@
           "canonical_id": "nemotron-3-nano-omni-30b-a3b-reasoning",
           "context_length": 0,
           "supports_tools": false,
+          "supports_vision": null,
           "role_hint": "vision",
           "category": "llm_api",
           "billing": {
@@ -10069,6 +10284,7 @@
           "canonical_id": "nemotron-3-ultra-550b-a55b",
           "context_length": 0,
           "supports_tools": true,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -10117,6 +10333,7 @@
           "canonical_id": "nemotron-3.5-lightning-30b-a3b",
           "context_length": 0,
           "supports_tools": false,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -10175,13 +10392,14 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797552054,
+      "last_discovery_at": 1797562329,
       "models": [
         {
           "id": "deepseek-v4-flash:free",
           "canonical_id": "deepseek-v4-flash",
           "context_length": 1000000,
           "supports_tools": true,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -10230,6 +10448,7 @@
           "canonical_id": "deepseek-v4.1-flash",
           "context_length": 1048576,
           "supports_tools": true,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -10278,6 +10497,7 @@
           "canonical_id": "mimo-v2.5",
           "context_length": 1048576,
           "supports_tools": true,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -10326,6 +10546,7 @@
           "canonical_id": "mimo-v2.6-flash",
           "context_length": 1048576,
           "supports_tools": null,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -10407,6 +10628,7 @@
           "canonical_id": "deepseek-v4.1-flash-1017",
           "context_length": 0,
           "supports_tools": true,
+          "supports_vision": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -10451,7 +10673,7 @@
       ]
     }
   ],
-  "updated_at": "2026-12-18T00:01:34Z",
+  "updated_at": "2026-12-18T02:52:33Z",
   "providers": [
     {
       "id": "openrouter",

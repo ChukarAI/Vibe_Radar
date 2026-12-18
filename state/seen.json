@@ -340,6 +340,8 @@
     "hn:50942974": 1797552052,
     "hn:50943180": 1797552052,
     "hn:50943407": 1797552052,
+    "hn:50945786": 1797562328,
+    "hn:50945959": 1797562328,
     "rss:cloudflare:https://blog.cloudflare.com/1111-withdrawal-from-belgium/": 1797239863,
     "rss:cloudflare:https://blog.cloudflare.com/adapting-to-ai-penetration-testing-orchestrators/": 1795155400,
     "rss:cloudflare:https://blog.cloudflare.com/ai-discovery/": 1796893627,
@@ -664,9 +666,9 @@
       "baseline_done": false,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1797552054,
+      "last_promo_at": 1797562329,
       "pending": [],
-      "promo_cursor": 56,
+      "promo_cursor": 60,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -789,8 +791,8 @@
           1797398577
         ],
         "~z-ai/glm-latest:free": [
-          1,
-          1797552054
+          2,
+          1797562329
         ]
       }
     },
@@ -856,14 +858,12 @@
         "nvidia/cosmos-reason2-8b": 1797552054,
         "nvidia/ising-calibration-1.5-31b": 1797464344,
         "nvidia/llama-3.1-nemotron-safety-guard-8b-v3": 1797552054,
-        "nvidia/nemotron-3.5-decision-8b": 1797552054
+        "nvidia/nemotron-3.5-decision-8b": 1797552054,
+        "perplexity-ai/pplx-decider-v1.3": 1797562329
       },
       "last_canary_at": 0,
       "last_promo_at": 0,
-      "pending": [
-        "perplexity-ai/pplx-decider-v1.3",
-        "stepfun-ai/step-5-preview"
-      ],
+      "pending": [],
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {
