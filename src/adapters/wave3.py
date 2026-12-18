@@ -75,3 +75,70 @@ class GeminiAdapter(OpenAICompatAdapter):
 
     def discover(self) -> list[dict]:
         return [dict(m) for m in self.FIXED]
+
+
+class SeaLionAdapter(OpenAICompatAdapter):
+    """SEA-LION (AI Singapore, first-party): fixed free set from own docs
+    (checked 2026-12-11), trial key via Playground Google sign-in, no
+    card. POC tier 10 RPM. Catalog-visible before a key exists."""
+
+    FIXED = [
+        {"id": "aisingapore/Qwen-SEA-LION-v4.5-27B-IT", "context_length": 0, "supports_tools": None},
+        {"id": "aisingapore/Llama-SEA-LION-v3.5-70B-R", "context_length": 0, "supports_tools": None},
+    ]
+
+    def __init__(self):
+        spec = ProviderSpec(
+            provider_id="sealion", name="SEA-LION (AI Singapore)",
+            base_url="https://api.sea-lion.ai/v1",
+            claim_url="https://sea-lion.ai",
+            requires_key=True,
+            key_env="SEALION_API_KEY",
+            keyless_fallback=True,
+            default_billing=dict(_FREE_BILLING),
+            default_limits={"limit_basis": "requests", "rpm": 10,
+                            "limit_source": "docs"},
+        )
+        super().__init__(
+            spec,
+            "https://api.sea-lion.ai/v1/models",
+            "https://api.sea-lion.ai/v1/chat/completions",
+            lambda raw: True,
+        )
+
+    def discover(self) -> list[dict]:
+        return [dict(m) for m in self.FIXED]
+
+
+class TyphoonAdapter(OpenAICompatAdapter):
+    """OpenTyphoon (SCB 10X, first-party): fixed free set from own docs
+    (checked 2026-12-11), free key via Playground email signup, no card.
+    200 RPM per account per model (text). Note: inputs may train models
+    per research — claim_url carries the docs for users to judge."""
+
+    FIXED = [
+        {"id": "typhoon-v2.5-30b-a3b-instruct", "context_length": 131072, "supports_tools": None},
+        {"id": "typhoon-v2.1-12b-instruct", "context_length": 57344, "supports_tools": None},
+    ]
+
+    def __init__(self):
+        spec = ProviderSpec(
+            provider_id="typhoon", name="OpenTyphoon (SCB 10X)",
+            base_url="https://api.opentyphoon.ai/v1",
+            claim_url="https://opentyphoon.ai",
+            requires_key=True,
+            key_env="TYPHOON_API_KEY",
+            keyless_fallback=True,
+            default_billing=dict(_FREE_BILLING),
+            default_limits={"limit_basis": "requests", "rpm": 200,
+                            "limit_source": "docs"},
+        )
+        super().__init__(
+            spec,
+            "https://api.opentyphoon.ai/v1/models",
+            "https://api.opentyphoon.ai/v1/chat/completions",
+            lambda raw: True,
+        )
+
+    def discover(self) -> list[dict]:
+        return [dict(m) for m in self.FIXED]

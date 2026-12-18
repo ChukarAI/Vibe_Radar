@@ -35,7 +35,7 @@ from .wave2 import (
     OrcaRouterAdapter,
     SiliconFlowAdapter,
 )
-from .wave3 import GeminiAdapter
+from .wave3 import GeminiAdapter, SeaLionAdapter, TyphoonAdapter
 
 
 def build_adapters() -> list:
@@ -63,6 +63,8 @@ def build_adapters() -> list:
         AtriaAdapter(),
         # Wave 3 — Round C: Gemini free tier as a published provider
         GeminiAdapter(),
+        SeaLionAdapter(),
+        TyphoonAdapter(),
         # B.AI rotating-promo watch
         BaiPromoWatchAdapter(),
         # Zero-spend Offers — catalog sync only, never probed

@@ -147,6 +147,8 @@ DOMAIN_ALLOWLIST = [
     "minimax.io",
     "bazaarlink.ai",
     "kenari.id",
+    "sea-lion.ai",
+    "opentyphoon.ai",
     "cline.bot",
     "api.airforce",
     "agnes-ai.com",
@@ -238,6 +240,8 @@ TRUST_TIERS = {
     "atria": "B",
     "bai": "B",
     "kenari": "B",
+    "sealion": "A",
+    "typhoon": "A",
     # Wave 3 (Mohmmad-approved, Round C)
     "gemini": "A",
 }

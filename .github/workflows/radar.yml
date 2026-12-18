@@ -51,6 +51,12 @@ jobs:
           BAZAARLINK_API_KEY: ${{ secrets.BAZAARLINK_API_KEY }}
 
           KENARI_API_KEY: ${{ secrets.KENARI_API_KEY }}
+
+
+          SEALION_API_KEY: ${{ secrets.SEALION_API_KEY }}
+
+
+          TYPHOON_API_KEY: ${{ secrets.TYPHOON_API_KEY }}
           CLINE_API_KEY: ${{ secrets.CLINE_API_KEY }}
           AIRFORCE_API_KEY: ${{ secrets.AIRFORCE_API_KEY }}
           AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
