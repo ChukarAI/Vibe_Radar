@@ -611,7 +611,8 @@ def _keyless_provider_entries(catalog: dict, now: int) -> list[dict]:
             stated = endpoint.get("model_metadata") or {}
             models = [{
                 "id": mid,
-                "context_length": 0,
+                "context_length": (stated.get(mid) or {}).get(
+                    "context_length") or 0,
                 "supports_tools": (stated.get(mid) or {}).get("supports_tools"),
                 "supports_vision": (stated.get(mid) or {}).get("supports_vision"),
                 "role_hint": role_hint(mid),

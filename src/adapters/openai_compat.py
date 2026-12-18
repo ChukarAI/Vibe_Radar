@@ -105,7 +105,8 @@ def _context_length(raw: dict) -> int:
     {"tokens": n} dict (LLM7).
     """
     candidates = [raw.get("context_length"), raw.get("context"),
-                  raw.get("max_context_length")]
+                  raw.get("max_context_length"),
+                  raw.get("input_token_limit")]  # Gemini native shape
     limits = raw.get("limits")
     if isinstance(limits, dict):
         candidates += [limits.get("max_context_length"),
@@ -227,6 +228,21 @@ class OpenAICompatAdapter(BaseAdapter):
             return None
         return stated_metadata(raw, mid)
 
+    def _log_payload_shape(self, rows) -> None:
+        """Shape + allowlisted stated samples for sweep-log diagnostics."""
+        if not rows:
+            return
+        log.info("%s: payload shape %s", self.spec.provider_id,
+                 ",".join(payload_shape(rows)))
+        samples = stated_samples(rows, (
+            "context_window", "modalities", "endpoint_capabilities",
+            "supported_endpoint_types", "supported_features",
+            "function_call", "input_token_limit", "output_token_limit",
+            "supported_generation_methods"))
+        if samples:
+            log.info("%s: stated samples %s", self.spec.provider_id,
+                     samples)
+
     def discover(self) -> list[dict]:
         out = []
         marked = []
@@ -238,16 +254,48 @@ class OpenAICompatAdapter(BaseAdapter):
             if model:
                 out.append(model)
         log.info("%s: %d free models discovered", self.spec.provider_id, len(out))
-        if marked:
-            log.info("%s: payload shape %s", self.spec.provider_id,
-                     ",".join(payload_shape(marked)))
-            samples = stated_samples(marked, (
-                "context_window", "modalities", "endpoint_capabilities",
-                "supported_endpoint_types", "supported_features",
-                "function_call"))
-            if samples:
-                log.info("%s: stated samples %s", self.spec.provider_id,
-                         samples)
+        self._log_payload_shape(marked)
+        return out
+
+    def discover_fixed(self, fixed: list[dict]) -> list[dict]:
+        """Fixed free set + stated-metadata overlay from /models.
+
+        The fixed set stays authoritative (never adds/drops models);
+        the payload fetch is best-effort and only fills fields the
+        fixed entry leaves empty (context 0, tools/vision None) with
+        values the provider itself states. Shape is logged either way
+        so parser gaps are visible in the sweep log (fixed-set
+        providers previously never fetched, so nothing was stated).
+        """
+        out = [dict(m) for m in fixed]
+        try:
+            rows = self.fetch_models_payload()
+        except Exception:  # fetch is non-fatal by contract; belt+braces
+            rows = []
+        if not rows:
+            return out
+        by_id = {}
+        for raw in rows:
+            rid = raw.get("id")
+            if isinstance(rid, str) and rid:
+                by_id[rid] = raw
+                # Gemini native ids arrive as "models/<id>".
+                by_id.setdefault(rid.rsplit("/", 1)[-1], raw)
+        matched = []
+        for model in out:
+            raw = by_id.get(model["id"])
+            if raw is None:
+                continue
+            matched.append(raw)
+            stated = stated_metadata(raw, model["id"])
+            if not model.get("context_length") and stated["context_length"]:
+                model["context_length"] = stated["context_length"]
+            for field in ("supports_tools", "supports_vision"):
+                if model.get(field) is None and stated[field] is not None:
+                    model[field] = stated[field]
+        log.info("%s: fixed set %d, /models rows %d, matched %d",
+                 self.spec.provider_id, len(out), len(rows), len(matched))
+        self._log_payload_shape(matched or rows)
         return out
 
     # -- probing -------------------------------------------------------------

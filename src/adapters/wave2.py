@@ -371,7 +371,7 @@ class AtriaAdapter(OpenAICompatAdapter):
         )
 
     def discover(self) -> list[dict]:
-        return [dict(self.FIXED)]
+        return self.discover_fixed([self.FIXED])
 
 
 class BaiPromoWatchAdapter(OpenAICompatAdapter):

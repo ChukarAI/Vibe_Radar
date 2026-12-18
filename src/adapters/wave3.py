@@ -74,7 +74,7 @@ class GeminiAdapter(OpenAICompatAdapter):
         )
 
     def discover(self) -> list[dict]:
-        return [dict(m) for m in self.FIXED]
+        return self.discover_fixed(self.FIXED)
 
 
 class SeaLionAdapter(OpenAICompatAdapter):
@@ -107,7 +107,7 @@ class SeaLionAdapter(OpenAICompatAdapter):
         )
 
     def discover(self) -> list[dict]:
-        return [dict(m) for m in self.FIXED]
+        return self.discover_fixed(self.FIXED)
 
 
 class TyphoonAdapter(OpenAICompatAdapter):
@@ -141,4 +141,4 @@ class TyphoonAdapter(OpenAICompatAdapter):
         )
 
     def discover(self) -> list[dict]:
-        return [dict(m) for m in self.FIXED]
+        return self.discover_fixed(self.FIXED)

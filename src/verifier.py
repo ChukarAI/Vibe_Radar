@@ -403,8 +403,24 @@ def reverify_catalog(catalog: dict, state: dict, api_key, deadline: float | None
                             meta["supports_tools"] = row["tools"]
                         if isinstance(row.get("vision"), bool):
                             meta["supports_vision"] = row["vision"]
+                        for ctx_key in ("context_length", "context",
+                                        "max_context_length",
+                                        "input_token_limit"):
+                            ctx = row.get(ctx_key)
+                            if isinstance(ctx, int) and ctx > 0:
+                                meta["context_length"] = ctx
+                                break
                         if meta:
                             stated[row["name"]] = meta
+                # Shape diagnostics (key names only) so a stated
+                # context/tools/vision field we do not parse yet is
+                # visible in the sweep log instead of silently lost.
+                shape = sorted({k for row in payload
+                                if isinstance(row, dict)
+                                for k in row if isinstance(k, str)})
+                if shape:
+                    log.info("keyless %s: payload shape %s",
+                             endpoint.get("name"), ",".join(shape))
             if stated:
                 endpoint["model_metadata"] = stated
             current = [m if isinstance(m, str) else m.get("id")

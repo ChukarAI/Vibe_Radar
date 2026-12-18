@@ -134,6 +134,7 @@ class TokenRouterAdapter(OpenAICompatAdapter):
         _status, payload = self.get_json(self.PRICING_URL, key=None)
         zero_names = self._zero_priced_names(payload)
         out = []
+        marked = []
         for raw in self.fetch_models_payload():
             mid = raw.get("id")
             if not isinstance(mid, str):
@@ -143,10 +144,12 @@ class TokenRouterAdapter(OpenAICompatAdapter):
                 mid.endswith(":free") or mid.endswith("-free")
                 or mid in zero_names or base_name in zero_names
             ):
+                marked.append(raw)
                 model = self.normalize_model(raw)
                 if model:
                     out.append(model)
         log.info("tokenrouter: %d free models discovered", len(out))
+        self._log_payload_shape(marked)
         return out
 
 
@@ -343,7 +346,7 @@ class ZaiAdapter(OpenAICompatAdapter):
         )
 
     def discover(self) -> list[dict]:
-        return [dict(m) for m in self.FIXED]
+        return self.discover_fixed(self.FIXED)
 
 
 class NvidiaAdapter(OpenAICompatAdapter):
