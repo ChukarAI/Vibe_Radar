@@ -671,9 +671,9 @@
       "baseline_done": false,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1797571008,
+      "last_promo_at": 1797580335,
       "pending": [],
-      "promo_cursor": 17,
+      "promo_cursor": 21,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -1003,7 +1003,16 @@
       "pending": [],
       "promo_cursor": 0,
       "snapshot_taken": true,
-      "strikes": {}
+      "strikes": {
+        "glm-4.6v-flash": [
+          1,
+          1797580335
+        ],
+        "glm-4.7-flash": [
+          1,
+          1797580335
+        ]
+      }
     }
   },
   "strikes": {}
