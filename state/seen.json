@@ -666,9 +666,9 @@
       "baseline_done": false,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1797562686,
+      "last_promo_at": 1797562914,
       "pending": [],
-      "promo_cursor": 68,
+      "promo_cursor": 72,
       "snapshot_taken": false,
       "strikes": {}
     },
