@@ -76,6 +76,7 @@
     "hn:50968272": 1797710059,
     "hn:50968353": 1797710059,
     "hn:50968901": 1797710059,
+    "hn:50970451": 1797720683,
     "rss:cloudflare:https://blog.cloudflare.com/1111-withdrawal-from-belgium/": 1797646388,
     "rss:cloudflare:https://blog.cloudflare.com/ai-discovery/": 1797649568,
     "rss:cloudflare:https://blog.cloudflare.com/bgp-during-rpki-outage/": 1797636798,
@@ -308,9 +309,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1797712908,
+      "last_promo_at": 1797720684,
       "pending": [],
-      "promo_cursor": 7,
+      "promo_cursor": 11,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -408,12 +409,7 @@
       "pending": [],
       "promo_cursor": 0,
       "snapshot_taken": true,
-      "strikes": {
-        "beam-1-0-contributor:free": [
-          2,
-          1797710073
-        ]
-      }
+      "strikes": {}
     },
     "kilo": {
       "auth_holds": {},
@@ -490,7 +486,10 @@
       },
       "last_canary_at": 0,
       "last_promo_at": 0,
-      "pending": [],
+      "pending": [
+        "nvidia/nemotron-3.5-bolt-e4b",
+        "z-ai/glm-5.3-flash"
+      ],
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {
@@ -503,16 +502,16 @@
           1797646390
         ],
         "nvidia/nemotron-3.5-bolt-e4b": [
-          2,
-          1797710073
+          1,
+          1797720684
         ],
         "stepfun-ai/step-5-preview": [
           3,
           1797650236
         ],
         "z-ai/glm-5.3-flash": [
-          2,
-          1797710073
+          1,
+          1797720684
         ]
       }
     },
@@ -564,8 +563,8 @@
       "snapshot_taken": false,
       "strikes": {
         "nvidia/nemotron-3-ultra-550b-a55b": [
-          1,
-          1797710073
+          2,
+          1797720684
         ]
       }
     },
@@ -658,7 +657,5 @@
       "strikes": {}
     }
   },
-  "strikes": {
-    "nvidia/nemotron-3-ultra-550b-a55b:free": 2
-  }
+  "strikes": {}
 }
