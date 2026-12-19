@@ -2,11 +2,8 @@
   "baseline_announced": false,
   "baseline_complete": false,
   "baseline_pending": [
-    "google/gemma-4-26b-a4b-it:free",
-    "google/gemma-4-31b-it:free",
     "scaledown/toolcall-fast:free",
-    "scaledown/toolcall:free",
-    "z-ai/glm-5.3:free"
+    "scaledown/toolcall:free"
   ],
   "baseline_snapshot_taken": true,
   "entities": {
@@ -297,9 +294,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1797677572,
+      "last_promo_at": 1797678796,
       "pending": [],
-      "promo_cursor": 48,
+      "promo_cursor": 52,
       "snapshot_taken": false,
       "strikes": {}
     },
