@@ -63,6 +63,7 @@
     "hn:50958480": 1797636799,
     "hn:50959200": 1797644962,
     "hn:50959944": 1797644960,
+    "hn:50962378": 1797666628,
     "rss:cloudflare:https://blog.cloudflare.com/1111-withdrawal-from-belgium/": 1797646388,
     "rss:cloudflare:https://blog.cloudflare.com/ai-discovery/": 1797649568,
     "rss:cloudflare:https://blog.cloudflare.com/bgp-during-rpki-outage/": 1797636798,
@@ -255,6 +256,7 @@
     "aihubmix": {
       "auth_holds": {},
       "baseline_done": false,
+      "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
       "last_promo_at": 0,
@@ -266,6 +268,7 @@
     "airforce": {
       "auth_holds": {},
       "baseline_done": false,
+      "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
       "last_promo_at": 0,
@@ -277,6 +280,7 @@
     "atria": {
       "auth_holds": {},
       "baseline_done": false,
+      "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
       "last_promo_at": 0,
@@ -288,17 +292,19 @@
     "bai": {
       "auth_holds": {},
       "baseline_done": false,
+      "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1797658684,
+      "last_promo_at": 1797666630,
       "pending": [],
-      "promo_cursor": 32,
+      "promo_cursor": 36,
       "snapshot_taken": false,
       "strikes": {}
     },
     "bazaarlink": {
       "auth_holds": {},
       "baseline_done": false,
+      "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
       "last_promo_at": 0,
@@ -310,6 +316,7 @@
     "cerebras": {
       "auth_holds": {},
       "baseline_done": false,
+      "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
       "last_promo_at": 0,
@@ -321,6 +328,7 @@
     "cline": {
       "auth_holds": {},
       "baseline_done": false,
+      "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
       "last_promo_at": 0,
@@ -332,6 +340,7 @@
     "cloudflare": {
       "auth_holds": {},
       "baseline_done": false,
+      "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 1797636800,
       "last_promo_at": 0,
@@ -343,6 +352,7 @@
     "dahl": {
       "auth_holds": {},
       "baseline_done": false,
+      "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
       "last_promo_at": 0,
@@ -354,6 +364,7 @@
     "gemini": {
       "auth_holds": {},
       "baseline_done": false,
+      "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 1797636800,
       "last_promo_at": 0,
@@ -365,6 +376,7 @@
     "groq": {
       "auth_holds": {},
       "baseline_done": false,
+      "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
       "last_promo_at": 0,
@@ -376,6 +388,7 @@
     "kenari": {
       "auth_holds": {},
       "baseline_done": true,
+      "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
       "last_promo_at": 0,
@@ -387,6 +400,7 @@
     "kilo": {
       "auth_holds": {},
       "baseline_done": true,
+      "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
       "last_promo_at": 0,
@@ -407,6 +421,7 @@
     "llm7": {
       "auth_holds": {},
       "baseline_done": true,
+      "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
       "last_promo_at": 0,
@@ -418,6 +433,7 @@
     "nararouter": {
       "auth_holds": {},
       "baseline_done": true,
+      "canary_cursor": 0,
       "dead": {
         "gpt-6-luna-free": 1797636800
       },
@@ -431,6 +447,7 @@
     "novita": {
       "auth_holds": {},
       "baseline_done": false,
+      "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
       "last_promo_at": 0,
@@ -442,6 +459,7 @@
     "nvidia": {
       "auth_holds": {},
       "baseline_done": true,
+      "canary_cursor": 0,
       "dead": {
         "bigcode/starcoder2-15b": 1797636800,
         "google/gemma-3-12b-it": 1797636800,
@@ -475,6 +493,7 @@
     "ollama": {
       "auth_holds": {},
       "baseline_done": false,
+      "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
       "last_promo_at": 0,
@@ -486,6 +505,7 @@
     "orcarouter": {
       "auth_holds": {},
       "baseline_done": false,
+      "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
       "last_promo_at": 0,
@@ -509,6 +529,7 @@
     "requesty": {
       "auth_holds": {},
       "baseline_done": false,
+      "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
       "last_promo_at": 0,
@@ -520,6 +541,7 @@
     "sambanova": {
       "auth_holds": {},
       "baseline_done": false,
+      "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
       "last_promo_at": 0,
@@ -533,6 +555,7 @@
         "aisingapore/Llama-SEA-LION-v3.5-70B-R": 1
       },
       "baseline_done": false,
+      "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
       "last_promo_at": 0,
@@ -544,6 +567,7 @@
     "tokenharbor": {
       "auth_holds": {},
       "baseline_done": true,
+      "canary_cursor": 0,
       "dead": {
         "mimo-v2.6-flash:free": 1797646390
       },
@@ -557,6 +581,7 @@
     "tokenra": {
       "auth_holds": {},
       "baseline_done": false,
+      "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
       "last_promo_at": 0,
@@ -568,6 +593,7 @@
     "tokenrouter": {
       "auth_holds": {},
       "baseline_done": false,
+      "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
       "last_promo_at": 0,
@@ -579,6 +605,7 @@
     "typhoon": {
       "auth_holds": {},
       "baseline_done": false,
+      "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
       "last_promo_at": 0,
@@ -590,6 +617,7 @@
     "zai": {
       "auth_holds": {},
       "baseline_done": false,
+      "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
       "last_promo_at": 0,
@@ -600,6 +628,6 @@
     }
   },
   "strikes": {
-    "keyless:Pollinations Text": 1
+    "keyless:Pollinations Text": 2
   }
 }
