@@ -69,6 +69,9 @@
     "hn:50965904": 1797696872,
     "hn:50966033": 1797696872,
     "hn:50966447": 1797696872,
+    "hn:50966719": 1797699070,
+    "hn:50966742": 1797699070,
+    "hn:50966836": 1797699070,
     "rss:cloudflare:https://blog.cloudflare.com/1111-withdrawal-from-belgium/": 1797646388,
     "rss:cloudflare:https://blog.cloudflare.com/ai-discovery/": 1797649568,
     "rss:cloudflare:https://blog.cloudflare.com/bgp-during-rpki-outage/": 1797636798,
@@ -301,9 +304,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1797696873,
+      "last_promo_at": 1797699071,
       "pending": [],
-      "promo_cursor": 68,
+      "promo_cursor": 72,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -401,7 +404,12 @@
       "pending": [],
       "promo_cursor": 0,
       "snapshot_taken": true,
-      "strikes": {}
+      "strikes": {
+        "beam-1-0-contributor:free": [
+          1,
+          1797699071
+        ]
+      }
     },
     "kilo": {
       "auth_holds": {},
@@ -490,9 +498,21 @@
           3,
           1797646390
         ],
+        "nvidia/nemotron-3.5-bolt-e4b": [
+          1,
+          1797699071
+        ],
+        "poolside/laguna-xs-2.1": [
+          1,
+          1797699071
+        ],
         "stepfun-ai/step-5-preview": [
           3,
           1797650236
+        ],
+        "z-ai/glm-5.3-flash": [
+          1,
+          1797699071
         ]
       }
     },
