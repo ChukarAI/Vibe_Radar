@@ -1,5 +1,5 @@
 {
-  "generated_at": 1797666892,
+  "generated_at": 1797667160,
   "provider_models": [
     {
       "id": "liquid/lfm-3-1.7b:free",
@@ -697,7 +697,7 @@
       ],
       "notes": "Keyless free models via Kilo Gateway; an optional API key raises limits.",
       "added_at": 1796200728,
-      "last_verified": 1797666875,
+      "last_verified": 1797667144,
       "source": "adapter"
     },
     {
@@ -774,8 +774,30 @@
       ],
       "notes": "Keyless free models via LLM7; an optional API key raises limits.",
       "added_at": 1797374305,
-      "last_verified": 1797666875,
+      "last_verified": 1797667144,
       "source": "adapter"
+    },
+    {
+      "name": "Pollinations Text",
+      "base_url": "https://text.pollinations.ai/openai",
+      "check_url": "https://text.pollinations.ai/models",
+      "models": [],
+      "notes": "OpenAI-compatible, no key required. Rate limited; community funded.",
+      "added_at": 1797667137,
+      "model_metadata": {
+        "openai-fast": {
+          "supports_tools": true,
+          "supports_vision": false
+        }
+      },
+      "model_health": {
+        "openai-fast": {
+          "last_probe_at": 1797667144,
+          "last_probe_outcome": "dead",
+          "http_status": 400
+        }
+      },
+      "last_verified": 1797667144
     }
   ],
   "providers_catalog": [
@@ -792,7 +814,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1797666875,
+      "last_discovery_at": 1797667144,
       "models": [
         {
           "id": "gpt-oss-120b",
@@ -983,7 +1005,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1797666875,
+      "last_discovery_at": 1797667144,
       "models": [
         {
           "id": "google/gemma-4-26b-a4b-it:free",
@@ -1580,7 +1602,7 @@
       "category": "llm_api",
       "wire_format": "cloudflare_workers_ai",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797666875,
+      "last_discovery_at": 1797667144,
       "models": [
         {
           "id": "@cf/aisingapore/gemma-sea-lion-v4-27b-it",
@@ -2931,7 +2953,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797666875,
+      "last_discovery_at": 1797667144,
       "models": [
         {
           "id": "gemini-3.1-flash-lite",
@@ -3238,7 +3260,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797666875,
+      "last_discovery_at": 1797667144,
       "models": [
         {
           "id": "allam-2-7b",
@@ -3698,7 +3720,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797666875,
+      "last_discovery_at": 1797667144,
       "models": [
         {
           "id": "minimaxai/minimax-m3.1-flash",
@@ -4421,7 +4443,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1797666875,
+      "last_discovery_at": 1797667144,
       "models": [
         {
           "id": "beam",
@@ -6120,7 +6142,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797666875,
+      "last_discovery_at": 1797667144,
       "models": [
         {
           "id": "liquid/lfm-3-1.7b:free",
@@ -6622,7 +6644,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1797666875,
+      "last_discovery_at": 1797667144,
       "models": [
         {
           "id": "GLM-5.3",
@@ -6871,7 +6893,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797666875,
+      "last_discovery_at": 1797667144,
       "models": [
         {
           "id": "aisingapore/Llama-SEA-LION-v3.5-70B-R",
@@ -6916,7 +6938,7 @@
           "latency_samples": [],
           "probe_ok": 0,
           "probe_total": 0,
-          "last_probe_at": 1797666875,
+          "last_probe_at": 1797667144,
           "last_probe_outcome": "auth",
           "free": true,
           "price_micros": 0,
@@ -7006,7 +7028,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1797666875,
+      "last_discovery_at": 1797667144,
       "models": [
         {
           "id": "typhoon-v2.1-12b-instruct",
@@ -7139,7 +7161,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797666875,
+      "last_discovery_at": 1797667144,
       "models": [
         {
           "id": "glm-4.5-flash",
@@ -7337,7 +7359,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1797666875,
+      "last_discovery_at": 1797667144,
       "models": [
         {
           "id": "agents-a1-free",
@@ -10154,7 +10176,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1797666875,
+      "last_discovery_at": 1797667144,
       "models": [
         {
           "id": "Atria-Dawn",
@@ -10229,7 +10251,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797666875,
+      "last_discovery_at": 1797667144,
       "models": []
     },
     {
@@ -10245,7 +10267,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1797666875,
+      "last_discovery_at": 1797667144,
       "models": [
         {
           "id": "auto:free",
@@ -10784,7 +10806,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1797666875,
+      "last_discovery_at": 1797667144,
       "models": [
         {
           "id": "MiniMaxAI/MiniMax-M2.7",
@@ -10999,7 +11021,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797666875,
+      "last_discovery_at": 1797667144,
       "models": [
         {
           "id": "beam-1-0-contributor:free",
@@ -11616,7 +11638,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797666875,
+      "last_discovery_at": 1797667144,
       "models": [
         {
           "id": "kilo-auto/free",
@@ -12179,7 +12201,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797666875,
+      "last_discovery_at": 1797667144,
       "models": [
         {
           "id": "gemma4:31b",
@@ -12378,7 +12400,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797666875,
+      "last_discovery_at": 1797667144,
       "models": [
         {
           "id": "glm-5.3-flash-free",
@@ -12517,7 +12539,23 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797666875,
+      "last_discovery_at": 1797667144,
+      "models": []
+    },
+    {
+      "provider_id": "pollinations",
+      "name": "Pollinations",
+      "base_url": "https://text.pollinations.ai/openai",
+      "trust_tier": "B",
+      "access_section": "truly_free",
+      "requires_key": false,
+      "claim_url": "https://pollinations.ai",
+      "direct_url": "https://pollinations.ai",
+      "has_affiliate": false,
+      "category": "llm_api",
+      "wire_format": "openai_compat",
+      "verification_status": "live_probed",
+      "last_discovery_at": 1797667144,
       "models": []
     },
     {
@@ -12533,7 +12571,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797666875,
+      "last_discovery_at": 1797667144,
       "models": [
         {
           "id": "google/gemma-4-31b-it",
@@ -12794,7 +12832,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797666875,
+      "last_discovery_at": 1797667144,
       "models": [
         {
           "id": "deepseek-v4-flash:free",
@@ -13453,7 +13491,7 @@
       "verification": "researched_unverified"
     }
   ],
-  "updated_at": "2026-12-19T07:54:52Z",
+  "updated_at": "2026-12-19T07:59:20Z",
   "providers": [
     {
       "id": "openrouter",
