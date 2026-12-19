@@ -25,6 +25,7 @@ from .extractor import (
     refresh_openrouter_text,
 )
 
+from .adapters.base import non_chat_family
 from .benchmarks import quality_for
 from .infra import infra_catalog
 from .model_identity import canonical_model_id
@@ -227,6 +228,8 @@ def audit_catalog(out: dict) -> list[str]:
     problems: list[str] = []
 
     def check_model(where: str, m: dict) -> None:
+        if non_chat_family(m.get("id") or ""):
+            problems.append(f"{where}: non-chat family model published")
         if not isinstance(m.get("canonical_id"), str) or not m["canonical_id"]:
             problems.append(f"{where}: missing canonical_id")
         free, price = m.get("free"), m.get("price_micros")

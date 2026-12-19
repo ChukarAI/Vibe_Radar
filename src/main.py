@@ -15,6 +15,7 @@ from .extractor import (
     prefilter,
     save_state,
 )
+from .adapters.base import non_chat_family
 from .multi import run_adapters
 from .publishers import (
     build_router_feed,
@@ -46,6 +47,9 @@ def _load_catalog() -> dict:
     endpoints = catalog.get("keyless_endpoints")
     catalog["provider_models"] = [
         m for m in models if isinstance(m, dict) and isinstance(m.get("id"), str)
+        # Reclassification, not delisting: guard/music families leave
+        # the Router chat chain now, not after reverify strikes.
+        and not non_chat_family(m["id"])
     ] if isinstance(models, list) else []
     catalog["keyless_endpoints"] = [
         e for e in endpoints if isinstance(e, dict) and isinstance(e.get("name"), str)

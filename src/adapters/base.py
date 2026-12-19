@@ -26,6 +26,61 @@ PROBE_CATALOG_ONLY = "catalog_only"  # never probe; sync the catalog as an Offer
 PROBE_PROMO_WATCH = "promo_watch"  # rotating slice of promo candidates, daily
 
 
+# Model families that are never chat models, whatever a provider's
+# free marker says (live audit 2026-12-19, 202 published): safety
+# classifiers (Groq llama-prompt-guard-2-22m/86m + gpt-oss-safeguard-20b,
+# Cloudflare llama-guard-3-8b — stated task "Text Generation", so the
+# task filter kept it) and music generation (Cline google/lyria-3/4,
+# prompt/completion priced 0 but $0.04-$0.10 per song upstream).
+# Router must never be assigned a guard/music model for a chat turn.
+NON_CHAT_FAMILY_MARKERS = ("prompt-guard", "llama-guard", "safeguard",
+                           "lyria")
+
+
+def non_chat_family(model_id: str) -> bool:
+    lowered = (model_id or "").lower()
+    return any(marker in lowered for marker in NON_CHAT_FAMILY_MARKERS)
+
+
+def _stated_set(value) -> set:
+    """Comma/plus string or list -> lowercased token set (empty if unstated)."""
+    if isinstance(value, str):
+        parts = value.replace("+", ",").split(",")
+    elif isinstance(value, list):
+        parts = [v for v in value if isinstance(v, str)]
+    else:
+        return set()
+    return {p.strip().lower() for p in parts if p.strip()}
+
+
+def stated_non_chat(raw: dict) -> bool:
+    """True only when provider metadata itself states a non-chat model.
+
+    Shapes seen live 2026-12-19: AiHubMix `types` ("llm" is chat;
+    "decision"/"video"/"image_generation"/"ocr"/"embedding"/"tts"/
+    "rerank"/"stt"/"moderation" are not — 10 of its 48 free rows were
+    non-llm and published as chat), and output modalities
+    (architecture.output_modalities / output_modalities /
+    modalities.output) with no "text" output (LLM7 image/video/json
+    rows, OrcaRouter video). Text+audio/image output stays: voice and
+    image chat models still answer a chat turn, and the music family
+    is excluded by name above. Nothing stated -> False, never guessed.
+    """
+    types = _stated_set(raw.get("types"))
+    if types and not types & {"llm", "chat", "text-generation",
+                              "text_generation"}:
+        return True
+    outputs = set()
+    arch = raw.get("architecture")
+    if isinstance(arch, dict):
+        outputs = _stated_set(arch.get("output_modalities"))
+    if not outputs:
+        outputs = _stated_set(raw.get("output_modalities"))
+    if not outputs and isinstance(raw.get("modalities"), dict):
+        outputs = _stated_set(raw["modalities"].get("output"))
+    return bool(outputs) and "text" not in outputs
+
+
 def role_hint(model_id: str) -> str:
     lowered = (model_id or "").lower()
     if any(marker in lowered for marker in ("coder", "codestral", "dev", "code")):

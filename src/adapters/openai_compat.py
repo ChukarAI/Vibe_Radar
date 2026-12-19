@@ -12,7 +12,8 @@ import time
 from .. import config
 from ..verifier import _classify, _measured_limits
 from .base import (BaseAdapter, ProviderSpec, empty_probe,
-                   payload_shape, stated_samples)
+                   non_chat_family, payload_shape, stated_non_chat,
+                   stated_samples)
 
 log = logging.getLogger(__name__)
 
@@ -284,14 +285,22 @@ class OpenAICompatAdapter(BaseAdapter):
     def discover(self) -> list[dict]:
         out = []
         marked = []
+        dropped_non_chat = 0
         for raw in self.fetch_models_payload():
             if not self._marker(raw):
+                continue
+            # A free marker is not chat-ness: guard/music families and
+            # provider-stated non-chat types/outputs never publish
+            # (2026-12-19 audit: 17/202 published models were not chat).
+            if stated_non_chat(raw) or non_chat_family(raw.get("id") or ""):
+                dropped_non_chat += 1
                 continue
             marked.append(raw)
             model = self.normalize_model(raw)
             if model:
                 out.append(model)
-        log.info("%s: %d free models discovered", self.spec.provider_id, len(out))
+        log.info("%s: %d free models discovered (dropped %d non-chat)",
+                 self.spec.provider_id, len(out), dropped_non_chat)
         self._log_payload_shape(marked)
         return out
 

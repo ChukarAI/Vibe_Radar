@@ -7,7 +7,8 @@ checks of 2026-12-01/02 — see the Neon briefing doc.
 import logging
 
 from .. import config
-from .base import BaseAdapter, ProviderSpec, empty_probe, payload_shape
+from .base import (BaseAdapter, ProviderSpec, empty_probe,
+                   non_chat_family, payload_shape, stated_non_chat)
 from .openai_compat import (OpenAICompatAdapter, payload_outcome,
                             probe_failure_detail)
 
@@ -141,6 +142,8 @@ class TokenRouterAdapter(OpenAICompatAdapter):
             if not isinstance(mid, str):
                 continue
             base_name = mid.split("/")[-1]
+            if stated_non_chat(raw) or non_chat_family(mid):
+                continue
             if (
                 mid.endswith(":free") or mid.endswith("-free")
                 or mid in zero_names or base_name in zero_names
@@ -161,7 +164,8 @@ class GroqAdapter(OpenAICompatAdapter):
     and are filtered out — they can never pass a chat probe.
     """
 
-    _SKIP = ("whisper", "orpheus", "playai-tts", "-tts", "text-to-speech")
+    _SKIP = ("whisper", "orpheus", "playai-tts", "-tts", "text-to-speech",
+             "prompt-guard", "safeguard")
 
     def _is_chat(self, raw: dict) -> bool:
         mid = raw.get("id")
@@ -283,7 +287,10 @@ class CloudflareAdapter(BaseAdapter):
     _SKIP = ("embed", "rerank", "whisper", "image", "tts", "asr", "translat",
              "classif", "summar", "detect", "upscal", "segment", "depth",
              "pose", "ocr", "bart", "clip", "resnet", "uform", "melotts",
-             "aura", "flux", "dreamshaper", "stable-diffusion", "phoenix")
+             "aura", "flux", "dreamshaper", "stable-diffusion", "phoenix",
+             # Guard classifiers state task "Text Generation" yet are
+             # not chat (llama-guard-3-8b published, 2026-12-19 audit).
+             "guard", "safeguard")
 
     def discover(self) -> list[dict]:
         status, payload = self.get_json(

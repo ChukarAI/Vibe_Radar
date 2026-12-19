@@ -21,6 +21,7 @@ from .adapters.base import (
     PROBE_CANARY,
     PROBE_CATALOG_ONLY,
     PROBE_PROMO_WATCH,
+    non_chat_family,
     role_hint,
 )
 from .adapters.registry import build_adapters
@@ -832,6 +833,24 @@ def _refresh_stated_model_fields(entry: dict, spec) -> None:
         m["billing"] = normalize_billing(spec.default_billing)
         m["tiers"] = normalize_tiers(spec.default_tiers)
 
+def _prune_non_chat_family(entry: dict, pid: str) -> None:
+    """Drop published guard/music-family models immediately.
+
+    Reclassification is not delisting: waiting out 3 delisting strikes
+    would keep assigning Router a safety classifier for chat turns
+    (Groq prompt-guard/safeguard, Cloudflare llama-guard, 2026-12-19).
+    """
+    models = entry.get("models")
+    if not isinstance(models, list):
+        return
+    kept = [m for m in models
+            if not (isinstance(m, dict) and non_chat_family(m.get("id") or ""))]
+    if len(kept) != len(models):
+        log.info("%s: pruned %d non-chat family models",
+                 pid, len(models) - len(kept))
+        entry["models"] = kept
+
+
 def run_adapters(state: dict, catalog: dict, deadline: float | None = None) -> dict:
     """Run every Round A adapter; returns a per-provider summary dict."""
     now = int(time.time())
@@ -868,6 +887,7 @@ def run_adapters(state: dict, catalog: dict, deadline: float | None = None) -> d
                     "claim_url": spec.claim_url,
                     "wire_format": spec.wire_format,
                 })
+                _prune_non_chat_family(previous[pid], pid)
                 _refresh_stated_model_fields(previous[pid], spec)
                 _apply_freshness(previous[pid], False, now)
                 providers[pid] = previous[pid]
@@ -894,6 +914,11 @@ def run_adapters(state: dict, catalog: dict, deadline: float | None = None) -> d
         except Exception as exc:  # noqa: BLE001 - adapters must never break the sweep
             log.warning("%s: discovery crashed (non-fatal): %s", pid, exc)
             discovered = []
+        # Central backstop for adapters with custom discover paths
+        # (catalog-only offers, fixed sets, promo watch).
+        discovered = [m for m in discovered
+                      if not non_chat_family(m.get("id") or "")]
+        _prune_non_chat_family(entry, pid)
         try:
             if spec.probe_mode == PROBE_CATALOG_ONLY:
                 _run_catalog_only(adapter, entry, discovered, now)

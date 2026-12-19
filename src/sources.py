@@ -15,6 +15,7 @@ from email.utils import parsedate_to_datetime
 import requests
 
 from . import config
+from .adapters.base import non_chat_family, stated_non_chat
 
 log = logging.getLogger(__name__)
 
@@ -69,6 +70,10 @@ def fetch_openrouter_free_models() -> list[dict]:
             continue
         mid = m.get("id")
         if not isinstance(mid, str) or "/" not in mid or not mid.endswith(":free"):
+            continue
+        # provider_models is the Router chat chain: a stated non-chat
+        # type/output or guard/music family never enters it.
+        if stated_non_chat(m) or non_chat_family(mid):
             continue
         params = m.get("supported_parameters")
         if not isinstance(params, list):

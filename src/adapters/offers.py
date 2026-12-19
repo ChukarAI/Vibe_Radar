@@ -10,7 +10,8 @@ import logging
 
 from .. import config
 from .base import (BaseAdapter, ProviderSpec, empty_probe,
-                   payload_shape, stated_samples)
+                   non_chat_family, payload_shape, stated_non_chat,
+                   stated_samples)
 from .openai_compat import stated_metadata
 
 log = logging.getLogger(__name__)
@@ -69,8 +70,14 @@ class AiHubMixAdapter(CatalogOnlyAdapter):
                 continue
             pricing = raw.get("pricing") if isinstance(raw.get("pricing"), dict) else {}
             zero = _num(pricing.get("input")) == 0 and _num(pricing.get("output")) == 0
-            if zero or mid.endswith("-free"):
-                out.append(stated_metadata(raw, mid))
+            if not (zero or mid.endswith("-free")):
+                continue
+            # Stated `types` decides chat-ness: 10 of 48 free rows were
+            # decision/video/image_generation/ocr, published as chat
+            # (2026-12-19 audit).
+            if stated_non_chat(raw) or non_chat_family(mid):
+                continue
+            out.append(stated_metadata(raw, mid))
         log.info("aihubmix: %d free offer models", len(out))
         return out
 
