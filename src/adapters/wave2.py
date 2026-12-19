@@ -11,7 +11,8 @@ import logging
 
 from .. import config
 from .base import BaseAdapter, ProviderSpec, empty_probe
-from .openai_compat import OpenAICompatAdapter, payload_outcome
+from .openai_compat import (OpenAICompatAdapter, payload_outcome,
+                            probe_failure_detail)
 
 log = logging.getLogger(__name__)
 
@@ -421,6 +422,10 @@ class BaiPromoWatchAdapter(OpenAICompatAdapter):
                 return result
         outcome = payload_outcome(status, payload)
         result["outcome"] = outcome
+        if outcome != "ok":
+            log.info("%s: probe %s -> %s (%s)", self.spec.provider_id,
+                     model_id, outcome,
+                     probe_failure_detail(status, payload))
         if outcome != "ok" or not isinstance(payload, dict):
             return result
         echoed = payload.get("model")

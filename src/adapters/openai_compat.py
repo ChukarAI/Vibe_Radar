@@ -6,6 +6,7 @@ Classification reuses the verifier's outcome vocabulary so adapters and the
 OpenRouter pipeline agree on what ok/dead/transient/auth mean.
 """
 import logging
+import re
 import time
 
 from .. import config
@@ -187,6 +188,41 @@ def payload_outcome(status, payload) -> str:
     return "ok" if valid else "transient"
 
 
+_TOKEN_LIKE = re.compile(r"[A-Za-z0-9_\-]{24,}")
+
+
+def probe_failure_detail(status, payload) -> str:
+    """One-line, log-safe reason for a non-ok probe.
+
+    Sweep logs used to show only the outcome word, so a provider whose
+    models kept expiring as "transient" (OrcaRouter, 2026-12-19: both
+    -free models struck out with no status anywhere in the log) could
+    not be diagnosed without a key. Status + error code/type + a
+    truncated message, with token-like substrings redacted — provider
+    error text must never echo a credential into the log."""
+    parts = [f"status={status}"]
+    err = payload.get("error") if isinstance(payload, dict) else None
+    if err is None and isinstance(payload, dict):
+        errors = payload.get("errors")  # Cloudflare shape
+        if isinstance(errors, list) and errors and isinstance(errors[0], dict):
+            err = errors[0]
+    message = ""
+    if isinstance(err, dict):
+        for key in ("code", "type"):
+            value = err.get(key)
+            if isinstance(value, (str, int)) and str(value):
+                parts.append(f"{key}={_TOKEN_LIKE.sub('<redacted>', str(value))[:64]}")
+        message = str(err.get("message", "") or "")
+    elif err:
+        message = str(err)
+    elif isinstance(payload, dict):
+        message = str(payload.get("message", "") or "")
+    message = " ".join(_TOKEN_LIKE.sub("<redacted>", message).split())[:160]
+    if message:
+        parts.append(f"message={message!r}")
+    return " ".join(parts)
+
+
 class OpenAICompatAdapter(BaseAdapter):
     models_url = ""
     chat_url = ""
@@ -346,6 +382,10 @@ class OpenAICompatAdapter(BaseAdapter):
             if outcome == "auth" and self.rotate_key():
                 continue
             break
+        if result["outcome"] != "ok":
+            log.info("%s: probe %s -> %s (%s)", self.spec.provider_id,
+                     model_id, result["outcome"],
+                     probe_failure_detail(status, payload))
         if result["outcome"] != "ok" or not isinstance(payload, dict):
             return result
         echoed = payload.get("model")

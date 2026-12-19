@@ -37,6 +37,12 @@ from .verifier import identity_phase1, identity_phase2, tier_for
 log = logging.getLogger(__name__)
 
 _STRIKE_TTL_SECS = 7 * 86400
+# Strikes count failure EPISODES, not sweeps: a burst of manual
+# dispatches must not expire a model in minutes (OrcaRouter 2026-12-19:
+# three dispatched sweeps inside ~15 min struck out both -free models
+# and the provider flapped 2 -> 0 published). Scheduled sweeps are 3h
+# apart, so a 1h floor only absorbs bursts.
+_STRIKE_MIN_GAP_SECS = 3600
 # A model that probed dead (404, or a keyless 401/402 gate) stays out of
 # the new-model drain for this long. Without dead-memory it re-enters via
 # new_ids every sweep and, sorted first, starves the drain cap forever
@@ -113,7 +119,13 @@ def _pstate(state: dict, provider_id: str) -> dict:
 def _strike(pstate: dict, model_id: str, now: int) -> int:
     record = pstate["strikes"].get(model_id)
     count = record[0] if isinstance(record, list) and record else 0
-    count = count + 1 if isinstance(count, int) else 1
+    if not isinstance(count, int):
+        count = 0
+    last_at = record[1] if isinstance(record, list) and len(record) == 2 else None
+    if count and isinstance(last_at, (int, float)) \
+            and now - int(last_at) < _STRIKE_MIN_GAP_SECS:
+        return count  # same episode; a dispatch burst is not new evidence
+    count += 1
     pstate["strikes"][model_id] = [count, now]
     return count
 

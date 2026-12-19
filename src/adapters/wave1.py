@@ -8,7 +8,8 @@ import logging
 
 from .. import config
 from .base import BaseAdapter, ProviderSpec, empty_probe, payload_shape
-from .openai_compat import OpenAICompatAdapter, payload_outcome
+from .openai_compat import (OpenAICompatAdapter, payload_outcome,
+                            probe_failure_detail)
 
 log = logging.getLogger(__name__)
 
@@ -316,6 +317,10 @@ class CloudflareAdapter(BaseAdapter):
         body = str(payload)[:300] if payload is not None else ""
         from ..verifier import _classify
         result["outcome"] = _classify(status, body)
+        if result["outcome"] != "ok":
+            log.info("%s: probe %s -> %s (%s)", self.spec.provider_id,
+                     model_id, result["outcome"],
+                     probe_failure_detail(status, payload))
         return result
 
 
