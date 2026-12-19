@@ -296,9 +296,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1797689761,
+      "last_promo_at": 1797689889,
       "pending": [],
-      "promo_cursor": 60,
+      "promo_cursor": 64,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -627,10 +627,6 @@
       "snapshot_taken": false,
       "strikes": {
         "glm-4.6v-flash": [
-          1,
-          1797688744
-        ],
-        "glm-4.7-flash": [
           1,
           1797688744
         ]
