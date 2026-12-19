@@ -290,9 +290,9 @@
       "baseline_done": false,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1797656105,
+      "last_promo_at": 1797656465,
       "pending": [],
-      "promo_cursor": 24,
+      "promo_cursor": 28,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -381,22 +381,12 @@
       "last_promo_at": 0,
       "pending": [
         "glm-4-6v-flash:free",
-        "nemotron-3-nano-omni-30b-a3b-reasoning:free",
-        "nemotron-3-ultra-550b-a55b:free",
         "solar-mini-4-5:free"
       ],
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {
         "glm-4-6v-flash:free": [
-          1,
-          1797656105
-        ],
-        "nemotron-3-nano-omni-30b-a3b-reasoning:free": [
-          1,
-          1797656105
-        ],
-        "nemotron-3-ultra-550b-a55b:free": [
           1,
           1797656105
         ],
@@ -412,16 +402,10 @@
       "dead": {},
       "last_canary_at": 0,
       "last_promo_at": 0,
-      "pending": [
-        "prime-intellect/intellect-4:free"
-      ],
+      "pending": [],
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {
-        "prime-intellect/intellect-4:free": [
-          1,
-          1797656105
-        ],
         "scaledown/toolcall-fast:free": [
           3,
           1797646390
