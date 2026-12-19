@@ -78,6 +78,8 @@
     "hn:50968901": 1797710059,
     "hn:50970451": 1797720683,
     "hn:50970619": 1797721170,
+    "hn:50971229": 1797723598,
+    "hn:50971546": 1797723599,
     "rss:cloudflare:https://blog.cloudflare.com/1111-withdrawal-from-belgium/": 1797646388,
     "rss:cloudflare:https://blog.cloudflare.com/ai-discovery/": 1797649568,
     "rss:cloudflare:https://blog.cloudflare.com/bgp-during-rpki-outage/": 1797636798,
@@ -310,9 +312,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1797721172,
+      "last_promo_at": 1797723600,
       "pending": [],
-      "promo_cursor": 15,
+      "promo_cursor": 19,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -357,7 +359,7 @@
       "baseline_done": false,
       "canary_cursor": 0,
       "dead": {},
-      "last_canary_at": 1797636800,
+      "last_canary_at": 1797723600,
       "last_promo_at": 0,
       "pending": [],
       "promo_cursor": 0,
@@ -379,9 +381,9 @@
     "gemini": {
       "auth_holds": {},
       "baseline_done": false,
-      "canary_cursor": 0,
+      "canary_cursor": 1,
       "dead": {},
-      "last_canary_at": 1797636800,
+      "last_canary_at": 1797723600,
       "last_promo_at": 0,
       "pending": [],
       "promo_cursor": 0,
@@ -494,6 +496,10 @@
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {
+        "minimaxai/minimax-m3.1-flash": [
+          1,
+          1797723600
+        ],
         "moonshotai/kimi-k3.1-pro": [
           3,
           1797646390

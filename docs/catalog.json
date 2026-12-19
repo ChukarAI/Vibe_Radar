@@ -1,5 +1,5 @@
 {
-  "generated_at": 1797721212,
+  "generated_at": 1797723660,
   "provider_models": [
     {
       "id": "google/gemma-4-26b-a4b-it:free",
@@ -1019,7 +1019,7 @@
       ],
       "notes": "Keyless free models via Kilo Gateway; an optional API key raises limits.",
       "added_at": 1796200728,
-      "last_verified": 1797721172,
+      "last_verified": 1797723600,
       "source": "adapter"
     },
     {
@@ -1097,20 +1097,20 @@
           "supports_tools": false,
           "supports_vision": false,
           "context_length": 128000,
-          "latency_ms": 772,
+          "latency_ms": 1305,
           "role_hint": "chat",
-          "last_verified": 1797636800,
+          "last_verified": 1797723600,
           "identity": "verified",
-          "identity_checked_at": 1797636800,
+          "identity_checked_at": 1797723600,
           "identity_attempted_at": null,
           "identity_notes": null,
-          "probe_ok": 1,
-          "probe_total": 1,
+          "probe_ok": 2,
+          "probe_total": 2,
           "upstream_listed": null,
-          "last_probe_at": 1797636800,
+          "last_probe_at": 1797723600,
           "last_probe_outcome": "ok",
-          "latency_p50_ms": 772,
-          "samples": 1,
+          "latency_p50_ms": 1038,
+          "samples": 2,
           "success_rate": 1.0,
           "tier": null,
           "quality_score": null,
@@ -1123,7 +1123,7 @@
       ],
       "notes": "Keyless free models via LLM7; an optional API key raises limits.",
       "added_at": 1797374305,
-      "last_verified": 1797721172,
+      "last_verified": 1797723600,
       "source": "adapter"
     },
     {
@@ -1141,12 +1141,12 @@
       },
       "model_health": {
         "openai-fast": {
-          "last_probe_at": 1797721172,
+          "last_probe_at": 1797723600,
           "last_probe_outcome": "dead",
           "http_status": 400
         }
       },
-      "last_verified": 1797721172
+      "last_verified": 1797723600
     }
   ],
   "providers_catalog": [
@@ -1163,7 +1163,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1797721172,
+      "last_discovery_at": 1797723600,
       "models": [
         {
           "id": "gpt-oss-120b",
@@ -1354,7 +1354,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1797721172,
+      "last_discovery_at": 1797723600,
       "models": [
         {
           "id": "google/gemma-4-26b-a4b-it:free",
@@ -1777,7 +1777,7 @@
       "category": "llm_api",
       "wire_format": "cloudflare_workers_ai",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797721172,
+      "last_discovery_at": 1797723600,
       "models": [
         {
           "id": "@cf/aisingapore/gemma-sea-lion-v4-27b-it",
@@ -1812,11 +1812,11 @@
             "limit_source": "docs"
           },
           "identity": "verified",
-          "identity_checked_at": 1797636800,
+          "identity_checked_at": 1797723600,
           "identity_attempted_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1797636800,
+          "last_verified": 1797723600,
           "latency_ms": null,
           "latency_measured_at": null,
           "latency_samples": [],
@@ -1870,11 +1870,11 @@
             "limit_source": "docs"
           },
           "identity": "verified",
-          "identity_checked_at": 1797636800,
+          "identity_checked_at": 1797723600,
           "identity_attempted_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1797636800,
+          "last_verified": 1797723600,
           "latency_ms": null,
           "latency_measured_at": null,
           "latency_samples": [],
@@ -1928,11 +1928,11 @@
             "limit_source": "docs"
           },
           "identity": "verified",
-          "identity_checked_at": 1797636800,
+          "identity_checked_at": 1797723600,
           "identity_attempted_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1797636800,
+          "last_verified": 1797723600,
           "latency_ms": null,
           "latency_measured_at": null,
           "latency_samples": [],
@@ -1986,11 +1986,11 @@
             "limit_source": "docs"
           },
           "identity": "verified",
-          "identity_checked_at": 1797636800,
+          "identity_checked_at": 1797723600,
           "identity_attempted_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1797636800,
+          "last_verified": 1797723600,
           "latency_ms": null,
           "latency_measured_at": null,
           "latency_samples": [],
@@ -2044,11 +2044,11 @@
             "limit_source": "docs"
           },
           "identity": "verified",
-          "identity_checked_at": 1797636800,
+          "identity_checked_at": 1797723600,
           "identity_attempted_at": null,
           "identity_notes": null,
           "added_at": 1797080107,
-          "last_verified": 1797636800,
+          "last_verified": 1797723600,
           "latency_ms": null,
           "latency_measured_at": null,
           "latency_samples": [],
@@ -2102,11 +2102,11 @@
             "limit_source": "docs"
           },
           "identity": "verified",
-          "identity_checked_at": 1797636800,
+          "identity_checked_at": 1797723600,
           "identity_attempted_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1797636800,
+          "last_verified": 1797723600,
           "latency_ms": null,
           "latency_measured_at": null,
           "latency_samples": [],
@@ -2160,11 +2160,11 @@
             "limit_source": "docs"
           },
           "identity": "verified",
-          "identity_checked_at": 1797636800,
+          "identity_checked_at": 1797723600,
           "identity_attempted_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1797636800,
+          "last_verified": 1797723600,
           "latency_ms": null,
           "latency_measured_at": null,
           "latency_samples": [],
@@ -2218,11 +2218,11 @@
             "limit_source": "docs"
           },
           "identity": "verified",
-          "identity_checked_at": 1797636800,
+          "identity_checked_at": 1797723600,
           "identity_attempted_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1797636800,
+          "last_verified": 1797723600,
           "latency_ms": null,
           "latency_measured_at": null,
           "latency_samples": [],
@@ -2276,11 +2276,11 @@
             "limit_source": "docs"
           },
           "identity": "verified",
-          "identity_checked_at": 1797636800,
+          "identity_checked_at": 1797723600,
           "identity_attempted_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1797636800,
+          "last_verified": 1797723600,
           "latency_ms": null,
           "latency_measured_at": null,
           "latency_samples": [],
@@ -2334,11 +2334,11 @@
             "limit_source": "docs"
           },
           "identity": "verified",
-          "identity_checked_at": 1797636800,
+          "identity_checked_at": 1797723600,
           "identity_attempted_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1797636800,
+          "last_verified": 1797723600,
           "latency_ms": null,
           "latency_measured_at": null,
           "latency_samples": [],
@@ -2392,11 +2392,11 @@
             "limit_source": "docs"
           },
           "identity": "verified",
-          "identity_checked_at": 1797636800,
+          "identity_checked_at": 1797723600,
           "identity_attempted_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1797636800,
+          "last_verified": 1797723600,
           "latency_ms": null,
           "latency_measured_at": null,
           "latency_samples": [],
@@ -2450,11 +2450,11 @@
             "limit_source": "docs"
           },
           "identity": "verified",
-          "identity_checked_at": 1797636800,
+          "identity_checked_at": 1797723600,
           "identity_attempted_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1797636800,
+          "last_verified": 1797723600,
           "latency_ms": null,
           "latency_measured_at": null,
           "latency_samples": [],
@@ -2508,11 +2508,11 @@
             "limit_source": "docs"
           },
           "identity": "verified",
-          "identity_checked_at": 1797636800,
+          "identity_checked_at": 1797723600,
           "identity_attempted_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1797636800,
+          "last_verified": 1797723600,
           "latency_ms": null,
           "latency_measured_at": null,
           "latency_samples": [],
@@ -2566,23 +2566,25 @@
             "limit_source": "docs"
           },
           "identity": "verified",
-          "identity_checked_at": 1797636800,
+          "identity_checked_at": 1797723600,
           "identity_attempted_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1797636800,
-          "latency_ms": null,
-          "latency_measured_at": null,
-          "latency_samples": [],
-          "probe_ok": 0,
-          "probe_total": 0,
-          "last_probe_at": null,
-          "last_probe_outcome": null,
+          "last_verified": 1797723600,
+          "latency_ms": 647,
+          "latency_measured_at": 1797723600,
+          "latency_samples": [
+            647
+          ],
+          "probe_ok": 1,
+          "probe_total": 1,
+          "last_probe_at": 1797723600,
+          "last_probe_outcome": "ok",
           "free": true,
           "price_micros": 0,
-          "latency_p50_ms": null,
-          "samples": 0,
-          "success_rate": null,
+          "latency_p50_ms": 647,
+          "samples": 1,
+          "success_rate": 1.0,
           "tier": null,
           "quality_score": null,
           "quality_source": null,
@@ -2624,11 +2626,11 @@
             "limit_source": "docs"
           },
           "identity": "verified",
-          "identity_checked_at": 1797636800,
+          "identity_checked_at": 1797723600,
           "identity_attempted_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1797636800,
+          "last_verified": 1797723600,
           "latency_ms": null,
           "latency_measured_at": null,
           "latency_samples": [],
@@ -2682,11 +2684,11 @@
             "limit_source": "docs"
           },
           "identity": "verified",
-          "identity_checked_at": 1797636800,
+          "identity_checked_at": 1797723600,
           "identity_attempted_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1797636800,
+          "last_verified": 1797723600,
           "latency_ms": null,
           "latency_measured_at": null,
           "latency_samples": [],
@@ -2740,11 +2742,11 @@
             "limit_source": "docs"
           },
           "identity": "verified",
-          "identity_checked_at": 1797636800,
+          "identity_checked_at": 1797723600,
           "identity_attempted_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1797636800,
+          "last_verified": 1797723600,
           "latency_ms": null,
           "latency_measured_at": null,
           "latency_samples": [],
@@ -2798,11 +2800,11 @@
             "limit_source": "docs"
           },
           "identity": "verified",
-          "identity_checked_at": 1797636800,
+          "identity_checked_at": 1797723600,
           "identity_attempted_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1797636800,
+          "last_verified": 1797723600,
           "latency_ms": null,
           "latency_measured_at": null,
           "latency_samples": [],
@@ -2856,11 +2858,11 @@
             "limit_source": "docs"
           },
           "identity": "verified",
-          "identity_checked_at": 1797636800,
+          "identity_checked_at": 1797723600,
           "identity_attempted_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1797636800,
+          "last_verified": 1797723600,
           "latency_ms": null,
           "latency_measured_at": null,
           "latency_samples": [],
@@ -2914,11 +2916,11 @@
             "limit_source": "docs"
           },
           "identity": "verified",
-          "identity_checked_at": 1797636800,
+          "identity_checked_at": 1797723600,
           "identity_attempted_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1797636800,
+          "last_verified": 1797723600,
           "latency_ms": null,
           "latency_measured_at": null,
           "latency_samples": [],
@@ -2972,11 +2974,11 @@
             "limit_source": "docs"
           },
           "identity": "verified",
-          "identity_checked_at": 1797636800,
+          "identity_checked_at": 1797723600,
           "identity_attempted_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1797636800,
+          "last_verified": 1797723600,
           "latency_ms": null,
           "latency_measured_at": null,
           "latency_samples": [],
@@ -3030,11 +3032,11 @@
             "limit_source": "docs"
           },
           "identity": "verified",
-          "identity_checked_at": 1797636800,
+          "identity_checked_at": 1797723600,
           "identity_attempted_at": null,
           "identity_notes": null,
           "added_at": 1796200728,
-          "last_verified": 1797636800,
+          "last_verified": 1797723600,
           "latency_ms": null,
           "latency_measured_at": null,
           "latency_samples": [],
@@ -3070,13 +3072,13 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797721172,
+      "last_discovery_at": 1797723600,
       "models": [
         {
           "id": "gemini-3.1-flash-lite",
           "canonical_id": "gemini-3.1-flash-lite",
           "context_length": 1048576,
-          "supports_tools": null,
+          "supports_tools": true,
           "supports_vision": null,
           "upstream_listed": true,
           "role_hint": "chat",
@@ -3105,23 +3107,25 @@
             "limit_source": "reported"
           },
           "identity": "verified",
-          "identity_checked_at": 1797636800,
+          "identity_checked_at": 1797723600,
           "identity_attempted_at": null,
           "identity_notes": null,
           "added_at": 1796952483,
-          "last_verified": 1797636800,
-          "latency_ms": null,
-          "latency_measured_at": null,
-          "latency_samples": [],
-          "probe_ok": 0,
-          "probe_total": 0,
-          "last_probe_at": null,
-          "last_probe_outcome": null,
+          "last_verified": 1797723600,
+          "latency_ms": 607,
+          "latency_measured_at": 1797723600,
+          "latency_samples": [
+            607
+          ],
+          "probe_ok": 1,
+          "probe_total": 1,
+          "last_probe_at": 1797723600,
+          "last_probe_outcome": "ok",
           "free": true,
           "price_micros": 0,
-          "latency_p50_ms": null,
-          "samples": 0,
-          "success_rate": null,
+          "latency_p50_ms": 607,
+          "samples": 1,
+          "success_rate": 1.0,
           "tier": "standard",
           "quality_score": 0.5473,
           "quality_source": "lmarena:text_style_control/overall@2026-12-15",
@@ -3163,11 +3167,11 @@
             "limit_source": "reported"
           },
           "identity": "verified",
-          "identity_checked_at": 1797636800,
+          "identity_checked_at": 1797723600,
           "identity_attempted_at": null,
           "identity_notes": null,
           "added_at": 1796952483,
-          "last_verified": 1797636800,
+          "last_verified": 1797723600,
           "latency_ms": null,
           "latency_measured_at": null,
           "latency_samples": [],
@@ -3221,11 +3225,11 @@
             "limit_source": "reported"
           },
           "identity": "verified",
-          "identity_checked_at": 1797636800,
+          "identity_checked_at": 1797723600,
           "identity_attempted_at": null,
           "identity_notes": null,
           "added_at": 1796952483,
-          "last_verified": 1797636800,
+          "last_verified": 1797723600,
           "latency_ms": null,
           "latency_measured_at": null,
           "latency_samples": [],
@@ -3279,11 +3283,11 @@
             "limit_source": "reported"
           },
           "identity": "verified",
-          "identity_checked_at": 1797636800,
+          "identity_checked_at": 1797723600,
           "identity_attempted_at": null,
           "identity_notes": null,
           "added_at": 1796952483,
-          "last_verified": 1797636800,
+          "last_verified": 1797723600,
           "latency_ms": null,
           "latency_measured_at": null,
           "latency_samples": [],
@@ -3337,11 +3341,11 @@
             "limit_source": "reported"
           },
           "identity": "verified",
-          "identity_checked_at": 1797636800,
+          "identity_checked_at": 1797723600,
           "identity_attempted_at": null,
           "identity_notes": null,
           "added_at": 1796952483,
-          "last_verified": 1797636800,
+          "last_verified": 1797723600,
           "latency_ms": null,
           "latency_measured_at": null,
           "latency_samples": [],
@@ -3377,7 +3381,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797721172,
+      "last_discovery_at": 1797723600,
       "models": [
         {
           "id": "allam-2-7b",
@@ -3642,7 +3646,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797721172,
+      "last_discovery_at": 1797723600,
       "models": []
     },
     {
@@ -3658,7 +3662,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797721172,
+      "last_discovery_at": 1797723600,
       "models": [
         {
           "id": "minimaxai/minimax-m3.1-flash",
@@ -3702,14 +3706,14 @@
           "latency_measured_at": null,
           "latency_samples": [],
           "probe_ok": 0,
-          "probe_total": 0,
-          "last_probe_at": null,
-          "last_probe_outcome": null,
+          "probe_total": 1,
+          "last_probe_at": 1797723600,
+          "last_probe_outcome": "transient",
           "free": true,
           "price_micros": 0,
           "latency_p50_ms": null,
           "samples": 0,
-          "success_rate": null,
+          "success_rate": 0.0,
           "tier": null,
           "quality_score": null,
           "quality_source": null,
@@ -4171,23 +4175,25 @@
             "limit_source": "docs"
           },
           "identity": "verified",
-          "identity_checked_at": 1797464344,
+          "identity_checked_at": 1797723600,
           "identity_attempted_at": null,
           "identity_notes": null,
           "added_at": 1796893627,
-          "last_verified": 1797464344,
-          "latency_ms": null,
-          "latency_measured_at": null,
-          "latency_samples": [],
-          "probe_ok": 0,
-          "probe_total": 0,
-          "last_probe_at": null,
-          "last_probe_outcome": null,
+          "last_verified": 1797723600,
+          "latency_ms": 4704,
+          "latency_measured_at": 1797723600,
+          "latency_samples": [
+            4704
+          ],
+          "probe_ok": 1,
+          "probe_total": 1,
+          "last_probe_at": 1797723600,
+          "last_probe_outcome": "ok",
           "free": true,
           "price_micros": 0,
-          "latency_p50_ms": null,
-          "samples": 0,
-          "success_rate": null,
+          "latency_p50_ms": 4704,
+          "samples": 1,
+          "success_rate": 1.0,
           "tier": "standard",
           "quality_score": 0.4514,
           "quality_source": "lmarena:text_style_control/overall@2026-12-15",
@@ -4269,7 +4275,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1797721172,
+      "last_discovery_at": 1797723600,
       "models": [
         {
           "id": "beam",
@@ -5968,7 +5974,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797721172,
+      "last_discovery_at": 1797723600,
       "models": [
         {
           "id": "google/gemma-4-26b-a4b-it:free",
@@ -6647,7 +6653,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1797721172,
+      "last_discovery_at": 1797723600,
       "models": [
         {
           "id": "GLM-5.3",
@@ -6896,7 +6902,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797721172,
+      "last_discovery_at": 1797723600,
       "models": [
         {
           "id": "aisingapore/Llama-SEA-LION-v3.5-70B-R",
@@ -6941,7 +6947,7 @@
           "latency_samples": [],
           "probe_ok": 0,
           "probe_total": 0,
-          "last_probe_at": 1797721172,
+          "last_probe_at": 1797723600,
           "last_probe_outcome": "auth",
           "free": true,
           "price_micros": 0,
@@ -7031,7 +7037,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1797721172,
+      "last_discovery_at": 1797723600,
       "models": [
         {
           "id": "typhoon-v2.1-12b-instruct",
@@ -7164,7 +7170,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797721172,
+      "last_discovery_at": 1797723600,
       "models": [
         {
           "id": "glm-4.5-flash",
@@ -7365,7 +7371,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1797721172,
+      "last_discovery_at": 1797723600,
       "models": [
         {
           "id": "agents-a1-free",
@@ -9586,7 +9592,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1797721172,
+      "last_discovery_at": 1797723600,
       "models": []
     },
     {
@@ -9602,7 +9608,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1797721172,
+      "last_discovery_at": 1797723600,
       "models": [
         {
           "id": "Atria-Dawn",
@@ -9677,7 +9683,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797721172,
+      "last_discovery_at": 1797723600,
       "models": []
     },
     {
@@ -9693,7 +9699,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1797721172,
+      "last_discovery_at": 1797723600,
       "models": [
         {
           "id": "auto:free",
@@ -10232,7 +10238,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1797721172,
+      "last_discovery_at": 1797723600,
       "models": [
         {
           "id": "MiniMaxAI/MiniMax-M2.7",
@@ -10447,7 +10453,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797721172,
+      "last_discovery_at": 1797723600,
       "models": [
         {
           "id": "glm-4-6v-flash:free",
@@ -11004,7 +11010,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797721172,
+      "last_discovery_at": 1797723600,
       "models": [
         {
           "id": "kilo-auto/free",
@@ -11100,24 +11106,25 @@
             "limit_source": "docs"
           },
           "identity": "verified",
-          "identity_checked_at": 1797634926,
+          "identity_checked_at": 1797723600,
           "identity_attempted_at": null,
           "identity_notes": null,
           "added_at": 1797634926,
-          "last_verified": 1797634926,
-          "latency_ms": 776,
-          "latency_measured_at": 1797634926,
+          "last_verified": 1797723600,
+          "latency_ms": 543,
+          "latency_measured_at": 1797723600,
           "latency_samples": [
-            776
+            776,
+            543
           ],
-          "probe_ok": 1,
-          "probe_total": 1,
-          "last_probe_at": 1797634926,
+          "probe_ok": 2,
+          "probe_total": 2,
+          "last_probe_at": 1797723600,
           "last_probe_outcome": "ok",
           "free": true,
           "price_micros": 0,
-          "latency_p50_ms": 776,
-          "samples": 1,
+          "latency_p50_ms": 660,
+          "samples": 2,
           "success_rate": 1.0,
           "tier": null,
           "quality_score": null,
@@ -11571,7 +11578,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797721172,
+      "last_discovery_at": 1797723600,
       "models": [
         {
           "id": "gemma4:31b",
@@ -11728,24 +11735,25 @@
             "limit_source": null
           },
           "identity": "verified",
-          "identity_checked_at": 1797636800,
+          "identity_checked_at": 1797723600,
           "identity_attempted_at": null,
           "identity_notes": null,
           "added_at": 1797636800,
-          "last_verified": 1797636800,
-          "latency_ms": 772,
-          "latency_measured_at": 1797636800,
+          "last_verified": 1797723600,
+          "latency_ms": 1305,
+          "latency_measured_at": 1797723600,
           "latency_samples": [
-            772
+            772,
+            1305
           ],
-          "probe_ok": 1,
-          "probe_total": 1,
-          "last_probe_at": 1797636800,
+          "probe_ok": 2,
+          "probe_total": 2,
+          "last_probe_at": 1797723600,
           "last_probe_outcome": "ok",
           "free": true,
           "price_micros": 0,
-          "latency_p50_ms": 772,
-          "samples": 1,
+          "latency_p50_ms": 1038,
+          "samples": 2,
           "success_rate": 1.0,
           "tier": null,
           "quality_score": null,
@@ -11770,7 +11778,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797721172,
+      "last_discovery_at": 1797723600,
       "models": [
         {
           "id": "glm-5.3-flash-free",
@@ -11911,7 +11919,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797721172,
+      "last_discovery_at": 1797723600,
       "models": []
     },
     {
@@ -11927,7 +11935,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797721172,
+      "last_discovery_at": 1797723600,
       "models": []
     },
     {
@@ -11943,7 +11951,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797721172,
+      "last_discovery_at": 1797723600,
       "models": [
         {
           "id": "google/gemma-4-31b-it",
@@ -12114,14 +12122,14 @@
             1296
           ],
           "probe_ok": 2,
-          "probe_total": 6,
-          "last_probe_at": 1797721172,
+          "probe_total": 7,
+          "last_probe_at": 1797723600,
           "last_probe_outcome": "transient",
           "free": true,
           "price_micros": 0,
           "latency_p50_ms": 875,
           "samples": 2,
-          "success_rate": 0.3333,
+          "success_rate": 0.2857,
           "tier": "standard",
           "quality_score": 0.5385,
           "quality_source": "lmarena:text_style_control/overall@2026-12-15",
@@ -12206,7 +12214,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797721172,
+      "last_discovery_at": 1797723600,
       "models": [
         {
           "id": "deepseek-v4-flash:free",
@@ -12409,7 +12417,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1797721172,
+      "last_discovery_at": 1797723600,
       "models": []
     },
     {
@@ -12889,7 +12897,7 @@
       "verification": "researched_unverified"
     }
   ],
-  "updated_at": "2026-12-19T23:00:12Z",
+  "updated_at": "2026-12-19T23:41:00Z",
   "providers": [
     {
       "id": "openrouter",
