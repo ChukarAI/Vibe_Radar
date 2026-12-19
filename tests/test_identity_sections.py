@@ -110,6 +110,20 @@ class TestIdentitySections(unittest.TestCase):
         self.assertEqual(model["identity_checked_at"], 20)
         self.assertEqual((model["probe_ok"], model["probe_total"]), (2, 2))
 
+    def test_role_hint_and_latency_carried(self):
+        catalog = _catalog()
+        catalog["providers_catalog"][0]["models"][0]["latency_ms"] = 321
+        catalog["providers_catalog"][1]["models"][0]["last_verified"] = 22
+        out = self._write(catalog)
+        by_id = {m["id"]: m for m in out["provider_models"]}
+        # Derived from the id when the entry does not state it.
+        self.assertEqual(by_id["z-ai/glm-5.3:free"]["role_hint"], "chat")
+        self.assertEqual(by_id["z-ai/glm-5.3:free"]["latency_ms"], 321)
+        keyless = out["keyless_endpoints"][0]["models"][0]
+        self.assertEqual(keyless["role_hint"], "chat")
+        self.assertEqual(keyless["last_verified"], 22)
+        self.assertEqual(publishers.audit_catalog(out), [])
+
     def test_audit_rejects_absent_identity(self):
         out = self._write(_catalog())
         del out["provider_models"][0]["identity"]

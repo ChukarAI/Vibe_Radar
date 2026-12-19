@@ -151,7 +151,8 @@ Model entries (in `provider_models`, `providers_catalog[].models`, and
   only: `true`/`false` when the provider's `/models` was fetched, `null` when
   unknown — unknown is never published as delisted).
 - Stated metadata, harvested from provider payloads: `context_length`,
-  `supports_tools`, `supports_vision` (`null` = provider does not state it).
+  `supports_tools`, `supports_vision` (`null` = provider does not state it),
+  `role_hint` (`chat` / `vision` / `code`, derived from the model id).
 - Pricing/access: `free`, `price_micros`, `billing`
   (`offer_type`, `requires_card`, `requires_deposit`, …), `limits`
   (`rpm`/`rpd`/`tpm`/`tpd`/…, `limit_source`), `tiers[]`.

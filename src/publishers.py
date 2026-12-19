@@ -25,7 +25,7 @@ from .extractor import (
     refresh_openrouter_text,
 )
 
-from .adapters.base import non_chat_family
+from .adapters.base import non_chat_family, role_hint as _derive_role_hint
 from .benchmarks import quality_for
 from .infra import infra_catalog
 from .model_identity import canonical_model_id
@@ -241,6 +241,19 @@ def dedupe_identity_notes(notes):
 
 
 _IDENTITY_VALUES = ("verified", "suspect", "unknown")
+_ROLE_HINTS = ("chat", "vision", "code")
+
+
+def _role_hint(entry: dict, fallback: dict | None = None) -> str:
+    """Catalog entry's role_hint, else derived from the model id —
+    same derivation multi.py stamps on providers_catalog entries, so
+    every published copy of a model agrees. Was absent from
+    provider_models/keyless entirely (live audit 2026-12-20)."""
+    for source in (entry, fallback or {}):
+        if source.get("role_hint") in _ROLE_HINTS:
+            return source["role_hint"]
+    model_id = entry.get("id") or (fallback or {}).get("id") or ""
+    return _derive_role_hint(model_id)
 
 
 def _identity_fields(entry: dict, fallback: dict | None = None) -> dict:
@@ -334,6 +347,8 @@ def audit_catalog(out: dict) -> list[str]:
         # absent is a build bug, "unknown" is the honest unprobed state.
         if m.get("identity") not in _IDENTITY_VALUES:
             problems.append(f"{where}: bad identity={m.get('identity')!r}")
+        if m.get("role_hint") not in ("chat", "vision", "code"):
+            problems.append(f"{where}: bad role_hint={m.get('role_hint')!r}")
         ok, total = m.get("probe_ok"), m.get("probe_total")
         if isinstance(ok, int) and isinstance(total, int) \
                 and not (0 <= ok <= total):
@@ -439,6 +454,9 @@ def write_catalog(catalog: dict, affiliates: dict) -> None:
             "free": True,
             "price_micros": 0,
             **_identity_fields(_or_entry_by_id.get(m["id"], {}), m),
+            "role_hint": _role_hint(_or_entry_by_id.get(m["id"], {}), m),
+            "latency_ms": m.get("latency_ms") if m.get("latency_ms")
+            is not None else _or_entry_by_id.get(m["id"], {}).get("latency_ms"),
             **_health_stamp(m),
             **_probe_stats(m),
             **quality_for(canonical_model_id(m["id"])),
@@ -478,6 +496,8 @@ def write_catalog(catalog: dict, affiliates: dict) -> None:
                 "supports_vision": entry.get("supports_vision"),
                 "context_length": entry.get("context_length", 0),
                 "latency_ms": entry.get("latency_ms"),
+                "role_hint": _role_hint(entry),
+                "last_verified": entry.get("last_verified"),
                 **_identity_fields(entry),
                 **_health_stamp(entry),
                 **_probe_stats(entry),
@@ -524,7 +544,7 @@ def write_catalog(catalog: dict, affiliates: dict) -> None:
                 "supports_vision": m.get("supports_vision"),
                 "upstream_listed": m.get("upstream_listed")
                 if isinstance(m.get("upstream_listed"), bool) else None,
-                "role_hint": m.get("role_hint", "chat"),
+                "role_hint": _role_hint(m),
                 "category": m.get("category", config.CATEGORY_LLM_API),
                 "billing": normalize_billing(m.get("billing")),
                 "tiers": normalize_tiers(m.get("tiers")),
@@ -1012,7 +1032,7 @@ def _router_provider_card(provider: dict, affiliates: dict) -> dict:
             "context_length": m.get("context_length", 0),
             "supports_tools": m.get("supports_tools"),
             "supports_vision": m.get("supports_vision"),
-            "role_hint": m.get("role_hint", "chat"),
+            "role_hint": _role_hint(m),
             "category": m.get("category", config.CATEGORY_LLM_API),
             "billing": normalize_billing(m.get("billing")),
             "tiers": normalize_tiers(m.get("tiers")),
