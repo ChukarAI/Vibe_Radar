@@ -133,7 +133,10 @@ class TokenRouterAdapter(OpenAICompatAdapter):
         )
 
     def discover(self) -> list[dict]:
-        _status, payload = self.get_json(self.PRICING_URL, key=None)
+        # Auxiliary: the public pricing page answering must not count
+        # as discovery success while /models 401s on a dead key.
+        _status, payload = self.get_json(self.PRICING_URL, key=None,
+                                         counts_for_discovery=False)
         zero_names = self._zero_priced_names(payload)
         out = []
         marked = []

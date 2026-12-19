@@ -63,8 +63,12 @@ def _apply_freshness(entry: dict, discovery_ok: bool, now: int) -> None:
     """Stamp last_discovery_at on successful discovery; expire stale entries.
 
     discover() returns [] both on fetch failure and on a genuinely empty
-    free list, so success is approximated as non-empty discovery (a
-    healthy-but-empty provider has no models to expire anyway).
+    free list, so the caller passes discovery_ok = non-empty discovery
+    OR a primary catalog fetch that answered 200 this run
+    (adapter.discovery_fetch_ok). Healthy-but-empty providers (Novita,
+    TokenRa, Airforce all-major-outage) therefore stamp fresh instead
+    of ageing toward a false "stale", while a dead key (TokenRouter
+    /models 401) still ages and expires on schedule.
     Entries predating the field initialize to now (migration) so nothing
     instantly stales on the first sweep after this ships.
     """
@@ -661,14 +665,27 @@ def _run_promo_watch(adapter, entry: dict, pstate: dict, discovered: list[dict],
                     model_entry, by_id[model_entry["id"]])
     if now - int(pstate.get("last_promo_at") or 0) < 86400 and entry.get("models"):
         # Daily cadence; published promos were re-checked yesterday.
+        log.info("%s: promo watch daily cadence, %d published kept",
+                 spec.provider_id, len(entry["models"]))
         return
     pstate["last_promo_at"] = now
     existing = {m["id"]: m for m in entry.get("models", [])}
+    # Outcome counts for one summary line: not_free probes are silent
+    # per-model by design, so without this a dead key (auth) and a
+    # merely-not-free slice were indistinguishable in the sweep log
+    # (B.AI 73 discovered / 0 published, 2026-12-19).
+    outcomes: dict[str, int] = {}
+
+    def counted_probe(mid: str) -> dict:
+        probe = adapter.probe(mid)
+        outcomes[probe["outcome"]] = outcomes.get(probe["outcome"], 0) + 1
+        return probe
+
     # Re-check yesterday's published promos first.
     for mid in sorted(existing):
         if deadline is not None and time.time() > deadline:
             break
-        probe = adapter.probe(mid)
+        probe = counted_probe(mid)
         if probe["outcome"] == "ok":
             _refresh_from_probe(existing[mid], spec, probe, now)
         else:
@@ -676,6 +693,8 @@ def _run_promo_watch(adapter, entry: dict, pstate: dict, discovered: list[dict],
     ids = sorted({m["id"] for m in discovered} - set(existing))
     if not ids:
         entry["models"] = sorted(existing.values(), key=lambda m: m["id"])
+        log.info("%s: promo watch outcomes %s, %d published",
+                 spec.provider_id, outcomes, len(entry["models"]))
         return
     cursor = pstate.get("promo_cursor", 0) % len(ids)
     slice_size = getattr(adapter, "PROMO_SLICE", 4)
@@ -684,7 +703,7 @@ def _run_promo_watch(adapter, entry: dict, pstate: dict, discovered: list[dict],
     for mid in chosen:
         if deadline is not None and time.time() > deadline:
             break
-        probe = adapter.probe(mid)
+        probe = counted_probe(mid)
         if probe["outcome"] == "ok":
             discovered_by_id = {m["id"]: m for m in discovered}
             fresh = _model_entry(spec, discovered_by_id.get(
@@ -693,6 +712,9 @@ def _run_promo_watch(adapter, entry: dict, pstate: dict, discovered: list[dict],
             _refresh_from_probe(fresh, spec, probe, now)
             existing[mid] = fresh
     entry["models"] = sorted(existing.values(), key=lambda m: m["id"])
+    log.info("%s: promo watch slice %d/%d outcomes %s, %d published",
+             spec.provider_id, len(chosen), len(ids), outcomes,
+             len(entry["models"]))
 
 
 def _openrouter_entry(catalog: dict, now: int) -> dict | None:
@@ -931,7 +953,11 @@ def run_adapters(state: dict, catalog: dict, deadline: float | None = None) -> d
         except Exception as exc:  # noqa: BLE001
             log.warning("%s: runner crashed (non-fatal): %s", pid, exc)
         _refresh_stated_model_fields(entry, spec)
-        _apply_freshness(entry, bool(discovered), now)
+        _apply_freshness(
+            entry,
+            bool(discovered) or adapter.discovery_fetch_ok,
+            now,
+        )
         providers[pid] = entry
         if spec.keyless_name:
             _emit_keyless_endpoint(catalog, spec, entry, now)

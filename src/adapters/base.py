@@ -195,6 +195,12 @@ class BaseAdapter:
 
     def __init__(self, spec: ProviderSpec):
         self.spec = spec
+        # True once a primary catalog fetch answered 200 this run, even
+        # when it legitimately held zero free models (Novita/TokenRa/
+        # Airforce, 2026-12-19: healthy-but-empty read as discovery
+        # failure, so last_discovery_at aged 30-71h while discovery
+        # succeeded every sweep). Auxiliary fetches opt out below.
+        self.discovery_fetch_ok = False
         raw = config.env(spec.key_env) if spec.key_env else ""
         self.keys = config.parse_api_keys(raw)
         self._key_idx = 0
@@ -226,8 +232,16 @@ class BaseAdapter:
             headers.update(extra)
         return headers
 
-    def get_json(self, url: str, key: str | None = None, timeout: int | None = None):
-        """GET -> (status, parsed_json_or_None). Never raises."""
+    def get_json(self, url: str, key: str | None = None, timeout: int | None = None,
+                 counts_for_discovery: bool = True):
+        """GET -> (status, parsed_json_or_None). Never raises.
+
+        A 200 on a primary catalog fetch marks discovery as succeeded
+        for this run (see discovery_fetch_ok); auxiliary fetches such
+        as TokenRouter's public pricing page pass
+        counts_for_discovery=False so they cannot mask a dead key on
+        the real /models fetch and reset the stale clock.
+        """
         try:
             resp = requests.get(
                 url, headers=self._headers(key), timeout=timeout or config.HTTP_TIMEOUT
@@ -239,6 +253,8 @@ class BaseAdapter:
             payload = resp.json()
         except ValueError:
             payload = None
+        if counts_for_discovery and resp.status_code == 200:
+            self.discovery_fetch_ok = True
         return resp.status_code, payload
 
     def post_chat(self, url: str, key: str | None, body: dict, timeout: int | None = None):

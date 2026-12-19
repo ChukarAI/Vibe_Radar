@@ -335,6 +335,17 @@ def audit_catalog(out: dict) -> list[str]:
         if pid in provider_ids:
             problems.append(f"providers_catalog: duplicate provider {pid}")
         provider_ids.add(pid)
+        if provider.get("verification_status") not in (
+                "live_probed", "catalog_listed", "stale"):
+            problems.append(
+                f"{pid}: bad verification_status="
+                f"{provider.get('verification_status')!r}")
+        discovery_at = provider.get("last_discovery_at")
+        if discovery_at is not None and (
+                not isinstance(discovery_at, int)
+                or isinstance(discovery_at, bool) or discovery_at <= 0):
+            problems.append(
+                f"{pid}: bad last_discovery_at={discovery_at!r}")
         model_ids: set = set()
         for m in provider.get("models", []):
             if m.get("id") in model_ids:
