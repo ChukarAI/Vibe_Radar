@@ -402,7 +402,11 @@ def _run_live(adapter, entry: dict, pstate: dict, discovered: list[dict],
         return deadline is not None and time.time() > deadline
 
     # 1) Re-verify published models that aged out (still listed upstream).
-    for mid in sorted(existing):
+    # Upstream-listed models probe first: a delisted fixed id answering
+    # auth must not auth-hold the provider before listed models get
+    # their probe (SEA-LION 2026-12-19: key was fine, Llama delisted).
+    for mid in sorted(existing, key=lambda m: (
+            existing[m].get("upstream_listed") is False, m)):
         if auth_hold or over_deadline():
             break
         model_entry = existing[mid]
@@ -420,7 +424,12 @@ def _run_live(adapter, entry: dict, pstate: dict, discovered: list[dict],
         elif outcome == "auth":
             model_entry["last_probe_at"] = now
             model_entry["last_probe_outcome"] = "auth"
-            if _auth_block(pstate, mid, now):
+            if model_entry.get("upstream_listed") is False:
+                # Delisted fixed id: per-model gate, not a credential
+                # failure. Keep the entry (Z.ai flash ids are unlisted
+                # but alive), stamp, and move on.
+                log.info("%s: model %s auth on delisted id; not holding", pid, mid)
+            elif _auth_block(pstate, mid, now):
                 auth_hold = True
                 log.warning("%s: auth failure during reverify; holding provider", pid)
             else:
