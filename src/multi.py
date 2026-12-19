@@ -107,6 +107,10 @@ def _pstate(state: dict, provider_id: str) -> dict:
             raw[flag] = False
     if not isinstance(raw.get("last_canary_at"), (int, float)):
         raw["last_canary_at"] = 0
+    # Canary rotation cursor: spread the daily stamp/latency across the
+    # fixed set instead of re-stamping the same model forever.
+    if not isinstance(raw.get("canary_cursor"), int):
+        raw["canary_cursor"] = 0
     # Promo-watch cursor: rotating slice of candidates, one slice per day.
     if not isinstance(raw.get("last_promo_at"), (int, float)):
         raw["last_promo_at"] = 0
@@ -307,24 +311,57 @@ def _run_canary(adapter, entry: dict, pstate: dict, discovered: list[dict], now:
         return
     by_id = {m["id"]: m for m in discovered}
     preferred = [mid for mid in by_id if "mistral-7b-instruct" in mid]
-    canary_ids = (preferred + sorted(by_id))[: spec.canary_limit]
-    healthy = False
-    healthy_id = None
-    attempted = False
+    if preferred:
+        # Cloudflare: the cheap known canary stays first (neuron budget);
+        # rotation would spend the budget on 70B/120B models.
+        canary_ids = (preferred + sorted(by_id))[: spec.canary_limit]
+    else:
+        # Fixed sets (Gemini): rotate the daily canary so stamp/latency
+        # coverage spreads across the set instead of re-stamping the
+        # alphabetically-first model forever (health was 0/5 because
+        # canary probes recorded no latency/counters at all).
+        ordered = sorted(by_id)
+        cursor = int(pstate.get("canary_cursor") or 0) % len(ordered)
+        rotated = ordered[cursor:] + ordered[:cursor]
+        canary_ids = rotated[: spec.canary_limit]
+        pstate["canary_cursor"] = cursor + 1
+    attempts: list[tuple[str, dict]] = []
+    healthy_probe = None
     for mid in canary_ids:
         probe = adapter.probe(mid)
         if probe["outcome"] == "auth":
-            log.warning("cloudflare: canary auth failure; keeping previous entry")
+            log.warning("%s: canary auth failure; keeping previous entry",
+                        spec.provider_id)
             return  # do not burn the 24h cadence on a credential problem
-        attempted = True
+        attempts.append((mid, probe))
         if probe["outcome"] == "ok":
-            healthy = True
-            healthy_id = mid
+            healthy_probe = (mid, probe)
             break
-    if attempted:
+    if attempts:
         pstate["last_canary_at"] = now
-    if not healthy:
-        log.info("cloudflare: canaries unhealthy; keeping previous entry")
+
+    def apply_attempts(models_by_id: dict) -> None:
+        """Fold canary probes into per-model health: the ok model gets
+        latency/counters via _refresh_from_probe, failed attempts stamp
+        transient/dead and count against success_rate. Models not
+        probed keep their carried stamp — no claimed ok they never had."""
+        for mid, probe in attempts:
+            model_entry = models_by_id.get(mid)
+            if model_entry is None:
+                continue
+            if probe["outcome"] == "ok":
+                _refresh_from_probe(model_entry, spec, probe, now)
+            else:
+                model_entry["last_probe_at"] = now
+                model_entry["last_probe_outcome"] = (
+                    "dead" if probe["outcome"] == "dead" else "transient")
+                model_entry["probe_total"] = (
+                    int(model_entry.get("probe_total") or 0) + 1)
+
+    if healthy_probe is None:
+        log.info("%s: canaries unhealthy; keeping previous entry",
+                 spec.provider_id)
+        apply_attempts({m["id"]: m for m in entry.get("models", [])})
         return
     entry["verification_status"] = "live_probed"
     existing = {m["id"]: m for m in entry.get("models", [])}
@@ -336,12 +373,8 @@ def _run_canary(adapter, entry: dict, pstate: dict, discovered: list[dict], now:
         fresh["identity_checked_at"] = now
         fresh["last_verified"] = now
         _carry_stated(fresh, old)
-        if model["id"] == healthy_id:
-            # The one model actually probed this sweep gets the stamp;
-            # the rest ride provider health with their carried stamp.
-            fresh["last_probe_at"] = now
-            fresh["last_probe_outcome"] = "ok"
         models.append(fresh)
+    apply_attempts({m["id"]: m for m in models})
     entry["models"] = sorted(models, key=lambda m: m["id"])
 
 

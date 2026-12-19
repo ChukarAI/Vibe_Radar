@@ -221,6 +221,34 @@ def _cloudflare_stated(item: dict) -> dict:
     }
 
 
+def _cloudflare_task(item: dict) -> str | None:
+    """Stated Workers AI task name (e.g. "Text Generation"), or None
+    when the catalog item does not state one."""
+    task = item.get("task")
+    if isinstance(task, dict) and isinstance(task.get("name"), str):
+        return task["name"]
+    return None
+
+
+def _cloudflare_requires_paid(item: dict) -> bool:
+    """True only when the item states require_workers_paid — such a
+    model is not free-tier usable and must not publish as free."""
+    raw_props = item.get("properties")
+    if isinstance(raw_props, list):
+        for prop in raw_props:
+            if isinstance(prop, dict) and prop.get(
+                    "property_id") == "require_workers_paid":
+                value = prop.get("value")
+                return value is True or (
+                    isinstance(value, str)
+                    and value.strip().lower() == "true")
+    elif isinstance(raw_props, dict):
+        value = raw_props.get("require_workers_paid")
+        return value is True or (
+            isinstance(value, str) and value.strip().lower() == "true")
+    return False
+
+
 class CloudflareAdapter(BaseAdapter):
     """Workers AI: full catalog discovery, canary probing only.
 
@@ -265,16 +293,32 @@ class CloudflareAdapter(BaseAdapter):
             log.info("cloudflare: models/search -> %s", status)
             return []
         out = []
+        dropped_tasks: dict[str, int] = {}
+        dropped_paid = 0
         for item in payload.get("result") or []:
             if not isinstance(item, dict):
                 continue
             name = item.get("name")
             if not isinstance(name, str) or not name.startswith("@cf/"):
                 continue
+            # The stated task decides chat-ness when present: the name
+            # filter alone published embedding (bge-*), STT (nova-3),
+            # translation (indictrans2/m2m100) and guard models as chat
+            # (2026-12-19 audit, 38 published). Name filter stays as
+            # the fallback for items stating no task.
+            task = _cloudflare_task(item)
+            if task is not None and task != "Text Generation":
+                dropped_tasks[task] = dropped_tasks.get(task, 0) + 1
+                continue
+            if _cloudflare_requires_paid(item):
+                dropped_paid += 1
+                continue
             if any(marker in name.lower() for marker in self._SKIP):
                 continue
             out.append({"id": name, **_cloudflare_stated(item)})
-        log.info("cloudflare: %d chat models discovered", len(out))
+        log.info("cloudflare: %d chat models discovered "
+                 "(dropped non-chat tasks %s, workers-paid %d)",
+                 len(out), dropped_tasks, dropped_paid)
         items = [i for i in payload.get("result") or [] if isinstance(i, dict)]
         if items:
             log.info("cloudflare: payload shape %s",
