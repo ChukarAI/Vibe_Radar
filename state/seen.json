@@ -295,9 +295,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1797666630,
+      "last_promo_at": 1797666875,
       "pending": [],
-      "promo_cursor": 36,
+      "promo_cursor": 40,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -627,7 +627,5 @@
       "strikes": {}
     }
   },
-  "strikes": {
-    "keyless:Pollinations Text": 2
-  }
+  "strikes": {}
 }

@@ -1,5 +1,5 @@
 {
-  "updated_at": 1797666648,
+  "updated_at": 1797666892,
   "deals": [
     {
       "key": "prime-intellect:intellect-4",
@@ -69,6 +69,45 @@
         "requires_deposit": null,
         "deposit_amount_usd": null,
         "discount_percent": 99,
+        "promo_code": null
+      },
+      "tiers": [],
+      "limits": {
+        "limit_basis": "unknown",
+        "rpm": null,
+        "rpd": null,
+        "rpw": null,
+        "rpmo": null,
+        "tpm": null,
+        "tpd": null,
+        "tpw": null,
+        "tpmo": null,
+        "concurrency": null,
+        "reset_window": null,
+        "limit_source": null
+      }
+    },
+    {
+      "key": "keyless:Pollinations Text",
+      "provider": "keyless",
+      "model_id": "Pollinations Text",
+      "deal_type": "free_tier",
+      "routable": false,
+      "openrouter_id": "",
+      "claim_url": "https://text.pollinations.ai/openai",
+      "direct_url": "https://text.pollinations.ai/openai",
+      "has_affiliate": false,
+      "summary": "OpenAI-compatible, no key required. Rate limited; community funded.",
+      "status": "expired",
+      "added_at": 1795110617,
+      "expired_at": 1797666874,
+      "reason": "endpoint_down",
+      "billing": {
+        "offer_type": null,
+        "requires_card": null,
+        "requires_deposit": null,
+        "deposit_amount_usd": null,
+        "discount_percent": null,
         "promo_code": null
       },
       "tiers": [],
