@@ -454,8 +454,30 @@ def reverify_catalog(catalog: dict, state: dict, api_key, deadline: float | None
                         timeout=config.PROBE_TIMEOUT,
                     )
                     status = probe.status_code
+                    _txt = getattr(probe, "text", "")
+                    body = _txt[:300].lower() if status and isinstance(_txt, str) else ""
                 except requests.RequestException:
-                    status = 0
+                    status, body = 0, ""
+                health = endpoint.setdefault("model_health", {})
+                if status == 400 and ("invalid model" in body
+                                      or "invalid alias" in body
+                                      or "model not found" in body):
+                    # Upstream alias mapping is stale (Pollinations
+                    # openai-fast -> invalid gpt-6-luna alias, Router
+                    # report 2026-12-19): dead now, not after strikes,
+                    # so assignment never picks it.
+                    health[mid] = {"last_probe_at": int(time.time()),
+                                   "last_probe_outcome": "dead",
+                                   "http_status": status}
+                    strikes.pop(mkey, None)
+                    log.info("Keyless %s model %s invalid upstream alias; removed",
+                             endpoint["name"], mid)
+                    continue
+                health[mid] = {
+                    "last_probe_at": int(time.time()),
+                    "last_probe_outcome": "ok" if status in (200, 429) else "transient",
+                    "http_status": status,
+                }
                 if status in (200, 429):
                     strikes.pop(mkey, None)
                     kept.append(mid)

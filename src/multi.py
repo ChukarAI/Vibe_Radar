@@ -717,6 +717,8 @@ def _keyless_provider_entries(catalog: dict, now: int) -> list[dict]:
                 "identity_notes": None,
                 "added_at": endpoint.get("added_at", now),
                 "last_verified": endpoint.get("last_verified"),
+                "last_probe_at": (endpoint.get("model_health") or {}).get(mid, {}).get("last_probe_at"),
+                "last_probe_outcome": (endpoint.get("model_health") or {}).get(mid, {}).get("last_probe_outcome"),
             } for mid in (
                 item if isinstance(item, str)
                 else item.get("id") if isinstance(item, dict) else None
