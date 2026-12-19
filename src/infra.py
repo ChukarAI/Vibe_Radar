@@ -23,6 +23,19 @@ INFRA_CATALOG = [
      "card": False, "kyc": False, "phone": False, "commercial": None,
      "claim_url": "https://railway.app",
      "notes": "Best long-lived fit. Unverified-account outbound limits unknown."},
+    {"id": "altare", "name": "Altare", "category": "host", "rank": 2,
+     "viable": None, "vcpu": 1.25, "ram_mb": 4096, "storage_gb": 15,
+     "sleep": "none stated (servers do not sleep)", "wake": None,
+     "monthly_limit": "Always Free: 1 server + 10 GB U3 + 1 GB KV",
+     "card": False, "kyc": False, "phone": None, "commercial": None,
+     "claim_url": "https://altare.gg/en/pricing",
+     "notes": "Verified from own pricing/help 2026-12-19: no card, no "
+              "expiry, container not VM. Conditional: US company "
+              "(Relic Inc, California) with legal-eligibility clause "
+              "(sanctions risk), Discord link to start from console, "
+              "one trial reported a mobile-number gate; new and "
+              "crowded, partial outages reported. Needs real-deploy "
+              "probe before viable."},
     {"id": "freestyle", "name": "freestyle.sh", "category": "host", "rank": 2,
      "viable": True, "vcpu": 4, "ram_mb": 8192, "storage_gb": 32,
      "sleep": "pause/resume preserving RAM/process",
