@@ -193,6 +193,29 @@ def _probe_stats(m: dict) -> dict:
     }
 
 
+_PROBE_OUTCOMES = ("ok", "transient", "auth", "dead")
+
+
+def _health_stamp(m: dict) -> dict:
+    """Last-probe health for Router: explicit stamp wins; entries probed
+    before the stamp existed backfill from probe evidence only when every
+    recorded probe succeeded (probe_ok == probe_total > 0), so
+    last_verified really was the last probe and it was ok. Anything else
+    stays honestly null until the next probe stamps it — a canary-riding
+    or catalog-listed model must not claim a per-model ok it never had."""
+    at, outcome = m.get("last_probe_at"), m.get("last_probe_outcome")
+    if outcome in _PROBE_OUTCOMES and isinstance(at, int) \
+            and not isinstance(at, bool) and at > 0:
+        return {"last_probe_at": at, "last_probe_outcome": outcome}
+    total = int(m.get("probe_total") or 0)
+    ok = int(m.get("probe_ok") or 0)
+    verified = m.get("last_verified")
+    if total > 0 and ok == total and isinstance(verified, int) \
+            and not isinstance(verified, bool) and verified > 0:
+        return {"last_probe_at": verified, "last_probe_outcome": "ok"}
+    return {"last_probe_at": None, "last_probe_outcome": None}
+
+
 def audit_catalog(out: dict) -> list[str]:
     """Hard invariants of the published catalog; [] means publishable.
 
@@ -226,6 +249,16 @@ def audit_catalog(out: dict) -> list[str]:
                 problems.append(f"{where}: {rating} without {source}")
         if m.get("quality_score") is not None and not m.get("tier"):
             problems.append(f"{where}: quality_score without tier")
+        probe_at, outcome = m.get("last_probe_at"), m.get("last_probe_outcome")
+        if outcome not in _PROBE_OUTCOMES + (None,):
+            problems.append(f"{where}: bad last_probe_outcome={outcome!r}")
+        if probe_at is not None and (not isinstance(probe_at, int)
+                                     or isinstance(probe_at, bool)
+                                     or probe_at <= 0):
+            problems.append(f"{where}: bad last_probe_at={probe_at!r}")
+        if (outcome is None) != (probe_at is None):
+            problems.append(f"{where}: unpaired health stamp "
+                            f"{probe_at!r}/{outcome!r}")
         summary, tools = m.get("summary"), m.get("supports_tools")
         if isinstance(summary, str) and isinstance(tools, bool):
             if ("tools: yes" in summary) != tools and "tools:" in summary:
@@ -271,6 +304,7 @@ def write_catalog(catalog: dict, affiliates: dict) -> None:
             "canonical_id": canonical_model_id(m["id"]),
             "free": True,
             "price_micros": 0,
+            **_health_stamp(m),
             **_probe_stats(m),
             **quality_for(canonical_model_id(m["id"])),
             "category": m.get("category", config.CATEGORY_LLM_API),
@@ -309,6 +343,7 @@ def write_catalog(catalog: dict, affiliates: dict) -> None:
                 "supports_vision": entry.get("supports_vision"),
                 "context_length": entry.get("context_length", 0),
                 "latency_ms": entry.get("latency_ms"),
+                **_health_stamp(entry),
                 **_probe_stats(entry),
                 **quality_for(canonical_model_id(mid)),
             })
@@ -371,9 +406,7 @@ def write_catalog(catalog: dict, affiliates: dict) -> None:
                 "latency_samples": m.get("latency_samples") or [],
                 "probe_ok": int(m.get("probe_ok") or 0),
                 "probe_total": int(m.get("probe_total") or 0),
-                "last_probe_at": m.get("last_probe_at"),
-                "last_probe_outcome": m.get("last_probe_outcome")
-                if m.get("last_probe_outcome") in ("ok", "transient", "auth", "dead") else None,
+                **_health_stamp(m),
                 "free": provider.get("access_section") == "truly_free",
                 "price_micros": 0 if provider.get("access_section") == "truly_free" else None,
                 **_probe_stats(m),
@@ -852,9 +885,7 @@ def _router_provider_card(provider: dict, affiliates: dict) -> dict:
             "identity_checked_at": m.get("identity_checked_at"),
             "identity_notes": m.get("identity_notes"),
             "last_verified": m.get("last_verified"),
-            "last_probe_at": m.get("last_probe_at"),
-            "last_probe_outcome": m.get("last_probe_outcome")
-            if m.get("last_probe_outcome") in ("ok", "transient", "auth", "dead") else None,
+            **_health_stamp(m),
             "latency_ms": m.get("latency_ms"),
             "latency_measured_at": m.get("latency_measured_at"),
             "free": provider.get("access_section") == "truly_free",

@@ -285,6 +285,8 @@ def _entry_from_deal(deal: dict) -> dict:
         "summary": deal["summary"],
         "added_at": now,
         "last_verified": deal.get("last_verified", now),
+        "last_probe_at": deal.get("last_verified", now),
+        "last_probe_outcome": "ok",
         "billing": normalize_billing(deal.get("billing")),
         "tiers": normalize_tiers(deal.get("tiers")),
         "supports_vision": deal.get("supports_vision"),
@@ -339,6 +341,8 @@ def reverify_catalog(catalog: dict, state: dict, api_key, deadline: float | None
         if outcome == "ok":
             strikes.pop(entry["id"], None)
             entry["last_verified"] = int(time.time())
+            entry["last_probe_at"] = entry["last_verified"]
+            entry["last_probe_outcome"] = "ok"
             entry["probe_ok"] = int(entry.get("probe_ok") or 0) + 1
             entry["probe_total"] = int(entry.get("probe_total") or 0) + 1
             if isinstance(probe.get("latency_ms"), (int, float)):
@@ -356,6 +360,8 @@ def reverify_catalog(catalog: dict, state: dict, api_key, deadline: float | None
                 entry["limits"] = merge_measured_limits(entry.get("limits"), probe["measured_limits"])
             kept_models.append(entry)
         elif outcome == "auth":
+            entry["last_probe_at"] = int(time.time())
+            entry["last_probe_outcome"] = "auth"
             # Credential-level failure: never penalize or expire models for it.
             # Keep everything already scanned and abort the sweep.
             auth_failed = True
@@ -365,6 +371,11 @@ def reverify_catalog(catalog: dict, state: dict, api_key, deadline: float | None
             strikes.pop(entry["id"], None)
             expired.append({**entry, "status": "expired", "expired_at": int(time.time()), "reason": "probe_dead"})
         else:
+            # Transient: stamp it and count it, same as multi._run_live,
+            # so success_rate and health agree across provider kinds.
+            entry["last_probe_at"] = int(time.time())
+            entry["last_probe_outcome"] = "transient"
+            entry["probe_total"] = int(entry.get("probe_total") or 0) + 1
             strikes[entry["id"]] = strikes.get(entry["id"], 0) + 1
             if strikes[entry["id"]] >= config.MAX_STRIKES:
                 strikes.pop(entry["id"], None)

@@ -242,6 +242,14 @@ def _carry_stated(fresh: dict, old: dict | None) -> None:
     if not fresh.get("probe_total") and old.get("probe_total"):
         fresh["probe_ok"] = old.get("probe_ok") or 0
         fresh["probe_total"] = old["probe_total"]
+    if fresh.get("last_probe_at") is None:
+        # Pre-stamp entries: every recorded probe ok means last_verified
+        # was the last probe; mixed counters leave the stamp null.
+        total = int(old.get("probe_total") or 0)
+        if total > 0 and int(old.get("probe_ok") or 0) == total \
+                and isinstance(old.get("last_verified"), int):
+            fresh["last_probe_at"] = old["last_verified"]
+            fresh["last_probe_outcome"] = "ok"
 
 
 def _run_catalog_only(adapter, entry: dict, discovered: list[dict], now: int) -> None:
@@ -289,6 +297,7 @@ def _run_canary(adapter, entry: dict, pstate: dict, discovered: list[dict], now:
     preferred = [mid for mid in by_id if "mistral-7b-instruct" in mid]
     canary_ids = (preferred + sorted(by_id))[: spec.canary_limit]
     healthy = False
+    healthy_id = None
     attempted = False
     for mid in canary_ids:
         probe = adapter.probe(mid)
@@ -298,6 +307,7 @@ def _run_canary(adapter, entry: dict, pstate: dict, discovered: list[dict], now:
         attempted = True
         if probe["outcome"] == "ok":
             healthy = True
+            healthy_id = mid
             break
     if attempted:
         pstate["last_canary_at"] = now
@@ -314,16 +324,11 @@ def _run_canary(adapter, entry: dict, pstate: dict, discovered: list[dict], now:
         fresh["identity_checked_at"] = now
         fresh["last_verified"] = now
         _carry_stated(fresh, old)
-        if old and old.get("latency_ms") is not None:
-            # Canary models ride provider health; carry the last real
-            # per-model latency instead of blanking it every sweep.
-            fresh["latency_ms"] = old["latency_ms"]
-            fresh["latency_measured_at"] = old.get("latency_measured_at")
-            fresh["latency_samples"] = old.get("latency_samples") or []
-            fresh["probe_ok"] = old.get("probe_ok") or 0
-            fresh["probe_total"] = old.get("probe_total") or 0
-            fresh["last_probe_at"] = old.get("last_probe_at")
-            fresh["last_probe_outcome"] = old.get("last_probe_outcome")
+        if model["id"] == healthy_id:
+            # The one model actually probed this sweep gets the stamp;
+            # the rest ride provider health with their carried stamp.
+            fresh["last_probe_at"] = now
+            fresh["last_probe_outcome"] = "ok"
         models.append(fresh)
     entry["models"] = sorted(models, key=lambda m: m["id"])
 
@@ -618,6 +623,13 @@ def _openrouter_entry(catalog: dict, now: int) -> dict | None:
             "identity_notes": None,
             "added_at": m.get("added_at", now),
             "last_verified": m.get("last_verified"),
+            "latency_ms": m.get("latency_ms"),
+            "latency_measured_at": m.get("latency_measured_at"),
+            "latency_samples": m.get("latency_samples") or [],
+            "probe_ok": int(m.get("probe_ok") or 0),
+            "probe_total": int(m.get("probe_total") or 0),
+            "last_probe_at": m.get("last_probe_at"),
+            "last_probe_outcome": m.get("last_probe_outcome"),
         })
     return {
         "provider_id": "openrouter",
