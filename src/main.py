@@ -145,13 +145,18 @@ def _apply_baseline_outcomes(
 
 
 def _seed_keyless(catalog: dict, state: dict) -> None:
-    # Seeded names are remembered even after expiry so a dead endpoint is not
-    # silently resurrected on the next run. New config entries still get added.
+    # Config endpoints are curated: if one is missing from the catalog
+    # (expired before the tombstone fix, 2026-12-19 Pollinations), it is
+    # re-seeded empty — discovery refresh + chat probes in the same
+    # sweep decide what publishes, so re-seeding advertises nothing
+    # unverified and an upstream recovery is picked up automatically.
     seeded = set(state["keyless_seeded"])
-    seeded.update(e["name"] for e in catalog["keyless_endpoints"])
+    present = {e["name"] for e in catalog["keyless_endpoints"]}
+    seeded.update(present)
     for endpoint in config.KEYLESS_ENDPOINTS:
-        if endpoint["name"] not in seeded:
-            catalog["keyless_endpoints"].append({**endpoint, "added_at": int(time.time())})
+        if endpoint["name"] not in present:
+            catalog["keyless_endpoints"].append(
+                {**endpoint, "models": [], "added_at": int(time.time())})
             seeded.add(endpoint["name"])
     state["keyless_seeded"] = sorted(seeded)
 

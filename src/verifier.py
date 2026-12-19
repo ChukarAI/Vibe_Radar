@@ -493,7 +493,14 @@ def reverify_catalog(catalog: dict, state: dict, api_key, deadline: float | None
                                  "failed keyless probes",
                                  endpoint["name"], mid, config.MAX_STRIKES)
             endpoint["models"] = kept
-            alive = bool(kept)
+            # A live check_url keeps the endpoint as a tombstone even
+            # with zero working models: the listed models are re-probed
+            # every sweep, so an upstream fix (Pollinations alias)
+            # republishes automatically. Expiring the endpoint after
+            # strikes made recovery impossible (2026-12-19: Pollinations
+            # vanished from the catalog entirely). models=[] advertises
+            # nothing, so the tombstone is honest.
+            alive = bool(kept) or alive
         if alive:
             strikes.pop(key, None)
             endpoint["last_verified"] = int(time.time())
