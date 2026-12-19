@@ -240,6 +240,42 @@ def dedupe_identity_notes(notes):
     return "; ".join(kept) or None
 
 
+_IDENTITY_VALUES = ("verified", "suspect", "unknown")
+
+
+def _identity_fields(entry: dict, fallback: dict | None = None) -> dict:
+    """Identity + probe-counter fields for a Router-read model copy.
+
+    The README contract promises identity on provider_models,
+    providers_catalog and keyless models alike, but provider_models
+    is built from the persisted OpenRouter records (which never
+    carried identity) and keyless models were enriched with health
+    only — so Router could not see a suspect identity in the two
+    sections it actually reads (live audit 2026-12-20: identity on
+    188/188 providers_catalog models, 0/12 provider_models, 0/12
+    keyless). Source of truth is the providers_catalog entry;
+    `fallback` (the persisted record) only fills fields the entry
+    does not state. Missing identity publishes as honest "unknown",
+    never absent.
+    """
+    fallback = fallback or {}
+
+    def pick(field):
+        value = entry.get(field)
+        return fallback.get(field) if value is None else value
+
+    identity = pick("identity")
+    return {
+        "identity": identity if identity in _IDENTITY_VALUES else "unknown",
+        "identity_checked_at": pick("identity_checked_at"),
+        "identity_attempted_at": pick("identity_attempted_at"),
+        "identity_notes": dedupe_identity_notes(pick("identity_notes")),
+        "probe_ok": int(pick("probe_ok") or 0),
+        "probe_total": int(pick("probe_total") or 0),
+        "upstream_listed": pick("upstream_listed"),
+    }
+
+
 def audit_catalog(out: dict) -> list[str]:
     """Hard invariants of the published catalog; [] means publishable.
 
@@ -294,7 +330,9 @@ def audit_catalog(out: dict) -> list[str]:
             segments = [s.strip() for s in notes.split(";") if s.strip()]
             if len(segments) != len(set(segments)):
                 problems.append(f"{where}: duplicate identity_notes segment")
-        if m.get("identity") not in (None, "verified", "suspect", "unknown"):
+        # Identity is part of the published contract in every section;
+        # absent is a build bug, "unknown" is the honest unprobed state.
+        if m.get("identity") not in _IDENTITY_VALUES:
             problems.append(f"{where}: bad identity={m.get('identity')!r}")
         ok, total = m.get("probe_ok"), m.get("probe_total")
         if isinstance(ok, int) and isinstance(total, int) \
@@ -380,6 +418,15 @@ def audit_catalog(out: dict) -> list[str]:
 
 def write_catalog(catalog: dict, affiliates: dict) -> None:
     generated_at = int(time.time())
+    # Identity/probe evidence lives on providers_catalog entries; the
+    # Router-read copies (provider_models, keyless) enrich from them.
+    _or_entry_by_id = {}
+    for _provider in catalog.get("providers_catalog", []):
+        if isinstance(_provider, dict) \
+                and _provider.get("provider_id") == "openrouter":
+            for _m in _provider.get("models", []):
+                if isinstance(_m, dict) and isinstance(_m.get("id"), str):
+                    _or_entry_by_id.setdefault(_m["id"], _m)
     provider_models = []
     for m in sorted(catalog.get("provider_models", []), key=lambda m: m["id"]):
         # Repair summaries persisted before a probe flipped supports_tools.
@@ -391,6 +438,7 @@ def write_catalog(catalog: dict, affiliates: dict) -> None:
             "canonical_id": canonical_model_id(m["id"]),
             "free": True,
             "price_micros": 0,
+            **_identity_fields(_or_entry_by_id.get(m["id"], {}), m),
             **_health_stamp(m),
             **_probe_stats(m),
             **quality_for(canonical_model_id(m["id"])),
@@ -430,6 +478,7 @@ def write_catalog(catalog: dict, affiliates: dict) -> None:
                 "supports_vision": entry.get("supports_vision"),
                 "context_length": entry.get("context_length", 0),
                 "latency_ms": entry.get("latency_ms"),
+                **_identity_fields(entry),
                 **_health_stamp(entry),
                 **_probe_stats(entry),
                 **quality_for(canonical_model_id(mid)),

@@ -146,7 +146,8 @@ Model entries (in `provider_models`, `providers_catalog[].models`, and
 
 - Identity: `id`, `canonical_id` (same underlying model folds to one id across
   providers), `identity` (`verified` / `suspect` / `unknown`),
-  `identity_checked_at`, `identity_notes`, `upstream_listed` (fixed-set models
+  `identity_checked_at`, `identity_attempted_at`, `identity_notes`,
+  `upstream_listed` (fixed-set models
   only: `true`/`false` when the provider's `/models` was fetched, `null` when
   unknown — unknown is never published as delisted).
 - Stated metadata, harvested from provider payloads: `context_length`,
