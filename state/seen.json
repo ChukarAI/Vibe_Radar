@@ -308,9 +308,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1797710073,
+      "last_promo_at": 1797712908,
       "pending": [],
-      "promo_cursor": 3,
+      "promo_cursor": 7,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -659,6 +659,6 @@
     }
   },
   "strikes": {
-    "nvidia/nemotron-3-ultra-550b-a55b:free": 1
+    "nvidia/nemotron-3-ultra-550b-a55b:free": 2
   }
 }
