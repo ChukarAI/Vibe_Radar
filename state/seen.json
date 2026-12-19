@@ -17,46 +17,86 @@
     "Pollinations Text"
   ],
   "posts": {
+    "hn:50955234": 1797644960,
+    "hn:50956252": 1797644960,
     "hn:50957717": 1797636798,
     "hn:50957742": 1797636798,
     "hn:50958206": 1797636798,
     "hn:50958480": 1797636799,
+    "hn:50959200": 1797644962,
+    "hn:50959944": 1797644960,
     "rss:cloudflare:https://blog.cloudflare.com/bgp-during-rpki-outage/": 1797636798,
     "rss:cloudflare:https://blog.cloudflare.com/crawler-waste-freshness/": 1797636798,
     "rss:cloudflare:https://blog.cloudflare.com/oidc-workers-bindings/": 1797636798,
+    "rss:cloudflare:https://blog.cloudflare.com/open-sourcing-infire/": 1797644960,
+    "rss:cloudflare:https://blog.cloudflare.com/pq-your-domain/": 1797644960,
+    "rss:cloudflare:https://blog.cloudflare.com/programmable-flow-protection-ga/": 1797644960,
     "rss:cloudflare:https://blog.cloudflare.com/radar-2026-year-in-review/": 1797636798,
+    "rss:cloudflare:https://blog.cloudflare.com/terms-and-privacy-policy-update/": 1797644960,
+    "rss:google_ai:https://developers.googleblog.com/announcing-adk-for-java-20-graph-based-workflows-for-production-jvm-agents/": 1797644960,
+    "rss:google_ai:https://developers.googleblog.com/beyond-the-chat-window-calling-gemini-enterprise-agents-with-a2a/": 1797644960,
+    "rss:google_ai:https://developers.googleblog.com/evaluating-sandbox-agents-with-harbor-on-gemini-platform/": 1797644960,
     "rss:google_ai:https://developers.googleblog.com/go-agentic-across-robotics-domains-with-gemini-helium-and-google-antigravity/": 1797636798,
+    "rss:google_ai:https://developers.googleblog.com/run-gemma-4-faster-on-desktop-with-new-litert-accelerators/": 1797644960,
     "rss:google_ai:https://developers.googleblog.com/self-evolving-ai-in-practice-six-emerging-enterprise-patterns/": 1797636798,
     "rss:google_ai:https://developers.googleblog.com/thinking-less-answering-faster-rl-fine-tuning-gemma-4-for-bigquery-conversational-analytics-with-tunix-on-tpus/": 1797636798,
     "rss:google_ai:https://developers.googleblog.com/upgrading-from-tensorflow-lite-to-litert-for-faster-smaller-more-capable-apps/": 1797636798,
     "rss:huggingface:https://huggingface.co/blog/allenai/molmo3-vllm": 1797636798,
+    "rss:huggingface:https://huggingface.co/blog/huggingface/hugging-face-memo-series-security": 1797644960,
     "rss:huggingface:https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2": 1797636798,
+    "rss:huggingface:https://huggingface.co/blog/mapping-evaluation-ecosystem": 1797644960,
     "rss:huggingface:https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts": 1797636798,
     "rss:huggingface:https://huggingface.co/blog/qwen4-harness-adapters": 1797636798,
+    "rss:huggingface:https://huggingface.co/blog/smolswarm": 1797644960,
+    "rss:huggingface:https://huggingface.co/blog/tokenizers-v1-release": 1797644960,
+    "rss:openai:https://openai.com/business/customer-stories/abundance-wealth-counselors": 1797644960,
+    "rss:openai:https://openai.com/business/customer-stories/qodo": 1797644960,
     "rss:openai:https://openai.com/index/faster-inference-with-etched": 1797636798,
+    "rss:openai:https://openai.com/index/global-post-election-report": 1797644960,
     "rss:openai:https://openai.com/index/how-we-built-intelligent-ui": 1797636798,
     "rss:openai:https://openai.com/index/human-oversight-of-ai-research": 1797636798,
     "rss:openai:https://openai.com/index/introducing-gpt-live-1-2": 1797636798,
+    "rss:openai:https://openai.com/index/market-beyond-your-means": 1797644960,
+    "rss:together:https://www.together.ai/blog/distilling-kimi-into-qwen": 1797644960,
+    "rss:together:https://www.together.ai/blog/introducing-hurdle-run-agent-evals-on-your-api-skills-and-docs": 1797644960,
+    "rss:together:https://www.together.ai/blog/introducing-preemptible-compute-the-same-compute-half-the-price": 1797644960,
     "rss:together:https://www.together.ai/blog/kimi-k3-1-pro-api": 1797636798,
     "rss:together:https://www.together.ai/blog/multi-cluster-fine-tuning": 1797636798,
     "rss:together:https://www.together.ai/blog/multi-teacher-on-policy-distillation": 1797636798,
+    "rss:together:https://www.together.ai/blog/security-event-prompt-leakage-for-requests-in-june-and-july-of-2026": 1797644960,
     "rss:together:https://www.together.ai/blog/step-5-api": 1797636798,
+    "tg:AISaaSDealsPulse:309": 1797644960,
+    "tg:AISaaSDealsPulse:310": 1797644960,
+    "tg:AISaaSDealsPulse:311": 1797644960,
+    "tg:AISaaSDealsPulse:312": 1797644962,
     "tg:AISaaSDealsPulse:313": 1797636798,
     "tg:AISaaSDealsPulse:314": 1797636798,
     "tg:AISaaSDealsPulse:315": 1797636798,
     "tg:AISaaSDealsPulse:316": 1797636798,
+    "tg:AiwithISRA:263": 1797644960,
+    "tg:AiwithISRA:264": 1797644960,
+    "tg:AiwithISRA:265": 1797644962,
     "tg:AiwithISRA:266": 1797636799,
     "tg:AiwithISRA:267": 1797636799,
     "tg:AiwithISRA:268": 1797636798,
     "tg:Runcomputer:10": 1797636798,
     "tg:Runcomputer:11": 1797636798,
+    "tg:Runcomputer:5": 1797644960,
+    "tg:Runcomputer:6": 1797644960,
+    "tg:Runcomputer:7": 1797644960,
     "tg:Runcomputer:8": 1797636798,
+    "tg:bynara_ai:228": 1797644960,
+    "tg:bynara_ai:229": 1797644960,
+    "tg:bynara_ai:230": 1797644960,
     "tg:bynara_ai:231": 1797636798,
     "tg:bynara_ai:232": 1797636798,
     "tg:bynara_ai:233": 1797636798,
+    "tg:deepseek_ai:100": 1797644960,
+    "tg:deepseek_ai:101": 1797644960,
     "tg:deepseek_ai:102": 1797636798,
     "tg:deepseek_ai:103": 1797636798,
-    "tg:deepseek_ai:104": 1797636798
+    "tg:deepseek_ai:104": 1797636798,
+    "tg:deepseek_ai:99": 1797644960
   },
   "providers_state": {
     "aihubmix": {
@@ -97,9 +137,9 @@
       "baseline_done": false,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1797636800,
+      "last_promo_at": 1797644963,
       "pending": [],
-      "promo_cursor": 4,
+      "promo_cursor": 8,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -205,12 +245,12 @@
       "snapshot_taken": true,
       "strikes": {
         "scaledown/toolcall-fast:free": [
-          1,
-          1797636800
+          2,
+          1797644963
         ],
         "scaledown/toolcall:free": [
-          1,
-          1797636800
+          2,
+          1797644963
         ]
       }
     },
@@ -256,17 +296,16 @@
         "bigcode/starcoder2-15b": 1797636800,
         "google/gemma-3-12b-it": 1797636800,
         "google/gemma-3-4b-it": 1797636800,
-        "nvidia/cosmos-reason2-8b": 1797636800
+        "nvidia/cosmos-reason2-8b": 1797636800,
+        "nvidia/llama-3.1-nemoguard-8b-topic-control": 1797644963,
+        "nvidia/llama-3.1-nemotron-safety-guard-8b-v3": 1797644963,
+        "nvidia/nemotron-3.5-decision-8b": 1797644963
       },
       "last_canary_at": 0,
       "last_promo_at": 0,
       "pending": [
         "moonshotai/kimi-k3.1-pro",
         "nvidia/ai-synthetic-video-detector",
-        "nvidia/ising-calibration-1.5-31b",
-        "nvidia/llama-3.1-nemoguard-8b-topic-control",
-        "nvidia/llama-3.1-nemotron-safety-guard-8b-v3",
-        "nvidia/nemotron-3.5-decision-8b",
         "perplexity-ai/pplx-decider-v1.3",
         "stepfun-ai/step-5-preview"
       ],
@@ -274,12 +313,12 @@
       "snapshot_taken": true,
       "strikes": {
         "moonshotai/kimi-k3.1-pro": [
-          1,
-          1797636800
+          2,
+          1797644963
         ],
         "nvidia/ai-synthetic-video-detector": [
-          1,
-          1797636800
+          2,
+          1797644963
         ]
       }
     },
@@ -340,7 +379,7 @@
     },
     "tokenharbor": {
       "auth_holds": {
-        "mimo-v2.6-flash:free": 1
+        "mimo-v2.6-flash:free": 2
       },
       "baseline_done": false,
       "dead": {},
