@@ -2,8 +2,9 @@
 
 Researched snapshot 2026-12-18 (87 entries: 20 viable, 10 conditional,
 57 not viable; full evidence in vibe-radar-infra-research). Viable means:
-genuinely usable with no card and no KYC and no explicit Iran/sanctions
-bar found. Absence of an Iran clause is NOT clearance; every entry is
+genuinely usable with no card and no KYC. Eligibility varies by
+country; users must check each provider's terms for their own country.
+Absence of a country clause is NOT clearance; every entry is
 `verification: researched_unverified` until a real deploy proves it, and
 the agent design must assume host loss. Headline truth: no free
 indefinite always-on no-card host exists; composition is the pattern.
@@ -32,7 +33,7 @@ INFRA_CATALOG = [
      "notes": "Verified from own pricing/help 2026-12-19: no card, no "
               "expiry, container not VM. Conditional: US company "
               "(Relic Inc, California) with legal-eligibility clause "
-              "(sanctions risk), Discord link to start from console, "
+              "(eligibility risk; check your country), Discord link to start from console, "
               "one trial reported a mobile-number gate; new and "
               "crowded, partial outages reported. Needs real-deploy "
               "probe before viable."},
@@ -56,7 +57,7 @@ INFRA_CATALOG = [
      "monthly_limit": "300 credits/mo (~100 h Server)",
      "card": False, "kyc": False, "phone": False, "commercial": True,
      "claim_url": "https://www.netlify.com",
-     "notes": "Node + WebSockets. ToS bars U.S.-embargoed-country use, Iran unnamed."},
+     "notes": "Node + WebSockets. ToS bars embargoed-country use; check your country."},
     {"id": "cloudflare-workers-do", "name": "Cloudflare Workers + Durable Objects",
      "category": "actor", "rank": 6, "viable": True, "vcpu": None,
      "ram_mb": 128, "storage_gb": None,
@@ -71,7 +72,7 @@ INFRA_CATALOG = [
      "monthly_limit": "120 core-h/mo",
      "card": False, "kyc": False, "phone": False, "commercial": None,
      "claim_url": "https://github.com/features/codespaces",
-     "notes": "Explicitly OFAC-licensed for Iran; legally cleanest. Slice executor."},
+     "notes": "Broadly licensed internationally. Slice executor."},
     {"id": "codesandbox", "name": "CodeSandbox", "category": "slice", "rank": 8,
      "viable": True, "vcpu": 2, "ram_mb": 1024, "storage_gb": None,
      "sleep": "hibernate/resume", "wake": "~0.5-2s",
@@ -122,7 +123,7 @@ INFRA_CATALOG = [
      "sleep": "15 min idle", "wake": None, "monthly_limit": "750 h/mo",
      "card": False, "kyc": False, "phone": False, "commercial": None,
      "claim_url": "https://render.com",
-     "notes": "ToS reportedly bars Iran residents by name (unverified); read official terms first."},
+     "notes": "ToS reportedly bars some countries by name (unverified); read official terms first."},
     {"id": "vercel-hobby", "name": "Vercel Hobby", "category": "actor",
      "rank": 102, "viable": None, "vcpu": None, "ram_mb": None,
      "storage_gb": None, "sleep": "serverless", "wake": None,
