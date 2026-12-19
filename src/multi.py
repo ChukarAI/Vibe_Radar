@@ -356,6 +356,25 @@ def _effective_outcome(adapter, probe: dict) -> str:
     return outcome
 
 
+_ACCOUNT_GATE_MARKERS = (
+    "not available to this account",
+    "link a github",
+)
+
+
+def _account_gated(probe: dict) -> bool:
+    """True when the provider gated the ACCOUNT, not the model
+    (OrcaRouter 2026-12-19: 429 free_rate_limited, "Free models are
+    not available to this account yet. They require the workspace
+    owner to link a GitHub account..."). Striking that as transient
+    model failure would strike-block the models for up to 7 days even
+    after the owner fixes the account, so gated probes keep the model
+    pending/published with no strike and no success-rate hit."""
+    detail = probe.get("detail")
+    return isinstance(detail, str) and any(
+        marker in detail.lower() for marker in _ACCOUNT_GATE_MARKERS)
+
+
 def _auth_block(pstate: dict, model_id: str, now: int) -> bool:
     """Record a keyed-provider auth outcome for one model.
 
@@ -460,6 +479,10 @@ def _run_live(adapter, entry: dict, pstate: dict, discovered: list[dict],
             # are credential/upstream events, not model unreliability).
             model_entry["last_probe_at"] = now
             model_entry["last_probe_outcome"] = "transient"
+            if _account_gated(probe):
+                log.info("%s: model %s account-gated; keeping, no strike",
+                         pid, mid)
+                continue
             model_entry["probe_total"] = int(model_entry.get("probe_total") or 0) + 1
             if _strike(pstate, mid, now) >= config.MAX_STRIKES:
                 pstate["strikes"].pop(mid, None)
@@ -525,6 +548,9 @@ def _run_live(adapter, entry: dict, pstate: dict, discovered: list[dict],
         elif outcome == "dead":
             pstate["dead"][mid] = now
             pending.discard(mid)
+        elif _account_gated(probe):
+            log.info("%s: model %s account-gated; stays pending, no strike",
+                     pid, mid)
         else:
             _strike(pstate, mid, now)
     pstate["pending"] = sorted(pending)

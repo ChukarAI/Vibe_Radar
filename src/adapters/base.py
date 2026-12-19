@@ -90,6 +90,9 @@ def empty_probe() -> dict:
         "latency_ms": None,
         "echoed_model": None,
         "prompt_tokens": None,
+        # Log-safe failure reason (probe_failure_detail); multi uses it
+        # to tell an account gate from model unreliability.
+        "detail": None,
     }
 
 

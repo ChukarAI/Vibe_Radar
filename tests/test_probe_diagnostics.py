@@ -66,5 +66,23 @@ class TestStrikeSpacing(unittest.TestCase):
         self.assertEqual(multi._strike(pstate, "b", now + 60), 1)
 
 
+class TestAccountGate(unittest.TestCase):
+    def test_orca_gate_detail_detected(self):
+        detail = probe_failure_detail(429, {"error": {
+            "code": "free_rate_limited", "type": "rate_limit_error",
+            "message": "Free models are not available to this account "
+                       "yet. They require the workspace owner to link "
+                       "a GitHub account that has been registered"}})
+        self.assertTrue(multi._account_gated({"detail": detail}))
+
+    def test_plain_rate_limit_is_not_a_gate(self):
+        detail = probe_failure_detail(429, {"error": {
+            "code": "rate_limit_exceeded",
+            "message": "Too many requests"}})
+        self.assertFalse(multi._account_gated({"detail": detail}))
+        self.assertFalse(multi._account_gated({"detail": None}))
+        self.assertFalse(multi._account_gated({}))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -318,9 +318,9 @@ class CloudflareAdapter(BaseAdapter):
         from ..verifier import _classify
         result["outcome"] = _classify(status, body)
         if result["outcome"] != "ok":
+            result["detail"] = probe_failure_detail(status, payload)
             log.info("%s: probe %s -> %s (%s)", self.spec.provider_id,
-                     model_id, result["outcome"],
-                     probe_failure_detail(status, payload))
+                     model_id, result["outcome"], result["detail"])
         return result
 
 

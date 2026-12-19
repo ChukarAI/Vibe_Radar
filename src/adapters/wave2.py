@@ -423,9 +423,9 @@ class BaiPromoWatchAdapter(OpenAICompatAdapter):
         outcome = payload_outcome(status, payload)
         result["outcome"] = outcome
         if outcome != "ok":
+            result["detail"] = probe_failure_detail(status, payload)
             log.info("%s: probe %s -> %s (%s)", self.spec.provider_id,
-                     model_id, outcome,
-                     probe_failure_detail(status, payload))
+                     model_id, outcome, result["detail"])
         if outcome != "ok" or not isinstance(payload, dict):
             return result
         echoed = payload.get("model")

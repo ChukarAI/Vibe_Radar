@@ -383,9 +383,9 @@ class OpenAICompatAdapter(BaseAdapter):
                 continue
             break
         if result["outcome"] != "ok":
+            result["detail"] = probe_failure_detail(status, payload)
             log.info("%s: probe %s -> %s (%s)", self.spec.provider_id,
-                     model_id, result["outcome"],
-                     probe_failure_detail(status, payload))
+                     model_id, result["outcome"], result["detail"])
         if result["outcome"] != "ok" or not isinstance(payload, dict):
             return result
         echoed = payload.get("model")
