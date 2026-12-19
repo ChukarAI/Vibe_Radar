@@ -1,9 +1,12 @@
 # Vibe Radar
 
-Automated AI **free-tier & promo discovery pipeline**. Scans OpenRouter, Hacker News,
-provider blogs, Reddit, and an optional X list every 3 hours, extracts deals with
-Gemini, live-verifies them with real API probes, and fans out to a static web portal,
-Telegram, and X.
+Automated AI **free-tier & promo discovery pipeline**. Every 3 hours it scans
+OpenRouter, Hacker News, provider blogs, Reddit, and an optional X list, extracts
+deals with Gemini, and live-verifies free models across dozens of providers with
+real API probes. It publishes a machine-readable catalog (`docs/catalog.json`,
+consumed by Vibe Router), a static web portal, and Telegram/X deal cards. A
+separate `infra_catalog[]` section tracks researched free server/container
+options for agent workloads.
 
 License: **Apache-2.0** · Pipeline: GitHub Actions (`0 */3 * * *`) · Portal: GitHub Pages (zero dependencies)
 
@@ -33,10 +36,19 @@ License: **Apache-2.0** · Pipeline: GitHub Actions (`0 */3 * * *`) · Portal: G
   (`max_tokens: 5`) plus a small tool-call check to confirm HTTP 200 and accurate
   `supports_tools`. Re-verifies the whole catalog each run; dead/paid models are
   removed and marked `expired` in `docs/feed.json`. Transient failures get 3 strikes.
+- **`src/multi.py` + `src/adapters/`** — per-provider discovery and live probing
+  beyond OpenRouter: stated-metadata harvest from each provider's `/models`
+  payload, identity checks (does the echoed model match the requested one?),
+  strike-based expiry, account-gate handling, and the `providers_catalog[]`
+  section. Providers without a configured key sync their public catalog as
+  `catalog_listed` instead of being probed.
 - **`src/publishers.py`** — applies affiliate params from `affiliates.json`, writes
-  `docs/catalog.json` (`provider_models` + `keyless_endpoints`, consumable by Vibe
-  Router) and `docs/feed.json`, posts Telegram deal cards, and posts to X — bundling
-  into a single digest when more than 2 deals land in one run.
+  `docs/catalog.json` and `docs/feed.json`, posts Telegram deal cards, and posts
+  to X — bundling into a single digest when more than 2 deals land in one run.
+  Before writing, `audit_catalog()` hard-checks the exact object (duplicate ids,
+  free/price consistency, rating-without-source, stale summary clauses, health
+  stamp pairing); a failed audit fails the sweep instead of replacing the last
+  good catalog.
 - **`docs/`** — zero-dependency static portal: dark/yellow industrial theme, live
   search, filters (Active / Free Tier / Credits / Vibe Routable / Expired), copyable
   model IDs, sponsored slots.
@@ -56,6 +68,7 @@ License: **Apache-2.0** · Pipeline: GitHub Actions (`0 */3 * * *`) · Portal: G
    | `TWITTER_CT0` | no | X cookie companion to `auth_token` |
    | `X_PROXY_URL` | no | Proxy for X traffic (e.g. `http://user:pass@host:port`) |
    | `X_LIST_ID` | no | Focused X List to poll for deal signals |
+   | per-provider keys (e.g. `GROQ_API_KEY`, `NVIDIA_API_KEY`) | no | Live-probe that provider; without a key it syncs as `catalog_listed` where a public catalog exists |
 
    Missing optional secrets simply disable that channel; the pipeline never fails on them.
 3. **GitHub Pages**: Settings → Pages → Deploy from branch → `main` / `docs`.
@@ -94,13 +107,70 @@ clearly labeled cards at the top of the portal.
 
 ## Data contracts
 
-- `docs/catalog.json` — `{ generated_at, provider_models[], keyless_endpoints[] }`.
-  `provider_models` entries carry `id` (OpenRouter `:free` id), `context_length`,
-  `supports_tools`, `claim_url`, `added_at`, `last_verified`.
-- `docs/feed.json` — `{ updated_at, deals[], sponsored[] }`. Deals keep `status`
-  (`active` / `expired`), `expired_at`, and expiry `reason` for the portal history.
-- `state/seen.json` — post-ID dedup (30-day retention), entity cooldowns (7 days),
-  transient-failure strike counters, and baseline/keyless lifecycle markers.
+All timestamps are Unix epoch seconds (UTC) unless noted. Unknown values are
+`null` (or `0` for `context_length`) — never invented. Schema changes are
+additive: consumers must ignore fields they do not know.
+
+### `docs/catalog.json`
+
+Top level: `generated_at`, `updated_at`, `provider_models[]`,
+`keyless_endpoints[]`, `providers_catalog[]`, `infra_catalog[]`, `providers[]`,
+`daily_free_chain[]`.
+
+- **`provider_models[]`** — OpenRouter `:free` models only, live-probed each
+  sweep. Entries carry `id`, `canonical_id`, `context_length`, `supports_tools`,
+  `supports_vision`, `free`, `price_micros`, `billing`, `limits`, `tiers`,
+  `claim_url`, `summary`, `added_at`, `last_verified`, plus the health,
+  latency, and benchmark fields below.
+- **`keyless_endpoints[]`** — endpoints usable with no API key at all
+  (`name`, `base_url`, `check_url`, `models[]`). An endpoint whose models all
+  died stays as an empty tombstone and is re-probed every sweep, so recovery
+  is automatic.
+- **`providers_catalog[]`** — every tracked provider: `provider_id`, `name`,
+  `base_url`, `claim_url`, `requires_key`, `trust_tier` (`A`/`B`/`C`),
+  `access_section` (`truly_free` / `card_or_deposit` / `credits_only`),
+  `verification_status` (`live_probed` = models answered real probes;
+  `catalog_listed` = synced from the provider's public catalog, not probed;
+  `stale` = carried from a previous sweep), `last_discovery_at`, `models[]`.
+- **`infra_catalog[]`** — researched free server/container options:
+  `id`, `name`, `rank`, `viable`, `vcpu`, `ram_mb`, `storage_gb`, `sleep`,
+  `wake`, `monthly_limit`, `card`, `kyc`, `phone`, `commercial`, `claim_url`,
+  `checked_at`, `verification` (currently `researched_unverified` — no
+  real-deploy probe has run yet).
+- **`providers[]`** — compact OpenRouter routing view (`id`, `base_url`,
+  `models[]` with `context` / `supports_tools` / `role_hint`).
+- **`daily_free_chain[]`** — ordered `openrouter/<model-id>` fallback chain.
+
+Model entries (in `provider_models`, `providers_catalog[].models`, and
+`keyless_endpoints[].models`, as applicable) carry:
+
+- Identity: `id`, `canonical_id` (same underlying model folds to one id across
+  providers), `identity` (`verified` / `suspect` / `unknown`),
+  `identity_checked_at`, `identity_notes`, `upstream_listed` (fixed-set models
+  only: `true`/`false` when the provider's `/models` was fetched, `null` when
+  unknown — unknown is never published as delisted).
+- Stated metadata, harvested from provider payloads: `context_length`,
+  `supports_tools`, `supports_vision` (`null` = provider does not state it).
+- Pricing/access: `free`, `price_micros`, `billing`
+  (`offer_type`, `requires_card`, `requires_deposit`, …), `limits`
+  (`rpm`/`rpd`/`tpm`/`tpd`/…, `limit_source`), `tiers[]`.
+- Health, from real probes: `last_verified`, `last_probe_at`,
+  `last_probe_outcome` (`ok` / `transient` / `auth` / `dead`),
+  `probe_ok`, `probe_total`, `success_rate`, `latency_ms`, `latency_p50_ms`,
+  `samples`. Models that were never probed keep these `null`/`0`.
+- Benchmarks, each with its source: `tier`, `quality_score` + `quality_source`,
+  `coding_rating` + `coding_source`, `webdev_rating` + `webdev_source`.
+  Coding/webdev ratings are separate raw scales, not blended into quality.
+
+### `docs/feed.json`
+
+`{ updated_at, deals[], sponsored[] }`. Deals keep `status`
+(`active` / `expired`), `expired_at`, and expiry `reason` for the portal history.
+
+### `state/seen.json`
+
+Post-ID dedup (30-day retention), entity cooldowns (7 days),
+transient-failure strike counters, and baseline/keyless lifecycle markers.
 
 ## Safety notes
 
