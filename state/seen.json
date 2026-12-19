@@ -17,6 +17,10 @@
     "Pollinations Text"
   ],
   "posts": {
+    "hn:50951233": 1797650233,
+    "hn:50951396": 1797650233,
+    "hn:50951707": 1797650233,
+    "hn:50952334": 1797650233,
     "hn:50952781": 1797649568,
     "hn:50953086": 1797649568,
     "hn:50953091": 1797649568,
@@ -43,18 +47,26 @@
     "rss:cloudflare:https://blog.cloudflare.com/new-security-audit-skill/": 1797646388,
     "rss:cloudflare:https://blog.cloudflare.com/oidc-workers-bindings/": 1797636798,
     "rss:cloudflare:https://blog.cloudflare.com/open-sourcing-infire/": 1797644960,
+    "rss:cloudflare:https://blog.cloudflare.com/pq-is-still-safe/": 1797650233,
     "rss:cloudflare:https://blog.cloudflare.com/pq-your-domain/": 1797644960,
+    "rss:cloudflare:https://blog.cloudflare.com/probing-dns-at-cloudflare/": 1797650233,
     "rss:cloudflare:https://blog.cloudflare.com/programmable-flow-protection-ga/": 1797644960,
     "rss:cloudflare:https://blog.cloudflare.com/project-quantum-leap/": 1797649568,
     "rss:cloudflare:https://blog.cloudflare.com/radar-2026-year-in-review/": 1797636798,
     "rss:cloudflare:https://blog.cloudflare.com/scaling-artifacts-to-40-million-repos/": 1797646388,
+    "rss:cloudflare:https://blog.cloudflare.com/search-for-agents/": 1797650233,
     "rss:cloudflare:https://blog.cloudflare.com/terms-and-privacy-policy-update/": 1797644960,
+    "rss:cloudflare:https://blog.cloudflare.com/varlock-joins-cloudflare/": 1797650233,
     "rss:google_ai:https://developers.googleblog.com/announcing-adk-for-java-20-graph-based-workflows-for-production-jvm-agents/": 1797644960,
     "rss:google_ai:https://developers.googleblog.com/announcing-adk-for-kotlin-20-graph-based-workflows-and-production-ready-agents-for-the-jvm/": 1797649568,
     "rss:google_ai:https://developers.googleblog.com/beyond-the-chat-window-calling-gemini-enterprise-agents-with-a2a/": 1797644960,
+    "rss:google_ai:https://developers.googleblog.com/bringing-health-ai-to-the-edge-with-medgemma-2/": 1797650233,
+    "rss:google_ai:https://developers.googleblog.com/catch-token-misuse-with-agent-anomaly-detection/": 1797650233,
     "rss:google_ai:https://developers.googleblog.com/connecting-the-agentic-web-with-ard-and-ai-catalog/": 1797646388,
+    "rss:google_ai:https://developers.googleblog.com/evaluating-personal-ai-agents-with-longitudinal-simulation/": 1797650233,
     "rss:google_ai:https://developers.googleblog.com/evaluating-sandbox-agents-with-harbor-on-gemini-platform/": 1797644960,
     "rss:google_ai:https://developers.googleblog.com/go-agentic-across-robotics-domains-with-gemini-helium-and-google-antigravity/": 1797636798,
+    "rss:google_ai:https://developers.googleblog.com/on-device-structured-decisions-in-google-ai-edge-gallery/": 1797650233,
     "rss:google_ai:https://developers.googleblog.com/optimizing-splash-attention-with-jax-and-xla-on-ironwood-tpu-v7x/": 1797649568,
     "rss:google_ai:https://developers.googleblog.com/publish-more-apps-google-ai-studio/": 1797646389,
     "rss:google_ai:https://developers.googleblog.com/run-ai-agents-on-kubernetes-with-ax/": 1797646388,
@@ -65,9 +77,12 @@
     "rss:google_ai:https://developers.googleblog.com/tuning-evaluation-metrics-to-your-agents-domain/": 1797646388,
     "rss:google_ai:https://developers.googleblog.com/upgrading-from-tensorflow-lite-to-litert-for-faster-smaller-more-capable-apps/": 1797636798,
     "rss:google_ai:https://developers.googleblog.com/whats-new-in-tensorflow-222/": 1797649568,
+    "rss:huggingface:https://huggingface.co/blog/Dharma-AI/lenovo-nvidia-hackathon-thinkstation-pgx": 1797650233,
     "rss:huggingface:https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm": 1797646388,
     "rss:huggingface:https://huggingface.co/blog/allenai/molmo3-vllm": 1797636798,
+    "rss:huggingface:https://huggingface.co/blog/color-speech": 1797650233,
     "rss:huggingface:https://huggingface.co/blog/diffusersjs": 1797646388,
+    "rss:huggingface:https://huggingface.co/blog/evaleval-eu-ai-office": 1797650233,
     "rss:huggingface:https://huggingface.co/blog/hf-s3ream": 1797649568,
     "rss:huggingface:https://huggingface.co/blog/huggingface/hugging-face-memo-series-security": 1797644960,
     "rss:huggingface:https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2": 1797636798,
@@ -78,6 +93,7 @@
     "rss:huggingface:https://huggingface.co/blog/phonon-small": 1797646388,
     "rss:huggingface:https://huggingface.co/blog/qvac/transcribepsy2": 1797649568,
     "rss:huggingface:https://huggingface.co/blog/qwen4-harness-adapters": 1797636798,
+    "rss:huggingface:https://huggingface.co/blog/recall-eval": 1797650233,
     "rss:huggingface:https://huggingface.co/blog/smolswarm": 1797644960,
     "rss:huggingface:https://huggingface.co/blog/tokenizers-v1-release": 1797644960,
     "rss:huggingface:https://huggingface.co/blog/training-swarms-part-2": 1797649568,
@@ -85,6 +101,7 @@
     "rss:openai:https://openai.com/business/customer-stories/brex-daybreak-security-reviews": 1797646388,
     "rss:openai:https://openai.com/business/customer-stories/deutsche-telekom-iaw": 1797646388,
     "rss:openai:https://openai.com/business/customer-stories/meesho-code-review-codex": 1797649568,
+    "rss:openai:https://openai.com/business/customer-stories/mixi-codex": 1797650233,
     "rss:openai:https://openai.com/business/customer-stories/perfectted": 1797646388,
     "rss:openai:https://openai.com/business/customer-stories/qodo": 1797644960,
     "rss:openai:https://openai.com/index/dynamic-weird-machine-programming": 1797646388,
@@ -94,9 +111,13 @@
     "rss:openai:https://openai.com/index/how-we-built-intelligent-ui": 1797636798,
     "rss:openai:https://openai.com/index/human-oversight-of-ai-research": 1797636798,
     "rss:openai:https://openai.com/index/introducing-gpt-live-1-2": 1797636798,
+    "rss:openai:https://openai.com/index/is-insurance-the-answer": 1797650233,
     "rss:openai:https://openai.com/index/market-beyond-your-means": 1797644960,
+    "rss:openai:https://openai.com/index/meet-skydive": 1797650233,
     "rss:openai:https://openai.com/index/norad-tracks-santa-2026": 1797649568,
+    "rss:openai:https://openai.com/index/preserving-human-understanding": 1797650233,
     "rss:openai:https://openai.com/index/the-judgement-bubble": 1797649568,
+    "rss:together:https://www.together.ai/blog/auto-repair-for-together-gpu-clusters": 1797650233,
     "rss:together:https://www.together.ai/blog/distilling-kimi-into-qwen": 1797644960,
     "rss:together:https://www.together.ai/blog/how-we-do-agent-evals-at-together-ai": 1797649568,
     "rss:together:https://www.together.ai/blog/introducing-hurdle-run-agent-evals-on-your-api-skills-and-docs": 1797644960,
@@ -104,8 +125,10 @@
     "rss:together:https://www.together.ai/blog/introducing-together-storage-accelerator": 1797646388,
     "rss:together:https://www.together.ai/blog/kimi-k3-1-pro-api": 1797636798,
     "rss:together:https://www.together.ai/blog/making-open-models-work-for-long-horizon-agentic-workloads": 1797649568,
+    "rss:together:https://www.together.ai/blog/meta-muse-spark-open": 1797650233,
     "rss:together:https://www.together.ai/blog/multi-cluster-fine-tuning": 1797636798,
     "rss:together:https://www.together.ai/blog/multi-teacher-on-policy-distillation": 1797636798,
+    "rss:together:https://www.together.ai/blog/polymorphic-inference": 1797650233,
     "rss:together:https://www.together.ai/blog/qwen3-tts": 1797646388,
     "rss:together:https://www.together.ai/blog/qwen4-max": 1797646388,
     "rss:together:https://www.together.ai/blog/road-to-together-compiler": 1797649568,
@@ -113,6 +136,11 @@
     "rss:together:https://www.together.ai/blog/step-5-api": 1797636798,
     "rss:together:https://www.together.ai/blog/tencent-hy4": 1797646388,
     "rss:together:https://www.together.ai/blog/together-compiler-continual-compilation-for-ai-inference": 1797649568,
+    "rss:together:https://www.together.ai/blog/together-post-training": 1797650233,
+    "tg:AISaaSDealsPulse:297": 1797650233,
+    "tg:AISaaSDealsPulse:298": 1797650234,
+    "tg:AISaaSDealsPulse:299": 1797650233,
+    "tg:AISaaSDealsPulse:300": 1797650233,
     "tg:AISaaSDealsPulse:301": 1797649568,
     "tg:AISaaSDealsPulse:302": 1797649568,
     "tg:AISaaSDealsPulse:303": 1797649568,
@@ -129,6 +157,10 @@
     "tg:AISaaSDealsPulse:314": 1797636798,
     "tg:AISaaSDealsPulse:315": 1797636798,
     "tg:AISaaSDealsPulse:316": 1797636798,
+    "tg:AiwithISRA:251": 1797650233,
+    "tg:AiwithISRA:252": 1797650233,
+    "tg:AiwithISRA:253": 1797650233,
+    "tg:AiwithISRA:254": 1797650234,
     "tg:AiwithISRA:255": 1797649568,
     "tg:AiwithISRA:256": 1797649568,
     "tg:AiwithISRA:257": 1797649569,
@@ -151,6 +183,10 @@
     "tg:Runcomputer:6": 1797644960,
     "tg:Runcomputer:7": 1797644960,
     "tg:Runcomputer:8": 1797636798,
+    "tg:bynara_ai:217": 1797650234,
+    "tg:bynara_ai:218": 1797650233,
+    "tg:bynara_ai:219": 1797650233,
+    "tg:bynara_ai:220": 1797650234,
     "tg:bynara_ai:221": 1797649568,
     "tg:bynara_ai:222": 1797649569,
     "tg:bynara_ai:223": 1797649569,
@@ -169,6 +205,10 @@
     "tg:deepseek_ai:102": 1797636798,
     "tg:deepseek_ai:103": 1797636798,
     "tg:deepseek_ai:104": 1797636798,
+    "tg:deepseek_ai:87": 1797650233,
+    "tg:deepseek_ai:88": 1797650233,
+    "tg:deepseek_ai:89": 1797650233,
+    "tg:deepseek_ai:90": 1797650233,
     "tg:deepseek_ai:91": 1797649568,
     "tg:deepseek_ai:92": 1797649568,
     "tg:deepseek_ai:94": 1797649568,
@@ -217,9 +257,9 @@
       "baseline_done": false,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1797649570,
+      "last_promo_at": 1797650236,
       "pending": [],
-      "promo_cursor": 16,
+      "promo_cursor": 20,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -311,36 +351,28 @@
       "snapshot_taken": false,
       "strikes": {
         "glm-4-6v-flash:free": [
-          1,
-          1797649570
-        ],
-        "glm-4-7-flash:free": [
-          1,
-          1797649570
-        ],
-        "lfm-3-1-7b:free": [
-          1,
-          1797649570
+          2,
+          1797650236
         ],
         "nemotron-3-5-lightning:free": [
-          1,
-          1797649570
+          2,
+          1797650236
         ],
         "nemotron-3-5-super-vl:free": [
-          1,
-          1797649570
+          2,
+          1797650236
         ],
         "nemotron-3-nano-omni-30b-a3b-reasoning:free": [
-          1,
-          1797649570
+          2,
+          1797650236
         ],
         "nemotron-3-ultra-550b-a55b:free": [
-          1,
-          1797649570
+          2,
+          1797650236
         ],
         "solar-mini-4-5:free": [
-          1,
-          1797649570
+          2,
+          1797650236
         ]
       }
     },
@@ -429,8 +461,8 @@
           1797646390
         ],
         "stepfun-ai/step-5-preview": [
-          2,
-          1797649570
+          3,
+          1797650236
         ]
       }
     },
@@ -451,17 +483,20 @@
       "dead": {},
       "last_canary_at": 0,
       "last_promo_at": 0,
-      "pending": [],
+      "pending": [
+        "deepseek/deepseek-v4.1-flash-1214-free",
+        "z-ai/glm-5.3-flash-free"
+      ],
       "promo_cursor": 0,
-      "snapshot_taken": false,
+      "snapshot_taken": true,
       "strikes": {
         "deepseek/deepseek-v4.1-flash-1214-free": [
-          2,
-          1797649570
+          1,
+          1797650236
         ],
         "z-ai/glm-5.3-flash-free": [
-          2,
-          1797649570
+          1,
+          1797650236
         ]
       }
     },
