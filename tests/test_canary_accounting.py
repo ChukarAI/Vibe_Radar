@@ -126,6 +126,32 @@ class CanaryAccounting(unittest.TestCase):
             ["@cf/mistral/mistral-7b-instruct-v0.2-lora"])
 
 
+    def test_undiscovered_models_pruned_before_canary_due(self):
+        adapter = _StubAdapter(_spec("cloudflare"), {})
+        entry = {"provider_id": "cloudflare", "models": [
+            {"id": "@cf/baai/bge-m3"},
+            {"id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast"},
+        ]}
+        pstate = _pstate()
+        pstate["last_canary_at"] = NOW  # not due
+        multi._run_canary(
+            adapter, entry, pstate,
+            _discovered("@cf/meta/llama-3.3-70b-instruct-fp8-fast"), NOW)
+        self.assertEqual(
+            [m["id"] for m in entry["models"]],
+            ["@cf/meta/llama-3.3-70b-instruct-fp8-fast"])
+        self.assertEqual(adapter.probe_calls, [])
+
+    def test_empty_discovery_prunes_nothing(self):
+        adapter = _StubAdapter(_spec("cloudflare"), {})
+        entry = {"provider_id": "cloudflare",
+                 "models": [{"id": "@cf/baai/bge-m3"}]}
+        pstate = _pstate()
+        pstate["last_canary_at"] = NOW
+        multi._run_canary(adapter, entry, pstate, [], NOW)
+        self.assertEqual(len(entry["models"]), 1)
+
+
 class CloudflareTaskFilter(unittest.TestCase):
     def _discover(self, result):
         with mock.patch.dict(os.environ, {

@@ -303,6 +303,18 @@ def _run_canary(adapter, entry: dict, pstate: dict, discovered: list[dict], now:
             if model_entry["id"] in by_id:
                 _refresh_stated_from_discovery(
                     model_entry, by_id[model_entry["id"]])
+        # A non-empty discovery is the provider's authoritative list:
+        # models it no longer lists (delisted, reclassified non-chat,
+        # workers-paid) leave now, not at the next 24h canary rebuild
+        # (Cloudflare kept publishing 38 incl. embedding/STT models
+        # after discovery dropped to 23 chat, 2026-12-19). An empty
+        # discovery means fetch failed and prunes nothing.
+        kept = [m for m in entry.get("models", []) if m["id"] in by_id]
+        if len(kept) != len(entry.get("models", [])):
+            log.info("%s: pruned %d models no longer discovered",
+                     spec.provider_id,
+                     len(entry.get("models", [])) - len(kept))
+            entry["models"] = kept
     due = (
         now - int(pstate.get("last_canary_at") or 0) >= spec.reverify_interval_secs
         or not entry.get("models")
