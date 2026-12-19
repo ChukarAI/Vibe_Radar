@@ -10,13 +10,39 @@
     "~z-ai/glm-latest:free"
   ],
   "baseline_snapshot_taken": true,
-  "entities": {},
+  "entities": {
+    "deepseek:deepseek-v4.1-flash-eco": 1797656134,
+    "prime-intellect:intellect-4": 1797656134
+  },
   "keyless_seeded": [
     "Kilo Gateway",
     "LLM7",
     "Pollinations Text"
   ],
   "posts": {
+    "hn:50933107": 1797656102,
+    "hn:50934456": 1797656104,
+    "hn:50934887": 1797656104,
+    "hn:50935015": 1797656104,
+    "hn:50936068": 1797656102,
+    "hn:50936289": 1797656104,
+    "hn:50936318": 1797656102,
+    "hn:50936654": 1797656104,
+    "hn:50936869": 1797656104,
+    "hn:50937514": 1797656102,
+    "hn:50939850": 1797656102,
+    "hn:50940588": 1797656104,
+    "hn:50940680": 1797656104,
+    "hn:50943180": 1797656102,
+    "hn:50946743": 1797656102,
+    "hn:50946942": 1797656104,
+    "hn:50947039": 1797656104,
+    "hn:50947108": 1797656102,
+    "hn:50948887": 1797656104,
+    "hn:50948957": 1797656104,
+    "hn:50949810": 1797656104,
+    "hn:50949988": 1797656102,
+    "hn:50950890": 1797656102,
     "hn:50951233": 1797650233,
     "hn:50951396": 1797650233,
     "hn:50951707": 1797650233,
@@ -157,6 +183,8 @@
     "tg:AISaaSDealsPulse:314": 1797636798,
     "tg:AISaaSDealsPulse:315": 1797636798,
     "tg:AISaaSDealsPulse:316": 1797636798,
+    "tg:AiwithISRA:249": 1797656104,
+    "tg:AiwithISRA:250": 1797656104,
     "tg:AiwithISRA:251": 1797650233,
     "tg:AiwithISRA:252": 1797650233,
     "tg:AiwithISRA:253": 1797650233,
@@ -183,6 +211,9 @@
     "tg:Runcomputer:6": 1797644960,
     "tg:Runcomputer:7": 1797644960,
     "tg:Runcomputer:8": 1797636798,
+    "tg:bynara_ai:214": 1797656102,
+    "tg:bynara_ai:215": 1797656104,
+    "tg:bynara_ai:216": 1797656102,
     "tg:bynara_ai:217": 1797650234,
     "tg:bynara_ai:218": 1797650233,
     "tg:bynara_ai:219": 1797650233,
@@ -205,6 +236,8 @@
     "tg:deepseek_ai:102": 1797636798,
     "tg:deepseek_ai:103": 1797636798,
     "tg:deepseek_ai:104": 1797636798,
+    "tg:deepseek_ai:85": 1797656102,
+    "tg:deepseek_ai:86": 1797656102,
     "tg:deepseek_ai:87": 1797650233,
     "tg:deepseek_ai:88": 1797650233,
     "tg:deepseek_ai:89": 1797650233,
@@ -257,9 +290,9 @@
       "baseline_done": false,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1797650236,
+      "last_promo_at": 1797656105,
       "pending": [],
-      "promo_cursor": 20,
+      "promo_cursor": 24,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -346,33 +379,30 @@
       "dead": {},
       "last_canary_at": 0,
       "last_promo_at": 0,
-      "pending": [],
+      "pending": [
+        "glm-4-6v-flash:free",
+        "nemotron-3-nano-omni-30b-a3b-reasoning:free",
+        "nemotron-3-ultra-550b-a55b:free",
+        "solar-mini-4-5:free"
+      ],
       "promo_cursor": 0,
-      "snapshot_taken": false,
+      "snapshot_taken": true,
       "strikes": {
         "glm-4-6v-flash:free": [
-          2,
-          1797650236
-        ],
-        "nemotron-3-5-lightning:free": [
-          2,
-          1797650236
-        ],
-        "nemotron-3-5-super-vl:free": [
-          2,
-          1797650236
+          1,
+          1797656105
         ],
         "nemotron-3-nano-omni-30b-a3b-reasoning:free": [
-          2,
-          1797650236
+          1,
+          1797656105
         ],
         "nemotron-3-ultra-550b-a55b:free": [
-          2,
-          1797650236
+          1,
+          1797656105
         ],
         "solar-mini-4-5:free": [
-          2,
-          1797650236
+          1,
+          1797656105
         ]
       }
     },
@@ -382,10 +412,16 @@
       "dead": {},
       "last_canary_at": 0,
       "last_promo_at": 0,
-      "pending": [],
+      "pending": [
+        "prime-intellect/intellect-4:free"
+      ],
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {
+        "prime-intellect/intellect-4:free": [
+          1,
+          1797656105
+        ],
         "scaledown/toolcall-fast:free": [
           3,
           1797646390
@@ -433,7 +469,7 @@
     },
     "nvidia": {
       "auth_holds": {},
-      "baseline_done": false,
+      "baseline_done": true,
       "dead": {
         "bigcode/starcoder2-15b": 1797636800,
         "google/gemma-3-12b-it": 1797636800,
@@ -446,9 +482,7 @@
       },
       "last_canary_at": 0,
       "last_promo_at": 0,
-      "pending": [
-        "stepfun-ai/step-5-preview"
-      ],
+      "pending": [],
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {
@@ -491,12 +525,12 @@
       "snapshot_taken": true,
       "strikes": {
         "deepseek/deepseek-v4.1-flash-1214-free": [
-          1,
-          1797650236
+          2,
+          1797656105
         ],
         "z-ai/glm-5.3-flash-free": [
-          1,
-          1797650236
+          2,
+          1797656105
         ]
       }
     },
