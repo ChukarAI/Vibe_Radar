@@ -290,9 +290,9 @@
       "baseline_done": false,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1797656465,
+      "last_promo_at": 1797658684,
       "pending": [],
-      "promo_cursor": 28,
+      "promo_cursor": 32,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -375,26 +375,14 @@
     },
     "kenari": {
       "auth_holds": {},
-      "baseline_done": false,
+      "baseline_done": true,
       "dead": {},
       "last_canary_at": 0,
       "last_promo_at": 0,
-      "pending": [
-        "glm-4-6v-flash:free",
-        "solar-mini-4-5:free"
-      ],
+      "pending": [],
       "promo_cursor": 0,
       "snapshot_taken": true,
-      "strikes": {
-        "glm-4-6v-flash:free": [
-          1,
-          1797656105
-        ],
-        "solar-mini-4-5:free": [
-          1,
-          1797656105
-        ]
-      }
+      "strikes": {}
     },
     "kilo": {
       "auth_holds": {},
@@ -611,5 +599,7 @@
       "strikes": {}
     }
   },
-  "strikes": {}
+  "strikes": {
+    "keyless:Pollinations Text": 1
+  }
 }
