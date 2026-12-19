@@ -108,6 +108,68 @@ class TestWriteCatalogRepairsAndAudits(unittest.TestCase):
         self.assertTrue(any("upstream_listed" in p for p in problems))
 
 
+class TestIdentityNotesAndCanonicalAudit(unittest.TestCase):
+    """2026-12-19 live audit: TokenRouter's identity_notes repeated one
+    echo-mismatch sentence three times (one append per canary)."""
+
+    DUP = ("echoed model 'deepseek-v4.1-flash' != requested "
+           "'deepseek/deepseek-v4.1-flash-1017-free'")
+
+    def test_dedupe_identity_notes(self):
+        notes = "; ".join([self.DUP] * 3)
+        self.assertEqual(publishers.dedupe_identity_notes(notes), self.DUP)
+        self.assertEqual(
+            publishers.dedupe_identity_notes("a; b; a"), "a; b")
+        self.assertIsNone(publishers.dedupe_identity_notes(None))
+        self.assertIsNone(publishers.dedupe_identity_notes(""))
+
+    def test_audit_catches_duplicate_notes_and_bad_counters(self):
+        out = {"provider_models": [], "keyless_endpoints": [],
+               "daily_free_chain": [],
+               "providers_catalog": [{"provider_id": "tokenrouter",
+                                      "models": [{
+                                          "id": "deepseek/x-free",
+                                          "canonical_id": "deepseek-x",
+                                          "free": True, "price_micros": 0,
+                                          "context_length": 0,
+                                          "identity": "suspect",
+                                          "identity_notes": "; ".join(
+                                              [self.DUP] * 3),
+                                          "probe_ok": 5, "probe_total": 3,
+                                          "success_rate": 1.5,
+                                      }]}]}
+        problems = publishers.audit_catalog(out)
+        self.assertTrue(any("duplicate identity_notes" in p
+                            for p in problems))
+        self.assertTrue(any("probe counters" in p for p in problems))
+        self.assertTrue(any("success_rate" in p for p in problems))
+
+    def test_audit_catches_canonical_tier_split(self):
+        def model(mid, tier, quality):
+            return {"id": mid, "canonical_id": "gpt-oss-20b",
+                    "free": True, "price_micros": 0, "context_length": 0,
+                    "tier": tier, "quality_score": quality,
+                    "quality_source": "lmarena:test@2026-12-15"}
+        out = {"provider_models": [], "keyless_endpoints": [],
+               "daily_free_chain": [],
+               "providers_catalog": [
+                   {"provider_id": "a",
+                    "models": [model("gpt-oss-20b", "standard", 0.4)]},
+                   {"provider_id": "b",
+                    "models": [model("gpt-oss:20b", "weak", 0.4)]}]}
+        problems = publishers.audit_catalog(out)
+        self.assertTrue(any("canonical gpt-oss-20b: tier" in p
+                            for p in problems))
+
+    def test_identity_phase2_notes_deduped(self):
+        class Adapter:
+            def chat_once(self, model_id, prompt, max_tokens=64):
+                return "ok", "carbon 63 paris", 10, "other-model"
+        status, notes = verifier.identity_phase2(Adapter(), "some/model", 0)
+        self.assertEqual(status, "suspect")
+        self.assertEqual(notes.count("echoed model"), 1)
+
+
 class TestProbeFlipRefreshesText(unittest.TestCase):
     def test_reverify_flip_updates_summary(self):
         entry = {**STALE, "supports_tools": True, "last_verified": 0}

@@ -663,7 +663,9 @@ def identity_phase2(adapter, model_id: str, context_length: int) -> tuple[str, s
         else:
             notes.append("context check skipped (upstream error); not penalized")
     if failures:
-        return "suspect", "; ".join(notes)[:300]
+        # One note per distinct failure: the same echo mismatch on all
+        # three canaries is one fact, not three sentences.
+        return "suspect", "; ".join(dict.fromkeys(notes))[:300]
     if conclusive:
         return "verified", None
     return "unknown", None

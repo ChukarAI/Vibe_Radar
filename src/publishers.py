@@ -217,6 +217,29 @@ def _health_stamp(m: dict) -> dict:
     return {"last_probe_at": None, "last_probe_outcome": None}
 
 
+def dedupe_identity_notes(notes):
+    """Collapse repeated '; '-joined identity-note segments, order kept.
+
+    identity_phase2 runs three canaries; a persistent echo mismatch
+    appended the identical note once per canary, so the published
+    TokenRouter entry repeated one sentence three times (2026-12-19
+    live audit). Repair at publish time so persisted entries heal
+    without waiting for their next identity recheck.
+    """
+    if not isinstance(notes, str):
+        return notes
+    if not notes:
+        return None
+    seen: set = set()
+    kept = []
+    for segment in notes.split(";"):
+        segment = segment.strip()
+        if segment and segment not in seen:
+            seen.add(segment)
+            kept.append(segment)
+    return "; ".join(kept) or None
+
+
 def audit_catalog(out: dict) -> list[str]:
     """Hard invariants of the published catalog; [] means publishable.
 
@@ -266,6 +289,33 @@ def audit_catalog(out: dict) -> list[str]:
         if isinstance(summary, str) and isinstance(tools, bool):
             if ("tools: yes" in summary) != tools and "tools:" in summary:
                 problems.append(f"{where}: summary tools clause stale")
+        notes = m.get("identity_notes")
+        if isinstance(notes, str) and notes:
+            segments = [s.strip() for s in notes.split(";") if s.strip()]
+            if len(segments) != len(set(segments)):
+                problems.append(f"{where}: duplicate identity_notes segment")
+        if m.get("identity") not in (None, "verified", "suspect", "unknown"):
+            problems.append(f"{where}: bad identity={m.get('identity')!r}")
+        ok, total = m.get("probe_ok"), m.get("probe_total")
+        if isinstance(ok, int) and isinstance(total, int) \
+                and not (0 <= ok <= total):
+            problems.append(f"{where}: probe counters {ok}/{total}")
+        rate = m.get("success_rate")
+        if rate is not None and not (isinstance(rate, (int, float))
+                                     and 0 <= rate <= 1):
+            problems.append(f"{where}: bad success_rate={rate!r}")
+        # samples counts the rolling window, or the single latency_ms
+        # fallback when the window is empty — so it may exceed
+        # len(latency_samples) by that one, never fall below it.
+        samples = m.get("latency_samples")
+        if isinstance(samples, list) and isinstance(m.get("samples"), int) \
+                and m["samples"] < len(samples):
+            problems.append(f"{where}: samples={m['samples']} but "
+                            f"{len(samples)} latency_samples")
+        if (m.get("latency_p50_ms") is None) != (m.get("samples") in (0, None)) \
+                and "latency_p50_ms" in m:
+            problems.append(f"{where}: latency_p50_ms/samples unpaired "
+                            f"{m.get('latency_p50_ms')!r}/{m.get('samples')!r}")
 
     seen: set = set()
     for m in out.get("provider_models", []):
@@ -291,6 +341,29 @@ def audit_catalog(out: dict) -> list[str]:
                 problems.append(f"{pid}: duplicate model {m.get('id')}")
             model_ids.add(m.get("id"))
             check_model(f"{pid}/{m.get('id')}", m)
+    # Benchmark fields are canonical-keyed (quality_for), so every
+    # published copy of one canonical model must agree; a split means
+    # one section was built from a stale quality table.
+    canonical_fields: dict = {}
+    sections = [out.get("provider_models", [])]
+    sections += [e.get("models", []) for e in out.get("keyless_endpoints", [])]
+    sections += [p.get("models", []) for p in out.get("providers_catalog", [])]
+    for section in sections:
+        for m in section:
+            cid = m.get("canonical_id")
+            if not cid:
+                continue
+            seen_fields = canonical_fields.setdefault(cid, {})
+            for field in ("tier", "quality_score", "coding_rating",
+                          "webdev_rating"):
+                value = m.get(field)
+                if value is None:
+                    continue
+                if field in seen_fields and seen_fields[field] != value:
+                    problems.append(
+                        f"canonical {cid}: {field} {seen_fields[field]!r} "
+                        f"vs {value!r}")
+                seen_fields[field] = value
     return problems
 
 
@@ -399,7 +472,7 @@ def write_catalog(catalog: dict, affiliates: dict) -> None:
                 "identity": m.get("identity") if m.get("identity") in ("verified", "suspect", "unknown") else "unknown",
                 "identity_checked_at": m.get("identity_checked_at"),
                 "identity_attempted_at": m.get("identity_attempted_at"),
-                "identity_notes": m.get("identity_notes"),
+                "identity_notes": dedupe_identity_notes(m.get("identity_notes")),
                 "added_at": m.get("added_at", generated_at),
                 "last_verified": m.get("last_verified"),
                 "latency_ms": m.get("latency_ms"),
@@ -886,7 +959,7 @@ def _router_provider_card(provider: dict, affiliates: dict) -> dict:
             "limits": normalize_limits(m.get("limits")),
             "identity": m.get("identity", "unknown"),
             "identity_checked_at": m.get("identity_checked_at"),
-            "identity_notes": m.get("identity_notes"),
+            "identity_notes": dedupe_identity_notes(m.get("identity_notes")),
             "last_verified": m.get("last_verified"),
             **_health_stamp(m),
             "latency_ms": m.get("latency_ms"),
