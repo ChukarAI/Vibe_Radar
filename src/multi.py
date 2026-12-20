@@ -826,6 +826,25 @@ def _keyless_provider_entries(catalog: dict, now: int) -> list[dict]:
                 else item.get("id") if isinstance(item, dict) else None
                 for item in endpoint.get("models", [])
             ) if isinstance(mid, str)]
+            # Provider stamp from the endpoint's probe evidence: the
+            # tombstone state (models=[]) still probes every sweep,
+            # and that dead/transient answer is provider health a
+            # model-derived stamp cannot see.
+            health = [h for h in (endpoint.get("model_health") or {}).values()
+                      if isinstance(h, dict)
+                      and isinstance(h.get("last_probe_at"), int)
+                      and h.get("last_probe_outcome") in (
+                          "ok", "transient", "auth", "dead")]
+            stamp = {"last_probe_at": None, "last_probe_outcome": None,
+                     "last_probe_ok_at": None}
+            if health:
+                latest = max(health, key=lambda h: (
+                    h["last_probe_at"], h["last_probe_outcome"] == "ok"))
+                stamp["last_probe_at"] = latest["last_probe_at"]
+                stamp["last_probe_outcome"] = latest["last_probe_outcome"]
+                ok_ats = [h["last_probe_at"] for h in health
+                          if h["last_probe_outcome"] == "ok"]
+                stamp["last_probe_ok_at"] = max(ok_ats) if ok_ats else None
             entries.append({
                 "provider_id": "pollinations",
                 "name": "Pollinations",
@@ -838,6 +857,7 @@ def _keyless_provider_entries(catalog: dict, now: int) -> list[dict]:
                 "wire_format": "openai_compat",
                 "verification_status": "live_probed",
                 "last_discovery_at": now,
+                **stamp,
                 "models": models,
             })
     return entries

@@ -123,6 +123,23 @@ class TestProviderHealthStampDerivation(unittest.TestCase):
             "last_probe_ok_at": 80})
 
 
+class TestKeylessTombstoneStamp(unittest.TestCase):
+    def test_pollinations_dead_probe_stamps_provider(self):
+        catalog = {"keyless_endpoints": [{
+            "name": "Pollinations Text", "models": [],
+            "model_health": {"openai-fast": {
+                "last_probe_at": 500, "last_probe_outcome": "dead",
+                "http_status": 400}},
+            "last_verified": 500,
+        }]}
+        entries = multi._keyless_provider_entries(catalog, 600)
+        self.assertEqual(len(entries), 1)
+        self.assertEqual(entries[0]["last_probe_at"], 500)
+        self.assertEqual(entries[0]["last_probe_outcome"], "dead")
+        # Endpoint last_verified is check time, not ok evidence.
+        self.assertIsNone(entries[0]["last_probe_ok_at"])
+
+
 def _catalog_with_provider(provider):
     return {"provider_models": [], "keyless_endpoints": [],
             "providers_catalog": [provider], "daily_free_chain": []}
