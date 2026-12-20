@@ -17,6 +17,18 @@ import re
 _FREE_SUFFIX_RE = re.compile(r"[:\-_ ]?\(?free\)?$")
 
 
+def is_alias_id(model_id: str) -> bool:
+    """OpenRouter-style rolling alias (``~z-ai/glm-latest:free``).
+
+    The ``~`` prefix marks a route that resolves to whatever build is
+    newest upstream, not a pinned model. It stays a real, probeable
+    route, but its canonical_id (``glm-latest``) matches no benchmark
+    row, so it carries no tier/quality while the concrete sibling
+    (``z-ai/glm-5.3:free``) does.
+    """
+    return isinstance(model_id, str) and model_id.startswith("~")
+
+
 def canonical_model_id(model_id: str) -> str:
     s = model_id.strip().lower().lstrip("~")
     if "/" in s:

@@ -28,7 +28,7 @@ from .extractor import (
 from .adapters.base import non_chat_family, role_hint as _derive_role_hint
 from .benchmarks import quality_for
 from .infra import infra_catalog
-from .model_identity import canonical_model_id
+from .model_identity import canonical_model_id, is_alias_id
 
 log = logging.getLogger(__name__)
 
@@ -289,6 +289,40 @@ def _identity_fields(entry: dict, fallback: dict | None = None) -> dict:
     }
 
 
+def daily_free_chain(provider_models: list[dict]) -> list[str]:
+    """Ordered OpenRouter fallback chain, alias-deduped.
+
+    A rolling alias (``~z-ai/glm-latest:free``) resolves to the newest
+    build of a family whose concrete sibling (``z-ai/glm-5.3:free``)
+    is usually already in the chain — live 2026-12-20, 2 of 11 chain
+    slots were such aliases, so a fallback walk would try the same
+    underlying model twice and the alias copy carries no tier/quality
+    (its canonical_id matches no benchmark row). The alias stays in
+    provider_models/providers_catalog as a real route; it only leaves
+    the chain when a concrete same-vendor sibling of its stem is
+    present. An alias with no concrete sibling is the only route to
+    that family and stays.
+    """
+    def parts(model_id: str) -> tuple[str, str]:
+        vendor, _, model = model_id.lstrip("~").partition("/")
+        return vendor, model.removesuffix(":free")
+
+    concrete = [parts(m["id"]) for m in provider_models
+                if not is_alias_id(m.get("id") or "")]
+    chain = []
+    for m in provider_models:
+        model_id = m["id"]
+        if is_alias_id(model_id):
+            vendor, model = parts(model_id)
+            stem = model.removesuffix("-latest")
+            if stem != model and any(
+                    v == vendor and (c == stem or c.startswith(stem + "-"))
+                    for v, c in concrete):
+                continue
+        chain.append(f"openrouter/{model_id}")
+    return chain
+
+
 def audit_catalog(out: dict) -> list[str]:
     """Hard invariants of the published catalog; [] means publishable.
 
@@ -349,6 +383,9 @@ def audit_catalog(out: dict) -> list[str]:
             problems.append(f"{where}: bad identity={m.get('identity')!r}")
         if m.get("role_hint") not in ("chat", "vision", "code"):
             problems.append(f"{where}: bad role_hint={m.get('role_hint')!r}")
+        if m.get("is_alias") is not is_alias_id(m.get("id") or ""):
+            problems.append(f"{where}: is_alias={m.get('is_alias')!r} "
+                            f"disagrees with id")
         ok, total = m.get("probe_ok"), m.get("probe_total")
         if isinstance(ok, int) and isinstance(total, int) \
                 and not (0 <= ok <= total):
@@ -376,9 +413,10 @@ def audit_catalog(out: dict) -> list[str]:
             problems.append(f"provider_models: duplicate {m.get('id')}")
         seen.add(m.get("id"))
         check_model(f"provider_models/{m.get('id')}", m)
-    chain = [f"openrouter/{m['id']}" for m in out.get("provider_models", [])]
+    chain = daily_free_chain(out.get("provider_models", []))
     if out.get("daily_free_chain") != chain:
-        problems.append("daily_free_chain does not match provider_models")
+        problems.append("daily_free_chain does not match provider_models "
+                        "(alias-deduped)")
     for endpoint in out.get("keyless_endpoints", []):
         for m in endpoint.get("models", []):
             check_model(f"keyless/{endpoint.get('name')}/{m.get('id')}", m)
@@ -451,6 +489,7 @@ def write_catalog(catalog: dict, affiliates: dict) -> None:
         provider_models.append({
             **m,
             "canonical_id": canonical_model_id(m["id"]),
+            "is_alias": is_alias_id(m["id"]),
             "free": True,
             "price_micros": 0,
             **_identity_fields(_or_entry_by_id.get(m["id"], {}), m),
@@ -490,6 +529,7 @@ def write_catalog(catalog: dict, affiliates: dict) -> None:
             models.append({
                 "id": mid,
                 "canonical_id": canonical_model_id(mid),
+                "is_alias": is_alias_id(mid),
                 "free": True,
                 "price_micros": 0,
                 "supports_tools": entry.get("supports_tools"),
@@ -539,6 +579,7 @@ def write_catalog(catalog: dict, affiliates: dict) -> None:
                 # Derived at publish time so every entry carries it,
                 # including ones loaded from an older catalog.
                 "canonical_id": canonical_model_id(m["id"]),
+                "is_alias": is_alias_id(m["id"]),
                 "context_length": m.get("context_length", 0),
                 "supports_tools": m.get("supports_tools"),
                 "supports_vision": m.get("supports_vision"),
@@ -606,7 +647,7 @@ def write_catalog(catalog: dict, affiliates: dict) -> None:
         # Vibe Router RemoteCatalog compatibility
         "updated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(generated_at)),
         "providers": providers,
-        "daily_free_chain": [f"openrouter/{m['id']}" for m in provider_models],
+        "daily_free_chain": daily_free_chain(provider_models),
     }
     problems = audit_catalog(out)
     if problems:
@@ -1029,6 +1070,7 @@ def _router_provider_card(provider: dict, affiliates: dict) -> dict:
         models.append({
             "id": m["id"],
             "canonical_id": canonical_model_id(m["id"]),
+            "is_alias": is_alias_id(m["id"]),
             "context_length": m.get("context_length", 0),
             "supports_tools": m.get("supports_tools"),
             "supports_vision": m.get("supports_vision"),

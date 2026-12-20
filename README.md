@@ -139,13 +139,18 @@ Top level: `generated_at`, `updated_at`, `provider_models[]`,
   real-deploy probe has run yet).
 - **`providers[]`** — compact OpenRouter routing view (`id`, `base_url`,
   `models[]` with `context` / `supports_tools` / `role_hint`).
-- **`daily_free_chain[]`** — ordered `openrouter/<model-id>` fallback chain.
+- **`daily_free_chain[]`** — ordered `openrouter/<model-id>` fallback chain,
+  alias-deduped: a rolling alias (`~z-ai/glm-latest:free`) is omitted when a
+  concrete same-vendor sibling (`z-ai/glm-5.3:free`) is already in the chain,
+  so a fallback walk never tries the same underlying model twice. The alias
+  itself stays in `provider_models` / `providers_catalog` as a real route.
 
 Model entries (in `provider_models`, `providers_catalog[].models`, and
 `keyless_endpoints[].models`, as applicable) carry:
 
 - Identity: `id`, `canonical_id` (same underlying model folds to one id across
-  providers), `identity` (`verified` / `suspect` / `unknown`),
+  providers), `is_alias` (`true` for rolling `~vendor/model-latest` routes,
+  which carry no benchmark tier), `identity` (`verified` / `suspect` / `unknown`),
   `identity_checked_at`, `identity_attempted_at`, `identity_notes`,
   `upstream_listed` (fixed-set models
   only: `true`/`false` when the provider's `/models` was fetched, `null` when
