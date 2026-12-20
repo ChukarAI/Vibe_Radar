@@ -826,10 +826,14 @@ def _emit_keyless_endpoint(catalog: dict, spec, entry: dict, now: int) -> None:
         if endpoint.get("name") == spec.keyless_name:
             endpoint["models"] = ids
             endpoint["source"] = "adapter"
+            # Provider scope for publish-time enrichment: model ids
+            # repeat across providers, evidence must not cross over.
+            endpoint["provider_id"] = spec.provider_id
             endpoint["last_verified"] = now
             return
     endpoints.append({
         "name": spec.keyless_name,
+        "provider_id": spec.provider_id,
         "source": "adapter",  # models are live-probed by the adapter
         "base_url": spec.keyless_base_url,
         "check_url": spec.keyless_check_url,

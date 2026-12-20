@@ -34,7 +34,14 @@ def canonical_model_id(model_id: str) -> str:
     s = model_id.strip().lower().lstrip("~")
     if "/" in s:
         s = s.rsplit("/", 1)[-1]
-    s = _FREE_SUFFIX_RE.sub("", s)
+    # Strip repeatedly: double-marked ids exist live
+    # (nvidia/nemotron-3.5-lightning-free:free, deepseek-flash-free:free)
+    # and one pass left a "-free" canonical that split the group.
+    while True:
+        stripped = _FREE_SUFFIX_RE.sub("", s)
+        if stripped == s:
+            break
+        s = stripped
     # Ollama-style size tags (gpt-oss:20b, gemma4:31b) are the same
     # model as the dashed spelling (gpt-oss-20b) elsewhere, and a
     # version dot is the same model as its dash spelling

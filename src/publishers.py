@@ -443,9 +443,29 @@ def audit_catalog(out: dict) -> list[str]:
     if out.get("daily_free_chain") != chain:
         problems.append("daily_free_chain does not match provider_models "
                         "(alias-deduped)")
+    _catalog_entry = {}
+    for provider in out.get("providers_catalog", []):
+        for m in provider.get("models", []):
+            _catalog_entry[(provider.get("provider_id"),
+                            m.get("id"))] = m
     for endpoint in out.get("keyless_endpoints", []):
         for m in endpoint.get("models", []):
             check_model(f"keyless/{endpoint.get('name')}/{m.get('id')}", m)
+            # A keyless copy must carry its OWN provider's evidence;
+            # borrowing another provider's identity/latency for the
+            # same model id is how a suspect route published as
+            # verified (kilo flint-latest, 2026-12-20).
+            entry = _catalog_entry.get(
+                (endpoint.get("provider_id"), m.get("id")))
+            if entry is not None:
+                for field in ("identity", "last_verified",
+                              "latency_ms", "context_length"):
+                    if m.get(field) != entry.get(field):
+                        problems.append(
+                            f"keyless/{endpoint.get('name')}/"
+                            f"{m.get('id')}: {field} {m.get(field)!r} "
+                            f"!= {endpoint.get('provider_id')} entry "
+                            f"{entry.get(field)!r}")
     provider_ids: set = set()
     for provider in out.get("providers_catalog", []):
         pid = provider.get("provider_id")
@@ -534,24 +554,56 @@ def write_catalog(catalog: dict, affiliates: dict) -> None:
             "limits": normalize_limits(m.get("limits")),
         })
     # Keyless endpoints: models as objects (Router contract), enriched
-    # with probe stats from the matching providers_catalog entry.
-    _entry_by_model = {}
+    # with probe stats from the matching providers_catalog entry. The
+    # match MUST be provider-scoped: model ids repeat across providers
+    # (kilo serves the same ids as openrouter, llm7 the same colon tags
+    # as ollama), and an id-only first-match borrowed the other
+    # provider's identity/latency — kilo's suspect flint-latest
+    # published as verified, llm7's verified models as unknown
+    # (2026-12-20 audit). Resolve the endpoint's own provider by
+    # provider_id, then exact base_url, then a model id that exists in
+    # exactly one provider; unresolved means honest unknown, never a
+    # borrowed entry.
+    _entry_by_provider_model = {}
+    _providers_by_id = {}
+    _providers_by_base_url = {}
+    _entry_by_unique_model = {}
     for _provider in catalog.get("providers_catalog", []):
-        if isinstance(_provider, dict):
-            for _m in _provider.get("models", []):
-                if isinstance(_m, dict) and isinstance(_m.get("id"), str):
-                    _entry_by_model.setdefault(_m["id"], _m)
+        if not isinstance(_provider, dict):
+            continue
+        _pid = _provider.get("provider_id")
+        if isinstance(_pid, str):
+            _providers_by_id[_pid] = _provider
+            _base = (_provider.get("base_url") or "").rstrip("/")
+            if _base:
+                _providers_by_base_url.setdefault(_base, _pid)
+        for _m in _provider.get("models", []):
+            if isinstance(_m, dict) and isinstance(_m.get("id"), str):
+                if isinstance(_pid, str):
+                    _entry_by_provider_model[(_pid, _m["id"])] = _m
+                if _m["id"] in _entry_by_unique_model:
+                    _entry_by_unique_model[_m["id"]] = None
+                else:
+                    _entry_by_unique_model[_m["id"]] = _m
     keyless = []
     for endpoint in catalog.get("keyless_endpoints", []):
         if not isinstance(endpoint, dict):
             continue
+        endpoint_pid = endpoint.get("provider_id")
+        if endpoint_pid not in _providers_by_id:
+            endpoint_pid = _providers_by_base_url.get(
+                (endpoint.get("base_url") or "").rstrip("/"))
         models = []
         for item in endpoint.get("models", []):
             mid = item if isinstance(item, str) else (
                 item.get("id") if isinstance(item, dict) else None)
             if not isinstance(mid, str):
                 continue
-            entry = _entry_by_model.get(mid, {})
+            if endpoint_pid:
+                entry = _entry_by_provider_model.get(
+                    (endpoint_pid, mid), {})
+            else:
+                entry = _entry_by_unique_model.get(mid) or {}
             models.append({
                 "id": mid,
                 "canonical_id": canonical_model_id(mid),
@@ -569,7 +621,10 @@ def write_catalog(catalog: dict, affiliates: dict) -> None:
                 **_probe_stats(entry),
                 **quality_for(canonical_model_id(mid)),
             })
-        keyless.append({**endpoint, "models": models})
+        keyless.append({**endpoint,
+                        **({"provider_id": endpoint_pid}
+                           if endpoint_pid else {}),
+                        "models": models})
 
     # Vibe Router RemoteCatalog schema (consumed by sync_remote_catalog).
     providers = []
