@@ -38,7 +38,8 @@ class TokenHarborAdapter(OpenAICompatAdapter):
             key_env="TOKENHARBOR_API_KEY",
             default_billing=dict(_FREE_BILLING),
 
-            default_limits={"limit_basis": "credits", "rpm": 60, "reset_window": "rolling 7d", "limit_source": "docs"},
+            default_limits={"limit_basis": "credits", "rpm": 60, "rph": 1800, "reset_window": "rolling 7d", "limit_source": "docs",
+                            "limit_note": "rate caps per account (100 rpm / 3000 per hour per IP); free allowance is a rolling 7d value pool, amount unpublished"},
         )
         super().__init__(
             spec,
@@ -456,7 +457,8 @@ class KiloAdapter(OpenAICompatAdapter):
             keyless_check_url="https://api.kilo.ai/api/gateway/models",
             default_billing=dict(_FREE_BILLING),
 
-            default_limits={"limit_basis": "requests", "reset_window": "hourly", "limit_source": "docs"},
+            default_limits={"limit_basis": "requests", "rph": 200, "reset_window": "hourly", "limit_source": "docs",
+                            "limit_note": "200 req/hour per IP anonymous (docs); signed-in per-account numeric unpublished"},
         )
         super().__init__(
             spec,

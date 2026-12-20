@@ -183,7 +183,12 @@ def cap_social(text: str) -> str:
 _OFFER_TYPES = ("free_tier", "free_credits", "discount", "trial")
 _LIMIT_BASES = ("requests", "tokens", "both", "credits", "unknown")
 _LIMIT_SOURCES = ("docs", "reported", "measured")
-_LIMIT_INT_FIELDS = ("rpm", "rpd", "rpw", "rpmo", "tpm", "tpd", "tpw", "tpmo", "concurrency")
+# rph: requests/hour (Kilo/TokenHarbor publish hourly caps, no daily cap —
+# never derive rpd from it). grant_tokens_total: one-time token grant
+# (Dahl/Atria signup pool), not a periodic cap.
+_LIMIT_INT_FIELDS = ("rpm", "rph", "rpd", "rpw", "rpmo",
+                     "tpm", "tpd", "tpw", "tpmo", "concurrency",
+                     "grant_tokens_total")
 
 
 def default_billing() -> dict:
@@ -203,6 +208,7 @@ def default_limits() -> dict:
         limits[field] = None
     limits["reset_window"] = None
     limits["limit_source"] = None
+    limits["limit_note"] = None
     return limits
 
 
@@ -295,6 +301,9 @@ def normalize_limits(raw) -> dict:
     limits["reset_window"] = _str_or_none(raw.get("reset_window"), 60)
     if raw.get("limit_source") in _LIMIT_SOURCES:
         limits["limit_source"] = raw["limit_source"]
+    # Scope qualifier the numbers alone cannot carry (e.g. Kilo's hourly
+    # cap is documented for anonymous per-IP callers only).
+    limits["limit_note"] = _str_or_none(raw.get("limit_note"), 160)
     return limits
 
 
@@ -514,8 +523,9 @@ _SYSTEM = (
     "'$1 credit without a card' vs '$50 with a card'; '50 requests/day free' "
     "vs '1000/day with a $10 deposit'), each with a short condition label and "
     "its stated credits_usd / rpm / rpd (null when unstated).\n"
-    "- limits: numeric rate limits only when stated — rpm, rpd, rpw (per "
-    "week), rpmo (per month), tpm, tpd, tpw, tpmo, concurrency. limit_basis: "
+    "- limits: numeric rate limits only when stated — rpm, rph (per hour), "
+    "rpd, rpw (per week), rpmo (per month), tpm, tpd, tpw, tpmo, "
+    "concurrency, grant_tokens_total (one-time token grant). limit_basis: "
     "requests | tokens | both | credits | unknown. reset_window: e.g. "
     "rolling_24h, utc_midnight, monthly, or null. limit_source: docs when "
     "taken from an official page excerpt, reported when stated in the post, "
@@ -557,6 +567,7 @@ _LIMITS_SCHEMA = {
         "limit_basis": {"type": "string", "enum": list(_LIMIT_BASES)},
         **{field: _NULLABLE_INT for field in _LIMIT_INT_FIELDS},
         "reset_window": _NULLABLE_STR,
+        "limit_note": _NULLABLE_STR,
         "limit_source": {"type": "string", "nullable": True, "enum": list(_LIMIT_SOURCES)},
     },
 }

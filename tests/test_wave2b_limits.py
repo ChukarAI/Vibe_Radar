@@ -61,6 +61,48 @@ class Wave2bLimits(unittest.TestCase):
 
 
 
+    def test_hourly_caps_and_one_time_grants(self):
+        # 2026-12-20: rph/grant_tokens_total/limit_note additive fields for
+        # docs-verified numbers the periodic schema could not carry.
+        kilo = limits("kilo")  # docs: 200/hour/IP anonymous only
+        assert kilo["rph"] == 200 and kilo["rpd"] is None  # never derive rpd
+        assert "anonymous" in kilo["limit_note"]
+        assert "unpublished" in kilo["limit_note"]  # signed-in numeric
+        harbor = limits("tokenharbor")
+        assert harbor["rpm"] == 60 and harbor["rph"] == 1800
+        dahl = limits("dahl")  # docs: 100M one-time signup grant
+        assert dahl["grant_tokens_total"] == 100000000
+        assert dahl["tpd"] is None and dahl["limit_source"] == "docs"
+        atria = limits("atria")  # reported only, never docs
+        assert atria["grant_tokens_total"] == 100000000
+        assert atria["limit_source"] == "reported"
+        for pid in ("gemini", "zai", "llm7", "cline"):
+            assert limits(pid)["rph"] is None, pid
+            assert limits(pid)["grant_tokens_total"] is None, pid
+
+
+
+    def test_limits_audit_rejects_bad_values(self):
+        from src.publishers import audit_catalog
+        base = {"id": "x", "canonical_id": "x", "free": True,
+                "price_micros": 0, "context_length": 0,
+                "supports_tools": None, "supports_vision": None,
+                "upstream_listed": None, "identity": "unknown",
+                "role_hint": "chat", "is_alias": False,
+                "last_probe_at": None, "last_probe_outcome": None}
+        good = {"provider_models": [dict(base, limits={
+            "rph": 200, "grant_tokens_total": 100, "limit_note": "anon"})],
+            "daily_free_chain": ["openrouter/x"]}
+        assert audit_catalog(good) == []
+        bad = {"provider_models": [dict(base, limits={"rph": -1})],
+               "daily_free_chain": ["openrouter/x"]}
+        assert any("limits.rph" in p for p in audit_catalog(bad))
+        bad2 = {"provider_models": [dict(base, limits={"limit_note": 5})],
+                "daily_free_chain": ["openrouter/x"]}
+        assert any("limit_note" in p for p in audit_catalog(bad2))
+
+
+
     def test_cline_free_not_via_api(self):
         # Docs 2026-12-16: free usage is IDE/CLI only.
         assert SPECS["cline"].access_section == "credits_only"

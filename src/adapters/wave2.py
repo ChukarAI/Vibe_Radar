@@ -362,7 +362,8 @@ class AtriaAdapter(OpenAICompatAdapter):
             keyless_fallback=True,
             default_billing=dict(_FREE_BILLING),
 
-            default_limits={"limit_basis": "tokens", "limit_source": "reported"},
+            default_limits={"limit_basis": "tokens", "grant_tokens_total": 100000000, "limit_source": "reported",
+                            "limit_note": "reported one-time grant per account; official numeric limits unpublished"},
         )
         super().__init__(
             spec,

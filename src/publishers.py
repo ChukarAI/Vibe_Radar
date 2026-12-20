@@ -147,13 +147,16 @@ def limits_highlights(limits) -> list[str]:
     limits = limits if isinstance(limits, dict) else {}
     out = []
     for field, label in (
-        ("rpm", "RPM"), ("rpd", "RPD"), ("rpw", "RPW"), ("rpmo", "RP/MO"),
+        ("rpm", "RPM"), ("rph", "REQ/H"), ("rpd", "RPD"), ("rpw", "RPW"), ("rpmo", "RP/MO"),
         ("tpm", "TPM"), ("tpd", "TPD"), ("tpw", "TPW"), ("tpmo", "TP/MO"),
         ("concurrency", "CONC"),
     ):
         value = limits.get(field)
         if isinstance(value, int) and not isinstance(value, bool):
             out.append(f"{value} {label}")
+    grant = limits.get("grant_tokens_total")
+    if isinstance(grant, int) and not isinstance(grant, bool):
+        out.append(f"{grant} grant tokens (one-time)")
     if limits.get("reset_window"):
         out.append(f"reset: {limits['reset_window']}")
     return out
@@ -383,6 +386,23 @@ def audit_catalog(out: dict) -> list[str]:
             problems.append(f"{where}: bad identity={m.get('identity')!r}")
         if m.get("role_hint") not in ("chat", "vision", "code"):
             problems.append(f"{where}: bad role_hint={m.get('role_hint')!r}")
+        limits = m.get("limits")
+        if limits is not None:
+            if not isinstance(limits, dict):
+                problems.append(f"{where}: limits not a dict")
+            else:
+                for field in ("rpm", "rph", "rpd", "rpw", "rpmo", "tpm",
+                              "tpd", "tpw", "tpmo", "concurrency",
+                              "grant_tokens_total"):
+                    value = limits.get(field)
+                    if value is not None and (
+                            not isinstance(value, int)
+                            or isinstance(value, bool) or value < 0):
+                        problems.append(
+                            f"{where}: bad limits.{field}={value!r}")
+                note = limits.get("limit_note")
+                if note is not None and not isinstance(note, str):
+                    problems.append(f"{where}: bad limits.limit_note")
         if m.get("is_alias") is not is_alias_id(m.get("id") or ""):
             problems.append(f"{where}: is_alias={m.get('is_alias')!r} "
                             f"disagrees with id")

@@ -161,7 +161,8 @@ class DahlAdapter(CatalogOnlyAdapter):
             probe_mode="catalog_only",
             default_billing={"offer_type": "free_credits"},
 
-            default_limits={"limit_basis": "tokens", "limit_source": "docs"},
+            default_limits={"limit_basis": "tokens", "grant_tokens_total": 100000000, "limit_source": "docs",
+                            "limit_note": "one-time signup grant per account pool; expires after 7 idle days; no periodic cap published"},
             default_tiers=[{
                 "condition": "Signup token pool (100M tokens, burns after 7 idle days)",
                 "credits_usd": None, "rpm": None, "rpd": None, "notes": None,

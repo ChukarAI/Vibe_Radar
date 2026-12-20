@@ -160,7 +160,11 @@ Model entries (in `provider_models`, `providers_catalog[].models`, and
   `role_hint` (`chat` / `vision` / `code`, derived from the model id).
 - Pricing/access: `free`, `price_micros`, `billing`
   (`offer_type`, `requires_card`, `requires_deposit`, …), `limits`
-  (`rpm`/`rpd`/`tpm`/`tpd`/…, `limit_source`), `tiers[]`.
+  (`rpm`/`rph`/`rpd`/`rpw`/`rpmo`/`tpm`/`tpd`/`tpw`/`tpmo`/`concurrency`,
+  `grant_tokens_total` for a one-time token grant, `reset_window`,
+  `limit_source`, and `limit_note` for scope the numbers cannot carry —
+  e.g. an hourly cap documented for anonymous per-IP callers only),
+  `tiers[]`.
 - Health, from real probes: `last_verified`, `last_probe_at`,
   `last_probe_outcome` (`ok` / `transient` / `auth` / `dead`),
   `probe_ok`, `probe_total`, `success_rate`, `latency_ms`, `latency_p50_ms`,
