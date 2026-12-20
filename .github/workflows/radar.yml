@@ -65,6 +65,8 @@ jobs:
           ATRIA_API_KEY: ${{ secrets.ATRIA_API_KEY }}
           BAI_API_KEY: ${{ secrets.BAI_API_KEY }}
           ORCAROUTER_API_KEY: ${{ secrets.ORCA_API_KEY }}
+          EMPERO_API_KEY: ${{ secrets.EMPERO_API_KEY }}
+          AIMLAPI_API_KEY: ${{ secrets.AIMLAPI_API_KEY }}
           SAMBANOVA_API_KEY: ${{ secrets.SAMBANOVA_API_KEY }}
           OLLAMA_API_KEY: ${{ secrets.OLLAMA_API_KEY }}
           BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}

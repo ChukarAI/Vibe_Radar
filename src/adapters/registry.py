@@ -36,6 +36,7 @@ from .wave2 import (
     SiliconFlowAdapter,
 )
 from .wave3 import GeminiAdapter, SeaLionAdapter, TyphoonAdapter
+from .wave4 import AimlApiAdapter, EmperoAdapter
 
 
 def build_adapters() -> list:
@@ -65,6 +66,9 @@ def build_adapters() -> list:
         GeminiAdapter(),
         SeaLionAdapter(),
         TyphoonAdapter(),
+        # Wave 4 — screenshot checks 2026-12-21
+        EmperoAdapter(),
+        AimlApiAdapter(),
         # B.AI rotating-promo watch
         BaiPromoWatchAdapter(),
         # Zero-spend Offers — catalog sync only, never probed

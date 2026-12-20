@@ -157,6 +157,8 @@ DOMAIN_ALLOWLIST = [
     "tokenrouter.com",
     "aihubmix.com",
     "orcarouter.ai",
+    "empero.org",
+    "aimlapi.com",
     "tokenra.io",
     "dahl.global",
     "github.com",
@@ -244,6 +246,9 @@ TRUST_TIERS = {
     "typhoon": "A",
     # Wave 3 (Mohmmad-approved, Round C)
     "gemini": "A",
+    # Wave 4 (screenshot checks 2026-12-21): gateways, proving
+    "empero": "B",
+    "aimlapi": "B",
 }
 
 # Additive category on catalog/directory/feed items. The first category is

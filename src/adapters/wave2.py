@@ -310,11 +310,27 @@ class SiliconFlowAdapter(OpenAICompatAdapter):
 
 
 class NaraRouterAdapter(OpenAICompatAdapter):
-    """Free marker = -free suffix. Live-verified 2026-12-17: /v1/models
-    returns the whole 40-model catalog (not just the free set, contrary
-    to the original entitlement assumption); paid ids answer 402 and
-    some -free ids are top-up-tier gated (403) — the probe classifies
-    those dead per-model. Documented plan facts attach to every model."""
+    """Free marker = -free suffix OR both IDR prices zero. Live-verified
+    2026-12-17: /v1/models returns the whole 40-model catalog (not just
+    the free set, contrary to the original entitlement assumption);
+    paid ids answer 402 and some -free ids are top-up-tier gated (403)
+    — the probe classifies those dead per-model. The both-zero arm was
+    added 2026-12-21 for the mistral-5-0-nano promo (20B-token shared
+    pool, redeem-code activation): it is the only both-zero row (a few
+    rows price output 0 with paid input, so both fields must be present
+    and zero), it self-expires if a price returns when the pool ends,
+    and until the account redeems, the probe answers 402
+    payment_required, which payload_outcome classifies dead per-model
+    (unpublished, dead-memory 48h, no provider auth-hold). Documented
+    plan facts attach to every model."""
+
+    @staticmethod
+    def _is_free(raw: dict) -> bool:
+        mid = raw.get("id")
+        if isinstance(mid, str) and mid.endswith("-free"):
+            return True
+        return (_num(raw.get("input_idr_per_1m")) == 0
+                and _num(raw.get("output_idr_per_1m")) == 0)
 
     def __init__(self):
         spec = ProviderSpec(
@@ -340,8 +356,7 @@ class NaraRouterAdapter(OpenAICompatAdapter):
             spec,
             "https://router.bynara.id/v1/models",
             "https://router.bynara.id/v1/chat/completions",
-            lambda raw: isinstance(raw.get("id"), str)
-            and raw["id"].endswith("-free"),
+            self._is_free,
         )
 
 
