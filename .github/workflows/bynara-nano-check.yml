@@ -1,0 +1,55 @@
+name: byNara Nano Check (temporary)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Probe mistral-5-0-nano with existing key
+        env:
+          BYNARA_API_KEY: ${{ secrets.BYNARA_API_KEY }}
+        run: |
+          python3 - <<'PYEOF'
+          import json, os, urllib.request, urllib.error
+          key = os.environ.get("BYNARA_API_KEY", "")
+          print("PROBE_RESULT key_present", bool(key), "key_len", len(key))
+          def call(method, path, body=None):
+              req = urllib.request.Request(
+                  "https://router.bynara.id" + path,
+                  data=json.dumps(body).encode() if body else None,
+                  method=method)
+              req.add_header("Authorization", "Bearer " + key)
+              req.add_header("Content-Type", "application/json")
+              req.add_header("User-Agent", "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/126.0.0.0 Safari/537.36")
+              try:
+                  with urllib.request.urlopen(req, timeout=30) as resp:
+                      return resp.status, json.loads(resp.read() or b"{}")
+              except urllib.error.HTTPError as e:
+                  try:
+                      return e.code, json.loads(e.read() or b"{}")
+                  except Exception:
+                      return e.code, {}
+          status, payload = call("GET", "/v1/models")
+          rows = payload.get("data", []) if isinstance(payload, dict) else []
+          nano = [r for r in rows if r.get("id") == "mistral-5-0-nano"]
+          print("PROBE_RESULT models_status", status, "count", len(rows),
+                "nano_rows", len(nano),
+                "nano_prices", [(r.get("input_idr_per_1m"), r.get("output_idr_per_1m")) for r in nano])
+          status, payload = call("POST", "/v1/chat/completions", {
+              "model": "mistral-5-0-nano", "max_tokens": 5,
+              "messages": [{"role": "user", "content": "ping"}]})
+          echoed = payload.get("model") if isinstance(payload, dict) else None
+          err = payload.get("error") if isinstance(payload, dict) else None
+          detail = ""
+          if isinstance(err, dict):
+              detail = str(err.get("code") or err.get("type") or "") + " " + str(err.get("message") or "")[:200]
+          elif isinstance(payload, dict) and payload.get("message"):
+              detail = str(payload.get("message"))[:200]
+          print("PROBE_RESULT chat_status", status, "echoed", echoed, "detail", detail)
+          PYEOF
