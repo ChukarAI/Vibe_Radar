@@ -1,5 +1,5 @@
 {
-  "generated_at": 1797775193,
+  "generated_at": 1797778670,
   "provider_models": [
     {
       "id": "google/gemma-4-26b-a4b-it:free",
@@ -12,7 +12,7 @@
       "summary": "Google: Gemma 4 26B A4B  (free) is now free on OpenRouter (262,144 ctx, tools: yes).",
       "added_at": 1797678796,
       "last_verified": 1797678791,
-      "last_probe_at": 1797775140,
+      "last_probe_at": 1797778645,
       "last_probe_outcome": "transient",
       "billing": {
         "offer_type": "free_tier",
@@ -62,7 +62,7 @@
       "identity_attempted_at": null,
       "identity_notes": null,
       "probe_ok": 0,
-      "probe_total": 1,
+      "probe_total": 2,
       "upstream_listed": null,
       "role_hint": "chat",
       "latency_ms": null,
@@ -79,7 +79,7 @@
       "summary": "Google: Gemma 4 31B (free) is now free on OpenRouter (262,144 ctx, tools: yes).",
       "added_at": 1797678796,
       "last_verified": 1797678792,
-      "last_probe_at": 1797775140,
+      "last_probe_at": 1797778646,
       "last_probe_outcome": "transient",
       "billing": {
         "offer_type": "free_tier",
@@ -129,7 +129,7 @@
       "identity_attempted_at": null,
       "identity_notes": null,
       "probe_ok": 0,
-      "probe_total": 1,
+      "probe_total": 2,
       "upstream_listed": null,
       "role_hint": "chat",
       "latency_ms": null,
@@ -1020,7 +1020,7 @@
       ],
       "notes": "Keyless free models via Kilo Gateway; an optional API key raises limits.",
       "added_at": 1796200728,
-      "last_verified": 1797775145,
+      "last_verified": 1797778647,
       "source": "adapter",
       "provider_id": "kilo"
     },
@@ -1128,7 +1128,7 @@
       ],
       "notes": "Keyless free models via LLM7; an optional API key raises limits.",
       "added_at": 1797374305,
-      "last_verified": 1797775145,
+      "last_verified": 1797778647,
       "source": "adapter",
       "provider_id": "llm7"
     },
@@ -1147,12 +1147,12 @@
       },
       "model_health": {
         "openai-fast": {
-          "last_probe_at": 1797775145,
+          "last_probe_at": 1797778647,
           "last_probe_outcome": "dead",
           "http_status": 400
         }
       },
-      "last_verified": 1797775145,
+      "last_verified": 1797778647,
       "provider_id": "pollinations"
     }
   ],
@@ -1170,7 +1170,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1797775145,
+      "last_discovery_at": 1797778647,
       "models": [
         {
           "id": "gpt-oss-120b",
@@ -1373,7 +1373,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1797775145,
+      "last_discovery_at": 1797778647,
       "models": [
         {
           "id": "google/gemma-4-26b-a4b-it:free",
@@ -1824,7 +1824,7 @@
       "category": "llm_api",
       "wire_format": "cloudflare_workers_ai",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797775145,
+      "last_discovery_at": 1797778647,
       "models": [
         {
           "id": "@cf/aisingapore/gemma-sea-lion-v4-27b-it",
@@ -3207,7 +3207,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797775145,
+      "last_discovery_at": 1797778647,
       "models": [
         {
           "id": "gemini-3.1-flash-lite",
@@ -3536,7 +3536,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797775145,
+      "last_discovery_at": 1797778647,
       "models": [
         {
           "id": "allam-2-7b",
@@ -3817,7 +3817,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797775145,
+      "last_discovery_at": 1797778647,
       "models": []
     },
     {
@@ -3833,7 +3833,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797775145,
+      "last_discovery_at": 1797778647,
       "models": [
         {
           "id": "nvidia/ising-calibration-1.5-31b",
@@ -4426,7 +4426,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1797775145,
+      "last_discovery_at": 1797778647,
       "models": [
         {
           "id": "beam",
@@ -6241,7 +6241,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797775145,
+      "last_discovery_at": 1797778647,
       "models": [
         {
           "id": "google/gemma-4-26b-a4b-it:free",
@@ -6289,8 +6289,8 @@
           "latency_measured_at": null,
           "latency_samples": [],
           "probe_ok": 0,
-          "probe_total": 1,
-          "last_probe_at": 1797775140,
+          "probe_total": 2,
+          "last_probe_at": 1797778645,
           "last_probe_outcome": "transient",
           "free": true,
           "price_micros": 0,
@@ -6351,8 +6351,8 @@
           "latency_measured_at": null,
           "latency_samples": [],
           "probe_ok": 0,
-          "probe_total": 1,
-          "last_probe_at": 1797775140,
+          "probe_total": 2,
+          "last_probe_at": 1797778646,
           "last_probe_outcome": "transient",
           "free": true,
           "price_micros": 0,
@@ -6970,7 +6970,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1797775145,
+      "last_discovery_at": 1797778647,
       "models": [
         {
           "id": "GLM-5.3",
@@ -7235,7 +7235,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797775145,
+      "last_discovery_at": 1797778647,
       "models": [
         {
           "id": "aisingapore/Llama-SEA-LION-v3.5-70B-R",
@@ -7284,7 +7284,7 @@
           "latency_samples": [],
           "probe_ok": 0,
           "probe_total": 0,
-          "last_probe_at": 1797775145,
+          "last_probe_at": 1797778647,
           "last_probe_outcome": "auth",
           "free": true,
           "price_micros": 0,
@@ -7379,7 +7379,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1797775145,
+      "last_discovery_at": 1797778647,
       "models": [
         {
           "id": "typhoon-v2.1-12b-instruct",
@@ -7520,7 +7520,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797775145,
+      "last_discovery_at": 1797778647,
       "models": [
         {
           "id": "glm-4.5-flash",
@@ -7690,26 +7690,27 @@
             "limit_note": null
           },
           "identity": "verified",
-          "identity_checked_at": 1797689889,
+          "identity_checked_at": 1797778647,
           "identity_attempted_at": null,
           "identity_notes": null,
           "added_at": 1797601758,
-          "last_verified": 1797689889,
-          "latency_ms": 9947,
-          "latency_measured_at": 1797689889,
+          "last_verified": 1797778647,
+          "latency_ms": 807,
+          "latency_measured_at": 1797778647,
           "latency_samples": [
             950,
-            9947
+            9947,
+            807
           ],
-          "probe_ok": 2,
-          "probe_total": 4,
-          "last_probe_at": 1797689889,
+          "probe_ok": 3,
+          "probe_total": 5,
+          "last_probe_at": 1797778647,
           "last_probe_outcome": "ok",
           "free": true,
           "price_micros": 0,
-          "latency_p50_ms": 5448,
-          "samples": 2,
-          "success_rate": 0.5,
+          "latency_p50_ms": 950,
+          "samples": 3,
+          "success_rate": 0.6,
           "tier": "standard",
           "quality_score": 0.4495,
           "quality_source": "lmarena:text_style_control/overall@2026-12-18",
@@ -7733,7 +7734,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1797775145,
+      "last_discovery_at": 1797778647,
       "models": [
         {
           "id": "agents-a1-free",
@@ -10168,7 +10169,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1797775145,
+      "last_discovery_at": 1797778647,
       "models": []
     },
     {
@@ -10184,7 +10185,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1797775145,
+      "last_discovery_at": 1797778647,
       "models": [
         {
           "id": "Atria-Dawn",
@@ -10263,7 +10264,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797775145,
+      "last_discovery_at": 1797778647,
       "models": []
     },
     {
@@ -10279,7 +10280,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1797775145,
+      "last_discovery_at": 1797778647,
       "models": [
         {
           "id": "auto:free",
@@ -10854,7 +10855,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1797775145,
+      "last_discovery_at": 1797778647,
       "models": [
         {
           "id": "MiniMaxAI/MiniMax-M2.7",
@@ -11081,8 +11082,72 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797775145,
+      "last_discovery_at": 1797778647,
       "models": [
+        {
+          "id": "glm-4-6v-flash:free",
+          "canonical_id": "glm-4-6v-flash",
+          "is_alias": false,
+          "context_length": 128000,
+          "supports_tools": false,
+          "supports_vision": true,
+          "upstream_listed": null,
+          "role_hint": "chat",
+          "category": "llm_api",
+          "billing": {
+            "offer_type": "free_tier",
+            "requires_card": false,
+            "requires_deposit": false,
+            "deposit_amount_usd": null,
+            "discount_percent": null,
+            "promo_code": null
+          },
+          "tiers": [],
+          "limits": {
+            "limit_basis": "requests",
+            "rpm": 5,
+            "rph": null,
+            "rpd": 50,
+            "rpw": null,
+            "rpmo": null,
+            "tpm": null,
+            "tpd": null,
+            "tpw": null,
+            "tpmo": null,
+            "concurrency": null,
+            "grant_tokens_total": null,
+            "reset_window": "daily",
+            "limit_source": "docs",
+            "limit_note": null
+          },
+          "identity": "verified",
+          "identity_checked_at": 1797778647,
+          "identity_attempted_at": null,
+          "identity_notes": null,
+          "added_at": 1797778647,
+          "last_verified": 1797778647,
+          "latency_ms": 916,
+          "latency_measured_at": 1797778647,
+          "latency_samples": [
+            916
+          ],
+          "probe_ok": 1,
+          "probe_total": 1,
+          "last_probe_at": 1797778647,
+          "last_probe_outcome": "ok",
+          "free": true,
+          "price_micros": 0,
+          "latency_p50_ms": 916,
+          "samples": 1,
+          "success_rate": 1.0,
+          "tier": null,
+          "quality_score": null,
+          "quality_source": null,
+          "coding_rating": null,
+          "coding_source": null,
+          "webdev_rating": null,
+          "webdev_source": null
+        },
         {
           "id": "glm-4-7-flash:free",
           "canonical_id": "glm-4-7-flash",
@@ -11553,7 +11618,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797775145,
+      "last_discovery_at": 1797778647,
       "models": [
         {
           "id": "kilo-auto/free",
@@ -12030,7 +12095,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797775145,
+      "last_discovery_at": 1797778647,
       "models": [
         {
           "id": "gemma4:31b",
@@ -12244,7 +12309,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797775145,
+      "last_discovery_at": 1797778647,
       "models": [
         {
           "id": "glm-5.3-flash-free",
@@ -12393,7 +12458,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797775145,
+      "last_discovery_at": 1797778647,
       "models": []
     },
     {
@@ -12409,7 +12474,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797775145,
+      "last_discovery_at": 1797778647,
       "models": []
     },
     {
@@ -12425,7 +12490,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797775145,
+      "last_discovery_at": 1797778647,
       "models": [
         {
           "id": "google/gemma-4-31b-it",
@@ -12640,7 +12705,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797775145,
+      "last_discovery_at": 1797778647,
       "models": [
         {
           "id": "deepseek-v4-flash:free",
@@ -12855,7 +12920,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1797775145,
+      "last_discovery_at": 1797778647,
       "models": []
     },
     {
@@ -13339,7 +13404,7 @@
       "verification": "researched_unverified"
     }
   ],
-  "updated_at": "2026-12-20T13:59:53Z",
+  "updated_at": "2026-12-20T14:57:50Z",
   "providers": [
     {
       "id": "openrouter",

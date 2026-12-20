@@ -83,8 +83,10 @@
     "hn:50971917": 1797731750,
     "hn:50972232": 1797731750,
     "hn:50973627": 1797752848,
+    "hn:50975589": 1797778645,
     "hn:50975620": 1797775139,
     "hn:50976529": 1797775139,
+    "hn:50977428": 1797778645,
     "rss:cloudflare:https://blog.cloudflare.com/1111-withdrawal-from-belgium/": 1797646388,
     "rss:cloudflare:https://blog.cloudflare.com/ai-discovery/": 1797649568,
     "rss:cloudflare:https://blog.cloudflare.com/bgp-during-rpki-outage/": 1797636798,
@@ -318,9 +320,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1797775145,
+      "last_promo_at": 1797778647,
       "pending": [],
-      "promo_cursor": 47,
+      "promo_cursor": 51,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -416,16 +418,11 @@
       "last_canary_at": 0,
       "last_promo_at": 0,
       "pending": [
-        "glm-4-6v-flash:free",
         "nemotron-3-ultra-550b-a55b:free"
       ],
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {
-        "glm-4-6v-flash:free": [
-          2,
-          1797775145
-        ],
         "nemotron-3-ultra-550b-a55b:free": [
           2,
           1797775145
@@ -690,7 +687,7 @@
     }
   },
   "strikes": {
-    "google/gemma-4-26b-a4b-it:free": 1,
-    "google/gemma-4-31b-it:free": 1
+    "google/gemma-4-26b-a4b-it:free": 2,
+    "google/gemma-4-31b-it:free": 2
   }
 }
