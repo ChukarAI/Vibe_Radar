@@ -314,9 +314,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1797734809,
+      "last_promo_at": 1797742610,
       "pending": [],
-      "promo_cursor": 27,
+      "promo_cursor": 31,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -414,7 +414,20 @@
       "pending": [],
       "promo_cursor": 0,
       "snapshot_taken": true,
-      "strikes": {}
+      "strikes": {
+        "glm-4-7-flash:free": [
+          1,
+          1797742610
+        ],
+        "laguna-xs-2-1:free": [
+          1,
+          1797742610
+        ],
+        "nemotron-3-5-super-vl:free": [
+          1,
+          1797742610
+        ]
+      }
     },
     "kilo": {
       "auth_holds": {},
@@ -428,8 +441,8 @@
       "snapshot_taken": true,
       "strikes": {
         "nvidia/nemotron-3-ultra-550b-a55b:free": [
-          1,
-          1797731751
+          2,
+          1797742610
         ],
         "scaledown/toolcall-fast:free": [
           3,
@@ -496,6 +509,7 @@
       "last_canary_at": 0,
       "last_promo_at": 0,
       "pending": [
+        "minimaxai/minimax-m3.1-flash",
         "nvidia/nemotron-3.5-bolt-e4b",
         "z-ai/glm-5.3-flash"
       ],
@@ -503,8 +517,8 @@
       "snapshot_taken": true,
       "strikes": {
         "minimaxai/minimax-m3.1-flash": [
-          2,
-          1797731751
+          1,
+          1797742610
         ],
         "moonshotai/kimi-k3.1-pro": [
           3,
@@ -515,16 +529,16 @@
           1797646390
         ],
         "nvidia/nemotron-3.5-bolt-e4b": [
-          2,
-          1797731751
+          3,
+          1797742610
         ],
         "stepfun-ai/step-5-preview": [
           3,
           1797650236
         ],
         "z-ai/glm-5.3-flash": [
-          2,
-          1797731751
+          3,
+          1797742610
         ]
       }
     },
@@ -578,8 +592,8 @@
       "snapshot_taken": true,
       "strikes": {
         "nvidia/nemotron-3-ultra-550b-a55b": [
-          1,
-          1797731751
+          2,
+          1797742610
         ]
       }
     },
@@ -672,5 +686,7 @@
       "strikes": {}
     }
   },
-  "strikes": {}
+  "strikes": {
+    "prime-intellect/intellect-4:free": 1
+  }
 }
