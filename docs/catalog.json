@@ -1,5 +1,5 @@
 {
-  "generated_at": 1797742689,
+  "generated_at": 1797752891,
   "provider_models": [
     {
       "id": "google/gemma-4-26b-a4b-it:free",
@@ -27,6 +27,7 @@
       "limits": {
         "limit_basis": "requests",
         "rpm": 20,
+        "rph": null,
         "rpd": 50,
         "rpw": null,
         "rpmo": null,
@@ -35,8 +36,10 @@
         "tpw": null,
         "tpmo": null,
         "concurrency": null,
+        "grant_tokens_total": null,
         "reset_window": "daily 00:00 UTC",
-        "limit_source": "docs"
+        "limit_source": "docs",
+        "limit_note": null
       },
       "canonical_id": "gemma-4-26b-a4b-it",
       "free": true,
@@ -91,6 +94,7 @@
       "limits": {
         "limit_basis": "requests",
         "rpm": 20,
+        "rph": null,
         "rpd": 50,
         "rpw": null,
         "rpmo": null,
@@ -99,8 +103,10 @@
         "tpw": null,
         "tpmo": null,
         "concurrency": null,
+        "grant_tokens_total": null,
         "reset_window": "daily 00:00 UTC",
-        "limit_source": "docs"
+        "limit_source": "docs",
+        "limit_note": null
       },
       "canonical_id": "gemma-4-31b-it",
       "free": true,
@@ -152,6 +158,7 @@
       "limits": {
         "limit_basis": "requests",
         "rpm": 20,
+        "rph": null,
         "rpd": 50,
         "rpw": null,
         "rpmo": null,
@@ -160,8 +167,10 @@
         "tpw": null,
         "tpmo": null,
         "concurrency": null,
+        "grant_tokens_total": null,
         "reset_window": "daily 00:00 UTC",
-        "limit_source": "docs"
+        "limit_source": "docs",
+        "limit_note": null
       },
       "category": "llm_api",
       "direct_url": "https://openrouter.ai/liquid/lfm-3-1.7b:free",
@@ -222,6 +231,7 @@
       "limits": {
         "limit_basis": "requests",
         "rpm": 20,
+        "rph": null,
         "rpd": 50,
         "rpw": null,
         "rpmo": null,
@@ -230,8 +240,10 @@
         "tpw": null,
         "tpmo": null,
         "concurrency": null,
+        "grant_tokens_total": null,
         "reset_window": "daily 00:00 UTC",
-        "limit_source": "docs"
+        "limit_source": "docs",
+        "limit_note": null
       },
       "direct_url": "https://openrouter.ai/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
       "has_affiliate": false,
@@ -292,6 +304,7 @@
       "limits": {
         "limit_basis": "requests",
         "rpm": 20,
+        "rph": null,
         "rpd": 50,
         "rpw": null,
         "rpmo": null,
@@ -300,8 +313,10 @@
         "tpw": null,
         "tpmo": null,
         "concurrency": null,
+        "grant_tokens_total": null,
         "reset_window": "daily 00:00 UTC",
-        "limit_source": "docs"
+        "limit_source": "docs",
+        "limit_note": null
       },
       "direct_url": "https://openrouter.ai/nvidia/nemotron-3.5-lightning:free",
       "has_affiliate": false,
@@ -362,6 +377,7 @@
       "limits": {
         "limit_basis": "requests",
         "rpm": 20,
+        "rph": null,
         "rpd": 50,
         "rpw": null,
         "rpmo": null,
@@ -370,8 +386,10 @@
         "tpw": null,
         "tpmo": null,
         "concurrency": null,
+        "grant_tokens_total": null,
         "reset_window": "daily 00:00 UTC",
-        "limit_source": "docs"
+        "limit_source": "docs",
+        "limit_note": null
       },
       "direct_url": "https://openrouter.ai/nvidia/nemotron-3.5-super-vl:free",
       "has_affiliate": false,
@@ -419,9 +437,9 @@
       "claim_url": "https://openrouter.ai/prime-intellect/intellect-4:free",
       "summary": "Prime Intellect: INTELLECT-4 (free) is now free on OpenRouter (1,048,576 ctx, tools: yes).",
       "added_at": 1797656105,
-      "last_verified": 1797656103,
-      "last_probe_at": 1797742608,
-      "last_probe_outcome": "transient",
+      "last_verified": 1797752849,
+      "last_probe_at": 1797752849,
+      "last_probe_outcome": "ok",
       "billing": {
         "offer_type": "free_tier",
         "requires_card": null,
@@ -435,6 +453,7 @@
       "limits": {
         "limit_basis": "requests",
         "rpm": 20,
+        "rph": null,
         "rpd": 50,
         "rpw": null,
         "rpmo": null,
@@ -443,15 +462,17 @@
         "tpw": null,
         "tpmo": null,
         "concurrency": null,
+        "grant_tokens_total": null,
         "reset_window": "daily 00:00 UTC",
-        "limit_source": "docs"
+        "limit_source": "docs",
+        "limit_note": null
       },
       "canonical_id": "intellect-4",
       "free": true,
       "price_micros": 0,
-      "latency_p50_ms": null,
-      "samples": 0,
-      "success_rate": 0.0,
+      "latency_p50_ms": 292,
+      "samples": 1,
+      "success_rate": 0.5,
       "tier": null,
       "quality_score": null,
       "quality_source": null,
@@ -463,15 +484,19 @@
       "direct_url": "https://openrouter.ai/prime-intellect/intellect-4:free",
       "has_affiliate": false,
       "identity": "verified",
-      "identity_checked_at": 1797656103,
+      "identity_checked_at": 1797752849,
       "identity_attempted_at": null,
       "identity_notes": null,
-      "probe_ok": 0,
-      "probe_total": 1,
+      "probe_ok": 1,
+      "probe_total": 2,
       "upstream_listed": null,
       "role_hint": "chat",
-      "latency_ms": null,
-      "is_alias": false
+      "latency_ms": 292,
+      "is_alias": false,
+      "latency_measured_at": 1797752849,
+      "latency_samples": [
+        292
+      ]
     },
     {
       "id": "recursive/flint-v1.1:free",
@@ -496,6 +521,7 @@
       "limits": {
         "limit_basis": "requests",
         "rpm": 20,
+        "rph": null,
         "rpd": 50,
         "rpw": null,
         "rpmo": null,
@@ -504,8 +530,10 @@
         "tpw": null,
         "tpmo": null,
         "concurrency": null,
+        "grant_tokens_total": null,
         "reset_window": "daily 00:00 UTC",
-        "limit_source": "docs"
+        "limit_source": "docs",
+        "limit_note": null
       },
       "category": "llm_api",
       "direct_url": "https://openrouter.ai/recursive/flint-v1.1:free",
@@ -569,6 +597,7 @@
       "limits": {
         "limit_basis": "requests",
         "rpm": 20,
+        "rph": null,
         "rpd": 50,
         "rpw": null,
         "rpmo": null,
@@ -577,8 +606,10 @@
         "tpw": null,
         "tpmo": null,
         "concurrency": null,
+        "grant_tokens_total": null,
         "reset_window": "daily 00:00 UTC",
-        "limit_source": "docs"
+        "limit_source": "docs",
+        "limit_note": null
       },
       "canonical_id": "glm-5.3",
       "free": true,
@@ -630,6 +661,7 @@
       "limits": {
         "limit_basis": "requests",
         "rpm": 20,
+        "rph": null,
         "rpd": 50,
         "rpw": null,
         "rpmo": null,
@@ -638,8 +670,10 @@
         "tpw": null,
         "tpmo": null,
         "concurrency": null,
+        "grant_tokens_total": null,
         "reset_window": "daily 00:00 UTC",
-        "limit_source": "docs"
+        "limit_source": "docs",
+        "limit_note": null
       },
       "category": "llm_api",
       "direct_url": "https://openrouter.ai/~recursive/flint-latest:free",
@@ -703,6 +737,7 @@
       "limits": {
         "limit_basis": "requests",
         "rpm": 20,
+        "rph": null,
         "rpd": 50,
         "rpw": null,
         "rpmo": null,
@@ -711,8 +746,10 @@
         "tpw": null,
         "tpmo": null,
         "concurrency": null,
+        "grant_tokens_total": null,
         "reset_window": "daily 00:00 UTC",
-        "limit_source": "docs"
+        "limit_source": "docs",
+        "limit_note": null
       },
       "canonical_id": "glm-latest",
       "free": true,
@@ -845,38 +882,6 @@
           "webdev_source": null
         },
         {
-          "id": "nvidia/nemotron-3-ultra-550b-a55b:free",
-          "canonical_id": "nemotron-3-ultra-550b-a55b",
-          "is_alias": false,
-          "free": true,
-          "price_micros": 0,
-          "supports_tools": true,
-          "supports_vision": false,
-          "context_length": 1000000,
-          "latency_ms": 800,
-          "role_hint": "chat",
-          "last_verified": 1797644963,
-          "identity": "verified",
-          "identity_checked_at": 1797644963,
-          "identity_attempted_at": null,
-          "identity_notes": null,
-          "probe_ok": 2,
-          "probe_total": 5,
-          "upstream_listed": null,
-          "last_probe_at": 1797742610,
-          "last_probe_outcome": "transient",
-          "latency_p50_ms": 1676,
-          "samples": 2,
-          "success_rate": 0.4,
-          "tier": "standard",
-          "quality_score": 0.5389,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-18",
-          "coding_rating": 1474.2,
-          "coding_source": "lmarena:text_style_control/coding@2026-12-18",
-          "webdev_rating": null,
-          "webdev_source": null
-        },
-        {
           "id": "nvidia/nemotron-3.5-lightning:free",
           "canonical_id": "nemotron-3.5-lightning",
           "is_alias": false,
@@ -949,21 +954,21 @@
           "supports_tools": true,
           "supports_vision": false,
           "context_length": 1048576,
-          "latency_ms": null,
+          "latency_ms": 292,
           "role_hint": "chat",
-          "last_verified": 1797656103,
+          "last_verified": 1797752849,
           "identity": "verified",
-          "identity_checked_at": 1797656103,
+          "identity_checked_at": 1797752849,
           "identity_attempted_at": null,
           "identity_notes": null,
-          "probe_ok": 0,
-          "probe_total": 1,
+          "probe_ok": 1,
+          "probe_total": 2,
           "upstream_listed": null,
-          "last_probe_at": 1797742608,
-          "last_probe_outcome": "transient",
-          "latency_p50_ms": null,
-          "samples": 0,
-          "success_rate": 0.0,
+          "last_probe_at": 1797752849,
+          "last_probe_outcome": "ok",
+          "latency_p50_ms": 292,
+          "samples": 1,
+          "success_rate": 0.5,
           "tier": null,
           "quality_score": null,
           "quality_source": null,
@@ -1039,7 +1044,7 @@
       ],
       "notes": "Keyless free models via Kilo Gateway; an optional API key raises limits.",
       "added_at": 1796200728,
-      "last_verified": 1797742610,
+      "last_verified": 1797752850,
       "source": "adapter"
     },
     {
@@ -1146,7 +1151,7 @@
       ],
       "notes": "Keyless free models via LLM7; an optional API key raises limits.",
       "added_at": 1797374305,
-      "last_verified": 1797742610,
+      "last_verified": 1797752850,
       "source": "adapter"
     },
     {
@@ -1164,12 +1169,12 @@
       },
       "model_health": {
         "openai-fast": {
-          "last_probe_at": 1797742610,
+          "last_probe_at": 1797752850,
           "last_probe_outcome": "dead",
           "http_status": 400
         }
       },
-      "last_verified": 1797742610
+      "last_verified": 1797752850
     }
   ],
   "providers_catalog": [
@@ -1186,7 +1191,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1797742610,
+      "last_discovery_at": 1797752850,
       "models": [
         {
           "id": "gpt-oss-120b",
@@ -1210,6 +1215,7 @@
           "limits": {
             "limit_basis": "both",
             "rpm": null,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -1218,8 +1224,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "rolling",
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -1269,6 +1277,7 @@
           "limits": {
             "limit_basis": "both",
             "rpm": null,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -1277,8 +1286,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "rolling",
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -1328,6 +1339,7 @@
           "limits": {
             "limit_basis": "both",
             "rpm": null,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -1336,8 +1348,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "rolling",
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -1380,7 +1394,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1797742610,
+      "last_discovery_at": 1797752850,
       "models": [
         {
           "id": "google/gemma-4-26b-a4b-it:free",
@@ -1404,6 +1418,7 @@
           "limits": {
             "limit_basis": "unknown",
             "rpm": null,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -1412,8 +1427,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": null,
-            "limit_source": null
+            "limit_source": null,
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -1463,6 +1480,7 @@
           "limits": {
             "limit_basis": "unknown",
             "rpm": null,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -1471,8 +1489,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": null,
-            "limit_source": null
+            "limit_source": null,
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -1522,6 +1542,7 @@
           "limits": {
             "limit_basis": "unknown",
             "rpm": null,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -1530,8 +1551,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": null,
-            "limit_source": null
+            "limit_source": null,
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -1581,6 +1604,7 @@
           "limits": {
             "limit_basis": "unknown",
             "rpm": null,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -1589,8 +1613,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": null,
-            "limit_source": null
+            "limit_source": null,
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -1640,6 +1666,7 @@
           "limits": {
             "limit_basis": "unknown",
             "rpm": null,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -1648,8 +1675,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": null,
-            "limit_source": null
+            "limit_source": null,
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -1699,6 +1728,7 @@
           "limits": {
             "limit_basis": "unknown",
             "rpm": null,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -1707,8 +1737,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": null,
-            "limit_source": null
+            "limit_source": null,
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -1758,6 +1790,7 @@
           "limits": {
             "limit_basis": "unknown",
             "rpm": null,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -1766,8 +1799,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": null,
-            "limit_source": null
+            "limit_source": null,
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -1810,7 +1845,7 @@
       "category": "llm_api",
       "wire_format": "cloudflare_workers_ai",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797742610,
+      "last_discovery_at": 1797752850,
       "models": [
         {
           "id": "@cf/aisingapore/gemma-sea-lion-v4-27b-it",
@@ -1834,6 +1869,7 @@
           "limits": {
             "limit_basis": "credits",
             "rpm": 300,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -1842,8 +1878,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 UTC",
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "verified",
           "identity_checked_at": 1797723600,
@@ -1893,6 +1931,7 @@
           "limits": {
             "limit_basis": "credits",
             "rpm": 300,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -1901,8 +1940,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 UTC",
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "verified",
           "identity_checked_at": 1797723600,
@@ -1952,6 +1993,7 @@
           "limits": {
             "limit_basis": "credits",
             "rpm": 300,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -1960,8 +2002,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 UTC",
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "verified",
           "identity_checked_at": 1797723600,
@@ -2011,6 +2055,7 @@
           "limits": {
             "limit_basis": "credits",
             "rpm": 300,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -2019,8 +2064,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 UTC",
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "verified",
           "identity_checked_at": 1797723600,
@@ -2070,6 +2117,7 @@
           "limits": {
             "limit_basis": "credits",
             "rpm": 300,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -2078,8 +2126,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 UTC",
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "verified",
           "identity_checked_at": 1797723600,
@@ -2129,6 +2179,7 @@
           "limits": {
             "limit_basis": "credits",
             "rpm": 300,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -2137,8 +2188,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 UTC",
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "verified",
           "identity_checked_at": 1797723600,
@@ -2188,6 +2241,7 @@
           "limits": {
             "limit_basis": "credits",
             "rpm": 300,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -2196,8 +2250,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 UTC",
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "verified",
           "identity_checked_at": 1797723600,
@@ -2247,6 +2303,7 @@
           "limits": {
             "limit_basis": "credits",
             "rpm": 300,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -2255,8 +2312,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 UTC",
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "verified",
           "identity_checked_at": 1797723600,
@@ -2306,6 +2365,7 @@
           "limits": {
             "limit_basis": "credits",
             "rpm": 300,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -2314,8 +2374,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 UTC",
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "verified",
           "identity_checked_at": 1797723600,
@@ -2365,6 +2427,7 @@
           "limits": {
             "limit_basis": "credits",
             "rpm": 300,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -2373,8 +2436,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 UTC",
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "verified",
           "identity_checked_at": 1797723600,
@@ -2424,6 +2489,7 @@
           "limits": {
             "limit_basis": "credits",
             "rpm": 300,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -2432,8 +2498,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 UTC",
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "verified",
           "identity_checked_at": 1797723600,
@@ -2483,6 +2551,7 @@
           "limits": {
             "limit_basis": "credits",
             "rpm": 300,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -2491,8 +2560,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 UTC",
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "verified",
           "identity_checked_at": 1797723600,
@@ -2542,6 +2613,7 @@
           "limits": {
             "limit_basis": "credits",
             "rpm": 300,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -2550,8 +2622,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 UTC",
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "verified",
           "identity_checked_at": 1797723600,
@@ -2601,6 +2675,7 @@
           "limits": {
             "limit_basis": "credits",
             "rpm": 300,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -2609,8 +2684,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 UTC",
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "verified",
           "identity_checked_at": 1797723600,
@@ -2662,6 +2739,7 @@
           "limits": {
             "limit_basis": "credits",
             "rpm": 300,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -2670,8 +2748,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 UTC",
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "verified",
           "identity_checked_at": 1797723600,
@@ -2721,6 +2801,7 @@
           "limits": {
             "limit_basis": "credits",
             "rpm": 300,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -2729,8 +2810,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 UTC",
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "verified",
           "identity_checked_at": 1797723600,
@@ -2780,6 +2863,7 @@
           "limits": {
             "limit_basis": "credits",
             "rpm": 300,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -2788,8 +2872,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 UTC",
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "verified",
           "identity_checked_at": 1797723600,
@@ -2839,6 +2925,7 @@
           "limits": {
             "limit_basis": "credits",
             "rpm": 300,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -2847,8 +2934,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 UTC",
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "verified",
           "identity_checked_at": 1797723600,
@@ -2898,6 +2987,7 @@
           "limits": {
             "limit_basis": "credits",
             "rpm": 300,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -2906,8 +2996,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 UTC",
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "verified",
           "identity_checked_at": 1797723600,
@@ -2957,6 +3049,7 @@
           "limits": {
             "limit_basis": "credits",
             "rpm": 300,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -2965,8 +3058,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 UTC",
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "verified",
           "identity_checked_at": 1797723600,
@@ -3016,6 +3111,7 @@
           "limits": {
             "limit_basis": "credits",
             "rpm": 300,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -3024,8 +3120,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 UTC",
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "verified",
           "identity_checked_at": 1797723600,
@@ -3075,6 +3173,7 @@
           "limits": {
             "limit_basis": "credits",
             "rpm": 300,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -3083,8 +3182,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 UTC",
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "verified",
           "identity_checked_at": 1797723600,
@@ -3127,7 +3228,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797742610,
+      "last_discovery_at": 1797752850,
       "models": [
         {
           "id": "gemini-3.1-flash-lite",
@@ -3151,6 +3252,7 @@
           "limits": {
             "limit_basis": "both",
             "rpm": null,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -3159,8 +3261,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 Pacific",
-            "limit_source": "reported"
+            "limit_source": "reported",
+            "limit_note": null
           },
           "identity": "verified",
           "identity_checked_at": 1797723600,
@@ -3212,6 +3316,7 @@
           "limits": {
             "limit_basis": "both",
             "rpm": null,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -3220,8 +3325,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 Pacific",
-            "limit_source": "reported"
+            "limit_source": "reported",
+            "limit_note": null
           },
           "identity": "verified",
           "identity_checked_at": 1797723600,
@@ -3271,6 +3378,7 @@
           "limits": {
             "limit_basis": "both",
             "rpm": null,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -3279,8 +3387,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 Pacific",
-            "limit_source": "reported"
+            "limit_source": "reported",
+            "limit_note": null
           },
           "identity": "verified",
           "identity_checked_at": 1797723600,
@@ -3330,6 +3440,7 @@
           "limits": {
             "limit_basis": "both",
             "rpm": null,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -3338,8 +3449,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 Pacific",
-            "limit_source": "reported"
+            "limit_source": "reported",
+            "limit_note": null
           },
           "identity": "verified",
           "identity_checked_at": 1797723600,
@@ -3389,6 +3502,7 @@
           "limits": {
             "limit_basis": "both",
             "rpm": null,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -3397,8 +3511,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 Pacific",
-            "limit_source": "reported"
+            "limit_source": "reported",
+            "limit_note": null
           },
           "identity": "verified",
           "identity_checked_at": 1797723600,
@@ -3441,7 +3557,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797742610,
+      "last_discovery_at": 1797752850,
       "models": [
         {
           "id": "allam-2-7b",
@@ -3465,6 +3581,7 @@
           "limits": {
             "limit_basis": "both",
             "rpm": 10,
+            "rph": null,
             "rpd": 100,
             "rpw": null,
             "rpmo": null,
@@ -3473,8 +3590,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 UTC",
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "verified",
           "identity_checked_at": 1797710073,
@@ -3528,6 +3647,7 @@
           "limits": {
             "limit_basis": "both",
             "rpm": 10,
+            "rph": null,
             "rpd": 100,
             "rpw": null,
             "rpmo": null,
@@ -3536,8 +3656,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 UTC",
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "verified",
           "identity_checked_at": 1797710073,
@@ -3591,6 +3713,7 @@
           "limits": {
             "limit_basis": "both",
             "rpm": 10,
+            "rph": null,
             "rpd": 100,
             "rpw": null,
             "rpmo": null,
@@ -3599,8 +3722,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 UTC",
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "verified",
           "identity_checked_at": 1797710073,
@@ -3654,6 +3779,7 @@
           "limits": {
             "limit_basis": "both",
             "rpm": 10,
+            "rph": null,
             "rpd": 100,
             "rpw": null,
             "rpmo": null,
@@ -3662,8 +3788,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 UTC",
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "verified",
           "identity_checked_at": 1797710073,
@@ -3710,7 +3838,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797742610,
+      "last_discovery_at": 1797752850,
       "models": []
     },
     {
@@ -3726,7 +3854,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797742610,
+      "last_discovery_at": 1797752850,
       "models": [
         {
           "id": "nvidia/ising-calibration-1.5-31b",
@@ -3750,6 +3878,7 @@
           "limits": {
             "limit_basis": "requests",
             "rpm": 40,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -3758,8 +3887,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": null,
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "verified",
           "identity_checked_at": 1797644963,
@@ -3811,6 +3942,7 @@
           "limits": {
             "limit_basis": "requests",
             "rpm": 40,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -3819,8 +3951,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": null,
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "verified",
           "identity_checked_at": 1797591664,
@@ -3872,6 +4006,7 @@
           "limits": {
             "limit_basis": "requests",
             "rpm": 40,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -3880,8 +4015,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": null,
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "verified",
           "identity_checked_at": 1797591664,
@@ -3933,6 +4070,7 @@
           "limits": {
             "limit_basis": "requests",
             "rpm": 40,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -3941,8 +4079,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": null,
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "verified",
           "identity_checked_at": 1797634926,
@@ -3994,6 +4134,7 @@
           "limits": {
             "limit_basis": "requests",
             "rpm": 40,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -4002,8 +4143,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": null,
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "verified",
           "identity_checked_at": 1797699071,
@@ -4055,6 +4198,7 @@
           "limits": {
             "limit_basis": "requests",
             "rpm": 40,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -4063,8 +4207,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": null,
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "verified",
           "identity_checked_at": 1797710073,
@@ -4116,6 +4262,7 @@
           "limits": {
             "limit_basis": "requests",
             "rpm": 40,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -4124,8 +4271,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": null,
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "verified",
           "identity_checked_at": 1797594306,
@@ -4177,6 +4326,7 @@
           "limits": {
             "limit_basis": "requests",
             "rpm": 40,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -4185,8 +4335,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": null,
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "verified",
           "identity_checked_at": 1797723600,
@@ -4238,6 +4390,7 @@
           "limits": {
             "limit_basis": "requests",
             "rpm": 40,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -4246,8 +4399,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": null,
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "verified",
           "identity_checked_at": 1797509012,
@@ -4290,7 +4445,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1797742610,
+      "last_discovery_at": 1797752850,
       "models": [
         {
           "id": "beam",
@@ -4314,6 +4469,7 @@
           "limits": {
             "limit_basis": "credits",
             "rpm": null,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -4322,8 +4478,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": 3,
+            "grant_tokens_total": null,
             "reset_window": null,
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -4373,6 +4531,7 @@
           "limits": {
             "limit_basis": "credits",
             "rpm": null,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -4381,8 +4540,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": 3,
+            "grant_tokens_total": null,
             "reset_window": null,
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -4432,6 +4593,7 @@
           "limits": {
             "limit_basis": "credits",
             "rpm": null,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -4440,8 +4602,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": 3,
+            "grant_tokens_total": null,
             "reset_window": null,
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -4491,6 +4655,7 @@
           "limits": {
             "limit_basis": "credits",
             "rpm": null,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -4499,8 +4664,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": 3,
+            "grant_tokens_total": null,
             "reset_window": null,
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -4550,6 +4717,7 @@
           "limits": {
             "limit_basis": "credits",
             "rpm": null,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -4558,8 +4726,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": 3,
+            "grant_tokens_total": null,
             "reset_window": null,
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -4609,6 +4779,7 @@
           "limits": {
             "limit_basis": "credits",
             "rpm": null,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -4617,8 +4788,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": 3,
+            "grant_tokens_total": null,
             "reset_window": null,
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -4668,6 +4841,7 @@
           "limits": {
             "limit_basis": "credits",
             "rpm": null,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -4676,8 +4850,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": 3,
+            "grant_tokens_total": null,
             "reset_window": null,
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -4727,6 +4903,7 @@
           "limits": {
             "limit_basis": "credits",
             "rpm": null,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -4735,8 +4912,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": 3,
+            "grant_tokens_total": null,
             "reset_window": null,
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -4786,6 +4965,7 @@
           "limits": {
             "limit_basis": "credits",
             "rpm": null,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -4794,8 +4974,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": 3,
+            "grant_tokens_total": null,
             "reset_window": null,
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -4845,6 +5027,7 @@
           "limits": {
             "limit_basis": "credits",
             "rpm": null,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -4853,8 +5036,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": 3,
+            "grant_tokens_total": null,
             "reset_window": null,
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -4904,6 +5089,7 @@
           "limits": {
             "limit_basis": "credits",
             "rpm": null,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -4912,8 +5098,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": 3,
+            "grant_tokens_total": null,
             "reset_window": null,
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -4963,6 +5151,7 @@
           "limits": {
             "limit_basis": "credits",
             "rpm": null,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -4971,8 +5160,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": 3,
+            "grant_tokens_total": null,
             "reset_window": null,
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -5022,6 +5213,7 @@
           "limits": {
             "limit_basis": "credits",
             "rpm": null,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -5030,8 +5222,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": 3,
+            "grant_tokens_total": null,
             "reset_window": null,
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -5081,6 +5275,7 @@
           "limits": {
             "limit_basis": "credits",
             "rpm": null,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -5089,8 +5284,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": 3,
+            "grant_tokens_total": null,
             "reset_window": null,
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -5140,6 +5337,7 @@
           "limits": {
             "limit_basis": "credits",
             "rpm": null,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -5148,8 +5346,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": 3,
+            "grant_tokens_total": null,
             "reset_window": null,
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -5199,6 +5399,7 @@
           "limits": {
             "limit_basis": "credits",
             "rpm": null,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -5207,8 +5408,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": 3,
+            "grant_tokens_total": null,
             "reset_window": null,
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -5258,6 +5461,7 @@
           "limits": {
             "limit_basis": "credits",
             "rpm": null,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -5266,8 +5470,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": 3,
+            "grant_tokens_total": null,
             "reset_window": null,
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -5317,6 +5523,7 @@
           "limits": {
             "limit_basis": "credits",
             "rpm": null,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -5325,8 +5532,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": 3,
+            "grant_tokens_total": null,
             "reset_window": null,
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -5376,6 +5585,7 @@
           "limits": {
             "limit_basis": "credits",
             "rpm": null,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -5384,8 +5594,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": 3,
+            "grant_tokens_total": null,
             "reset_window": null,
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -5435,6 +5647,7 @@
           "limits": {
             "limit_basis": "credits",
             "rpm": null,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -5443,8 +5656,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": 3,
+            "grant_tokens_total": null,
             "reset_window": null,
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -5494,6 +5709,7 @@
           "limits": {
             "limit_basis": "credits",
             "rpm": null,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -5502,8 +5718,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": 3,
+            "grant_tokens_total": null,
             "reset_window": null,
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -5553,6 +5771,7 @@
           "limits": {
             "limit_basis": "credits",
             "rpm": null,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -5561,8 +5780,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": 3,
+            "grant_tokens_total": null,
             "reset_window": null,
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -5612,6 +5833,7 @@
           "limits": {
             "limit_basis": "credits",
             "rpm": null,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -5620,8 +5842,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": 3,
+            "grant_tokens_total": null,
             "reset_window": null,
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -5671,6 +5895,7 @@
           "limits": {
             "limit_basis": "credits",
             "rpm": null,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -5679,8 +5904,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": 3,
+            "grant_tokens_total": null,
             "reset_window": null,
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -5730,6 +5957,7 @@
           "limits": {
             "limit_basis": "credits",
             "rpm": null,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -5738,8 +5966,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": 3,
+            "grant_tokens_total": null,
             "reset_window": null,
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -5789,6 +6019,7 @@
           "limits": {
             "limit_basis": "credits",
             "rpm": null,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -5797,8 +6028,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": 3,
+            "grant_tokens_total": null,
             "reset_window": null,
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -5848,6 +6081,7 @@
           "limits": {
             "limit_basis": "credits",
             "rpm": null,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -5856,8 +6090,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": 3,
+            "grant_tokens_total": null,
             "reset_window": null,
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -5907,6 +6143,7 @@
           "limits": {
             "limit_basis": "credits",
             "rpm": null,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -5915,8 +6152,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": 3,
+            "grant_tokens_total": null,
             "reset_window": null,
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -5966,6 +6205,7 @@
           "limits": {
             "limit_basis": "credits",
             "rpm": null,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -5974,8 +6214,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": 3,
+            "grant_tokens_total": null,
             "reset_window": null,
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -6018,7 +6260,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797742610,
+      "last_discovery_at": 1797752850,
       "models": [
         {
           "id": "google/gemma-4-26b-a4b-it:free",
@@ -6042,6 +6284,7 @@
           "limits": {
             "limit_basis": "requests",
             "rpm": 20,
+            "rph": null,
             "rpd": 50,
             "rpw": null,
             "rpmo": null,
@@ -6050,8 +6293,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 UTC",
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "verified",
           "identity_checked_at": 1797678791,
@@ -6101,6 +6346,7 @@
           "limits": {
             "limit_basis": "requests",
             "rpm": 20,
+            "rph": null,
             "rpd": 50,
             "rpw": null,
             "rpmo": null,
@@ -6109,8 +6355,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 UTC",
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "verified",
           "identity_checked_at": 1797678792,
@@ -6160,6 +6408,7 @@
           "limits": {
             "limit_basis": "requests",
             "rpm": 20,
+            "rph": null,
             "rpd": 50,
             "rpw": null,
             "rpmo": null,
@@ -6168,8 +6417,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 UTC",
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "verified",
           "identity_checked_at": 1797710060,
@@ -6223,6 +6474,7 @@
           "limits": {
             "limit_basis": "requests",
             "rpm": 20,
+            "rph": null,
             "rpd": 50,
             "rpw": null,
             "rpmo": null,
@@ -6231,8 +6483,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 UTC",
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "verified",
           "identity_checked_at": 1797710061,
@@ -6286,6 +6540,7 @@
           "limits": {
             "limit_basis": "requests",
             "rpm": 20,
+            "rph": null,
             "rpd": 50,
             "rpw": null,
             "rpmo": null,
@@ -6294,8 +6549,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 UTC",
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "verified",
           "identity_checked_at": 1797710062,
@@ -6349,6 +6606,7 @@
           "limits": {
             "limit_basis": "requests",
             "rpm": 20,
+            "rph": null,
             "rpd": 50,
             "rpw": null,
             "rpmo": null,
@@ -6357,8 +6615,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 UTC",
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "verified",
           "identity_checked_at": 1797710063,
@@ -6412,6 +6672,7 @@
           "limits": {
             "limit_basis": "requests",
             "rpm": 20,
+            "rph": null,
             "rpd": 50,
             "rpw": null,
             "rpmo": null,
@@ -6420,27 +6681,31 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 UTC",
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "verified",
-          "identity_checked_at": 1797656103,
+          "identity_checked_at": 1797752849,
           "identity_attempted_at": null,
           "identity_notes": null,
           "added_at": 1797656105,
-          "last_verified": 1797656103,
-          "latency_ms": null,
-          "latency_measured_at": null,
-          "latency_samples": [],
-          "probe_ok": 0,
-          "probe_total": 1,
-          "last_probe_at": 1797742608,
-          "last_probe_outcome": "transient",
+          "last_verified": 1797752849,
+          "latency_ms": 292,
+          "latency_measured_at": 1797752849,
+          "latency_samples": [
+            292
+          ],
+          "probe_ok": 1,
+          "probe_total": 2,
+          "last_probe_at": 1797752849,
+          "last_probe_outcome": "ok",
           "free": true,
           "price_micros": 0,
-          "latency_p50_ms": null,
-          "samples": 0,
-          "success_rate": 0.0,
+          "latency_p50_ms": 292,
+          "samples": 1,
+          "success_rate": 0.5,
           "tier": null,
           "quality_score": null,
           "quality_source": null,
@@ -6471,6 +6736,7 @@
           "limits": {
             "limit_basis": "requests",
             "rpm": 20,
+            "rph": null,
             "rpd": 50,
             "rpw": null,
             "rpmo": null,
@@ -6479,8 +6745,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 UTC",
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "verified",
           "identity_checked_at": 1797710066,
@@ -6534,6 +6802,7 @@
           "limits": {
             "limit_basis": "requests",
             "rpm": 20,
+            "rph": null,
             "rpd": 50,
             "rpw": null,
             "rpmo": null,
@@ -6542,8 +6811,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 UTC",
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "verified",
           "identity_checked_at": 1797678789,
@@ -6593,6 +6864,7 @@
           "limits": {
             "limit_basis": "requests",
             "rpm": 20,
+            "rph": null,
             "rpd": 50,
             "rpw": null,
             "rpmo": null,
@@ -6601,8 +6873,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 UTC",
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "verified",
           "identity_checked_at": 1797710072,
@@ -6656,6 +6930,7 @@
           "limits": {
             "limit_basis": "requests",
             "rpm": 20,
+            "rph": null,
             "rpd": 50,
             "rpw": null,
             "rpmo": null,
@@ -6664,8 +6939,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 UTC",
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "verified",
           "identity_checked_at": 1797677570,
@@ -6708,7 +6985,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1797742610,
+      "last_discovery_at": 1797752850,
       "models": [
         {
           "id": "GLM-5.3",
@@ -6732,6 +7009,7 @@
           "limits": {
             "limit_basis": "both",
             "rpm": 20,
+            "rph": null,
             "rpd": 20,
             "rpw": null,
             "rpmo": null,
@@ -6740,8 +7018,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": null,
-            "limit_source": "reported"
+            "limit_source": "reported",
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -6791,6 +7071,7 @@
           "limits": {
             "limit_basis": "both",
             "rpm": 20,
+            "rph": null,
             "rpd": 20,
             "rpw": null,
             "rpmo": null,
@@ -6799,8 +7080,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": null,
-            "limit_source": "reported"
+            "limit_source": "reported",
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -6850,6 +7133,7 @@
           "limits": {
             "limit_basis": "both",
             "rpm": 20,
+            "rph": null,
             "rpd": 20,
             "rpw": null,
             "rpmo": null,
@@ -6858,8 +7142,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": null,
-            "limit_source": "reported"
+            "limit_source": "reported",
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -6909,6 +7195,7 @@
           "limits": {
             "limit_basis": "both",
             "rpm": 20,
+            "rph": null,
             "rpd": 20,
             "rpw": null,
             "rpmo": null,
@@ -6917,8 +7204,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": null,
-            "limit_source": "reported"
+            "limit_source": "reported",
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -6961,7 +7250,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797742610,
+      "last_discovery_at": 1797752850,
       "models": [
         {
           "id": "aisingapore/Llama-SEA-LION-v3.5-70B-R",
@@ -6985,6 +7274,7 @@
           "limits": {
             "limit_basis": "requests",
             "rpm": 10,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -6993,8 +7283,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": null,
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -7007,7 +7299,7 @@
           "latency_samples": [],
           "probe_ok": 0,
           "probe_total": 0,
-          "last_probe_at": 1797742610,
+          "last_probe_at": 1797752850,
           "last_probe_outcome": "auth",
           "free": true,
           "price_micros": 0,
@@ -7044,6 +7336,7 @@
           "limits": {
             "limit_basis": "requests",
             "rpm": 10,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -7052,8 +7345,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": null,
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "verified",
           "identity_checked_at": 1797742610,
@@ -7099,7 +7394,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1797742610,
+      "last_discovery_at": 1797752850,
       "models": [
         {
           "id": "typhoon-v2.1-12b-instruct",
@@ -7123,6 +7418,7 @@
           "limits": {
             "limit_basis": "requests",
             "rpm": 200,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -7131,8 +7427,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": null,
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -7182,6 +7480,7 @@
           "limits": {
             "limit_basis": "requests",
             "rpm": 200,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -7190,8 +7489,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": null,
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -7234,7 +7535,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797742610,
+      "last_discovery_at": 1797752850,
       "models": [
         {
           "id": "glm-4.5-flash",
@@ -7258,6 +7559,7 @@
           "limits": {
             "limit_basis": "unknown",
             "rpm": null,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -7266,8 +7568,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": null,
-            "limit_source": "measured"
+            "limit_source": "measured",
+            "limit_note": null
           },
           "identity": "verified",
           "identity_checked_at": 1797710073,
@@ -7321,6 +7625,7 @@
           "limits": {
             "limit_basis": "unknown",
             "rpm": null,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -7329,8 +7634,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": null,
-            "limit_source": null
+            "limit_source": null,
+            "limit_note": null
           },
           "identity": "verified",
           "identity_checked_at": 1797696873,
@@ -7383,6 +7690,7 @@
           "limits": {
             "limit_basis": "unknown",
             "rpm": null,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -7391,8 +7699,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": null,
-            "limit_source": null
+            "limit_source": null,
+            "limit_note": null
           },
           "identity": "verified",
           "identity_checked_at": 1797689889,
@@ -7438,7 +7748,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1797742610,
+      "last_discovery_at": 1797752850,
       "models": [
         {
           "id": "agents-a1-free",
@@ -7462,6 +7772,7 @@
           "limits": {
             "limit_basis": "both",
             "rpm": 10,
+            "rph": null,
             "rpd": 100,
             "rpw": null,
             "rpmo": null,
@@ -7470,8 +7781,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 UTC",
-            "limit_source": "reported"
+            "limit_source": "reported",
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -7521,6 +7834,7 @@
           "limits": {
             "limit_basis": "both",
             "rpm": 10,
+            "rph": null,
             "rpd": 100,
             "rpw": null,
             "rpmo": null,
@@ -7529,8 +7843,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 UTC",
-            "limit_source": "reported"
+            "limit_source": "reported",
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -7580,6 +7896,7 @@
           "limits": {
             "limit_basis": "both",
             "rpm": 10,
+            "rph": null,
             "rpd": 100,
             "rpw": null,
             "rpmo": null,
@@ -7588,8 +7905,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 UTC",
-            "limit_source": "reported"
+            "limit_source": "reported",
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -7639,6 +7958,7 @@
           "limits": {
             "limit_basis": "both",
             "rpm": 10,
+            "rph": null,
             "rpd": 100,
             "rpw": null,
             "rpmo": null,
@@ -7647,8 +7967,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 UTC",
-            "limit_source": "reported"
+            "limit_source": "reported",
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -7698,6 +8020,7 @@
           "limits": {
             "limit_basis": "both",
             "rpm": 10,
+            "rph": null,
             "rpd": 100,
             "rpw": null,
             "rpmo": null,
@@ -7706,8 +8029,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 UTC",
-            "limit_source": "reported"
+            "limit_source": "reported",
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -7757,6 +8082,7 @@
           "limits": {
             "limit_basis": "both",
             "rpm": 10,
+            "rph": null,
             "rpd": 100,
             "rpw": null,
             "rpmo": null,
@@ -7765,8 +8091,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 UTC",
-            "limit_source": "reported"
+            "limit_source": "reported",
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -7816,6 +8144,7 @@
           "limits": {
             "limit_basis": "both",
             "rpm": 10,
+            "rph": null,
             "rpd": 100,
             "rpw": null,
             "rpmo": null,
@@ -7824,8 +8153,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 UTC",
-            "limit_source": "reported"
+            "limit_source": "reported",
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -7875,6 +8206,7 @@
           "limits": {
             "limit_basis": "both",
             "rpm": 10,
+            "rph": null,
             "rpd": 100,
             "rpw": null,
             "rpmo": null,
@@ -7883,8 +8215,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 UTC",
-            "limit_source": "reported"
+            "limit_source": "reported",
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -7934,6 +8268,7 @@
           "limits": {
             "limit_basis": "both",
             "rpm": 10,
+            "rph": null,
             "rpd": 100,
             "rpw": null,
             "rpmo": null,
@@ -7942,8 +8277,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 UTC",
-            "limit_source": "reported"
+            "limit_source": "reported",
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -7993,6 +8330,7 @@
           "limits": {
             "limit_basis": "both",
             "rpm": 10,
+            "rph": null,
             "rpd": 100,
             "rpw": null,
             "rpmo": null,
@@ -8001,8 +8339,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 UTC",
-            "limit_source": "reported"
+            "limit_source": "reported",
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -8052,6 +8392,7 @@
           "limits": {
             "limit_basis": "both",
             "rpm": 10,
+            "rph": null,
             "rpd": 100,
             "rpw": null,
             "rpmo": null,
@@ -8060,8 +8401,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 UTC",
-            "limit_source": "reported"
+            "limit_source": "reported",
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -8111,6 +8454,7 @@
           "limits": {
             "limit_basis": "both",
             "rpm": 10,
+            "rph": null,
             "rpd": 100,
             "rpw": null,
             "rpmo": null,
@@ -8119,8 +8463,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 UTC",
-            "limit_source": "reported"
+            "limit_source": "reported",
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -8170,6 +8516,7 @@
           "limits": {
             "limit_basis": "both",
             "rpm": 10,
+            "rph": null,
             "rpd": 100,
             "rpw": null,
             "rpmo": null,
@@ -8178,8 +8525,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 UTC",
-            "limit_source": "reported"
+            "limit_source": "reported",
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -8229,6 +8578,7 @@
           "limits": {
             "limit_basis": "both",
             "rpm": 10,
+            "rph": null,
             "rpd": 100,
             "rpw": null,
             "rpmo": null,
@@ -8237,8 +8587,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 UTC",
-            "limit_source": "reported"
+            "limit_source": "reported",
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -8288,6 +8640,7 @@
           "limits": {
             "limit_basis": "both",
             "rpm": 10,
+            "rph": null,
             "rpd": 100,
             "rpw": null,
             "rpmo": null,
@@ -8296,8 +8649,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 UTC",
-            "limit_source": "reported"
+            "limit_source": "reported",
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -8347,6 +8702,7 @@
           "limits": {
             "limit_basis": "both",
             "rpm": 10,
+            "rph": null,
             "rpd": 100,
             "rpw": null,
             "rpmo": null,
@@ -8355,8 +8711,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 UTC",
-            "limit_source": "reported"
+            "limit_source": "reported",
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -8406,6 +8764,7 @@
           "limits": {
             "limit_basis": "both",
             "rpm": 10,
+            "rph": null,
             "rpd": 100,
             "rpw": null,
             "rpmo": null,
@@ -8414,8 +8773,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 UTC",
-            "limit_source": "reported"
+            "limit_source": "reported",
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -8465,6 +8826,7 @@
           "limits": {
             "limit_basis": "both",
             "rpm": 10,
+            "rph": null,
             "rpd": 100,
             "rpw": null,
             "rpmo": null,
@@ -8473,8 +8835,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 UTC",
-            "limit_source": "reported"
+            "limit_source": "reported",
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -8524,6 +8888,7 @@
           "limits": {
             "limit_basis": "both",
             "rpm": 10,
+            "rph": null,
             "rpd": 100,
             "rpw": null,
             "rpmo": null,
@@ -8532,8 +8897,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 UTC",
-            "limit_source": "reported"
+            "limit_source": "reported",
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -8583,6 +8950,7 @@
           "limits": {
             "limit_basis": "both",
             "rpm": 10,
+            "rph": null,
             "rpd": 100,
             "rpw": null,
             "rpmo": null,
@@ -8591,8 +8959,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 UTC",
-            "limit_source": "reported"
+            "limit_source": "reported",
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -8642,6 +9012,7 @@
           "limits": {
             "limit_basis": "both",
             "rpm": 10,
+            "rph": null,
             "rpd": 100,
             "rpw": null,
             "rpmo": null,
@@ -8650,8 +9021,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 UTC",
-            "limit_source": "reported"
+            "limit_source": "reported",
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -8701,6 +9074,7 @@
           "limits": {
             "limit_basis": "both",
             "rpm": 10,
+            "rph": null,
             "rpd": 100,
             "rpw": null,
             "rpmo": null,
@@ -8709,8 +9083,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 UTC",
-            "limit_source": "reported"
+            "limit_source": "reported",
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -8760,6 +9136,7 @@
           "limits": {
             "limit_basis": "both",
             "rpm": 10,
+            "rph": null,
             "rpd": 100,
             "rpw": null,
             "rpmo": null,
@@ -8768,8 +9145,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 UTC",
-            "limit_source": "reported"
+            "limit_source": "reported",
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -8819,6 +9198,7 @@
           "limits": {
             "limit_basis": "both",
             "rpm": 10,
+            "rph": null,
             "rpd": 100,
             "rpw": null,
             "rpmo": null,
@@ -8827,8 +9207,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 UTC",
-            "limit_source": "reported"
+            "limit_source": "reported",
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -8878,6 +9260,7 @@
           "limits": {
             "limit_basis": "both",
             "rpm": 10,
+            "rph": null,
             "rpd": 100,
             "rpw": null,
             "rpmo": null,
@@ -8886,8 +9269,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 UTC",
-            "limit_source": "reported"
+            "limit_source": "reported",
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -8937,6 +9322,7 @@
           "limits": {
             "limit_basis": "both",
             "rpm": 10,
+            "rph": null,
             "rpd": 100,
             "rpw": null,
             "rpmo": null,
@@ -8945,8 +9331,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 UTC",
-            "limit_source": "reported"
+            "limit_source": "reported",
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -8996,6 +9384,7 @@
           "limits": {
             "limit_basis": "both",
             "rpm": 10,
+            "rph": null,
             "rpd": 100,
             "rpw": null,
             "rpmo": null,
@@ -9004,8 +9393,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 UTC",
-            "limit_source": "reported"
+            "limit_source": "reported",
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -9055,6 +9446,7 @@
           "limits": {
             "limit_basis": "both",
             "rpm": 10,
+            "rph": null,
             "rpd": 100,
             "rpw": null,
             "rpmo": null,
@@ -9063,8 +9455,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 UTC",
-            "limit_source": "reported"
+            "limit_source": "reported",
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -9114,6 +9508,7 @@
           "limits": {
             "limit_basis": "both",
             "rpm": 10,
+            "rph": null,
             "rpd": 100,
             "rpw": null,
             "rpmo": null,
@@ -9122,8 +9517,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 UTC",
-            "limit_source": "reported"
+            "limit_source": "reported",
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -9173,6 +9570,7 @@
           "limits": {
             "limit_basis": "both",
             "rpm": 10,
+            "rph": null,
             "rpd": 100,
             "rpw": null,
             "rpmo": null,
@@ -9181,8 +9579,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 UTC",
-            "limit_source": "reported"
+            "limit_source": "reported",
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -9232,6 +9632,7 @@
           "limits": {
             "limit_basis": "both",
             "rpm": 10,
+            "rph": null,
             "rpd": 100,
             "rpw": null,
             "rpmo": null,
@@ -9240,8 +9641,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 UTC",
-            "limit_source": "reported"
+            "limit_source": "reported",
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -9291,6 +9694,7 @@
           "limits": {
             "limit_basis": "both",
             "rpm": 10,
+            "rph": null,
             "rpd": 100,
             "rpw": null,
             "rpmo": null,
@@ -9299,8 +9703,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 UTC",
-            "limit_source": "reported"
+            "limit_source": "reported",
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -9350,6 +9756,7 @@
           "limits": {
             "limit_basis": "both",
             "rpm": 10,
+            "rph": null,
             "rpd": 100,
             "rpw": null,
             "rpmo": null,
@@ -9358,8 +9765,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 UTC",
-            "limit_source": "reported"
+            "limit_source": "reported",
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -9409,6 +9818,7 @@
           "limits": {
             "limit_basis": "both",
             "rpm": 10,
+            "rph": null,
             "rpd": 100,
             "rpw": null,
             "rpmo": null,
@@ -9417,8 +9827,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 UTC",
-            "limit_source": "reported"
+            "limit_source": "reported",
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -9468,6 +9880,7 @@
           "limits": {
             "limit_basis": "both",
             "rpm": 10,
+            "rph": null,
             "rpd": 100,
             "rpw": null,
             "rpmo": null,
@@ -9476,8 +9889,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 UTC",
-            "limit_source": "reported"
+            "limit_source": "reported",
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -9527,6 +9942,7 @@
           "limits": {
             "limit_basis": "both",
             "rpm": 10,
+            "rph": null,
             "rpd": 100,
             "rpw": null,
             "rpmo": null,
@@ -9535,8 +9951,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 UTC",
-            "limit_source": "reported"
+            "limit_source": "reported",
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -9586,6 +10004,7 @@
           "limits": {
             "limit_basis": "both",
             "rpm": 10,
+            "rph": null,
             "rpd": 100,
             "rpw": null,
             "rpmo": null,
@@ -9594,8 +10013,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 UTC",
-            "limit_source": "reported"
+            "limit_source": "reported",
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -9645,6 +10066,7 @@
           "limits": {
             "limit_basis": "both",
             "rpm": 10,
+            "rph": null,
             "rpd": 100,
             "rpw": null,
             "rpmo": null,
@@ -9653,8 +10075,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 UTC",
-            "limit_source": "reported"
+            "limit_source": "reported",
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -9704,6 +10128,7 @@
           "limits": {
             "limit_basis": "both",
             "rpm": 10,
+            "rph": null,
             "rpd": 100,
             "rpw": null,
             "rpmo": null,
@@ -9712,8 +10137,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 UTC",
-            "limit_source": "reported"
+            "limit_source": "reported",
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -9756,7 +10183,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1797742610,
+      "last_discovery_at": 1797752850,
       "models": []
     },
     {
@@ -9772,7 +10199,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1797742610,
+      "last_discovery_at": 1797752850,
       "models": [
         {
           "id": "Atria-Dawn",
@@ -9796,6 +10223,7 @@
           "limits": {
             "limit_basis": "tokens",
             "rpm": null,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -9804,8 +10232,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": 100000000,
             "reset_window": null,
-            "limit_source": "reported"
+            "limit_source": "reported",
+            "limit_note": "reported one-time grant per account; official numeric limits unpublished"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -9848,7 +10278,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797742610,
+      "last_discovery_at": 1797752850,
       "models": []
     },
     {
@@ -9864,7 +10294,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1797742610,
+      "last_discovery_at": 1797752850,
       "models": [
         {
           "id": "auto:free",
@@ -9888,6 +10318,7 @@
           "limits": {
             "limit_basis": "both",
             "rpm": 10,
+            "rph": null,
             "rpd": 60,
             "rpw": null,
             "rpmo": null,
@@ -9896,8 +10327,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": 2,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 UTC",
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -9947,6 +10380,7 @@
           "limits": {
             "limit_basis": "both",
             "rpm": 10,
+            "rph": null,
             "rpd": 60,
             "rpw": null,
             "rpmo": null,
@@ -9955,8 +10389,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": 2,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 UTC",
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -10006,6 +10442,7 @@
           "limits": {
             "limit_basis": "both",
             "rpm": 10,
+            "rph": null,
             "rpd": 60,
             "rpw": null,
             "rpmo": null,
@@ -10014,8 +10451,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": 2,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 UTC",
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -10065,6 +10504,7 @@
           "limits": {
             "limit_basis": "both",
             "rpm": 10,
+            "rph": null,
             "rpd": 60,
             "rpw": null,
             "rpmo": null,
@@ -10073,8 +10513,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": 2,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 UTC",
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -10124,6 +10566,7 @@
           "limits": {
             "limit_basis": "both",
             "rpm": 10,
+            "rph": null,
             "rpd": 60,
             "rpw": null,
             "rpmo": null,
@@ -10132,8 +10575,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": 2,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 UTC",
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -10183,6 +10628,7 @@
           "limits": {
             "limit_basis": "both",
             "rpm": 10,
+            "rph": null,
             "rpd": 60,
             "rpw": null,
             "rpmo": null,
@@ -10191,8 +10637,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": 2,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 UTC",
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -10242,6 +10690,7 @@
           "limits": {
             "limit_basis": "both",
             "rpm": 10,
+            "rph": null,
             "rpd": 60,
             "rpw": null,
             "rpmo": null,
@@ -10250,8 +10699,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": 2,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 UTC",
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -10301,6 +10752,7 @@
           "limits": {
             "limit_basis": "both",
             "rpm": 10,
+            "rph": null,
             "rpd": 60,
             "rpw": null,
             "rpmo": null,
@@ -10309,8 +10761,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": 2,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 UTC",
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -10360,6 +10814,7 @@
           "limits": {
             "limit_basis": "both",
             "rpm": 10,
+            "rph": null,
             "rpd": 60,
             "rpw": null,
             "rpmo": null,
@@ -10368,8 +10823,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": 2,
+            "grant_tokens_total": null,
             "reset_window": "daily 00:00 UTC",
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -10412,7 +10869,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1797742610,
+      "last_discovery_at": 1797752850,
       "models": [
         {
           "id": "MiniMaxAI/MiniMax-M2.7",
@@ -10444,6 +10901,7 @@
           "limits": {
             "limit_basis": "tokens",
             "rpm": null,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -10452,8 +10910,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": 100000000,
             "reset_window": null,
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": "one-time signup grant per account pool; expires after 7 idle days; no periodic cap published"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -10511,6 +10971,7 @@
           "limits": {
             "limit_basis": "tokens",
             "rpm": null,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -10519,8 +10980,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": 100000000,
             "reset_window": null,
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": "one-time signup grant per account pool; expires after 7 idle days; no periodic cap published"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -10578,6 +11041,7 @@
           "limits": {
             "limit_basis": "tokens",
             "rpm": null,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -10586,8 +11050,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": 100000000,
             "reset_window": null,
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": "one-time signup grant per account pool; expires after 7 idle days; no periodic cap published"
           },
           "identity": "unknown",
           "identity_checked_at": null,
@@ -10630,7 +11096,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797742610,
+      "last_discovery_at": 1797752850,
       "models": [
         {
           "id": "glm-4-6v-flash:free",
@@ -10654,6 +11120,7 @@
           "limits": {
             "limit_basis": "requests",
             "rpm": 5,
+            "rph": null,
             "rpd": 50,
             "rpw": null,
             "rpmo": null,
@@ -10662,8 +11129,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily",
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "verified",
           "identity_checked_at": 1797658684,
@@ -10677,14 +11146,14 @@
             4759
           ],
           "probe_ok": 1,
-          "probe_total": 1,
-          "last_probe_at": 1797658684,
-          "last_probe_outcome": "ok",
+          "probe_total": 2,
+          "last_probe_at": 1797752850,
+          "last_probe_outcome": "transient",
           "free": true,
           "price_micros": 0,
           "latency_p50_ms": 4759,
           "samples": 1,
-          "success_rate": 1.0,
+          "success_rate": 0.5,
           "tier": null,
           "quality_score": null,
           "quality_source": null,
@@ -10715,6 +11184,7 @@
           "limits": {
             "limit_basis": "requests",
             "rpm": 5,
+            "rph": null,
             "rpd": 50,
             "rpw": null,
             "rpmo": null,
@@ -10723,29 +11193,32 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily",
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "verified",
-          "identity_checked_at": 1797650236,
+          "identity_checked_at": 1797752850,
           "identity_attempted_at": 1797649570,
           "identity_notes": null,
           "added_at": 1797570892,
-          "last_verified": 1797650236,
-          "latency_ms": 849,
-          "latency_measured_at": 1797650236,
+          "last_verified": 1797752850,
+          "latency_ms": 976,
+          "latency_measured_at": 1797752850,
           "latency_samples": [
-            849
+            849,
+            976
           ],
-          "probe_ok": 1,
-          "probe_total": 3,
-          "last_probe_at": 1797742610,
-          "last_probe_outcome": "transient",
+          "probe_ok": 2,
+          "probe_total": 4,
+          "last_probe_at": 1797752850,
+          "last_probe_outcome": "ok",
           "free": true,
           "price_micros": 0,
-          "latency_p50_ms": 849,
-          "samples": 1,
-          "success_rate": 0.3333,
+          "latency_p50_ms": 912,
+          "samples": 2,
+          "success_rate": 0.5,
           "tier": "standard",
           "quality_score": 0.4495,
           "quality_source": "lmarena:text_style_control/overall@2026-12-18",
@@ -10776,6 +11249,7 @@
           "limits": {
             "limit_basis": "requests",
             "rpm": 5,
+            "rph": null,
             "rpd": 50,
             "rpw": null,
             "rpmo": null,
@@ -10784,29 +11258,32 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily",
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "verified",
-          "identity_checked_at": 1797649570,
+          "identity_checked_at": 1797752850,
           "identity_attempted_at": null,
           "identity_notes": null,
           "added_at": 1797570892,
-          "last_verified": 1797649570,
-          "latency_ms": 3351,
-          "latency_measured_at": 1797649570,
+          "last_verified": 1797752850,
+          "latency_ms": 4966,
+          "latency_measured_at": 1797752850,
           "latency_samples": [
-            3351
+            3351,
+            4966
           ],
-          "probe_ok": 1,
-          "probe_total": 2,
-          "last_probe_at": 1797742610,
-          "last_probe_outcome": "transient",
+          "probe_ok": 2,
+          "probe_total": 3,
+          "last_probe_at": 1797752850,
+          "last_probe_outcome": "ok",
           "free": true,
           "price_micros": 0,
-          "latency_p50_ms": 3351,
-          "samples": 1,
-          "success_rate": 0.5,
+          "latency_p50_ms": 4158,
+          "samples": 2,
+          "success_rate": 0.6667,
           "tier": null,
           "quality_score": null,
           "quality_source": null,
@@ -10837,6 +11314,7 @@
           "limits": {
             "limit_basis": "requests",
             "rpm": 5,
+            "rph": null,
             "rpd": 50,
             "rpw": null,
             "rpmo": null,
@@ -10845,8 +11323,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily",
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "verified",
           "identity_checked_at": 1797742610,
@@ -10899,6 +11379,7 @@
           "limits": {
             "limit_basis": "requests",
             "rpm": 5,
+            "rph": null,
             "rpd": 50,
             "rpw": null,
             "rpmo": null,
@@ -10907,8 +11388,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily",
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "verified",
           "identity_checked_at": 1797742610,
@@ -10961,6 +11444,7 @@
           "limits": {
             "limit_basis": "requests",
             "rpm": 5,
+            "rph": null,
             "rpd": 50,
             "rpw": null,
             "rpmo": null,
@@ -10969,8 +11453,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily",
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "verified",
           "identity_checked_at": 1797656105,
@@ -10984,14 +11470,14 @@
             3064
           ],
           "probe_ok": 1,
-          "probe_total": 4,
-          "last_probe_at": 1797742610,
+          "probe_total": 5,
+          "last_probe_at": 1797752850,
           "last_probe_outcome": "transient",
           "free": true,
           "price_micros": 0,
           "latency_p50_ms": 3064,
           "samples": 1,
-          "success_rate": 0.25,
+          "success_rate": 0.2,
           "tier": "standard",
           "quality_score": 0.5216,
           "quality_source": "lmarena:text_style_control/overall@2026-12-18",
@@ -11022,6 +11508,7 @@
           "limits": {
             "limit_basis": "requests",
             "rpm": 5,
+            "rph": null,
             "rpd": 50,
             "rpw": null,
             "rpmo": null,
@@ -11030,8 +11517,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily",
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "verified",
           "identity_checked_at": 1797656465,
@@ -11045,14 +11534,14 @@
             607
           ],
           "probe_ok": 1,
-          "probe_total": 1,
-          "last_probe_at": 1797656465,
-          "last_probe_outcome": "ok",
+          "probe_total": 2,
+          "last_probe_at": 1797752850,
+          "last_probe_outcome": "transient",
           "free": true,
           "price_micros": 0,
           "latency_p50_ms": 607,
           "samples": 1,
-          "success_rate": 1.0,
+          "success_rate": 0.5,
           "tier": null,
           "quality_score": null,
           "quality_source": null,
@@ -11083,6 +11572,7 @@
           "limits": {
             "limit_basis": "requests",
             "rpm": 5,
+            "rph": null,
             "rpd": 50,
             "rpw": null,
             "rpmo": null,
@@ -11091,8 +11581,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily",
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "verified",
           "identity_checked_at": 1797656465,
@@ -11106,14 +11598,14 @@
             1099
           ],
           "probe_ok": 1,
-          "probe_total": 1,
-          "last_probe_at": 1797656465,
-          "last_probe_outcome": "ok",
+          "probe_total": 2,
+          "last_probe_at": 1797752850,
+          "last_probe_outcome": "transient",
           "free": true,
           "price_micros": 0,
           "latency_p50_ms": 1099,
           "samples": 1,
-          "success_rate": 1.0,
+          "success_rate": 0.5,
           "tier": "standard",
           "quality_score": 0.5389,
           "quality_source": "lmarena:text_style_control/overall@2026-12-18",
@@ -11144,6 +11636,7 @@
           "limits": {
             "limit_basis": "requests",
             "rpm": 5,
+            "rph": null,
             "rpd": 50,
             "rpw": null,
             "rpmo": null,
@@ -11152,8 +11645,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily",
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "verified",
           "identity_checked_at": 1797658684,
@@ -11167,14 +11662,14 @@
             1128
           ],
           "probe_ok": 1,
-          "probe_total": 1,
-          "last_probe_at": 1797658684,
-          "last_probe_outcome": "ok",
+          "probe_total": 2,
+          "last_probe_at": 1797752850,
+          "last_probe_outcome": "transient",
           "free": true,
           "price_micros": 0,
           "latency_p50_ms": 1128,
           "samples": 1,
-          "success_rate": 1.0,
+          "success_rate": 0.5,
           "tier": null,
           "quality_score": null,
           "quality_source": null,
@@ -11198,7 +11693,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797742610,
+      "last_discovery_at": 1797752850,
       "models": [
         {
           "id": "kilo-auto/free",
@@ -11222,6 +11717,7 @@
           "limits": {
             "limit_basis": "requests",
             "rpm": null,
+            "rph": 200,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -11230,8 +11726,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "hourly",
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": "200 req/hour per IP anonymous (docs); signed-in per-account numeric unpublished"
           },
           "identity": "suspect",
           "identity_checked_at": 1797688744,
@@ -11285,6 +11783,7 @@
           "limits": {
             "limit_basis": "requests",
             "rpm": null,
+            "rph": 200,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -11293,8 +11792,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "hourly",
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": "200 req/hour per IP anonymous (docs); signed-in per-account numeric unpublished"
           },
           "identity": "verified",
           "identity_checked_at": 1797723600,
@@ -11347,6 +11848,7 @@
           "limits": {
             "limit_basis": "requests",
             "rpm": null,
+            "rph": 200,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -11355,8 +11857,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "hourly",
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": "200 req/hour per IP anonymous (docs); signed-in per-account numeric unpublished"
           },
           "identity": "verified",
           "identity_checked_at": 1797710073,
@@ -11389,68 +11893,6 @@
           "webdev_source": null
         },
         {
-          "id": "nvidia/nemotron-3-ultra-550b-a55b:free",
-          "canonical_id": "nemotron-3-ultra-550b-a55b",
-          "is_alias": false,
-          "context_length": 1000000,
-          "supports_tools": true,
-          "supports_vision": false,
-          "upstream_listed": null,
-          "role_hint": "chat",
-          "category": "llm_api",
-          "billing": {
-            "offer_type": "free_tier",
-            "requires_card": false,
-            "requires_deposit": false,
-            "deposit_amount_usd": null,
-            "discount_percent": null,
-            "promo_code": null
-          },
-          "tiers": [],
-          "limits": {
-            "limit_basis": "requests",
-            "rpm": null,
-            "rpd": null,
-            "rpw": null,
-            "rpmo": null,
-            "tpm": null,
-            "tpd": null,
-            "tpw": null,
-            "tpmo": null,
-            "concurrency": null,
-            "reset_window": "hourly",
-            "limit_source": "docs"
-          },
-          "identity": "verified",
-          "identity_checked_at": 1797644963,
-          "identity_attempted_at": null,
-          "identity_notes": null,
-          "added_at": 1797239869,
-          "last_verified": 1797644963,
-          "latency_ms": 800,
-          "latency_measured_at": 1797644963,
-          "latency_samples": [
-            2552,
-            800
-          ],
-          "probe_ok": 2,
-          "probe_total": 5,
-          "last_probe_at": 1797742610,
-          "last_probe_outcome": "transient",
-          "free": true,
-          "price_micros": 0,
-          "latency_p50_ms": 1676,
-          "samples": 2,
-          "success_rate": 0.4,
-          "tier": "standard",
-          "quality_score": 0.5389,
-          "quality_source": "lmarena:text_style_control/overall@2026-12-18",
-          "coding_rating": 1474.2,
-          "coding_source": "lmarena:text_style_control/coding@2026-12-18",
-          "webdev_rating": null,
-          "webdev_source": null
-        },
-        {
           "id": "nvidia/nemotron-3.5-lightning:free",
           "canonical_id": "nemotron-3.5-lightning",
           "is_alias": false,
@@ -11472,6 +11914,7 @@
           "limits": {
             "limit_basis": "requests",
             "rpm": null,
+            "rph": 200,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -11480,8 +11923,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "hourly",
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": "200 req/hour per IP anonymous (docs); signed-in per-account numeric unpublished"
           },
           "identity": "verified",
           "identity_checked_at": 1797710073,
@@ -11535,6 +11980,7 @@
           "limits": {
             "limit_basis": "requests",
             "rpm": null,
+            "rph": 200,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -11543,8 +11989,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "hourly",
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": "200 req/hour per IP anonymous (docs); signed-in per-account numeric unpublished"
           },
           "identity": "verified",
           "identity_checked_at": 1797710073,
@@ -11598,6 +12046,7 @@
           "limits": {
             "limit_basis": "requests",
             "rpm": null,
+            "rph": 200,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -11606,8 +12055,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "hourly",
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": "200 req/hour per IP anonymous (docs); signed-in per-account numeric unpublished"
           },
           "identity": "verified",
           "identity_checked_at": 1797656465,
@@ -11621,14 +12072,14 @@
             596
           ],
           "probe_ok": 1,
-          "probe_total": 1,
-          "last_probe_at": 1797656465,
-          "last_probe_outcome": "ok",
+          "probe_total": 2,
+          "last_probe_at": 1797752850,
+          "last_probe_outcome": "transient",
           "free": true,
           "price_micros": 0,
           "latency_p50_ms": 596,
           "samples": 1,
-          "success_rate": 1.0,
+          "success_rate": 0.5,
           "tier": null,
           "quality_score": null,
           "quality_source": null,
@@ -11659,6 +12110,7 @@
           "limits": {
             "limit_basis": "requests",
             "rpm": null,
+            "rph": 200,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -11667,8 +12119,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "hourly",
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": "200 req/hour per IP anonymous (docs); signed-in per-account numeric unpublished"
           },
           "identity": "verified",
           "identity_checked_at": 1797731751,
@@ -11722,6 +12176,7 @@
           "limits": {
             "limit_basis": "requests",
             "rpm": null,
+            "rph": 200,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -11730,8 +12185,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "hourly",
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": "200 req/hour per IP anonymous (docs); signed-in per-account numeric unpublished"
           },
           "identity": "suspect",
           "identity_checked_at": 1797710073,
@@ -11777,7 +12234,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797742610,
+      "last_discovery_at": 1797752850,
       "models": [
         {
           "id": "gemma4:31b",
@@ -11801,6 +12258,7 @@
           "limits": {
             "limit_basis": "unknown",
             "rpm": null,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -11809,8 +12267,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": null,
-            "limit_source": "measured"
+            "limit_source": "measured",
+            "limit_note": null
           },
           "identity": "verified",
           "identity_checked_at": 1797731751,
@@ -11864,6 +12324,7 @@
           "limits": {
             "limit_basis": "unknown",
             "rpm": null,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -11872,8 +12333,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": null,
-            "limit_source": "measured"
+            "limit_source": "measured",
+            "limit_note": null
           },
           "identity": "verified",
           "identity_checked_at": 1797666875,
@@ -11926,6 +12389,7 @@
           "limits": {
             "limit_basis": "unknown",
             "rpm": null,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -11934,8 +12398,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": null,
-            "limit_source": null
+            "limit_source": null,
+            "limit_note": null
           },
           "identity": "verified",
           "identity_checked_at": 1797723600,
@@ -11981,7 +12447,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797742610,
+      "last_discovery_at": 1797752850,
       "models": [
         {
           "id": "glm-5.3-flash-free",
@@ -12005,6 +12471,7 @@
           "limits": {
             "limit_basis": "both",
             "rpm": 30,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -12013,8 +12480,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": 2,
+            "grant_tokens_total": null,
             "reset_window": "daily",
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "verified",
           "identity_checked_at": 1797720684,
@@ -12068,6 +12537,7 @@
           "limits": {
             "limit_basis": "both",
             "rpm": 30,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -12076,8 +12546,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": 2,
+            "grant_tokens_total": null,
             "reset_window": "daily",
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "verified",
           "identity_checked_at": 1797720684,
@@ -12124,7 +12596,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797742610,
+      "last_discovery_at": 1797752850,
       "models": []
     },
     {
@@ -12140,7 +12612,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797742610,
+      "last_discovery_at": 1797752850,
       "models": []
     },
     {
@@ -12156,7 +12628,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797742610,
+      "last_discovery_at": 1797752850,
       "models": [
         {
           "id": "google/gemma-4-31b-it",
@@ -12180,6 +12652,7 @@
           "limits": {
             "limit_basis": "requests",
             "rpm": 20,
+            "rph": null,
             "rpd": 200,
             "rpw": null,
             "rpmo": null,
@@ -12188,8 +12661,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily",
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "verified",
           "identity_checked_at": 1797710073,
@@ -12243,6 +12718,7 @@
           "limits": {
             "limit_basis": "requests",
             "rpm": 20,
+            "rph": null,
             "rpd": 200,
             "rpw": null,
             "rpmo": null,
@@ -12251,8 +12727,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily",
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "verified",
           "identity_checked_at": 1797710073,
@@ -12306,6 +12784,7 @@
           "limits": {
             "limit_basis": "requests",
             "rpm": 20,
+            "rph": null,
             "rpd": 200,
             "rpw": null,
             "rpmo": null,
@@ -12314,8 +12793,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "daily",
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": null
           },
           "identity": "verified",
           "identity_checked_at": 1797731751,
@@ -12362,7 +12843,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1797742610,
+      "last_discovery_at": 1797752850,
       "models": [
         {
           "id": "deepseek-v4-flash:free",
@@ -12386,6 +12867,7 @@
           "limits": {
             "limit_basis": "credits",
             "rpm": 60,
+            "rph": 1800,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -12394,8 +12876,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "rolling 7d",
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": "rate caps per account (100 rpm / 3000 per hour per IP); free allowance is a rolling 7d value pool, amount unpublished"
           },
           "identity": "verified",
           "identity_checked_at": 1797710073,
@@ -12449,6 +12933,7 @@
           "limits": {
             "limit_basis": "credits",
             "rpm": 60,
+            "rph": 1800,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -12457,8 +12942,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "rolling 7d",
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": "rate caps per account (100 rpm / 3000 per hour per IP); free allowance is a rolling 7d value pool, amount unpublished"
           },
           "identity": "verified",
           "identity_checked_at": 1797710073,
@@ -12512,6 +12999,7 @@
           "limits": {
             "limit_basis": "credits",
             "rpm": 60,
+            "rph": 1800,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -12520,8 +13008,10 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": "rolling 7d",
-            "limit_source": "docs"
+            "limit_source": "docs",
+            "limit_note": "rate caps per account (100 rpm / 3000 per hour per IP); free allowance is a rolling 7d value pool, amount unpublished"
           },
           "identity": "verified",
           "identity_checked_at": 1797710073,
@@ -12568,7 +13058,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1797742610,
+      "last_discovery_at": 1797752850,
       "models": []
     },
     {
@@ -12608,6 +13098,7 @@
           "limits": {
             "limit_basis": "unknown",
             "rpm": null,
+            "rph": null,
             "rpd": null,
             "rpw": null,
             "rpmo": null,
@@ -12616,12 +13107,14 @@
             "tpw": null,
             "tpmo": null,
             "concurrency": null,
+            "grant_tokens_total": null,
             "reset_window": null,
-            "limit_source": "measured"
+            "limit_source": "measured",
+            "limit_note": null
           },
           "identity": "suspect",
           "identity_checked_at": 1797140759,
-          "identity_attempted_at": 1797658684,
+          "identity_attempted_at": 1797752850,
           "identity_notes": "echoed model 'deepseek-v4.1-flash' != requested 'deepseek/deepseek-v4.1-flash-1017-free'",
           "added_at": 1796893627,
           "last_verified": 1797080107,
@@ -13049,7 +13542,7 @@
       "verification": "researched_unverified"
     }
   ],
-  "updated_at": "2026-12-20T04:58:09Z",
+  "updated_at": "2026-12-20T07:48:11Z",
   "providers": [
     {
       "id": "openrouter",
