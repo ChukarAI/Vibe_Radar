@@ -69,7 +69,7 @@ class TestAuditAlias(unittest.TestCase):
                     "supports_tools": None, "supports_vision": None,
                     "upstream_listed": None, "identity": "verified",
                     "role_hint": "chat"}
-        return {"provider_models": [entry("z-ai/glm-5.3:free", "glm-5.3"),
+        return {"provider_models": [entry("z-ai/glm-5.3:free", "glm-5-3"),
                                     entry("~z-ai/glm-latest:free",
                                           "glm-latest")],
                 "daily_free_chain": chain, "keyless_endpoints": [],

@@ -2,8 +2,9 @@
 
 The same underlying model appears under provider-specific ids:
 ``z-ai/glm-5.3:free`` (OpenRouter), ``@cf/zai-org/glm-5.3``
-(Cloudflare), ``GLM-5.3`` (SambaNova), ``glm-5.3-free`` (AiHubMix).
-canonical_model_id() folds those to one key (``glm-5.3``) so the
+(Cloudflare), ``GLM-5.3`` (SambaNova), ``glm-5.3-free`` (AiHubMix),
+``glm-5-3:free`` (Kenari dash-for-dot version spelling).
+canonical_model_id() folds those to one key (``glm-5-3``) so the
 Router can group same-name models into combos; everything else lands
 in its ``others`` bucket.
 
@@ -35,8 +36,12 @@ def canonical_model_id(model_id: str) -> str:
         s = s.rsplit("/", 1)[-1]
     s = _FREE_SUFFIX_RE.sub("", s)
     # Ollama-style size tags (gpt-oss:20b, gemma4:31b) are the same
-    # model as the dashed spelling (gpt-oss-20b) elsewhere.
-    s = s.replace("_", "-").replace(" ", "-").replace(":", "-")
+    # model as the dashed spelling (gpt-oss-20b) elsewhere, and a
+    # version dot is the same model as its dash spelling
+    # (glm-4.7-flash == glm-4-7-flash, laguna-xs-2.1 == laguna-xs-2-1).
+    # Folding dot->dash split 6 live canonical groups before this.
+    s = s.replace("_", "-").replace(" ", "-").replace(":", "-") \
+        .replace(".", "-")
     s = re.sub(r"-+", "-", s).strip("-")
     if s in ("auto", "free", "default", "latest", "chat", "fast"):
         # Generic router aliases must never fold across providers
@@ -47,6 +52,7 @@ def canonical_model_id(model_id: str) -> str:
         # Auto-router alias like "openrouter/free": the last segment was
         # the whole name. Keep the full id, normalized, as its own key.
         s = model_id.strip().lower().lstrip("~")
-        s = s.replace("/", "-").replace("_", "-").replace(" ", "-").replace(":", "-")
+        s = s.replace("/", "-").replace("_", "-").replace(" ", "-") \
+            .replace(":", "-").replace(".", "-")
         s = re.sub(r"-+", "-", s).strip("-")
     return s

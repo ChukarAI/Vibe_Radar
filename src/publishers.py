@@ -341,6 +341,12 @@ def audit_catalog(out: dict) -> list[str]:
             problems.append(f"{where}: non-chat family model published")
         if not isinstance(m.get("canonical_id"), str) or not m["canonical_id"]:
             problems.append(f"{where}: missing canonical_id")
+        elif m["canonical_id"] != canonical_model_id(m.get("id") or ""):
+            # A stale spelling (glm-4.7-flash next to glm-4-7-flash)
+            # splits one model into two Router combo groups.
+            problems.append(
+                f"{where}: canonical_id {m['canonical_id']!r} != "
+                f"canonical_model_id(id)")
         free, price = m.get("free"), m.get("price_micros")
         if free is True and price != 0:
             problems.append(f"{where}: free but price_micros={price!r}")

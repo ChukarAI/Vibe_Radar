@@ -149,7 +149,8 @@ Model entries (in `provider_models`, `providers_catalog[].models`, and
 `keyless_endpoints[].models`, as applicable) carry:
 
 - Identity: `id`, `canonical_id` (same underlying model folds to one id across
-  providers), `is_alias` (`true` for rolling `~vendor/model-latest` routes,
+  providers; dash-normalized, so version dots/colons fold: `glm-4.7-flash`
+  and `glm-4-7-flash` are both `glm-4-7-flash`), `is_alias` (`true` for rolling `~vendor/model-latest` routes,
   which carry no benchmark tier), `identity` (`verified` / `suspect` / `unknown`),
   `identity_checked_at`, `identity_attempted_at`, `identity_notes`,
   `upstream_listed` (fixed-set models

@@ -13,14 +13,17 @@ from src.model_identity import canonical_model_id  # noqa: E402
 class TestCanonicalId(unittest.TestCase):
     def test_same_model_folds_across_providers(self):
         cases = {
-            "z-ai/glm-5.3:free": "glm-5.3",
-            "@cf/zai-org/glm-5.3": "glm-5.3",
-            "GLM-5.3": "glm-5.3",
-            "glm-5.3-free": "glm-5.3",
+            "z-ai/glm-5.3:free": "glm-5-3",
+            "@cf/zai-org/glm-5.3": "glm-5-3",
+            "GLM-5.3": "glm-5-3",
+            "glm-5.3-free": "glm-5-3",
+            "glm-5-3:free": "glm-5-3",
+            "poolside/laguna-xs-2.1": "laguna-xs-2-1",
+            "laguna-xs-2-1:free": "laguna-xs-2-1",
             "google/gemma-4-31b-it:free": "gemma-4-31b-it",
             "gemma-4-31B-it": "gemma-4-31b-it",
             "~z-ai/glm-latest:free": "glm-latest",
-            "deepseek/deepseek-v4.1-flash-1214-free": "deepseek-v4.1-flash-1214",
+            "deepseek/deepseek-v4.1-flash-1214-free": "deepseek-v4-1-flash-1214",
         }
         for raw, expected in cases.items():
             self.assertEqual(canonical_model_id(raw), expected, raw)

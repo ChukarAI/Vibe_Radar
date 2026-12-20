@@ -13,6 +13,25 @@ class CanonicalFoldTest(unittest.TestCase):
                             canonical_model_id("kilo/auto:free"))
         self.assertEqual(canonical_model_id("auto:free"), "auto-free")
 
+    def test_version_dot_folds_to_dash(self):
+        # Kenari spells versions with dashes; everyone else with dots.
+        # Before the fold these were two canonical groups for one model.
+        self.assertEqual(canonical_model_id("glm-4-7-flash:free"),
+                         canonical_model_id("@cf/zai-org/glm-4.7-flash"))
+        self.assertEqual(canonical_model_id("laguna-xs-2-1:free"),
+                         canonical_model_id("poolside/laguna-xs-2.1"))
+        self.assertEqual(canonical_model_id("glm-4.7-flash"), "glm-4-7-flash")
+
+    def test_audit_rejects_stale_canonical_spelling(self):
+        from src.publishers import audit_catalog
+        out = {"provider_models": [{
+            "id": "z-ai/glm-4.7-flash:free", "canonical_id": "glm-4.7-flash",
+            "free": True, "price_micros": 0, "context_length": 1}],
+            "keyless_endpoints": [], "providers_catalog": [],
+            "daily_free_chain": []}
+        self.assertTrue(any("canonical_id" in p
+                            for p in audit_catalog(out)))
+
     def test_flash_families_stay_distinct(self):
         self.assertNotEqual(canonical_model_id("google/gemini-3.5-flash"),
                             canonical_model_id("deepseek/deepseek-v4.1-flash"))

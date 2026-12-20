@@ -301,19 +301,35 @@ def _tier(rating: float) -> str:
     return "strong" if rating >= 1450 else "standard" if rating >= 1350 else "weak"
 
 
+def _folded(table: dict) -> dict:
+    """Snapshot tables keep the spellings they were generated with
+    (glm-4.7-flash, gpt-oss:20b); canonical_id folds dot/colon to dash,
+    so lookups fold the keys the same way. Alias keys for the other
+    spelling carry identical values, so folding never collides."""
+    return {k.replace(".", "-").replace(":", "-"): v
+            for k, v in table.items()}
+
+
+_RATINGS = _folded(LMARENA_RATINGS)
+_ECI = _folded(EPOCH_ECI)
+_CODING = _folded(LMARENA_CODING_RATINGS)
+_WEBDEV = _folded(LMARENA_WEBDEV_RATINGS)
+
+
 def quality_for(canonical_id: str) -> dict:
     """{tier, quality_score, quality_source, coding_rating, coding_source,
     webdev_rating, webdev_source} with honest nulls per field."""
-    rating = LMARENA_RATINGS.get(canonical_id)
+    canonical_id = canonical_id.replace(".", "-").replace(":", "-")
+    rating = _RATINGS.get(canonical_id)
     if rating is not None:
         tier, score, source = _tier(rating), _elo_score(rating), QUALITY_SOURCE
-    elif canonical_id in EPOCH_ECI:
-        rating_eq = 4.981 * EPOCH_ECI[canonical_id] + 691.5
+    elif canonical_id in _ECI:
+        rating_eq = 4.981 * _ECI[canonical_id] + 691.5
         tier, score, source = _tier(rating_eq), _elo_score(rating_eq), EPOCH_SOURCE
     else:
         tier = score = source = None
-    coding = LMARENA_CODING_RATINGS.get(canonical_id)
-    webdev = LMARENA_WEBDEV_RATINGS.get(canonical_id)
+    coding = _CODING.get(canonical_id)
+    webdev = _WEBDEV.get(canonical_id)
     return {
         "tier": tier,
         "quality_score": score,

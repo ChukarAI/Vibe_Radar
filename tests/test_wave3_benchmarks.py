@@ -89,3 +89,26 @@ class BenchmarkRefresh20261218(unittest.TestCase):
     def test_source_dates_are_new_publish(self):
         q = quality_for("glm-5.3")
         self.assertIn("2026-12-18", q["quality_source"])
+
+
+class FoldedBenchmarkKeys(unittest.TestCase):
+    """canonical_id folds dot/colon to dash; snapshot tables keep their
+    generated spellings, so lookup folds keys. Folding must never merge
+    two different values."""
+
+    def test_no_value_collision_when_folding(self):
+        from src import benchmarks
+        for table in (benchmarks.LMARENA_RATINGS, benchmarks.EPOCH_ECI,
+                      benchmarks.LMARENA_CODING_RATINGS,
+                      benchmarks.LMARENA_WEBDEV_RATINGS):
+            folded = {}
+            for k, v in table.items():
+                fk = k.replace(".", "-").replace(":", "-")
+                if fk in folded:
+                    self.assertEqual(folded[fk], v, k)
+                folded[fk] = v
+
+    def test_dashed_canonical_scored(self):
+        q = quality_for("glm-5-3")
+        self.assertIsNotNone(q["tier"])
+        self.assertEqual(q, quality_for("glm-5.3"))
