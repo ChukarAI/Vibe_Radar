@@ -316,9 +316,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1797756716,
+      "last_promo_at": 1797764697,
       "pending": [],
-      "promo_cursor": 39,
+      "promo_cursor": 43,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -413,21 +413,20 @@
       "dead": {},
       "last_canary_at": 0,
       "last_promo_at": 0,
-      "pending": [],
+      "pending": [
+        "glm-4-6v-flash:free",
+        "nemotron-3-ultra-550b-a55b:free"
+      ],
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {
         "glm-4-6v-flash:free": [
-          2,
-          1797756716
+          1,
+          1797764697
         ],
         "nemotron-3-ultra-550b-a55b:free": [
-          2,
-          1797756716
-        ],
-        "solar-mini-4-5:free": [
-          2,
-          1797756716
+          1,
+          1797764697
         ]
       }
     },
@@ -439,18 +438,19 @@
       "last_canary_at": 0,
       "last_promo_at": 0,
       "pending": [
-        "nvidia/nemotron-3-ultra-550b-a55b:free"
+        "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "prime-intellect/intellect-4:free"
       ],
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {
         "nvidia/nemotron-3-ultra-550b-a55b:free": [
-          2,
-          1797756716
+          3,
+          1797764697
         ],
         "prime-intellect/intellect-4:free": [
-          2,
-          1797756716
+          1,
+          1797764697
         ],
         "scaledown/toolcall-fast:free": [
           3,
@@ -516,9 +516,7 @@
       },
       "last_canary_at": 0,
       "last_promo_at": 0,
-      "pending": [
-        "minimaxai/minimax-m3.1-flash"
-      ],
+      "pending": [],
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {
@@ -568,9 +566,7 @@
       "last_canary_at": 0,
       "last_promo_at": 0,
       "pending": [
-        "deepseek/deepseek-v4-flash-free",
-        "tencent/hy3-free",
-        "tencent/hy4-preview-free",
+        "deepseek/deepseek-v4.1-flash-1214-free",
         "z-ai/glm-5.3-flash-free"
       ],
       "promo_cursor": 0,
