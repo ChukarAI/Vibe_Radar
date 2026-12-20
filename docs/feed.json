@@ -1,6 +1,52 @@
 {
-  "updated_at": 1797786710,
+  "updated_at": 1797793233,
   "deals": [
+    {
+      "key": "mistral:mistral-5-0-nano",
+      "provider": "mistral",
+      "model_id": "mistral-5-0-nano",
+      "category": "llm_api",
+      "deal_type": "promo",
+      "routable": false,
+      "openrouter_id": "",
+      "context_length": 0,
+      "supports_tools": false,
+      "claim_url": "https://router.bynara.id/models",
+      "direct_url": "https://router.bynara.id/models",
+      "has_affiliate": false,
+      "summary": "NaraRouter offers a promo giving a share of 20 billion free tokens for Mistral 5 Nano with a redemption code.",
+      "social_post": "Mistral 5 Nano is free on NaraRouter with 20B shared tokens! Use code MISTRAL-5-NANO-PREVIEW at https://router.bynara.id/models",
+      "source": "llm",
+      "status": "active",
+      "added_at": 1797793233,
+      "expired_at": null,
+      "billing": {
+        "offer_type": "free_credits",
+        "requires_card": null,
+        "requires_deposit": null,
+        "deposit_amount_usd": null,
+        "discount_percent": null,
+        "promo_code": "MISTRAL-5-NANO-PREVIEW"
+      },
+      "tiers": [],
+      "limits": {
+        "limit_basis": "tokens",
+        "rpm": null,
+        "rph": null,
+        "rpd": null,
+        "rpw": null,
+        "rpmo": null,
+        "tpm": null,
+        "tpd": null,
+        "tpw": null,
+        "tpmo": null,
+        "concurrency": null,
+        "grant_tokens_total": 150000000,
+        "reset_window": null,
+        "limit_source": "reported",
+        "limit_note": "Maximum usage 150M tokens per user, limited to first 1,000 users"
+      }
+    },
     {
       "key": "google:gemma-4-26b-a4b-it",
       "provider": "google",

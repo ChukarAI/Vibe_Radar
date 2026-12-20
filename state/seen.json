@@ -8,6 +8,7 @@
   "baseline_snapshot_taken": true,
   "entities": {
     "deepseek:deepseek-v4.1-flash-eco": 1797656134,
+    "mistral:mistral-5-0-nano": 1797793234,
     "prime-intellect:intellect-4": 1797656134
   },
   "keyless_seeded": [
@@ -92,6 +93,7 @@
     "hn:50978303": 1797786681,
     "hn:50978406": 1797786681,
     "hn:50978846": 1797786681,
+    "hn:50979372": 1797793213,
     "rss:cloudflare:https://blog.cloudflare.com/1111-withdrawal-from-belgium/": 1797646388,
     "rss:cloudflare:https://blog.cloudflare.com/ai-discovery/": 1797649568,
     "rss:cloudflare:https://blog.cloudflare.com/bgp-during-rpki-outage/": 1797636798,
@@ -262,6 +264,7 @@
     "tg:bynara_ai:232": 1797636798,
     "tg:bynara_ai:233": 1797636798,
     "tg:bynara_ai:234": 1797752848,
+    "tg:bynara_ai:235": 1797793213,
     "tg:deepseek_ai:100": 1797644960,
     "tg:deepseek_ai:101": 1797644960,
     "tg:deepseek_ai:102": 1797636798,
@@ -325,9 +328,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1797786683,
+      "last_promo_at": 1797793214,
       "pending": [],
-      "promo_cursor": 55,
+      "promo_cursor": 59,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -422,9 +425,7 @@
       "dead": {},
       "last_canary_at": 0,
       "last_promo_at": 0,
-      "pending": [
-        "nemotron-3-ultra-550b-a55b:free"
-      ],
+      "pending": [],
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {
