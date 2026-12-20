@@ -52,16 +52,16 @@ class Wave3bSupplement(unittest.TestCase):
 
     def test_coding_and_webdev_raw_ratings(self):
         q = quality_for("glm-5.3")
-        self.assertEqual(q["coding_rating"], 1522.6)
-        self.assertEqual(q["webdev_rating"], 1621.7)
-        self.assertIn("2026-12-15", q["coding_source"])
-        self.assertIn("2026-12-15", q["webdev_source"])
+        self.assertEqual(q["coding_rating"], 1522.8)
+        self.assertEqual(q["webdev_rating"], 1621.5)
+        self.assertIn("2026-12-18", q["coding_source"])
+        self.assertIn("2026-12-18", q["webdev_source"])
 
     def test_webdev_only_stays_tierless(self):
         q = quality_for("ergo")  # webdev only: no tier invention
         self.assertIsNone(q["tier"])
         self.assertIsNone(q["quality_score"])
-        self.assertEqual(q["webdev_rating"], 1612.5)
+        self.assertEqual(q["webdev_rating"], 1613.9)
 
     def test_suspect_excluded_everywhere(self):
         from src.benchmarks import (EPOCH_ECI, LMARENA_CODING_RATINGS,
@@ -69,3 +69,23 @@ class Wave3bSupplement(unittest.TestCase):
         for table in (EPOCH_ECI, LMARENA_CODING_RATINGS, LMARENA_WEBDEV_RATINGS):
             self.assertNotIn("mistral-medium", table)
         self.assertTrue(all(v is None for v in quality_for("mistral-medium").values()))
+
+
+class BenchmarkRefresh20261218(unittest.TestCase):
+    """Snapshot refresh 2026-12-15 -> 2026-12-18 publish + alias canonicals
+    that the live catalog uses but the tables missed (tier was None)."""
+
+    def test_alias_canonicals_scored(self):
+        for cid, sibling in (("gemma4-31b", "gemma-4-31b-it"),
+                             ("deepseek-v4-pro-0813", "deepseek-v4-pro:0813"),
+                             ("nemotron-3-5-lightning", "nemotron-3.5-lightning"),
+                             ("nemotron-3-5-super-vl", "nemotron-3.5-super-vl"),
+                             ("glm-4-7-flash", "glm-4.7-flash")):
+            q, ref = quality_for(cid), quality_for(sibling)
+            self.assertIsNotNone(q["tier"], cid)
+            self.assertEqual(q["quality_score"], ref["quality_score"], cid)
+            self.assertEqual(q["coding_rating"], ref["coding_rating"], cid)
+
+    def test_source_dates_are_new_publish(self):
+        q = quality_for("glm-5.3")
+        self.assertIn("2026-12-18", q["quality_source"])
