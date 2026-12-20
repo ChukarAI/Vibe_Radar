@@ -80,6 +80,8 @@
     "hn:50970619": 1797721170,
     "hn:50971229": 1797723598,
     "hn:50971546": 1797723599,
+    "hn:50971917": 1797731750,
+    "hn:50972232": 1797731750,
     "rss:cloudflare:https://blog.cloudflare.com/1111-withdrawal-from-belgium/": 1797646388,
     "rss:cloudflare:https://blog.cloudflare.com/ai-discovery/": 1797649568,
     "rss:cloudflare:https://blog.cloudflare.com/bgp-during-rpki-outage/": 1797636798,
@@ -312,9 +314,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1797723600,
+      "last_promo_at": 1797731751,
       "pending": [],
-      "promo_cursor": 19,
+      "promo_cursor": 23,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -425,6 +427,10 @@
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {
+        "nvidia/nemotron-3-ultra-550b-a55b:free": [
+          1,
+          1797731751
+        ],
         "scaledown/toolcall-fast:free": [
           3,
           1797646390
@@ -497,8 +503,8 @@
       "snapshot_taken": true,
       "strikes": {
         "minimaxai/minimax-m3.1-flash": [
-          1,
-          1797723600
+          2,
+          1797731751
         ],
         "moonshotai/kimi-k3.1-pro": [
           3,
@@ -509,16 +515,16 @@
           1797646390
         ],
         "nvidia/nemotron-3.5-bolt-e4b": [
-          1,
-          1797720684
+          2,
+          1797731751
         ],
         "stepfun-ai/step-5-preview": [
           3,
           1797650236
         ],
         "z-ai/glm-5.3-flash": [
-          1,
-          1797720684
+          2,
+          1797731751
         ]
       }
     },
@@ -565,13 +571,15 @@
       "dead": {},
       "last_canary_at": 0,
       "last_promo_at": 0,
-      "pending": [],
+      "pending": [
+        "nvidia/nemotron-3-ultra-550b-a55b"
+      ],
       "promo_cursor": 0,
-      "snapshot_taken": false,
+      "snapshot_taken": true,
       "strikes": {
         "nvidia/nemotron-3-ultra-550b-a55b": [
-          2,
-          1797720684
+          1,
+          1797731751
         ]
       }
     },
