@@ -237,6 +237,9 @@ def _provider_skeleton(spec, base_url: str) -> dict:
         "category": config.CATEGORY_LLM_API,
         "wire_format": spec.wire_format,
         "verification_status": "catalog_listed",
+        "last_probe_at": None,
+        "last_probe_outcome": None,
+        "last_probe_ok_at": None,
         "models": [],
     }
 
@@ -346,6 +349,7 @@ def _run_canary(adapter, entry: dict, pstate: dict, discovered: list[dict], now:
     healthy_probe = None
     for mid in canary_ids:
         probe = adapter.probe(mid)
+        _stamp_provider_probe(entry, adapter, probe, now)
         if probe["outcome"] == "auth":
             log.warning("%s: canary auth failure; keeping previous entry",
                         spec.provider_id)
@@ -444,6 +448,33 @@ def _auth_block(pstate: dict, model_id: str, now: int) -> bool:
     return True
 
 
+def _stamp_provider_probe(entry: dict, adapter, probe: dict,
+                          now: int) -> None:
+    """Record one real probe attempt on the provider entry.
+
+    Per-model stamps cannot carry this alone: canary providers stamp
+    1 of 22 models, account-gated models stay pending unpublished
+    (OrcaRouter), promo-watch not_free answers publish nothing, and a
+    dead model is removed with its stamp. The provider stamp is the
+    freshness a consumer reads without scanning every model; it
+    round-trips through the written catalog, so a sweep with no probe
+    (canary not due, reverify not due) keeps the honest older stamp.
+    """
+    if _account_gated(probe):
+        outcome = "account_gated"
+    else:
+        outcome = _effective_outcome(adapter, probe)
+    if outcome not in ("ok", "transient", "auth", "dead",
+                       "account_gated", "not_free"):
+        outcome = "transient"
+    entry["last_probe_at"] = now
+    entry["last_probe_outcome"] = outcome
+    if outcome == "ok":
+        entry["last_probe_ok_at"] = now
+    elif not isinstance(entry.get("last_probe_ok_at"), int):
+        entry["last_probe_ok_at"] = None
+
+
 def _refresh_stated_from_discovery(model_entry: dict, discovered: dict) -> None:
     """Fresh provider-stated context/vision win; stated tools only fill
     a gap (a probe-measured tools verdict outranks the catalog claim).
@@ -497,6 +528,7 @@ def _run_live(adapter, entry: dict, pstate: dict, discovered: list[dict],
         if isinstance(last, (int, float)) and last and now - int(last) < spec.reverify_interval_secs:
             continue
         probe = adapter.probe(mid)
+        _stamp_provider_probe(entry, adapter, probe, now)
         outcome = _effective_outcome(adapter, probe)
         if outcome == "ok":
             pstate["strikes"].pop(mid, None)
@@ -577,6 +609,7 @@ def _run_live(adapter, entry: dict, pstate: dict, discovered: list[dict],
             pending.discard(mid)
             continue
         probe = adapter.probe(mid)
+        _stamp_provider_probe(entry, adapter, probe, now)
         drained += 1
         outcome = _effective_outcome(adapter, probe)
         if outcome == "ok":
@@ -678,6 +711,7 @@ def _run_promo_watch(adapter, entry: dict, pstate: dict, discovered: list[dict],
 
     def counted_probe(mid: str) -> dict:
         probe = adapter.probe(mid)
+        _stamp_provider_probe(entry, adapter, probe, now)
         outcomes[probe["outcome"]] = outcomes.get(probe["outcome"], 0) + 1
         return probe
 

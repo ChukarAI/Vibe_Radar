@@ -58,6 +58,8 @@ class TestCanonicalSiblings(unittest.TestCase):
                 "provider_id": "bazaarlink",
                 "verification_status": "catalog_listed",
                 "last_discovery_at": 1797775145,
+                "last_probe_at": None, "last_probe_outcome": None,
+                "last_probe_ok_at": None,
                 "models": [
                     entry("beam-contributor", "beam-contributor",
                           ["reflection/beam-contributor:free"]),

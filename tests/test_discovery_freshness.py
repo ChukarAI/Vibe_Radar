@@ -169,6 +169,9 @@ class TestAuditProviderFields(unittest.TestCase):
         provider = {"provider_id": "x",
                     "verification_status": "live_probed",
                     "last_discovery_at": 1_800_000_000,
+                    "last_probe_at": 1_800_000_000,
+                    "last_probe_outcome": "ok",
+                    "last_probe_ok_at": 1_800_000_000,
                     "models": []}
         provider.update(provider_kw)
         return {"provider_models": [], "keyless_endpoints": [],

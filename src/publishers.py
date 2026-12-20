@@ -198,6 +198,12 @@ def _probe_stats(m: dict) -> dict:
 
 
 _PROBE_OUTCOMES = ("ok", "transient", "auth", "dead")
+# Provider-level attempts can also end account-gated (OrcaRouter: free
+# models pending a linked GitHub account) or not_free (B.AI promo
+# watch: key alive, promo simply not live) — real probe evidence a
+# per-model stamp never carries, because those models stay pending /
+# unpublished.
+_PROVIDER_PROBE_OUTCOMES = _PROBE_OUTCOMES + ("account_gated", "not_free")
 
 
 def _health_stamp(m: dict) -> dict:
@@ -218,6 +224,56 @@ def _health_stamp(m: dict) -> dict:
             and not isinstance(verified, bool) and verified > 0:
         return {"last_probe_at": verified, "last_probe_outcome": "ok"}
     return {"last_probe_at": None, "last_probe_outcome": None}
+
+
+def _provider_health_stamp(provider: dict) -> dict:
+    """Provider-level probe freshness, so a consumer need not scan every
+    model to learn when this provider last answered a probe — canary
+    providers stamp 1 of 22 models (Cloudflare), catalog-only offers
+    stamp none by design, and gated/pending probes (OrcaRouter) leave
+    no published model at all.
+
+    The explicit stamp multi.py records at probe time wins; entries
+    predating it (or rebuilt from another section, e.g. OpenRouter)
+    derive from their models' health stamps, with last_verified as
+    last-ok evidence. Never-probed providers publish honest nulls.
+    """
+    at = provider.get("last_probe_at")
+    outcome = provider.get("last_probe_outcome")
+    ok_at = provider.get("last_probe_ok_at")
+    if outcome in _PROVIDER_PROBE_OUTCOMES and isinstance(at, int) \
+            and not isinstance(at, bool) and at > 0 \
+            and (ok_at is None or (isinstance(ok_at, int)
+                                   and not isinstance(ok_at, bool)
+                                   and 0 < ok_at <= at)):
+        return {"last_probe_at": at, "last_probe_outcome": outcome,
+                "last_probe_ok_at": ok_at}
+    candidates = []
+    ok_ats = []
+    for m in provider.get("models", []):
+        if not isinstance(m, dict):
+            continue
+        stamp = _health_stamp(m)
+        if stamp["last_probe_at"] is not None:
+            candidates.append(
+                (stamp["last_probe_at"], stamp["last_probe_outcome"]))
+            if stamp["last_probe_outcome"] == "ok":
+                ok_ats.append(stamp["last_probe_at"])
+        verified = m.get("last_verified")
+        if isinstance(verified, int) and not isinstance(verified, bool) \
+                and verified > 0:
+            ok_ats.append(verified)
+    ok_at = max(ok_ats) if ok_ats else None
+    if candidates:
+        at, outcome = max(candidates, key=lambda c: (c[0], c[1] == "ok"))
+    else:
+        at, outcome = None, None
+    if ok_at is not None and (at is None or ok_at > at):
+        # An ok verification is itself a probe; the stamp must not
+        # claim the last probe predates the last ok.
+        at, outcome = ok_at, "ok"
+    return {"last_probe_at": at, "last_probe_outcome": outcome,
+            "last_probe_ok_at": ok_at}
 
 
 def dedupe_identity_notes(notes):
@@ -534,6 +590,33 @@ def audit_catalog(out: dict) -> list[str]:
                 or isinstance(discovery_at, bool) or discovery_at <= 0):
             problems.append(
                 f"{pid}: bad last_discovery_at={discovery_at!r}")
+        # Provider health stamp is contract on every entry; absent is
+        # a build bug, null is the honest never-probed state.
+        for field in ("last_probe_at", "last_probe_outcome",
+                      "last_probe_ok_at"):
+            if field not in provider:
+                problems.append(f"{pid}: missing {field}")
+        p_at = provider.get("last_probe_at")
+        p_outcome = provider.get("last_probe_outcome")
+        p_ok_at = provider.get("last_probe_ok_at")
+        if p_outcome not in _PROVIDER_PROBE_OUTCOMES + (None,):
+            problems.append(
+                f"{pid}: bad provider last_probe_outcome={p_outcome!r}")
+        for field, value in (("last_probe_at", p_at),
+                             ("last_probe_ok_at", p_ok_at)):
+            if value is not None and (
+                    not isinstance(value, int)
+                    or isinstance(value, bool) or value <= 0):
+                problems.append(f"{pid}: bad provider {field}={value!r}")
+        if (p_outcome is None) != (p_at is None):
+            problems.append(
+                f"{pid}: unpaired provider health stamp "
+                f"{p_at!r}/{p_outcome!r}")
+        if isinstance(p_at, int) and isinstance(p_ok_at, int) \
+                and p_ok_at > p_at:
+            problems.append(
+                f"{pid}: provider last_probe_ok_at {p_ok_at} after "
+                f"last_probe_at {p_at}")
         model_ids: set = set()
         _siblings = canonical_siblings(provider.get("models", []))
         for m in provider.get("models", []):
@@ -797,6 +880,9 @@ def write_catalog(catalog: dict, affiliates: dict) -> None:
             # written catalog, so stripping this would re-stamp every sweep
             # and staleness could never trigger.
             "last_discovery_at": provider.get("last_discovery_at"),
+            # Provider probe freshness; explicit attempt stamp wins,
+            # else derived from the models (see _provider_health_stamp).
+            **_provider_health_stamp(provider),
             "models": sorted(models, key=lambda m: m["id"]),
         }
         # Safe public transition toggle: when "1", the public catalog
@@ -1273,6 +1359,7 @@ def _router_provider_card(provider: dict, affiliates: dict) -> dict:
         "trust_tier": provider.get("trust_tier", "B"),
         "access_section": provider.get("access_section", "truly_free"),
         "verification_status": provider.get("verification_status", "catalog_listed"),
+        **_provider_health_stamp(provider),
         "claim_url": merged,
         "direct_url": original,
         "has_affiliate": merged != original,

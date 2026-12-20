@@ -135,7 +135,14 @@ Top level: `generated_at`, `updated_at`, `provider_models[]`,
   `access_section` (`truly_free` / `card_or_deposit` / `credits_only`),
   `verification_status` (`live_probed` = models answered real probes;
   `catalog_listed` = synced from the provider's public catalog, not probed;
-  `stale` = carried from a previous sweep), `last_discovery_at`, `models[]`.
+  `stale` = carried from a previous sweep), `last_discovery_at`, and the
+  provider health stamp `last_probe_at` / `last_probe_outcome` /
+  `last_probe_ok_at` (when this provider last answered a real probe, how
+  that attempt ended — `ok` / `transient` / `auth` / `dead`, plus
+  `account_gated` when the account itself is gated and `not_free` when a
+  promo-watch probe answered but no free promo is live — and when a probe
+  last succeeded; all `null` for never-probed catalog-only offers, whose
+  freshness is `last_discovery_at`), `models[]`.
 - **`infra_catalog[]`** — researched free server/container options:
   `id`, `name`, `rank`, `viable`, `vcpu`, `ram_mb`, `storage_gb`, `sleep`,
   `wake`, `monthly_limit`, `card`, `kyc`, `phone`, `commercial`, `claim_url`,
