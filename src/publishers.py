@@ -292,6 +292,33 @@ def _identity_fields(entry: dict, fallback: dict | None = None) -> dict:
     }
 
 
+def canonical_siblings(models: list[dict]) -> dict[str, list[str]]:
+    """Map model id -> other ids in the SAME provider list whose
+    canonical_id is identical (sorted; [] when the route is unique).
+
+    Live 2026-12-20: BazaarLink publishes both ``beam-contributor``
+    (zero-priced, aliases=[reflection/beam-contributor]) and
+    ``reflection/beam-contributor:free`` ("Rate-limited free tier")
+    — two real routes to one model, same for glyph-cluster and
+    nemotron-3.5-lightning (3 pairs / 6 models). Both stay published
+    (they may be different quota pools), but a Router fallback walk
+    grouping by canonical_id would otherwise try the same model
+    twice through the same provider and key, where a quota/auth
+    failure on the first route predicts the second. The stamp lets
+    the consumer dedupe its walk per provider+canonical without
+    Radar deleting a route it cannot prove redundant.
+    """
+    by_canonical: dict[str, list[str]] = {}
+    for m in models:
+        if isinstance(m, dict) and isinstance(m.get("id"), str):
+            by_canonical.setdefault(
+                canonical_model_id(m["id"]), []).append(m["id"])
+    return {
+        model_id: sorted(other for other in ids if other != model_id)
+        for ids in by_canonical.values() for model_id in ids
+    }
+
+
 def daily_free_chain(provider_models: list[dict]) -> list[str]:
     """Ordered OpenRouter fallback chain, alias-deduped.
 
@@ -412,6 +439,13 @@ def audit_catalog(out: dict) -> list[str]:
         if m.get("is_alias") is not is_alias_id(m.get("id") or ""):
             problems.append(f"{where}: is_alias={m.get('is_alias')!r} "
                             f"disagrees with id")
+        siblings = m.get("canonical_siblings")
+        if not isinstance(siblings, list) or siblings != sorted(siblings) \
+                or len(siblings) != len(set(siblings)) \
+                or m.get("id") in siblings \
+                or not all(isinstance(s, str) and s for s in siblings):
+            problems.append(
+                f"{where}: bad canonical_siblings={siblings!r}")
         ok, total = m.get("probe_ok"), m.get("probe_total")
         if isinstance(ok, int) and isinstance(total, int) \
                 and not (0 <= ok <= total):
@@ -434,11 +468,17 @@ def audit_catalog(out: dict) -> list[str]:
                             f"{m.get('latency_p50_ms')!r}/{m.get('samples')!r}")
 
     seen: set = set()
+    _pm_siblings = canonical_siblings(out.get("provider_models", []))
     for m in out.get("provider_models", []):
         if m.get("id") in seen:
             problems.append(f"provider_models: duplicate {m.get('id')}")
         seen.add(m.get("id"))
         check_model(f"provider_models/{m.get('id')}", m)
+        if m.get("canonical_siblings") != _pm_siblings.get(m.get("id"), []):
+            problems.append(
+                f"provider_models/{m.get('id')}: canonical_siblings "
+                f"{m.get('canonical_siblings')!r} != recomputed "
+                f"{_pm_siblings.get(m.get('id'), [])!r}")
     chain = daily_free_chain(out.get("provider_models", []))
     if out.get("daily_free_chain") != chain:
         problems.append("daily_free_chain does not match provider_models "
@@ -458,6 +498,14 @@ def audit_catalog(out: dict) -> list[str]:
             entry = _catalog_entry.get(
                 (endpoint.get("provider_id"), m.get("id")))
             if entry is not None:
+                if m.get("canonical_siblings") != \
+                        entry.get("canonical_siblings"):
+                    problems.append(
+                        f"keyless/{endpoint.get('name')}/{m.get('id')}: "
+                        f"canonical_siblings "
+                        f"{m.get('canonical_siblings')!r} != "
+                        f"{endpoint.get('provider_id')} entry "
+                        f"{entry.get('canonical_siblings')!r}")
                 for field in ("identity", "last_verified",
                               "latency_ms", "context_length"):
                     if m.get(field) != entry.get(field):
@@ -484,11 +532,17 @@ def audit_catalog(out: dict) -> list[str]:
             problems.append(
                 f"{pid}: bad last_discovery_at={discovery_at!r}")
         model_ids: set = set()
+        _siblings = canonical_siblings(provider.get("models", []))
         for m in provider.get("models", []):
             if m.get("id") in model_ids:
                 problems.append(f"{pid}: duplicate model {m.get('id')}")
             model_ids.add(m.get("id"))
             check_model(f"{pid}/{m.get('id')}", m)
+            if m.get("canonical_siblings") != _siblings.get(m.get("id"), []):
+                problems.append(
+                    f"{pid}/{m.get('id')}: canonical_siblings "
+                    f"{m.get('canonical_siblings')!r} != recomputed "
+                    f"{_siblings.get(m.get('id'), [])!r}")
     # Benchmark fields are canonical-keyed (quality_for), so every
     # published copy of one canonical model must agree; a split means
     # one section was built from a stale quality table.
@@ -527,6 +581,7 @@ def write_catalog(catalog: dict, affiliates: dict) -> None:
                 if isinstance(_m, dict) and isinstance(_m.get("id"), str):
                     _or_entry_by_id.setdefault(_m["id"], _m)
     provider_models = []
+    _pm_siblings = canonical_siblings(catalog.get("provider_models", []))
     for m in sorted(catalog.get("provider_models", []), key=lambda m: m["id"]):
         # Repair summaries persisted before a probe flipped supports_tools.
         m = refresh_openrouter_text({**m})
@@ -536,6 +591,7 @@ def write_catalog(catalog: dict, affiliates: dict) -> None:
             **m,
             "canonical_id": canonical_model_id(m["id"]),
             "is_alias": is_alias_id(m["id"]),
+            "canonical_siblings": _pm_siblings.get(m["id"], []),
             "free": True,
             "price_micros": 0,
             **_identity_fields(_or_entry_by_id.get(m["id"], {}), m),
@@ -585,6 +641,13 @@ def write_catalog(catalog: dict, affiliates: dict) -> None:
                     _entry_by_unique_model[_m["id"]] = None
                 else:
                     _entry_by_unique_model[_m["id"]] = _m
+    # Sibling routes are a property of the provider's full model
+    # list, not of the keyless endpoint's subset of it.
+    _siblings_by_provider_model = {}
+    for _pid, _provider in _providers_by_id.items():
+        for _mid, _siblings in canonical_siblings(
+                _provider.get("models", [])).items():
+            _siblings_by_provider_model[(_pid, _mid)] = _siblings
     keyless = []
     for endpoint in catalog.get("keyless_endpoints", []):
         if not isinstance(endpoint, dict):
@@ -608,6 +671,10 @@ def write_catalog(catalog: dict, affiliates: dict) -> None:
                 "id": mid,
                 "canonical_id": canonical_model_id(mid),
                 "is_alias": is_alias_id(mid),
+                # Provider-scoped only: unresolved endpoint gets [],
+                # never another provider's sibling list.
+                "canonical_siblings": _siblings_by_provider_model.get(
+                    (endpoint_pid, mid), []),
                 "free": True,
                 "price_micros": 0,
                 "supports_tools": entry.get("supports_tools"),
@@ -652,6 +719,7 @@ def write_catalog(catalog: dict, affiliates: dict) -> None:
         original = provider.get("claim_url", "")
         merged = apply_affiliate(original, affiliates)
         models = []
+        _siblings = canonical_siblings(provider.get("models", []))
         for m in provider.get("models", []):
             if not isinstance(m, dict) or not isinstance(m.get("id"), str):
                 continue
@@ -661,6 +729,7 @@ def write_catalog(catalog: dict, affiliates: dict) -> None:
                 # including ones loaded from an older catalog.
                 "canonical_id": canonical_model_id(m["id"]),
                 "is_alias": is_alias_id(m["id"]),
+                "canonical_siblings": _siblings.get(m["id"], []),
                 "context_length": m.get("context_length", 0),
                 "supports_tools": m.get("supports_tools"),
                 "supports_vision": m.get("supports_vision"),
@@ -1145,6 +1214,7 @@ def _router_provider_card(provider: dict, affiliates: dict) -> dict:
     original = provider.get("claim_url", "")
     merged = apply_affiliate(original, affiliates)
     models = []
+    _siblings = canonical_siblings(provider.get("models", []))
     for m in provider.get("models", []):
         if not isinstance(m, dict) or not isinstance(m.get("id"), str):
             continue
@@ -1152,6 +1222,7 @@ def _router_provider_card(provider: dict, affiliates: dict) -> dict:
             "id": m["id"],
             "canonical_id": canonical_model_id(m["id"]),
             "is_alias": is_alias_id(m["id"]),
+            "canonical_siblings": _siblings.get(m["id"], []),
             "context_length": m.get("context_length", 0),
             "supports_tools": m.get("supports_tools"),
             "supports_vision": m.get("supports_vision"),

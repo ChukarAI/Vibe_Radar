@@ -89,6 +89,7 @@ class Wave2bLimits(unittest.TestCase):
                 "supports_tools": None, "supports_vision": None,
                 "upstream_listed": None, "identity": "unknown",
                 "role_hint": "chat", "is_alias": False,
+                "canonical_siblings": [],
                 "last_probe_at": None, "last_probe_outcome": None}
         good = {"provider_models": [dict(base, limits={
             "rph": 200, "grant_tokens_total": 100, "limit_note": "anon"})],

@@ -153,7 +153,10 @@ Model entries (in `provider_models`, `providers_catalog[].models`, and
 - Identity: `id`, `canonical_id` (same underlying model folds to one id across
   providers; dash-normalized, so version dots/colons fold: `glm-4.7-flash`
   and `glm-4-7-flash` are both `glm-4-7-flash`), `is_alias` (`true` for rolling `~vendor/model-latest` routes,
-  which carry no benchmark tier), `identity` (`verified` / `suspect` / `unknown`),
+  which carry no benchmark tier), `canonical_siblings` (other route ids in
+  the same provider with the same `canonical_id` — e.g. a zero-priced bare
+  id plus its vendor `:free` route; both stay published as real routes, a
+  fallback walk should dedupe per provider+canonical), `identity` (`verified` / `suspect` / `unknown`),
   `identity_checked_at`, `identity_attempted_at`, `identity_notes`,
   `upstream_listed` (fixed-set models
   only: `true`/`false` when the provider's `/models` was fetched, `null` when

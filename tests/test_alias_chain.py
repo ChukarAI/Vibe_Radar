@@ -64,7 +64,8 @@ class TestAuditAlias(unittest.TestCase):
     def _catalog(self, chain):
         def entry(model_id, canonical):
             return {"id": model_id, "canonical_id": canonical,
-                    "is_alias": is_alias_id(model_id), "free": True,
+                    "is_alias": is_alias_id(model_id),
+                    "canonical_siblings": [], "free": True,
                     "price_micros": 0, "context_length": 0,
                     "supports_tools": None, "supports_vision": None,
                     "upstream_listed": None, "identity": "verified",
