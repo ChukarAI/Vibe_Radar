@@ -316,9 +316,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1797752850,
+      "last_promo_at": 1797756716,
       "pending": [],
-      "promo_cursor": 35,
+      "promo_cursor": 39,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -418,24 +418,16 @@
       "snapshot_taken": true,
       "strikes": {
         "glm-4-6v-flash:free": [
-          1,
-          1797752850
-        ],
-        "nemotron-3-5-super-vl:free": [
           2,
-          1797752850
-        ],
-        "nemotron-3-nano-omni-30b-a3b-reasoning:free": [
-          1,
-          1797752850
+          1797756716
         ],
         "nemotron-3-ultra-550b-a55b:free": [
-          1,
-          1797752850
+          2,
+          1797756716
         ],
         "solar-mini-4-5:free": [
-          1,
-          1797752850
+          2,
+          1797756716
         ]
       }
     },
@@ -453,12 +445,12 @@
       "snapshot_taken": true,
       "strikes": {
         "nvidia/nemotron-3-ultra-550b-a55b:free": [
-          1,
-          1797752850
+          2,
+          1797756716
         ],
         "prime-intellect/intellect-4:free": [
-          1,
-          1797752850
+          2,
+          1797756716
         ],
         "scaledown/toolcall-fast:free": [
           3,
@@ -531,8 +523,8 @@
       "snapshot_taken": true,
       "strikes": {
         "minimaxai/minimax-m3.1-flash": [
-          2,
-          1797752850
+          3,
+          1797756716
         ],
         "moonshotai/kimi-k3.1-pro": [
           3,
@@ -576,7 +568,9 @@
       "last_canary_at": 0,
       "last_promo_at": 0,
       "pending": [
-        "deepseek/deepseek-v4.1-flash-1214-free",
+        "deepseek/deepseek-v4-flash-free",
+        "tencent/hy3-free",
+        "tencent/hy4-preview-free",
         "z-ai/glm-5.3-flash-free"
       ],
       "promo_cursor": 0,
@@ -594,14 +588,12 @@
     },
     "requesty": {
       "auth_holds": {},
-      "baseline_done": false,
+      "baseline_done": true,
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
       "last_promo_at": 0,
-      "pending": [
-        "nvidia/nemotron-3-ultra-550b-a55b"
-      ],
+      "pending": [],
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {
