@@ -124,8 +124,10 @@ Top level: `generated_at`, `updated_at`, `provider_models[]`,
   latency, and benchmark fields below.
 - **`keyless_endpoints[]`** — endpoints usable with no API key at all
   (`name`, `provider_id`, `base_url`, `check_url`, `models[]`); each
-  model's identity/health/latency evidence is its own provider's, never
-  borrowed from another provider serving the same model id. An endpoint whose models all
+  model's identity/health/latency evidence and its `billing` / `limits`
+  / `tiers` / `category` / `added_at` are its own provider's, never
+  borrowed from another provider serving the same model id (e.g. Kilo's
+  documented anonymous `rph` cap travels with its keyless models). An endpoint whose models all
   died stays as an empty tombstone and is re-probed every sweep, so recovery
   is automatic.
 - **`providers_catalog[]`** — every tracked provider: `provider_id`, `name`,

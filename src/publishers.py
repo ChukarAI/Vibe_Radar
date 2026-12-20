@@ -507,7 +507,10 @@ def audit_catalog(out: dict) -> list[str]:
                         f"{endpoint.get('provider_id')} entry "
                         f"{entry.get('canonical_siblings')!r}")
                 for field in ("identity", "last_verified",
-                              "latency_ms", "context_length"):
+                              "latency_ms", "latency_measured_at",
+                              "latency_samples", "context_length",
+                              "category", "billing", "tiers", "limits",
+                              "added_at"):
                     if m.get(field) != entry.get(field):
                         problems.append(
                             f"keyless/{endpoint.get('name')}/"
@@ -681,7 +684,25 @@ def write_catalog(catalog: dict, affiliates: dict) -> None:
                 "supports_vision": entry.get("supports_vision"),
                 "context_length": entry.get("context_length", 0),
                 "latency_ms": entry.get("latency_ms"),
+                "latency_measured_at": entry.get("latency_measured_at"),
+                "latency_samples": entry.get("latency_samples") or [],
                 "role_hint": _role_hint(entry),
+                # Pricing/access completeness (live audit 2026-12-20):
+                # keyless copies carried no billing/limits at all, so
+                # Kilo's documented anonymous rph=200 cap was invisible
+                # in the section Router reads for keyless routes, while
+                # the README contract promises billing/limits/tiers on
+                # model entries in every section. Same provider-scoped
+                # entry, normalized exactly as providers_catalog does;
+                # an unresolved endpoint gets honest empty defaults,
+                # never another provider's numbers.
+                "category": entry.get("category",
+                                      config.CATEGORY_LLM_API),
+                "billing": normalize_billing(entry.get("billing")),
+                "tiers": normalize_tiers(entry.get("tiers")),
+                "limits": normalize_limits(entry.get("limits")),
+                "added_at": entry.get("added_at", generated_at)
+                if entry else None,
                 "last_verified": entry.get("last_verified"),
                 **_identity_fields(entry),
                 **_health_stamp(entry),
