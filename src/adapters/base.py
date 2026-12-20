@@ -174,6 +174,9 @@ class ProviderSpec:
     default_billing: dict = field(default_factory=dict)
     default_tiers: list = field(default_factory=list)
     default_limits: dict = field(default_factory=dict)
+    # Per-model stated limits overriding default_limits (e.g. a promo
+    # model whose grant/pool terms differ from the provider plan).
+    model_limits: dict = field(default_factory=dict)
     # When True and no key is configured, the adapter downgrades itself
     # to catalog_only so zero-spend discovery still runs today.
     keyless_fallback: bool = False

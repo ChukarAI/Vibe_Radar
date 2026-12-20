@@ -60,6 +60,31 @@ class TestNaraRouterMarker(unittest.TestCase):
             {"id": "mistral-5-0-nano", "input_idr_per_1m": 10,
              "output_idr_per_1m": 10}))
 
+    def test_promo_limits_ride_model_limits(self):
+        from src import multi
+        with mock.patch.dict(os.environ, {"NARAROUTER_API_KEY": "test-key"}):
+            adapter = NaraRouterAdapter()
+        entry = multi._model_entry(
+            adapter.spec, {"id": "mistral-5-0-nano",
+                           "context_length": 1000000,
+                           "supports_tools": None,
+                           "supports_vision": True}, 0)
+        self.assertEqual(entry["limits"]["grant_tokens_total"], 150000000)
+        self.assertIn("20B shared pool", entry["limits"]["limit_note"])
+        self.assertIsNone(entry["limits"]["rpm"])
+        # Stated refresh every sweep must not clobber promo limits back
+        # to the provider plan, and plan models keep plan limits.
+        plan = multi._model_entry(
+            adapter.spec, {"id": "glm-5.3-flash-free",
+                           "context_length": 256000,
+                           "supports_tools": None,
+                           "supports_vision": True}, 0)
+        holder = {"models": [entry, plan]}
+        multi._refresh_stated_model_fields(holder, adapter.spec)
+        self.assertEqual(entry["limits"]["grant_tokens_total"], 150000000)
+        self.assertEqual(plan["limits"]["rpm"], 30)
+        self.assertIsNone(plan["limits"]["grant_tokens_total"])
+
     def test_redeem_gate_is_dead_per_model_not_auth(self):
         # Live probe 2026-12-21: 402 payment_required before redeem.
         # Dead per-model keeps it unpublished with no provider hold.

@@ -165,7 +165,8 @@ def _model_entry(spec, model: dict, now: int) -> dict:
         "category": config.CATEGORY_LLM_API,
         "billing": normalize_billing(spec.default_billing),
         "tiers": normalize_tiers(spec.default_tiers),
-        "limits": normalize_limits(spec.default_limits),
+        "limits": normalize_limits(
+            spec.model_limits.get(model["id"], spec.default_limits)),
         "identity": "unknown",
         "identity_checked_at": None,
         "identity_attempted_at": None,
@@ -909,7 +910,8 @@ def _refresh_stated_model_fields(entry: dict, spec) -> None:
         old = m.get("limits") or {}
         measured = ({k: v for k, v in old.items() if v is not None}
                     if old.get("limit_source") == "measured" else {})
-        m["limits"] = merge_measured_limits(spec.default_limits, measured)
+        m["limits"] = merge_measured_limits(
+            spec.model_limits.get(m.get("id"), spec.default_limits), measured)
         m["billing"] = normalize_billing(spec.default_billing)
         m["tiers"] = normalize_tiers(spec.default_tiers)
 

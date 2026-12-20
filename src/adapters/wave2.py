@@ -319,10 +319,13 @@ class NaraRouterAdapter(OpenAICompatAdapter):
     pool, redeem-code activation): it is the only both-zero row (a few
     rows price output 0 with paid input, so both fields must be present
     and zero), it self-expires if a price returns when the pool ends,
-    and until the account redeems, the probe answers 402
-    payment_required, which payload_outcome classifies dead per-model
-    (unpublished, dead-memory 48h, no provider auth-hold). Documented
-    plan facts attach to every model."""
+    and a probe before redeem answers 402 payment_required, which
+    payload_outcome classifies dead per-model (unpublished, dead-memory
+    48h, no provider auth-hold). The redeem-code string itself is not
+    a model id (chat probe 404 not_found, absent from /models,
+    2026-12-21); mistral-5-0-nano is the answering id once the account
+    redeem takes effect. Documented plan facts attach to every model,
+    promo grant terms ride model_limits for the nano id."""
 
     @staticmethod
     def _is_free(raw: dict) -> bool:
@@ -350,6 +353,19 @@ class NaraRouterAdapter(OpenAICompatAdapter):
                 "concurrency": 2,
                 "reset_window": "daily",
                 "limit_source": "docs",
+            },
+            model_limits={
+                # Promo terms from the provider announcement
+                # (2026-12-21): 150M tokens/user cap drawn from a 20B
+                # shared pool, first 1,000 users, ends when the pool
+                # is exhausted. Numeric rpm/rpd for the promo model
+                # are unpublished, so they stay null.
+                "mistral-5-0-nano": {
+                    "limit_basis": "tokens",
+                    "grant_tokens_total": 150000000,
+                    "limit_source": "reported",
+                    "limit_note": "promo: 150M tokens/user cap, 20B shared pool, first 1000 users; ends when pool exhausted",
+                },
             },
         )
         super().__init__(
