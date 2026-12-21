@@ -276,6 +276,7 @@
     "tg:bynara_ai:233": 1797636798,
     "tg:bynara_ai:234": 1797752848,
     "tg:bynara_ai:235": 1797793213,
+    "tg:bynara_ai:236": 1797828832,
     "tg:deepseek_ai:100": 1797644960,
     "tg:deepseek_ai:101": 1797644960,
     "tg:deepseek_ai:102": 1797636798,
@@ -351,9 +352,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1797817915,
+      "last_promo_at": 1797828834,
       "pending": [],
-      "promo_cursor": 6,
+      "promo_cursor": 10,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -548,10 +549,7 @@
         "google/gemma-3-12b-it": 1797812247,
         "google/gemma-3-4b-it": 1797812247,
         "nvidia/cosmos-reason2-8b": 1797812247,
-        "nvidia/llama-3.1-nemoguard-8b-topic-control": 1797817915,
-        "nvidia/llama-3.1-nemotron-safety-guard-8b-v3": 1797817915,
-        "nvidia/nemotron-3.5-decision-8b": 1797817915,
-        "perplexity-ai/pplx-decider-v1.3": 1797646390
+        "perplexity-ai/pplx-decider-v1.3": 1797828834
       },
       "last_canary_at": 0,
       "last_promo_at": 0,
@@ -665,15 +663,17 @@
       "strikes": {}
     },
     "tokenharbor": {
-      "auth_holds": {},
+      "auth_holds": {
+        "mimo-v2.6-flash:free": 1
+      },
       "baseline_done": true,
       "canary_cursor": 0,
-      "dead": {
-        "mimo-v2.6-flash:free": 1797646390
-      },
+      "dead": {},
       "last_canary_at": 0,
       "last_promo_at": 0,
-      "pending": [],
+      "pending": [
+        "mimo-v2.6-flash:free"
+      ],
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {}
