@@ -355,9 +355,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1797852222,
+      "last_promo_at": 1797852636,
       "pending": [],
-      "promo_cursor": 26,
+      "promo_cursor": 30,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -732,6 +732,6 @@
     }
   },
   "strikes": {
-    "~z-ai/glm-latest:free": 1
+    "~z-ai/glm-latest:free": 2
   }
 }
