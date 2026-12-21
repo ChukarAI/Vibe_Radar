@@ -232,22 +232,34 @@ def _health_stamp(m: dict) -> dict:
 
 
 def _pending_failure_stamp(provider: dict) -> bool:
-    """True when the explicit provider stamp is a failure that left
-    no trace on any published model while published ok evidence was
-    still fresh (<24h, the default reverify interval) — the shape a
+    """True when the explicit provider stamp is a failure outcome
+    contradicted by ok evidence from the same or a still-fresh
+    sweep: either ok_at == at (an ok probe that sweep, then a later
+    failure overwrote the outcome), or a failure that left no trace
+    on any published model while published ok evidence was still
+    fresh (<24h, the default reverify interval) — the shape a
     failed pending-model drain probe used to stamp over a healthy
     provider (nvidia/nararouter dead, tokenharbor auth, every
-    published model ok, 2026-12-21 live audit). A real published
-    failure stamps its model (auth/transient) at the same time, and
-    account_gated/not_free are provider-level answers, so neither
-    matches. multi.py no longer stamps pending failures; this
-    repairs persisted stamps and lets the audit reject the shape."""
+    published model ok, 2026-12-21 live audit). A lone published
+    failure stamps its model (auth/transient) at the same time with
+    no same-sweep ok, so it does not match. multi.py no longer
+    stamps either shape; this repairs persisted stamps and lets
+    the audit reject them."""
     at = provider.get("last_probe_at")
     outcome = provider.get("last_probe_outcome")
     ok_at = provider.get("last_probe_ok_at")
     models = [m for m in provider.get("models", [])
               if isinstance(m, dict)]
-    if outcome not in ("dead", "auth", "transient") or not models:
+    if outcome not in ("dead", "auth", "transient",
+                       "account_gated", "not_free") or not models:
+        return False
+    if isinstance(at, int) and ok_at == at:
+        # An ok probe in the same sweep stamped ok_at == at, then a
+        # later failure overwrote the outcome (SEA-LION auth after
+        # ok, NVIDIA transient after ok, 2026-12-21): the provider
+        # answered that sweep, so the stamp outcome is ok.
+        return True
+    if outcome in ("account_gated", "not_free"):
         return False
     if not (isinstance(at, int) and not isinstance(at, bool)
             and isinstance(ok_at, int) and not isinstance(ok_at, bool)
@@ -736,7 +748,7 @@ def audit_catalog(out: dict) -> list[str]:
         if _pending_failure_stamp(provider):
             problems.append(
                 f"{pid}: provider stamp {p_outcome} at {p_at} is a "
-                f"pending-model failure over fresh published ok "
+                f"failure contradicted by ok evidence "
                 f"evidence at {p_ok_at}")
         model_ids: set = set()
         _siblings = canonical_siblings(provider.get("models", []))

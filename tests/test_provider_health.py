@@ -82,6 +82,21 @@ class TestStampProviderProbe(unittest.TestCase):
         self.assertEqual(entry["last_probe_outcome"], "dead")
         self.assertIsNone(entry["last_probe_ok_at"])
 
+    def test_same_sweep_ok_wins_over_later_failure(self):
+        # SEA-LION/NVIDIA 2026-12-21: listed model answered ok,
+        # then a delisted/transient failure in the same sweep
+        # overwrote the provider outcome.
+        entry = {}
+        multi._stamp_provider_probe(entry, _Adapter(), _probe("ok"), 100)
+        multi._stamp_provider_probe(
+            entry, _Adapter(), _probe("auth"), 100)
+        self.assertEqual(entry["last_probe_outcome"], "ok")
+        # Next sweep with only a failure stamps honestly.
+        multi._stamp_provider_probe(
+            entry, _Adapter(), _probe("auth"), 200)
+        self.assertEqual(entry["last_probe_outcome"], "auth")
+        self.assertEqual(entry["last_probe_ok_at"], 100)
+
     def test_pending_ok_and_account_gate_still_stamp(self):
         entry = {"last_probe_at": 50, "last_probe_outcome": "dead",
                  "last_probe_ok_at": None, "models": [{"id": "p"}]}
@@ -174,6 +189,20 @@ class TestProviderHealthStampDerivation(unittest.TestCase):
         self.assertEqual(
             _provider_health_stamp(provider)["last_probe_outcome"],
             "auth")
+
+    def test_same_sweep_ok_failure_stamp_repairs_to_ok(self):
+        provider = {
+            "last_probe_at": 200, "last_probe_outcome": "auth",
+            "last_probe_ok_at": 200,
+            "models": [
+                {"id": "delisted", "last_probe_at": 200,
+                 "last_probe_outcome": "auth", "last_verified": None},
+                {"id": "live", "last_probe_at": 200,
+                 "last_probe_outcome": "ok", "last_verified": 200}],
+        }
+        self.assertEqual(_provider_health_stamp(provider), {
+            "last_probe_at": 200, "last_probe_outcome": "ok",
+            "last_probe_ok_at": 200})
 
     def test_stale_ok_failure_stamp_not_repaired(self):
         provider = {
@@ -271,7 +300,7 @@ class TestAuditProviderStamp(unittest.TestCase):
                      "role_hint": "chat", "last_probe_at": 100,
                      "last_probe_outcome": "ok"}])
         problems = audit_catalog(_catalog_with_provider(provider))
-        self.assertTrue(any("pending-model failure" in p
+        self.assertTrue(any("failure contradicted by ok" in p
                             for p in problems), problems)
 
     def test_bad_outcome_fails(self):

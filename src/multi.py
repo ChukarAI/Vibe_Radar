@@ -484,6 +484,13 @@ def _stamp_provider_probe(entry: dict, adapter, probe: dict,
             has_published = bool(entry.get("models"))
         if has_published:
             return
+    if outcome != "ok" and entry.get("last_probe_at") == now \
+            and entry.get("last_probe_outcome") == "ok":
+        # Same sweep already answered ok: a later failure in the
+        # same sweep (SEA-LION delisted auth after the listed model
+        # answered, NVIDIA transient after ok, 2026-12-21) is a
+        # per-model event; the provider demonstrably answered.
+        return
     entry["last_probe_at"] = now
     entry["last_probe_outcome"] = outcome
     if outcome == "ok":

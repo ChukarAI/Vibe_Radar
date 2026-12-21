@@ -4273,7 +4273,7 @@
       "verification_status": "live_probed",
       "last_discovery_at": 1797852222,
       "last_probe_at": 1797852222,
-      "last_probe_outcome": "transient",
+      "last_probe_outcome": "ok",
       "last_probe_ok_at": 1797852222,
       "models": [
         {
@@ -7685,7 +7685,7 @@
       "verification_status": "live_probed",
       "last_discovery_at": 1797852222,
       "last_probe_at": 1797852222,
-      "last_probe_outcome": "auth",
+      "last_probe_outcome": "ok",
       "last_probe_ok_at": 1797852222,
       "models": [
         {
