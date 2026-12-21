@@ -8,6 +8,7 @@
   "baseline_snapshot_taken": true,
   "entities": {
     "deepseek:deepseek-v4.1-flash-eco": 1797656134,
+    "google:gemma-4-26b-a4b-it": 1797872034,
     "google:gemma-4-31b-it": 1797846947,
     "mistral:mistral-5-0-nano": 1797793234,
     "prime-intellect:intellect-4": 1797656134
@@ -111,6 +112,10 @@
     "hn:50990727": 1797862443,
     "hn:50990840": 1797862442,
     "hn:50990848": 1797862442,
+    "hn:50991420": 1797872001,
+    "hn:50991552": 1797872001,
+    "hn:50991763": 1797871998,
+    "hn:50991787": 1797872001,
     "rss:cloudflare:https://blog.cloudflare.com/1111-withdrawal-from-belgium/": 1797646388,
     "rss:cloudflare:https://blog.cloudflare.com/ai-discovery/": 1797649568,
     "rss:cloudflare:https://blog.cloudflare.com/bgp-during-rpki-outage/": 1797636798,
@@ -255,6 +260,7 @@
     "tg:AiwithISRA:267": 1797636799,
     "tg:AiwithISRA:268": 1797636798,
     "tg:AiwithISRA:269": 1797677568,
+    "tg:AiwithISRA:270": 1797872001,
     "tg:Runcomputer:1": 1797646388,
     "tg:Runcomputer:10": 1797636798,
     "tg:Runcomputer:11": 1797636798,
@@ -362,9 +368,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1797862445,
+      "last_promo_at": 1797872003,
       "pending": [],
-      "promo_cursor": 38,
+      "promo_cursor": 42,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -562,7 +568,9 @@
       },
       "last_canary_at": 0,
       "last_promo_at": 0,
-      "pending": [],
+      "pending": [
+        "nvidia/nemotron-3-ultra-550b-a55b"
+      ],
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {
@@ -579,16 +587,12 @@
           1797646390
         ],
         "nvidia/nemotron-3-ultra-550b-a55b": [
-          2,
-          1797862445
+          1,
+          1797872003
         ],
         "nvidia/nemotron-3.5-bolt-e4b": [
           3,
           1797742610
-        ],
-        "qwen/qwen4-35b-a3b": [
-          1,
-          1797862445
         ],
         "stepfun-ai/step-5-preview": [
           3,
@@ -739,10 +743,15 @@
       "pending": [],
       "promo_cursor": 0,
       "snapshot_taken": false,
-      "strikes": {}
+      "strikes": {
+        "glm-4.7-flash": [
+          1,
+          1797872003
+        ]
+      }
     }
   },
   "strikes": {
-    "z-ai/glm-5.3:free": 1
+    "z-ai/glm-5.3:free": 2
   }
 }
