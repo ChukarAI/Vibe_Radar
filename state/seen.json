@@ -100,6 +100,7 @@
     "hn:50982348": 1797807929,
     "hn:50982354": 1797807929,
     "hn:50982926": 1797808406,
+    "hn:50983146": 1797811441,
     "rss:cloudflare:https://blog.cloudflare.com/1111-withdrawal-from-belgium/": 1797646388,
     "rss:cloudflare:https://blog.cloudflare.com/ai-discovery/": 1797649568,
     "rss:cloudflare:https://blog.cloudflare.com/bgp-during-rpki-outage/": 1797636798,
@@ -304,6 +305,18 @@
       "snapshot_taken": false,
       "strikes": {}
     },
+    "aimlapi": {
+      "auth_holds": {},
+      "baseline_done": false,
+      "canary_cursor": 0,
+      "dead": {},
+      "last_canary_at": 0,
+      "last_promo_at": 0,
+      "pending": [],
+      "promo_cursor": 0,
+      "snapshot_taken": false,
+      "strikes": {}
+    },
     "airforce": {
       "auth_holds": {},
       "baseline_done": false,
@@ -334,9 +347,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1797808408,
+      "last_promo_at": 1797811442,
       "pending": [],
-      "promo_cursor": 71,
+      "promo_cursor": 2,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -381,7 +394,7 @@
       "baseline_done": false,
       "canary_cursor": 0,
       "dead": {},
-      "last_canary_at": 1797723600,
+      "last_canary_at": 1797811442,
       "last_promo_at": 0,
       "pending": [],
       "promo_cursor": 0,
@@ -400,12 +413,24 @@
       "snapshot_taken": false,
       "strikes": {}
     },
+    "empero": {
+      "auth_holds": {},
+      "baseline_done": false,
+      "canary_cursor": 0,
+      "dead": {},
+      "last_canary_at": 0,
+      "last_promo_at": 0,
+      "pending": [],
+      "promo_cursor": 0,
+      "snapshot_taken": false,
+      "strikes": {}
+    },
     "gemini": {
       "auth_holds": {},
       "baseline_done": false,
-      "canary_cursor": 1,
+      "canary_cursor": 2,
       "dead": {},
-      "last_canary_at": 1797723600,
+      "last_canary_at": 1797811442,
       "last_promo_at": 0,
       "pending": [],
       "promo_cursor": 0,
@@ -483,7 +508,8 @@
       "baseline_done": true,
       "canary_cursor": 0,
       "dead": {
-        "gpt-6-luna-free": 1797636800
+        "gpt-6-luna-free": 1797811442,
+        "mistral-5-0-nano": 1797811442
       },
       "last_canary_at": 0,
       "last_promo_at": 0,
@@ -509,10 +535,10 @@
       "baseline_done": true,
       "canary_cursor": 0,
       "dead": {
-        "bigcode/starcoder2-15b": 1797636800,
-        "google/gemma-3-12b-it": 1797636800,
-        "google/gemma-3-4b-it": 1797636800,
-        "nvidia/cosmos-reason2-8b": 1797636800,
+        "bigcode/starcoder2-15b": 1797811442,
+        "google/gemma-3-12b-it": 1797811442,
+        "google/gemma-3-4b-it": 1797811442,
+        "nvidia/cosmos-reason2-8b": 1797811442,
         "nvidia/llama-3.1-nemoguard-8b-topic-control": 1797644963,
         "nvidia/llama-3.1-nemotron-safety-guard-8b-v3": 1797644963,
         "nvidia/nemotron-3.5-decision-8b": 1797644963,
