@@ -55,7 +55,8 @@ class StatedNonChat(unittest.TestCase):
                     "google/lyria-4", "google/lyria-3-clip-preview",
                     "nvidia/llama-3.1-nemoguard-8b-topic-control",
                     "nvidia/llama-3.1-nemotron-safety-guard-8b-v3",
-                    "nvidia/nemotron-3.5-decision-8b"):
+                    "nvidia/nemotron-3.5-decision-8b",
+                    "perplexity-ai/pplx-decider-v1.3"):
             self.assertTrue(non_chat_family(mid), mid)
         for mid in ("openai/gpt-oss-120b", "qwen/qwen3.8-27b",
                     "google/gemma-4-31b-it:free", ""):

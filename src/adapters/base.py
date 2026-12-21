@@ -35,12 +35,13 @@ PROBE_PROMO_WATCH = "promo_watch"  # rotating slice of promo candidates, daily
 # Router must never be assigned a guard/music model for a chat turn.
 # NVIDIA's free catalog also lists its guard/decision line
 # (llama-3.1-nemoguard-8b-topic-control, llama-3.1-nemotron-safety-
-# guard-8b-v3, nemotron-3.5-decision-8b — probed dead 2026-12-21, but
+# guard-8b-v3, nemotron-3.5-decision-8b, perplexity pplx-decider
+# — probed dead 2026-12-21, but
 # a guard model that ever answers 200 must still never publish as
 # chat, and probing them burns the identity/probe budget each sweep).
 NON_CHAT_FAMILY_MARKERS = ("prompt-guard", "llama-guard", "safeguard",
                            "lyria", "nemoguard", "safety-guard",
-                           "topic-control", "-decision")
+                           "topic-control", "-decision", "decider")
 
 
 def non_chat_family(model_id: str) -> bool:
