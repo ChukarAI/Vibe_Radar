@@ -133,8 +133,12 @@ class TestProviderHealthStampDerivation(unittest.TestCase):
             {"id": "c", "last_probe_at": None,
              "last_probe_outcome": None, "last_verified": None},
         ]}
+        # Latest stamp is one transient 50s after a sibling ok: the
+        # derived provider stamp answers "is it answering" (ok), the
+        # per-model stamp carries the failure. Verbatim latest-stamp
+        # derivation failed sweep 50817992912's own audit.
         self.assertEqual(_provider_health_stamp(provider), {
-            "last_probe_at": 150, "last_probe_outcome": "transient",
+            "last_probe_at": 100, "last_probe_outcome": "ok",
             "last_probe_ok_at": 100})
 
     def test_canary_last_verified_is_ok_evidence(self):
@@ -410,6 +414,36 @@ class TestFoldIdentityEvidence(unittest.TestCase):
             _provider(models=[model])))
         self.assertFalse(any("conclusive identity" in p for p in problems),
                          problems)
+
+
+class TestDerivedProviderStamp(unittest.TestCase):
+    """Derived stamp (OpenRouter rebuild) obeys is-it-answering too.
+
+    Sweep 50817992912 failed its own audit: one OpenRouter model
+    transient at T, siblings ok at T-1, derivation picked the latest
+    stamp verbatim and published a provider failure contradicted by
+    fresh ok evidence.
+    """
+
+    def _model(self, mid, at, outcome):
+        return {"id": mid, "last_probe_at": at,
+                "last_probe_outcome": outcome,
+                "last_verified": at if outcome == "ok" else 90}
+
+    def test_latest_transient_after_fresh_ok_derives_ok(self):
+        provider = {"models": [self._model("a", 100, "ok"),
+                               self._model("b", 101, "transient")]}
+        stamp = _provider_health_stamp(provider)
+        self.assertEqual(stamp, {"last_probe_at": 100,
+                                 "last_probe_outcome": "ok",
+                                 "last_probe_ok_at": 100})
+
+    def test_failure_after_ok_aged_out_stays_failure(self):
+        provider = {"models": [self._model("a", 100, "ok"),
+                               self._model("b", 100 + 90000, "transient")]}
+        stamp = _provider_health_stamp(provider)
+        self.assertEqual(stamp["last_probe_outcome"], "transient")
+        self.assertEqual(stamp["last_probe_ok_at"], 100)
 
 
 if __name__ == "__main__":

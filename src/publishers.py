@@ -307,6 +307,14 @@ def _provider_health_stamp(provider: dict) -> dict:
         # An ok verification is itself a probe; the stamp must not
         # claim the last probe predates the last ok.
         at, outcome = ok_at, "ok"
+    if outcome not in (None, "ok") and ok_at is not None \
+            and at is not None and at - ok_at < 86400:
+        # Same is-it-answering rule multi.py stamps by: the latest
+        # model stamp being one transient failure 1s after sibling
+        # oks (OpenRouter reverify, sweep 50817992912) must not
+        # derive a provider failure stamp the audit then rejects;
+        # the per-model stamp carries that failure.
+        at, outcome = ok_at, "ok"
     return {"last_probe_at": at, "last_probe_outcome": outcome,
             "last_probe_ok_at": ok_at}
 
