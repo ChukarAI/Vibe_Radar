@@ -352,9 +352,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1797828985,
+      "last_promo_at": 1797839590,
       "pending": [],
-      "promo_cursor": 14,
+      "promo_cursor": 18,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -465,6 +465,10 @@
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {
+        "nemotron-3-5-lightning:free": [
+          1,
+          1797839590
+        ],
         "nemotron-3-ultra-550b-a55b:free": [
           3,
           1797786683
@@ -659,20 +663,23 @@
       "pending": [],
       "promo_cursor": 0,
       "snapshot_taken": false,
-      "strikes": {}
+      "strikes": {
+        "aisingapore/Qwen-SEA-LION-v4.5-27B-IT": [
+          1,
+          1797839590
+        ]
+      }
     },
     "tokenharbor": {
-      "auth_holds": {
-        "mimo-v2.6-flash:free": 2
-      },
+      "auth_holds": {},
       "baseline_done": true,
       "canary_cursor": 0,
-      "dead": {},
+      "dead": {
+        "mimo-v2.6-flash:free": 1797839590
+      },
       "last_canary_at": 0,
       "last_promo_at": 0,
-      "pending": [
-        "mimo-v2.6-flash:free"
-      ],
+      "pending": [],
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {}
@@ -726,5 +733,7 @@
       "strikes": {}
     }
   },
-  "strikes": {}
+  "strikes": {
+    "prime-intellect/intellect-4:free": 1
+  }
 }
