@@ -231,6 +231,33 @@ def _health_stamp(m: dict) -> dict:
     return {"last_probe_at": None, "last_probe_outcome": None}
 
 
+def _pending_failure_stamp(provider: dict) -> bool:
+    """True when the explicit provider stamp is a failure that left
+    no trace on any published model while published ok evidence was
+    still fresh (<24h, the default reverify interval) — the shape a
+    failed pending-model drain probe used to stamp over a healthy
+    provider (nvidia/nararouter dead, tokenharbor auth, every
+    published model ok, 2026-12-21 live audit). A real published
+    failure stamps its model (auth/transient) at the same time, and
+    account_gated/not_free are provider-level answers, so neither
+    matches. multi.py no longer stamps pending failures; this
+    repairs persisted stamps and lets the audit reject the shape."""
+    at = provider.get("last_probe_at")
+    outcome = provider.get("last_probe_outcome")
+    ok_at = provider.get("last_probe_ok_at")
+    models = [m for m in provider.get("models", [])
+              if isinstance(m, dict)]
+    if outcome not in ("dead", "auth", "transient") or not models:
+        return False
+    if not (isinstance(at, int) and not isinstance(at, bool)
+            and isinstance(ok_at, int) and not isinstance(ok_at, bool)
+            and 0 < ok_at <= at and at - ok_at < 86400):
+        return False
+    return not any(
+        isinstance(m.get("last_probe_at"), int)
+        and m["last_probe_at"] >= at for m in models)
+
+
 def _provider_health_stamp(provider: dict) -> dict:
     """Provider-level probe freshness, so a consumer need not scan every
     model to learn when this provider last answered a probe — canary
@@ -246,6 +273,11 @@ def _provider_health_stamp(provider: dict) -> dict:
     at = provider.get("last_probe_at")
     outcome = provider.get("last_probe_outcome")
     ok_at = provider.get("last_probe_ok_at")
+    if _pending_failure_stamp(provider):
+        # Persisted pending-model failure over fresh published ok
+        # evidence: the last published-model probe was the ok.
+        return {"last_probe_at": ok_at, "last_probe_outcome": "ok",
+                "last_probe_ok_at": ok_at}
     if outcome in _PROVIDER_PROBE_OUTCOMES and isinstance(at, int) \
             and not isinstance(at, bool) and at > 0 \
             and (ok_at is None or (isinstance(ok_at, int)
@@ -701,6 +733,11 @@ def audit_catalog(out: dict) -> list[str]:
             problems.append(
                 f"{pid}: provider last_probe_ok_at {p_ok_at} after "
                 f"last_probe_at {p_at}")
+        if _pending_failure_stamp(provider):
+            problems.append(
+                f"{pid}: provider stamp {p_outcome} at {p_at} is a "
+                f"pending-model failure over fresh published ok "
+                f"evidence at {p_ok_at}")
         model_ids: set = set()
         _siblings = canonical_siblings(provider.get("models", []))
         for m in provider.get("models", []):

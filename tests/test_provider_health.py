@@ -62,6 +62,40 @@ class TestStampProviderProbe(unittest.TestCase):
             entry, _Adapter(), _probe("weird"), 100)
         self.assertEqual(entry["last_probe_outcome"], "transient")
 
+    def test_pending_failure_keeps_published_ok_stamp(self):
+        # 2026-12-21 live audit: drain probes of pending models
+        # stamped nvidia/nararouter dead and tokenharbor auth while
+        # every published model was ok.
+        for outcome in ("dead", "auth", "transient"):
+            entry = {"last_probe_at": 50, "last_probe_outcome": "ok",
+                     "last_probe_ok_at": 50,
+                     "models": [{"id": "published"}]}
+            multi._stamp_provider_probe(
+                entry, _Adapter(), _probe(outcome), 100, pending=True)
+            self.assertEqual(entry["last_probe_at"], 50, outcome)
+            self.assertEqual(entry["last_probe_outcome"], "ok", outcome)
+
+    def test_pending_failure_stamps_when_nothing_published(self):
+        entry = {"models": []}
+        multi._stamp_provider_probe(
+            entry, _Adapter(), _probe("dead"), 100, pending=True)
+        self.assertEqual(entry["last_probe_outcome"], "dead")
+        self.assertIsNone(entry["last_probe_ok_at"])
+
+    def test_pending_ok_and_account_gate_still_stamp(self):
+        entry = {"last_probe_at": 50, "last_probe_outcome": "dead",
+                 "last_probe_ok_at": None, "models": [{"id": "p"}]}
+        multi._stamp_provider_probe(
+            entry, _Adapter(), _probe("ok"), 100, pending=True)
+        self.assertEqual(entry["last_probe_outcome"], "ok")
+        multi._stamp_provider_probe(
+            entry, _Adapter(),
+            _probe("transient",
+                   "Free models are not available to this account yet"),
+            200, pending=True)
+        self.assertEqual(entry["last_probe_outcome"], "account_gated")
+        self.assertEqual(entry["last_probe_ok_at"], 100)
+
 
 class TestProviderHealthStampDerivation(unittest.TestCase):
     def test_explicit_stamp_wins_over_models(self):
@@ -109,6 +143,49 @@ class TestProviderHealthStampDerivation(unittest.TestCase):
         self.assertEqual(_provider_health_stamp(provider), {
             "last_probe_at": None, "last_probe_outcome": None,
             "last_probe_ok_at": None})
+
+    def test_pending_failure_stamp_repairs_to_ok(self):
+        # Persisted shape from the 2026-12-21 live catalog: provider
+        # dead at 200, published model ok at 100, no model stamp at
+        # or after 200.
+        provider = {
+            "last_probe_at": 200, "last_probe_outcome": "dead",
+            "last_probe_ok_at": 100,
+            "models": [{"id": "m", "last_probe_at": 100,
+                        "last_probe_outcome": "ok",
+                        "last_verified": 100}],
+        }
+        self.assertEqual(_provider_health_stamp(provider), {
+            "last_probe_at": 100, "last_probe_outcome": "ok",
+            "last_probe_ok_at": 100})
+
+    def test_published_failure_stamp_not_repaired(self):
+        # SEA-LION shape: the auth failure stamped its published
+        # model at the same time, so it is real provider evidence.
+        provider = {
+            "last_probe_at": 200, "last_probe_outcome": "auth",
+            "last_probe_ok_at": 100,
+            "models": [
+                {"id": "delisted", "last_probe_at": 200,
+                 "last_probe_outcome": "auth", "last_verified": None},
+                {"id": "live", "last_probe_at": 100,
+                 "last_probe_outcome": "ok", "last_verified": 100}],
+        }
+        self.assertEqual(
+            _provider_health_stamp(provider)["last_probe_outcome"],
+            "auth")
+
+    def test_stale_ok_failure_stamp_not_repaired(self):
+        provider = {
+            "last_probe_at": 100 + 90000,
+            "last_probe_outcome": "dead", "last_probe_ok_at": 100,
+            "models": [{"id": "m", "last_probe_at": 100,
+                        "last_probe_outcome": "ok",
+                        "last_verified": 100}],
+        }
+        self.assertEqual(
+            _provider_health_stamp(provider)["last_probe_outcome"],
+            "dead")
 
     def test_invalid_explicit_falls_back_to_derivation(self):
         provider = {
@@ -181,6 +258,21 @@ class TestAuditProviderStamp(unittest.TestCase):
                             for p in problems))
         self.assertTrue(any("after last_probe_at" in p
                             for p in problems))
+
+    def test_pending_failure_stamp_fails_audit(self):
+        provider = _provider(
+            last_probe_at=200, last_probe_outcome="dead",
+            last_probe_ok_at=100,
+            models=[{"id": "m", "canonical_id": "m", "is_alias": False,
+                     "canonical_siblings": [], "free": True,
+                     "price_micros": 0, "context_length": 0,
+                     "supports_tools": None, "supports_vision": None,
+                     "upstream_listed": None, "identity": "verified",
+                     "role_hint": "chat", "last_probe_at": 100,
+                     "last_probe_outcome": "ok"}])
+        problems = audit_catalog(_catalog_with_provider(provider))
+        self.assertTrue(any("pending-model failure" in p
+                            for p in problems), problems)
 
     def test_bad_outcome_fails(self):
         provider = _provider(last_probe_outcome="bogus")

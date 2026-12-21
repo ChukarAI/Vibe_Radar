@@ -4272,8 +4272,8 @@
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
       "last_discovery_at": 1797846909,
-      "last_probe_at": 1797828834,
-      "last_probe_outcome": "dead",
+      "last_probe_at": 1797775145,
+      "last_probe_outcome": "ok",
       "last_probe_ok_at": 1797775145,
       "models": [
         {
@@ -13257,8 +13257,8 @@
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
       "last_discovery_at": 1797846909,
-      "last_probe_at": 1797812247,
-      "last_probe_outcome": "dead",
+      "last_probe_at": 1797807930,
+      "last_probe_outcome": "ok",
       "last_probe_ok_at": 1797807930,
       "models": [
         {
@@ -13675,8 +13675,8 @@
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
       "last_discovery_at": 1797846909,
-      "last_probe_at": 1797839590,
-      "last_probe_outcome": "auth",
+      "last_probe_at": 1797796674,
+      "last_probe_outcome": "ok",
       "last_probe_ok_at": 1797796674,
       "models": [
         {
