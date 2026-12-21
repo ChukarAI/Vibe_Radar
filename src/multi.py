@@ -257,11 +257,23 @@ def _carry_stated(fresh: dict, old: dict | None) -> None:
         if fresh.get(field) is None and old.get(field) is not None:
             fresh[field] = old[field]
     # Last known probe health survives a catalog-only sync (timestamped,
-    # so staleness is visible rather than blanked).
+    # so staleness is visible rather than blanked). Identity and
+    # last_verified are the same kind of evidence: a rebuild that did
+    # not probe this model must carry the old verdict with its old
+    # timestamp, never blank it and never refresh it (the canary
+    # rebuild stamped every discovered model verified/now while
+    # probing one — cloudflare 21 + gemini 3 models published
+    # last_verified fresh with no probe stamp at all, 2026-12-21
+    # live audit).
     for field in ("last_probe_at", "last_probe_outcome", "latency_ms",
-                  "latency_measured_at"):
+                  "latency_measured_at", "last_verified",
+                  "identity_checked_at", "identity_attempted_at",
+                  "identity_notes"):
         if fresh.get(field) is None and old.get(field) is not None:
             fresh[field] = old[field]
+    if fresh.get("identity") in (None, "unknown") \
+            and old.get("identity") in ("verified", "suspect"):
+        fresh["identity"] = old["identity"]
     if not fresh.get("latency_samples") and old.get("latency_samples"):
         fresh["latency_samples"] = list(old["latency_samples"])
     if not fresh.get("probe_total") and old.get("probe_total"):
@@ -391,9 +403,16 @@ def _run_canary(adapter, entry: dict, pstate: dict, discovered: list[dict], now:
     for model in discovered:
         old = existing.get(model["id"])
         fresh = _model_entry(spec, model, old["added_at"] if old else now)
-        fresh["identity"] = "verified"  # Tier A: provider health is the proof
-        fresh["identity_checked_at"] = now
-        fresh["last_verified"] = now
+        # A healthy canary proves the PROVIDER answers, so the whole
+        # discovered catalog publishes — but per-model identity and
+        # last_verified are probe evidence for that model only. The
+        # rebuild used to stamp every model verified/now (cloudflare
+        # 21 + gemini 3 unprobed models claimed a fresh verification
+        # with probe counters 0/0, 2026-12-21 live audit, against the
+        # README contract that never-probed models keep null/0).
+        # Unprobed models carry their old verdict/timestamp via
+        # _carry_stated (new ones stay unknown/null); apply_attempts
+        # stamps the model that actually answered.
         _carry_stated(fresh, old)
         models.append(fresh)
     apply_attempts({m["id"]: m for m in models})

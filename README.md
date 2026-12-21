@@ -208,7 +208,12 @@ Model entries (in `provider_models`, `providers_catalog[].models`, and
   Identity canary chat calls count as probes here too: a conclusive
   identity run stamps `ok` health at `identity_checked_at`, and an
   all-failed run stamps its failure outcome — health never silently
-  ages while identity attempts are running.
+  ages while identity attempts are running. Canary providers
+  (Cloudflare, Gemini) probe one model a day and publish the whole
+  discovered catalog on a healthy canary, but per-model
+  `identity`/`last_verified` only ever claim what that model's own
+  probes proved; unprobed models keep their older verdict and
+  timestamp, or `unknown`/`null` when never probed.
 - Benchmarks, each with its source: `tier`, `quality_score` + `quality_source`,
   `coding_rating` + `coding_source`, `webdev_rating` + `webdev_source`.
   Coding/webdev ratings are separate raw scales, not blended into quality.

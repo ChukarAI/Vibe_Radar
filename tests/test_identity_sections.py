@@ -116,6 +116,7 @@ class TestIdentitySections(unittest.TestCase):
         catalog = _catalog()
         catalog["providers_catalog"][0]["models"][0]["latency_ms"] = 321
         catalog["providers_catalog"][1]["models"][0]["last_verified"] = 22
+        catalog["providers_catalog"][1]["models"][0]["last_probe_at"] = 22
         out = self._write(catalog)
         by_id = {m["id"]: m for m in out["provider_models"]}
         # Derived from the id when the entry does not state it.

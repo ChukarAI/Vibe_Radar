@@ -231,6 +231,45 @@ def _health_stamp(m: dict) -> dict:
     return {"last_probe_at": None, "last_probe_outcome": None}
 
 
+def _repair_probe_claims(m: dict) -> dict:
+    """Honest last_verified/identity for a published model copy.
+
+    The canary rebuild stamped every discovered model
+    identity=verified, identity_checked_at=last_verified=now while
+    probing one model per provider per day (multi.py, fixed
+    2026-12-21): live cloudflare 21 + gemini 3 models claimed a
+    fresh verification with no probe stamp and counters 0/0, and
+    gemini-3.1-flash-lite claimed last_verified a day after its
+    only probe. multi.py no longer stamps that shape; this repairs
+    persisted entries at publish time. A last_verified newer than
+    the last probe is impossible (every ok probe stamps both), so
+    it clamps to that probe when it was ok and drops otherwise;
+    the no-probe-at-all shape (verified, checked == last_verified,
+    counters 0/0) has no evidence behind it and returns to
+    unknown/null. Pre-stamp entries with a suspect identity or a
+    checked_at distinct from last_verified (TokenRouter) keep
+    their honest old timestamps.
+    """
+    identity = m.get("identity") \
+        if m.get("identity") in _IDENTITY_VALUES else "unknown"
+    checked = m.get("identity_checked_at")
+    verified = m.get("last_verified")
+    stamp = _health_stamp(m)
+    probe_at, outcome = stamp["last_probe_at"], stamp["last_probe_outcome"]
+    if isinstance(verified, int) and not isinstance(verified, bool) \
+            and verified > 0:
+        if probe_at is not None and verified > probe_at:
+            clamped = probe_at if outcome == "ok" else None
+            if checked == verified:
+                checked = clamped
+            verified = clamped
+        elif probe_at is None and not int(m.get("probe_total") or 0) \
+                and identity == "verified" and checked == verified:
+            identity, checked, verified = "unknown", None, None
+    return {"identity": identity, "identity_checked_at": checked,
+            "last_verified": verified}
+
+
 def _pending_failure_stamp(provider: dict) -> bool:
     """True when the explicit provider stamp is a failure outcome
     contradicted by fresh ok evidence (<24h before the stamp, the
@@ -294,7 +333,9 @@ def _provider_health_stamp(provider: dict) -> dict:
                 (stamp["last_probe_at"], stamp["last_probe_outcome"]))
             if stamp["last_probe_outcome"] == "ok":
                 ok_ats.append(stamp["last_probe_at"])
-        verified = m.get("last_verified")
+        # Repaired, not raw: a canary-inflated last_verified must
+        # not mint fresh provider ok evidence either.
+        verified = _repair_probe_claims(m)["last_verified"]
         if isinstance(verified, int) and not isinstance(verified, bool) \
                 and verified > 0:
             ok_ats.append(verified)
@@ -618,6 +659,30 @@ def audit_catalog(out: dict) -> list[str]:
             problems.append(
                 f"{where}: conclusive identity at {checked} without "
                 f"health stamp (last_probe_at={probe_at!r})")
+        # last_verified is probe evidence: every ok probe stamps it
+        # together with last_probe_at, so it can never be newer than
+        # the last probe, and a verified identity checked exactly at
+        # last_verified with no probe stamp and no counters is the
+        # canary rebuild's blanket stamp (cloudflare 21 + gemini 3
+        # unprobed models, 2026-12-21 live audit) — _repair_probe_claims
+        # heals persisted entries, this keeps the shape from returning.
+        verified = m.get("last_verified")
+        if verified is not None and (not isinstance(verified, int)
+                                     or isinstance(verified, bool)
+                                     or verified <= 0):
+            problems.append(f"{where}: bad last_verified={verified!r}")
+        elif isinstance(verified, int) and isinstance(probe_at, int) \
+                and verified > probe_at:
+            problems.append(
+                f"{where}: last_verified {verified} after last probe "
+                f"{probe_at}")
+        elif isinstance(verified, int) and probe_at is None \
+                and not int(m.get("probe_total") or 0) \
+                and m.get("identity") == "verified" \
+                and checked == verified:
+            problems.append(
+                f"{where}: verified identity at {verified} with no "
+                f"probe evidence (canary blanket stamp)")
         if m.get("role_hint") not in ("chat", "vision", "code"):
             problems.append(f"{where}: bad role_hint={m.get('role_hint')!r}")
         limits = m.get("limits")
@@ -938,6 +1003,7 @@ def write_catalog(catalog: dict, affiliates: dict) -> None:
         m = refresh_openrouter_text({**m})
         original = m.get("claim_url", "")
         merged = apply_affiliate(original, affiliates)
+        _identity = _identity_fields(_or_entry_by_id.get(m["id"], {}), m)
         provider_models.append({
             **m,
             "canonical_id": canonical_model_id(m["id"]),
@@ -945,7 +1011,8 @@ def write_catalog(catalog: dict, affiliates: dict) -> None:
             "canonical_siblings": _pm_siblings.get(m["id"], []),
             "free": True,
             "price_micros": 0,
-            **_identity_fields(_or_entry_by_id.get(m["id"], {}), m),
+            **_identity,
+            **_repair_probe_claims({**m, **_identity}),
             "role_hint": _role_hint(_or_entry_by_id.get(m["id"], {}), m),
             "latency_ms": m.get("latency_ms") if m.get("latency_ms")
             is not None else _or_entry_by_id.get(m["id"], {}).get("latency_ms"),
@@ -1064,8 +1131,8 @@ def write_catalog(catalog: dict, affiliates: dict) -> None:
                 "limits": normalize_limits(entry.get("limits")),
                 "added_at": entry.get("added_at", generated_at)
                 if entry else None,
-                "last_verified": entry.get("last_verified"),
                 **_identity_fields(entry),
+                **_repair_probe_claims(entry),
                 **_health_stamp(entry),
                 **_probe_stats(entry),
                 **quality_for(canonical_model_id(mid)),
@@ -1126,12 +1193,10 @@ def write_catalog(catalog: dict, affiliates: dict) -> None:
                 "billing": normalize_billing(m.get("billing")),
                 "tiers": normalize_tiers(m.get("tiers")),
                 "limits": normalize_limits(m.get("limits")),
-                "identity": m.get("identity") if m.get("identity") in ("verified", "suspect", "unknown") else "unknown",
-                "identity_checked_at": m.get("identity_checked_at"),
+                **_repair_probe_claims(m),
                 "identity_attempted_at": m.get("identity_attempted_at"),
                 "identity_notes": dedupe_identity_notes(m.get("identity_notes")),
                 "added_at": m.get("added_at", generated_at),
-                "last_verified": m.get("last_verified"),
                 "latency_ms": m.get("latency_ms"),
                 "latency_measured_at": m.get("latency_measured_at"),
                 # Raw probe window/counters round-trip through the
@@ -1620,11 +1685,9 @@ def _router_provider_card(provider: dict, affiliates: dict) -> dict:
             "billing": normalize_billing(m.get("billing")),
             "tiers": normalize_tiers(m.get("tiers")),
             "limits": normalize_limits(m.get("limits")),
-            "identity": m.get("identity", "unknown"),
-            "identity_checked_at": m.get("identity_checked_at"),
+            **_repair_probe_claims(m),
             "identity_attempted_at": m.get("identity_attempted_at"),
             "identity_notes": dedupe_identity_notes(m.get("identity_notes")),
-            "last_verified": m.get("last_verified"),
             **_health_stamp(m),
             # Same probe evidence every catalog section carries; the
             # feed card used to drop the counters and the raw window,

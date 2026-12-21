@@ -56,6 +56,8 @@ class TestBackwardCompat(unittest.TestCase):
                     "supports_tools": True, "role_hint": "chat",
                     "identity": "verified", "identity_checked_at": NOW,
                     "identity_notes": None, "added_at": NOW, "last_verified": NOW,
+                    "last_probe_at": NOW, "last_probe_outcome": "ok",
+                    "probe_ok": 1, "probe_total": 1,
                 }],
             }],
         }
