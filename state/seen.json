@@ -108,12 +108,16 @@
     "hn:50984099": 1797817913,
     "hn:50987780": 1797846907,
     "hn:50988225": 1797846905,
+    "hn:50990727": 1797862443,
+    "hn:50990840": 1797862442,
+    "hn:50990848": 1797862442,
     "rss:cloudflare:https://blog.cloudflare.com/1111-withdrawal-from-belgium/": 1797646388,
     "rss:cloudflare:https://blog.cloudflare.com/ai-discovery/": 1797649568,
     "rss:cloudflare:https://blog.cloudflare.com/bgp-during-rpki-outage/": 1797636798,
     "rss:cloudflare:https://blog.cloudflare.com/consent-aware-rum-zaraz/": 1797649568,
     "rss:cloudflare:https://blog.cloudflare.com/crawler-waste-freshness/": 1797636798,
     "rss:cloudflare:https://blog.cloudflare.com/freedom-on-the-net/": 1797649568,
+    "rss:cloudflare:https://blog.cloudflare.com/global-rate-limiting/": 1797862442,
     "rss:cloudflare:https://blog.cloudflare.com/introducing-cloud-workload-security/": 1797646388,
     "rss:cloudflare:https://blog.cloudflare.com/new-security-audit-skill/": 1797646388,
     "rss:cloudflare:https://blog.cloudflare.com/oidc-workers-bindings/": 1797636798,
@@ -179,15 +183,18 @@
     "rss:openai:https://openai.com/index/enterprise-ai-in-2027": 1797649568,
     "rss:openai:https://openai.com/index/faster-inference-with-etched": 1797636798,
     "rss:openai:https://openai.com/index/global-post-election-report": 1797644960,
+    "rss:openai:https://openai.com/index/gpt-ada-physics": 1797862442,
     "rss:openai:https://openai.com/index/how-we-built-intelligent-ui": 1797636798,
     "rss:openai:https://openai.com/index/human-oversight-of-ai-research": 1797636798,
     "rss:openai:https://openai.com/index/introducing-gpt-live-1-2": 1797636798,
     "rss:openai:https://openai.com/index/is-insurance-the-answer": 1797650233,
     "rss:openai:https://openai.com/index/market-beyond-your-means": 1797644960,
     "rss:openai:https://openai.com/index/meet-skydive": 1797650233,
+    "rss:openai:https://openai.com/index/next-generation-game-development": 1797862442,
     "rss:openai:https://openai.com/index/norad-tracks-santa-2026": 1797649568,
     "rss:openai:https://openai.com/index/preserving-human-understanding": 1797650233,
     "rss:openai:https://openai.com/index/the-judgement-bubble": 1797649568,
+    "rss:openai:https://openai.com/index/voyager": 1797862442,
     "rss:together:https://www.together.ai/blog/auto-repair-for-together-gpu-clusters": 1797650233,
     "rss:together:https://www.together.ai/blog/distilling-kimi-into-qwen": 1797644960,
     "rss:together:https://www.together.ai/blog/how-we-do-agent-evals-at-together-ai": 1797649568,
@@ -355,9 +362,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1797853096,
+      "last_promo_at": 1797862445,
       "pending": [],
-      "promo_cursor": 34,
+      "promo_cursor": 38,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -572,12 +579,16 @@
           1797646390
         ],
         "nvidia/nemotron-3-ultra-550b-a55b": [
-          1,
-          1797852222
+          2,
+          1797862445
         ],
         "nvidia/nemotron-3.5-bolt-e4b": [
           3,
           1797742610
+        ],
+        "qwen/qwen4-35b-a3b": [
+          1,
+          1797862445
         ],
         "stepfun-ai/step-5-preview": [
           3,
@@ -731,5 +742,7 @@
       "strikes": {}
     }
   },
-  "strikes": {}
+  "strikes": {
+    "z-ai/glm-5.3:free": 1
+  }
 }
