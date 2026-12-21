@@ -263,7 +263,7 @@ def _carry_stated(fresh: dict, old: dict | None) -> None:
         if fresh.get(field) is None and old.get(field) is not None:
             fresh[field] = old[field]
     if not fresh.get("latency_samples") and old.get("latency_samples"):
-        fresh["latency_samples"] = old["latency_samples"]
+        fresh["latency_samples"] = list(old["latency_samples"])
     if not fresh.get("probe_total") and old.get("probe_total"):
         fresh["probe_ok"] = old.get("probe_ok") or 0
         fresh["probe_total"] = old["probe_total"]
@@ -775,7 +775,7 @@ def _openrouter_entry(catalog: dict, now: int) -> dict | None:
             "last_verified": m.get("last_verified"),
             "latency_ms": m.get("latency_ms"),
             "latency_measured_at": m.get("latency_measured_at"),
-            "latency_samples": m.get("latency_samples") or [],
+            "latency_samples": list(m.get("latency_samples") or []),
             "probe_ok": int(m.get("probe_ok") or 0),
             "probe_total": int(m.get("probe_total") or 0),
             "last_probe_at": m.get("last_probe_at"),

@@ -147,7 +147,17 @@ Top level: `generated_at`, `updated_at`, `provider_models[]`,
   `id`, `name`, `rank`, `viable`, `vcpu`, `ram_mb`, `storage_gb`, `sleep`,
   `wake`, `monthly_limit`, `card`, `kyc`, `phone`, `commercial`, `claim_url`,
   `checked_at`, `verification` (currently `researched_unverified` — no
-  real-deploy probe has run yet).
+  real-deploy probe has run yet), plus the runtime shape an on/off
+  button needs: `wake_mechanism` (`http_wake` = an inbound HTTP request
+  wakes it, `api_resume` = the host API resumes/pauses it and its token
+  belongs in the user's own worker, `polling` = outbound traffic keeps
+  it awake but cannot revive it, `always_on`, `alarm`; `null` =
+  unknown or not a host, e.g. a data layer), `quota_kind`
+  (`recurring` = allowance resets, `one_time` = a fuel tank that runs
+  out, `null` = unknown), `max_session_minutes` (continuous-run cap or
+  `null`), and `sanctions_clause` (`true` = a country-eligibility
+  clause was seen, check your own country; `null` = unchecked, never a
+  clearance and never an exclusion).
 - **`providers[]`** — compact OpenRouter routing view (`id`, `base_url`,
   `models[]` with `context` / `supports_tools` / `role_hint`).
 - **`daily_free_chain[]`** — ordered `openrouter/<model-id>` fallback chain,

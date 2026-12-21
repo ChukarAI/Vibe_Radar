@@ -27,7 +27,7 @@ from .extractor import (
 
 from .adapters.base import non_chat_family, role_hint as _derive_role_hint
 from .benchmarks import quality_for
-from .infra import infra_catalog
+from .infra import QUOTA_KINDS, WAKE_MECHANISMS, infra_catalog
 from .model_identity import canonical_model_id, is_alias_id
 
 log = logging.getLogger(__name__)
@@ -652,6 +652,46 @@ def audit_catalog(out: dict) -> list[str]:
                         f"canonical {cid}: {field} {seen_fields[field]!r} "
                         f"vs {value!r}")
                 seen_fields[field] = value
+    # Infra entries drive the Vibe Agent on/off button: a bad wake
+    # mechanism or quota kind would make the app promise a wake it
+    # cannot perform, so the section is hard-checked like the models.
+    infra_ids: set = set()
+    infra_ranks: set = set()
+    for entry in out.get("infra_catalog", []):
+        iid = entry.get("id")
+        if not iid or iid in infra_ids:
+            problems.append(f"infra: duplicate/missing id {iid!r}")
+        infra_ids.add(iid)
+        rank = entry.get("rank")
+        if not isinstance(rank, int) or isinstance(rank, bool) \
+                or rank in infra_ranks:
+            problems.append(f"infra {iid}: bad/duplicate rank {rank!r}")
+        infra_ranks.add(rank)
+        if entry.get("wake_mechanism") not in (*WAKE_MECHANISMS, None):
+            problems.append(
+                f"infra {iid}: bad wake_mechanism "
+                f"{entry.get('wake_mechanism')!r}")
+        if entry.get("quota_kind") not in (*QUOTA_KINDS, None):
+            problems.append(
+                f"infra {iid}: bad quota_kind {entry.get('quota_kind')!r}")
+        session = entry.get("max_session_minutes")
+        if session is not None and (not isinstance(session, int)
+                                     or isinstance(session, bool)
+                                     or session <= 0):
+            problems.append(
+                f"infra {iid}: bad max_session_minutes {session!r}")
+        # True = clause seen, None = unchecked; False would claim a
+        # clearance nobody verified.
+        if entry.get("sanctions_clause") not in (True, None):
+            problems.append(
+                f"infra {iid}: bad sanctions_clause "
+                f"{entry.get('sanctions_clause')!r}")
+        if entry.get("viable") is True and (entry.get("card") is True
+                                            or entry.get("kyc") is True):
+            problems.append(
+                f"infra {iid}: viable but card/kyc required")
+        if not entry.get("checked_at") or not entry.get("verification"):
+            problems.append(f"infra {iid}: missing checked_at/verification")
     return problems
 
 
@@ -768,7 +808,7 @@ def write_catalog(catalog: dict, affiliates: dict) -> None:
                 "context_length": entry.get("context_length", 0),
                 "latency_ms": entry.get("latency_ms"),
                 "latency_measured_at": entry.get("latency_measured_at"),
-                "latency_samples": entry.get("latency_samples") or [],
+                "latency_samples": list(entry.get("latency_samples") or []),
                 "role_hint": _role_hint(entry),
                 # Pricing/access completeness (live audit 2026-12-20):
                 # keyless copies carried no billing/limits at all, so
@@ -854,7 +894,7 @@ def write_catalog(catalog: dict, affiliates: dict) -> None:
                 "latency_measured_at": m.get("latency_measured_at"),
                 # Raw probe window/counters round-trip through the
                 # catalog; stripping them would reset stats each sweep.
-                "latency_samples": m.get("latency_samples") or [],
+                "latency_samples": list(m.get("latency_samples") or []),
                 "probe_ok": int(m.get("probe_ok") or 0),
                 "probe_total": int(m.get("probe_total") or 0),
                 **_health_stamp(m),

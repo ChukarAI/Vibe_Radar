@@ -25,6 +25,11 @@ MODEL_FIELDS = [
     "coding_rating", "coding_source", "webdev_rating", "webdev_source",
 ]
 
+INFRA_FIELDS = [
+    "wake_mechanism", "quota_kind", "max_session_minutes",
+    "sanctions_clause",
+]
+
 PROVIDER_FIELDS = [
     "provider_id", "trust_tier", "access_section", "verification_status",
     "live_probed", "catalog_listed", "last_discovery_at",
@@ -54,6 +59,16 @@ class TestReadmeContract(unittest.TestCase):
         for field in PROVIDER_FIELDS:
             self.assertIn(f"`{field}`", self.readme,
                           f"provider field {field!r} not documented in README")
+
+    def test_infra_fields_documented_and_present(self):
+        infra_keys = set()
+        for entry in self.catalog["infra_catalog"]:
+            infra_keys |= set(entry)
+        for field in INFRA_FIELDS:
+            self.assertIn(f"`{field}`", self.readme,
+                          f"infra field {field!r} not documented in README")
+            self.assertIn(field, infra_keys,
+                          f"infra field {field!r} absent from catalog")
 
     def test_documented_fields_exist_in_live_catalog(self):
         # Reverse guard: do not document fields the catalog no longer emits.

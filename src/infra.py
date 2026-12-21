@@ -152,10 +152,57 @@ INFRA_CATALOG = [
 ]
 
 
+# Runtime shape for the Vibe Agent on/off button (design 2026-12-18):
+# one button, different adapters per host class. wake_mechanism says
+# HOW a stopped host comes back, quota_kind says whether the free
+# allowance resets (recurring) or is a one-time fuel tank (one_time),
+# max_session_minutes caps one continuous run, and sanctions_clause
+# records only that a country-eligibility clause was actually seen
+# (True) or not yet checked (None) -- absence is never clearance and
+# never an exclusion; users check their own country. browser_only
+# hosts (wake only on a human browser visit) are deliberately absent:
+# the app button cannot work on them. None = unknown / not applicable
+# (data and queue entries have no host to wake).
+WAKE_MECHANISMS = ("http_wake", "api_resume", "polling", "always_on",
+                   "alarm")
+QUOTA_KINDS = ("recurring", "one_time")
+
+# id -> (wake_mechanism, quota_kind, max_session_minutes,
+#        sanctions_clause)
+_INFRA_RUNTIME = {
+    "railway": ("polling", "recurring", None, None),
+    "altare": ("always_on", "recurring", None, True),
+    "freestyle": ("api_resume", "recurring", None, None),
+    "serv00": ("always_on", "recurring", None, None),
+    "netlify-server": ("http_wake", "recurring", None, True),
+    "cloudflare-workers-do": ("alarm", "recurring", None, None),
+    "github-codespaces": ("api_resume", "recurring", 720, None),
+    "codesandbox": ("api_resume", "recurring", None, None),
+    "leapcell": ("http_wake", "recurring", None, None),
+    "neon": (None, "recurring", None, None),
+    "turso": (None, "recurring", None, None),
+    "upstash": (None, "recurring", None, None),
+    "convex": (None, "recurring", None, None),
+    "pythonanywhere": (None, "recurring", None, None),
+    "render": ("http_wake", "recurring", None, True),
+    "vercel-hobby": ("http_wake", "recurring", None, None),
+    "e2b": ("api_resume", "one_time", 60, None),
+    "appwrite": (None, None, None, None),
+    "alwaysdata": (None, "recurring", None, None),
+}
+
+
 def infra_catalog() -> list[dict]:
     """Additive catalog section; researched, not live-probed (yet)."""
-    return [
-        {**entry, "checked_at": CHECKED_AT,
-         "verification": "researched_unverified"}
-        for entry in sorted(INFRA_CATALOG, key=lambda e: e["rank"])
-    ]
+    out = []
+    for entry in sorted(INFRA_CATALOG, key=lambda e: e["rank"]):
+        wake, quota, session, sanctions = _INFRA_RUNTIME.get(
+            entry["id"], (None, None, None, None))
+        out.append({**entry,
+                    "wake_mechanism": wake,
+                    "quota_kind": quota,
+                    "max_session_minutes": session,
+                    "sanctions_clause": sanctions,
+                    "checked_at": CHECKED_AT,
+                    "verification": "researched_unverified"})
+    return out

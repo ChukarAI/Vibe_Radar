@@ -466,6 +466,16 @@
     if (specs.length) card.appendChild(el("p", "card-summary", specs.join(" · ")));
     if (entry.sleep) card.appendChild(el("p", "card-summary", "Sleep: " + entry.sleep));
     if (entry.wake) card.appendChild(el("p", "card-summary", "Wake: " + entry.wake));
+    var runtime = [];
+    if (entry.wake_mechanism) runtime.push("wakes by " + entry.wake_mechanism.replace(/_/g, " "));
+    if (entry.quota_kind === "one_time") runtime.push("one-time credit, not monthly");
+    if (entry.quota_kind === "recurring") runtime.push("recurring allowance");
+    if (entry.max_session_minutes) runtime.push("max session " + entry.max_session_minutes + " min");
+    if (runtime.length) card.appendChild(el("p", "card-summary", runtime.join(" · ")));
+    if (entry.sanctions_clause === true) {
+      card.appendChild(el("p", "card-summary",
+        "Country-eligibility clause in its terms: check your own country."));
+    }
     var actions = el("div", "card-actions");
     var url = safeUrl(entry.claim_url);
     if (url) {
