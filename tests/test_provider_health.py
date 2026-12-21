@@ -71,45 +71,44 @@ class TestStampProviderProbe(unittest.TestCase):
                      "last_probe_ok_at": 50,
                      "models": [{"id": "published"}]}
             multi._stamp_provider_probe(
-                entry, _Adapter(), _probe(outcome), 100, pending=True)
+                entry, _Adapter(), _probe(outcome), 100)
             self.assertEqual(entry["last_probe_at"], 50, outcome)
             self.assertEqual(entry["last_probe_outcome"], "ok", outcome)
 
     def test_pending_failure_stamps_when_nothing_published(self):
         entry = {"models": []}
         multi._stamp_provider_probe(
-            entry, _Adapter(), _probe("dead"), 100, pending=True)
+            entry, _Adapter(), _probe("dead"), 100)
         self.assertEqual(entry["last_probe_outcome"], "dead")
         self.assertIsNone(entry["last_probe_ok_at"])
 
-    def test_same_sweep_ok_wins_over_later_failure(self):
+    def test_fresh_ok_wins_over_later_failure_until_stale(self):
         # SEA-LION/NVIDIA 2026-12-21: listed model answered ok,
-        # then a delisted/transient failure in the same sweep
-        # overwrote the provider outcome.
-        entry = {}
+        # then a delisted/transient failure overwrote the provider
+        # outcome in the same and following sweeps.
+        entry = {"models": [{"id": "published"}]}
         multi._stamp_provider_probe(entry, _Adapter(), _probe("ok"), 100)
         multi._stamp_provider_probe(
             entry, _Adapter(), _probe("auth"), 100)
         self.assertEqual(entry["last_probe_outcome"], "ok")
-        # Next sweep with only a failure stamps honestly.
         multi._stamp_provider_probe(
             entry, _Adapter(), _probe("auth"), 200)
+        self.assertEqual(entry["last_probe_outcome"], "ok")
+        # Once ok evidence ages out, the failure stamps honestly.
+        multi._stamp_provider_probe(
+            entry, _Adapter(), _probe("auth"), 100 + 90000)
         self.assertEqual(entry["last_probe_outcome"], "auth")
         self.assertEqual(entry["last_probe_ok_at"], 100)
 
-    def test_pending_ok_and_account_gate_still_stamp(self):
-        entry = {"last_probe_at": 50, "last_probe_outcome": "dead",
-                 "last_probe_ok_at": None, "models": [{"id": "p"}]}
-        multi._stamp_provider_probe(
-            entry, _Adapter(), _probe("ok"), 100, pending=True)
-        self.assertEqual(entry["last_probe_outcome"], "ok")
+    def test_account_gate_stamps_when_nothing_published(self):
+        entry = {"models": []}
         multi._stamp_provider_probe(
             entry, _Adapter(),
             _probe("transient",
                    "Free models are not available to this account yet"),
-            200, pending=True)
+            100)
         self.assertEqual(entry["last_probe_outcome"], "account_gated")
-        self.assertEqual(entry["last_probe_ok_at"], 100)
+        self.assertIsNone(entry["last_probe_ok_at"])
 
 
 class TestProviderHealthStampDerivation(unittest.TestCase):
@@ -174,9 +173,10 @@ class TestProviderHealthStampDerivation(unittest.TestCase):
             "last_probe_at": 100, "last_probe_outcome": "ok",
             "last_probe_ok_at": 100})
 
-    def test_published_failure_stamp_not_repaired(self):
-        # SEA-LION shape: the auth failure stamped its published
-        # model at the same time, so it is real provider evidence.
+    def test_delisted_failure_stamp_repairs_to_ok(self):
+        # SEA-LION shape: delisted model auths every sweep beside
+        # its ok sibling; the auth stays on the model stamp, the
+        # provider stamp answers "is the provider answering".
         provider = {
             "last_probe_at": 200, "last_probe_outcome": "auth",
             "last_probe_ok_at": 100,
@@ -186,9 +186,9 @@ class TestProviderHealthStampDerivation(unittest.TestCase):
                 {"id": "live", "last_probe_at": 100,
                  "last_probe_outcome": "ok", "last_verified": 100}],
         }
-        self.assertEqual(
-            _provider_health_stamp(provider)["last_probe_outcome"],
-            "auth")
+        self.assertEqual(_provider_health_stamp(provider), {
+            "last_probe_at": 100, "last_probe_outcome": "ok",
+            "last_probe_ok_at": 100})
 
     def test_same_sweep_ok_failure_stamp_repairs_to_ok(self):
         provider = {

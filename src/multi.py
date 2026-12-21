@@ -450,8 +450,7 @@ def _auth_block(pstate: dict, model_id: str, now: int) -> bool:
 
 
 def _stamp_provider_probe(entry: dict, adapter, probe: dict,
-                          now: int, pending: bool = False,
-                          has_published: bool | None = None) -> None:
+                          now: int, has_published: bool | None = None) -> None:
     """Record one real probe attempt on the provider entry.
 
     Per-model stamps cannot carry this alone: canary providers stamp
@@ -462,15 +461,20 @@ def _stamp_provider_probe(entry: dict, adapter, probe: dict,
     round-trips through the written catalog, so a sweep with no probe
     (canary not due, reverify not due) keeps the honest older stamp.
 
-    A failed probe of a pending (unpublished) model is a per-model
-    event, not provider health, while published models exist: the
-    drain runs after reverify, so one dead/auth pending model used
-    to overwrite a fresh ok stamp and publish the provider as
+    The stamp answers "is this provider answering", so a single
+    failed probe does not overwrite fresh ok evidence while
+    published models exist: failures are per-model events and the
+    per-model stamps carry them. The drain runs after reverify, so
+    one dead/auth pending model used to publish the provider as
     dead/auth with every published model ok (nvidia, nararouter,
-    tokenharbor, 2026-12-21 live audit). Pending failures stamp
-    only when nothing is published (that stamp is then the only
-    evidence the provider was probed at all); account_gated and
-    not_free are provider-level answers and always stamp.
+    tokenharbor, 2026-12-21 live audit); a delisted fixed id
+    authing every sweep beside its ok sibling did the same
+    (SEA-LION). Failures stamp when nothing is published (that
+    stamp is then the only evidence the provider was probed at
+    all: OrcaRouter account_gated, B.AI auth/not_free,
+    Pollinations dead) or when ok evidence is stale (>=24h, the
+    default reverify interval: a provider that stopped answering
+    flips to the failure outcome once its last ok ages out).
     """
     if _account_gated(probe):
         outcome = "account_gated"
@@ -479,18 +483,13 @@ def _stamp_provider_probe(entry: dict, adapter, probe: dict,
     if outcome not in ("ok", "transient", "auth", "dead",
                        "account_gated", "not_free"):
         outcome = "transient"
-    if pending and outcome not in ("ok", "account_gated", "not_free"):
+    if outcome != "ok":
         if has_published is None:
             has_published = bool(entry.get("models"))
-        if has_published:
+        ok_at = entry.get("last_probe_ok_at")
+        if has_published and isinstance(ok_at, int) \
+                and now - ok_at < 86400:
             return
-    if outcome != "ok" and entry.get("last_probe_at") == now \
-            and entry.get("last_probe_outcome") == "ok":
-        # Same sweep already answered ok: a later failure in the
-        # same sweep (SEA-LION delisted auth after the listed model
-        # answered, NVIDIA transient after ok, 2026-12-21) is a
-        # per-model event; the provider demonstrably answered.
-        return
     entry["last_probe_at"] = now
     entry["last_probe_outcome"] = outcome
     if outcome == "ok":
@@ -633,7 +632,7 @@ def _run_live(adapter, entry: dict, pstate: dict, discovered: list[dict],
             pending.discard(mid)
             continue
         probe = adapter.probe(mid)
-        _stamp_provider_probe(entry, adapter, probe, now, pending=True,
+        _stamp_provider_probe(entry, adapter, probe, now,
                               has_published=bool(existing))
         drained += 1
         outcome = _effective_outcome(adapter, probe)
@@ -734,14 +733,9 @@ def _run_promo_watch(adapter, entry: dict, pstate: dict, discovered: list[dict],
     # (B.AI 73 discovered / 0 published, 2026-12-19).
     outcomes: dict[str, int] = {}
 
-    published_ids = set(existing)
-
     def counted_probe(mid: str) -> dict:
         probe = adapter.probe(mid)
-        # Slice probes are pending models: their failure must not
-        # overwrite the stamp while a published promo survives.
         _stamp_provider_probe(entry, adapter, probe, now,
-                              pending=mid not in published_ids,
                               has_published=bool(existing))
         outcomes[probe["outcome"]] = outcomes.get(probe["outcome"], 0) + 1
         return probe

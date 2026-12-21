@@ -233,41 +233,27 @@ def _health_stamp(m: dict) -> dict:
 
 def _pending_failure_stamp(provider: dict) -> bool:
     """True when the explicit provider stamp is a failure outcome
-    contradicted by ok evidence from the same or a still-fresh
-    sweep: either ok_at == at (an ok probe that sweep, then a later
-    failure overwrote the outcome), or a failure that left no trace
-    on any published model while published ok evidence was still
-    fresh (<24h, the default reverify interval) — the shape a
-    failed pending-model drain probe used to stamp over a healthy
-    provider (nvidia/nararouter dead, tokenharbor auth, every
-    published model ok, 2026-12-21 live audit). A lone published
-    failure stamps its model (auth/transient) at the same time with
-    no same-sweep ok, so it does not match. multi.py no longer
-    stamps either shape; this repairs persisted stamps and lets
-    the audit reject them."""
+    contradicted by fresh ok evidence (<24h before the stamp, the
+    default reverify interval) while published models exist. The
+    stamp answers "is this provider answering"; a single failed
+    probe (pending drain model, delisted fixed id, one transient
+    reverify) is a per-model event the per-model stamps carry, and
+    used to publish healthy providers as dead/auth/transient
+    (nvidia, nararouter, tokenharbor, SEA-LION, 2026-12-21 live
+    audit). multi.py no longer stamps that shape; this repairs
+    persisted stamps and lets the audit reject them. A provider
+    with no published models (OrcaRouter gated, B.AI, Pollinations)
+    or with ok evidence aged out keeps its failure stamp."""
     at = provider.get("last_probe_at")
     outcome = provider.get("last_probe_outcome")
     ok_at = provider.get("last_probe_ok_at")
     models = [m for m in provider.get("models", [])
               if isinstance(m, dict)]
-    if outcome not in ("dead", "auth", "transient",
-                       "account_gated", "not_free") or not models:
+    if outcome in (None, "ok") or not models:
         return False
-    if isinstance(at, int) and ok_at == at:
-        # An ok probe in the same sweep stamped ok_at == at, then a
-        # later failure overwrote the outcome (SEA-LION auth after
-        # ok, NVIDIA transient after ok, 2026-12-21): the provider
-        # answered that sweep, so the stamp outcome is ok.
-        return True
-    if outcome in ("account_gated", "not_free"):
-        return False
-    if not (isinstance(at, int) and not isinstance(at, bool)
+    return (isinstance(at, int) and not isinstance(at, bool)
             and isinstance(ok_at, int) and not isinstance(ok_at, bool)
-            and 0 < ok_at <= at and at - ok_at < 86400):
-        return False
-    return not any(
-        isinstance(m.get("last_probe_at"), int)
-        and m["last_probe_at"] >= at for m in models)
+            and 0 < ok_at <= at and at - ok_at < 86400)
 
 
 def _provider_health_stamp(provider: dict) -> dict:
@@ -749,7 +735,7 @@ def audit_catalog(out: dict) -> list[str]:
             problems.append(
                 f"{pid}: provider stamp {p_outcome} at {p_at} is a "
                 f"failure contradicted by ok evidence "
-                f"evidence at {p_ok_at}")
+                f"at {p_ok_at}")
         model_ids: set = set()
         _siblings = canonical_siblings(provider.get("models", []))
         for m in provider.get("models", []):

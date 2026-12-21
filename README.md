@@ -144,10 +144,11 @@ Top level: `generated_at`, `updated_at`, `provider_models[]`,
   that attempt ended — `ok` / `transient` / `auth` / `dead`, plus
   `account_gated` when the account itself is gated and `not_free` when a
   promo-watch probe answered but no free promo is live — and when a probe
-  last succeeded; a failed probe of a pending, unpublished model does
-  not overwrite the stamp while published models exist, so `dead`/`auth`
-  here is never one unpublished model failing beside healthy published
-  ones; all `null` for never-probed catalog-only offers, whose
+  last succeeded; the stamp answers "is this provider answering", so a
+  single failed probe does not overwrite fresh (<24h) ok evidence while
+  published models exist — per-model failures live on the model stamps —
+  and a failure outcome here means nothing is published or the last ok
+  aged out; all `null` for never-probed catalog-only offers, whose
   freshness is `last_discovery_at`), `models[]`.
 - **`infra_catalog[]`** — researched free server/container options:
   `id`, `name`, `rank`, `viable`, `vcpu`, `ram_mb`, `storage_gb`, `sleep`,
