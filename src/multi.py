@@ -963,6 +963,7 @@ def run_adapters(state: dict, catalog: dict, deadline: float | None = None) -> d
                 # catalog-only era after promotion to a keyed adapter).
                 previous[pid].update({
                     "name": spec.name,
+                    "base_url": spec.base_url,
                     "trust_tier": spec.trust_tier,
                     "access_section": spec.access_section,
                     "requires_key": spec.requires_key,
@@ -975,9 +976,13 @@ def run_adapters(state: dict, catalog: dict, deadline: float | None = None) -> d
                 providers[pid] = previous[pid]
             continue
         pstate = _pstate(state, pid)
+        # Published base_url is the spec template as-is. A templated
+        # segment (Cloudflare "{account}") is the CONSUMER's own
+        # account id to substitute; filling in Radar's own account id
+        # published it in the public catalog and gave every consumer a
+        # URL their token cannot call (2026-12-21 audit). Probing uses
+        # the adapter's extras, never this published string.
         base_url = spec.base_url
-        if "{account}" in base_url:
-            base_url = base_url.format(account=adapter.extras.get("CLOUDFLARE_ACCOUNT_ID", ""))
         entry = previous.get(pid) or _provider_skeleton(spec, base_url)
         entry.update({
             "name": spec.name,

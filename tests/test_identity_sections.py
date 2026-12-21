@@ -46,6 +46,7 @@ def _catalog():
         }],
         "providers_catalog": [{
             "provider_id": "openrouter", "name": "OpenRouter",
+            "base_url": "https://openrouter.ai/api/v1",
             "verification_status": "live_probed",
             "last_discovery_at": 3,
             "models": [{
@@ -58,6 +59,7 @@ def _catalog():
             }],
         }, {
             "provider_id": "kilo", "name": "Kilo Gateway",
+            "base_url": "https://api.kilo.ai/api/gateway",
             "verification_status": "live_probed",
             "last_discovery_at": 3,
             "models": [{

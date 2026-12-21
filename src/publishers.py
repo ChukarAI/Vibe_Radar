@@ -414,6 +414,19 @@ def daily_free_chain(provider_models: list[dict]) -> list[str]:
     return chain
 
 
+def public_base_url(url) -> str:
+    """Base URL as published: account segments stay templated.
+
+    Repairs entries persisted while multi.py filled Radar's own
+    Cloudflare account id into the published URL (2026-12-21 audit);
+    the consumer substitutes their own account id for ``{account}``.
+    """
+    if not isinstance(url, str):
+        return ""
+    return re.sub(r"/accounts/[0-9a-f]{32}(?=/|$)",
+                  "/accounts/{account}", url)
+
+
 def audit_catalog(out: dict) -> list[str]:
     """Hard invariants of the published catalog; [] means publishable.
 
@@ -423,6 +436,27 @@ def audit_catalog(out: dict) -> list[str]:
     awaiting keys) are honest states, not audit failures.
     """
     problems: list[str] = []
+
+    def check_base_url(where: str, url) -> None:
+        # A published base_url is a template for the consumer's own
+        # account. Radar's own account id filled into it (Cloudflare
+        # accounts/<32-hex>, 2026-12-21 audit) both leaks the id and
+        # hands every consumer a URL their token cannot call; a
+        # credential in the query string is the same class of leak.
+        if url is None:
+            # PUBLIC_STRIP_ROUTER_FEED intentionally omits base_url.
+            return
+        if not isinstance(url, str) or not url:
+            problems.append(f"{where}: missing base_url")
+            return
+        if re.search(r"/accounts/[0-9a-f]{32}(/|$)", url):
+            problems.append(
+                f"{where}: base_url carries a concrete account id; "
+                f"publish the {{account}} template instead")
+        if re.search(r"[?&](api[_-]?key|token|secret|password)=",
+                     url, re.IGNORECASE):
+            problems.append(
+                f"{where}: base_url carries a credential parameter")
 
     def check_model(where: str, m: dict) -> None:
         if non_chat_family(m.get("id") or ""):
@@ -551,6 +585,8 @@ def audit_catalog(out: dict) -> list[str]:
         problems.append("providers[] is not the single openrouter view")
     _legacy_ids = []
     for provider in _legacy:
+        check_base_url(f"providers/{provider.get('id')}",
+                       provider.get("base_url"))
         for m in provider.get("models", []):
             _legacy_ids.append(m.get("id"))
             if non_chat_family(m.get("id") or ""):
@@ -590,6 +626,8 @@ def audit_catalog(out: dict) -> list[str]:
             _catalog_entry[(provider.get("provider_id"),
                             m.get("id"))] = m
     for endpoint in out.get("keyless_endpoints", []):
+        check_base_url(f"keyless/{endpoint.get('name')}",
+                       endpoint.get("base_url"))
         for m in endpoint.get("models", []):
             check_model(f"keyless/{endpoint.get('name')}/{m.get('id')}", m)
             # A keyless copy must carry its OWN provider's evidence;
@@ -624,6 +662,7 @@ def audit_catalog(out: dict) -> list[str]:
         if pid in provider_ids:
             problems.append(f"providers_catalog: duplicate provider {pid}")
         provider_ids.add(pid)
+        check_base_url(f"{pid}", provider.get("base_url"))
         if provider.get("verification_status") not in (
                 "live_probed", "catalog_listed", "stale"):
             problems.append(
@@ -878,6 +917,8 @@ def write_catalog(catalog: dict, affiliates: dict) -> None:
                 **quality_for(canonical_model_id(mid)),
             })
         keyless.append({**endpoint,
+                        "base_url": public_base_url(
+                            endpoint.get("base_url")),
                         **({"provider_id": endpoint_pid}
                            if endpoint_pid else {}),
                         "models": models})
@@ -953,7 +994,7 @@ def write_catalog(catalog: dict, affiliates: dict) -> None:
         provider_out = {
             "provider_id": provider["provider_id"],
             "name": provider.get("name", provider["provider_id"]),
-            "base_url": provider.get("base_url", ""),
+            "base_url": public_base_url(provider.get("base_url")),
             "trust_tier": provider.get("trust_tier", "B"),
             "access_section": provider.get("access_section", "truly_free"),
             "requires_key": bool(provider.get("requires_key", True)),
@@ -1440,7 +1481,7 @@ def _router_provider_card(provider: dict, affiliates: dict) -> dict:
     return {
         "provider_id": provider["provider_id"],
         "name": provider.get("name", provider["provider_id"]),
-        "base_url": provider.get("base_url", ""),
+        "base_url": public_base_url(provider.get("base_url")),
         "wire_format": provider.get("wire_format", "openai_compat"),
         "requires_key": bool(provider.get("requires_key", True)),
         "trust_tier": provider.get("trust_tier", "B"),

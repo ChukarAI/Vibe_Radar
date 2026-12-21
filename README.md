@@ -131,7 +131,10 @@ Top level: `generated_at`, `updated_at`, `provider_models[]`,
   died stays as an empty tombstone and is re-probed every sweep, so recovery
   is automatic.
 - **`providers_catalog[]`** — every tracked provider: `provider_id`, `name`,
-  `base_url`, `claim_url`, `requires_key`, `trust_tier` (`A`/`B`/`C`),
+  `base_url` (a template for the consumer's own account: a `{account}`
+  segment, e.g. Cloudflare Workers AI, is replaced with the consumer's
+  own account id — Radar never publishes its own), `claim_url`,
+  `requires_key`, `trust_tier` (`A`/`B`/`C`),
   `access_section` (`truly_free` / `card_or_deposit` / `credits_only`),
   `verification_status` (`live_probed` = models answered real probes;
   `catalog_listed` = synced from the provider's public catalog, not probed;

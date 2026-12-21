@@ -276,6 +276,7 @@ class TestLastDiscoveryRoundTrip(unittest.TestCase):
             "providers_catalog": [{
                 "provider_id": "tokenrouter",
                 "name": "TokenRouter",
+                "base_url": "https://api.tokenrouter.com/v1",
                 "verification_status": "live_probed",
                 "last_discovery_at": 1797000000,
                 "models": [{"id": "m1"}],

@@ -62,6 +62,7 @@ class TestLatencyPublishing(unittest.TestCase):
             "keyless_endpoints": [],
             "providers_catalog": [{
                 "provider_id": "groq", "name": "Groq",
+                "base_url": "https://api.groq.com/openai/v1",
                 "verification_status": "live_probed",
                 "models": [{"id": "openai/gpt-oss-120b",
                             "latency_ms": 450,
