@@ -265,6 +265,17 @@ def verify_new_deals(deals: list[dict], api_key, deadline: float | None = None) 
                 deal["supports_tools"] = probe["supports_tools"]
                 refresh_openrouter_text(deal)
             deal["last_verified"] = int(time.time())
+            # Carry the probe evidence into the catalog entry: the
+            # entry used to stamp last_probe_outcome=ok with
+            # probe_ok/probe_total 0/0 and no latency at all, so a
+            # brand-new model published success_rate/latency null
+            # despite the ok probe that admitted it (live audit
+            # 2026-12-21: google/gemma-4-31b-it:free).
+            latency = probe.get("latency_ms")
+            deal["_probe_latency_ms"] = (
+                int(round(latency))
+                if isinstance(latency, (int, float))
+                and not isinstance(latency, bool) else None)
             verified.append(deal)
         else:
             log.info("Dropping dead deal %s", deal["openrouter_id"])
@@ -274,6 +285,16 @@ def verify_new_deals(deals: list[dict], api_key, deadline: float | None = None) 
 
 def _entry_from_deal(deal: dict) -> dict:
     now = int(time.time())
+    verified_at = deal.get("last_verified", now)
+    latency = deal.get("_probe_latency_ms")
+    if not isinstance(latency, int) or isinstance(latency, bool):
+        latency = None
+    # A routable deal only reaches here after an ok probe
+    # (verify_new_deals holds auth/transient, drops dead), so the
+    # admitting probe is real evidence: counters start at 1/1 and
+    # the measured latency seeds the rolling window, exactly as
+    # reverify_catalog records every later ok probe.
+    probed_ok = deal.get("_probe_outcome") == "ok"
     return {
         "id": deal["openrouter_id"],
         "provider": deal["provider"],
@@ -284,9 +305,14 @@ def _entry_from_deal(deal: dict) -> dict:
         "claim_url": deal["claim_url"],
         "summary": deal["summary"],
         "added_at": now,
-        "last_verified": deal.get("last_verified", now),
-        "last_probe_at": deal.get("last_verified", now),
+        "last_verified": verified_at,
+        "last_probe_at": verified_at,
         "last_probe_outcome": "ok",
+        "probe_ok": 1 if probed_ok else 0,
+        "probe_total": 1 if probed_ok else 0,
+        "latency_ms": latency,
+        "latency_measured_at": verified_at if latency is not None else None,
+        "latency_samples": [latency] if latency is not None else [],
         "billing": normalize_billing(deal.get("billing")),
         "tiers": normalize_tiers(deal.get("tiers")),
         "supports_vision": deal.get("supports_vision"),

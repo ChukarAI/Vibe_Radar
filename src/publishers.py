@@ -592,9 +592,30 @@ def audit_catalog(out: dict) -> list[str]:
             problems.append(
                 f"{where}: bad canonical_siblings={siblings!r}")
         ok, total = m.get("probe_ok"), m.get("probe_total")
-        if isinstance(ok, int) and isinstance(total, int) \
-                and not (0 <= ok <= total):
-            problems.append(f"{where}: probe counters {ok}/{total}")
+        # Presence is contract in every model section (README);
+        # absent counters/latency window is a build bug, 0/[]/null
+        # is the honest never-measured state. A new OpenRouter deal
+        # once published without latency_samples/latency_measured_at
+        # keys at all (live audit 2026-12-21).
+        if not isinstance(ok, int) or isinstance(ok, bool) \
+                or not isinstance(total, int) \
+                or isinstance(total, bool) \
+                or not (0 <= ok <= total):
+            problems.append(f"{where}: probe counters {ok!r}/{total!r}")
+        if "latency_measured_at" not in m or (
+                m["latency_measured_at"] is not None and (
+                    not isinstance(m["latency_measured_at"], int)
+                    or isinstance(m["latency_measured_at"], bool)
+                    or m["latency_measured_at"] <= 0)):
+            problems.append(
+                f"{where}: bad latency_measured_at="
+                f"{m.get('latency_measured_at')!r}")
+        _samples = m.get("latency_samples")
+        if not isinstance(_samples, list) or not all(
+                isinstance(s, (int, float))
+                and not isinstance(s, bool) for s in _samples):
+            problems.append(
+                f"{where}: bad latency_samples={_samples!r}")
         rate = m.get("success_rate")
         if rate is not None and not (isinstance(rate, (int, float))
                                      and 0 <= rate <= 1):
@@ -863,6 +884,19 @@ def write_catalog(catalog: dict, affiliates: dict) -> None:
             "role_hint": _role_hint(_or_entry_by_id.get(m["id"], {}), m),
             "latency_ms": m.get("latency_ms") if m.get("latency_ms")
             is not None else _or_entry_by_id.get(m["id"], {}).get("latency_ms"),
+            # Presence is contract, not optional: a persisted entry
+            # created before _entry_from_deal carried probe evidence
+            # published without these keys at all while every other
+            # section carried them (live audit 2026-12-21:
+            # google/gemma-4-31b-it:free, 8/9 provider_models).
+            "latency_measured_at": m.get("latency_measured_at")
+            if m.get("latency_measured_at") is not None
+            else _or_entry_by_id.get(m["id"], {}).get(
+                "latency_measured_at"),
+            "latency_samples": list(
+                m.get("latency_samples")
+                or _or_entry_by_id.get(m["id"], {}).get(
+                    "latency_samples") or []),
             **_health_stamp(m),
             **_probe_stats(m),
             **quality_for(canonical_model_id(m["id"])),
@@ -1523,11 +1557,19 @@ def _router_provider_card(provider: dict, affiliates: dict) -> dict:
             "limits": normalize_limits(m.get("limits")),
             "identity": m.get("identity", "unknown"),
             "identity_checked_at": m.get("identity_checked_at"),
+            "identity_attempted_at": m.get("identity_attempted_at"),
             "identity_notes": dedupe_identity_notes(m.get("identity_notes")),
             "last_verified": m.get("last_verified"),
             **_health_stamp(m),
+            # Same probe evidence every catalog section carries; the
+            # feed card used to drop the counters and the raw window,
+            # leaving Router success_rate/latency_p50 with no way to
+            # tell 1 sample from 20 (live audit 2026-12-21).
+            "probe_ok": int(m.get("probe_ok") or 0),
+            "probe_total": int(m.get("probe_total") or 0),
             "latency_ms": m.get("latency_ms"),
             "latency_measured_at": m.get("latency_measured_at"),
+            "latency_samples": list(m.get("latency_samples") or []),
             "free": provider.get("access_section") == "truly_free",
             "price_micros": 0 if provider.get("access_section") == "truly_free" else None,
             **_probe_stats(m),
