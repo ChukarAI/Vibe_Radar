@@ -125,6 +125,8 @@
     "hn:50995779": 1797883154,
     "hn:50995970": 1797883154,
     "hn:50996855": 1797885250,
+    "hn:50997745": 1797894521,
+    "hn:50998757": 1797894522,
     "rss:cloudflare:https://blog.cloudflare.com/1111-withdrawal-from-belgium/": 1797646388,
     "rss:cloudflare:https://blog.cloudflare.com/ai-discovery/": 1797649568,
     "rss:cloudflare:https://blog.cloudflare.com/bgp-during-rpki-outage/": 1797636798,
@@ -203,6 +205,7 @@
     "rss:openai:https://openai.com/index/gpt-ada-physics": 1797862442,
     "rss:openai:https://openai.com/index/how-we-built-intelligent-ui": 1797636798,
     "rss:openai:https://openai.com/index/human-oversight-of-ai-research": 1797636798,
+    "rss:openai:https://openai.com/index/introducing-gpt-6-2-cyber": 1797894521,
     "rss:openai:https://openai.com/index/introducing-gpt-live-1-2": 1797636798,
     "rss:openai:https://openai.com/index/is-insurance-the-answer": 1797650233,
     "rss:openai:https://openai.com/index/market-beyond-your-means": 1797644960,
@@ -382,9 +385,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1797885253,
+      "last_promo_at": 1797894523,
       "pending": [],
-      "promo_cursor": 50,
+      "promo_cursor": 54,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -517,8 +520,8 @@
           1797764697
         ],
         "prime-intellect/intellect-4:free": [
-          1,
-          1797883166
+          2,
+          1797894523
         ],
         "scaledown/toolcall-fast:free": [
           3,
@@ -762,8 +765,8 @@
       "snapshot_taken": false,
       "strikes": {
         "glm-4.6v-flash": [
-          1,
-          1797883166
+          2,
+          1797894523
         ]
       }
     }
