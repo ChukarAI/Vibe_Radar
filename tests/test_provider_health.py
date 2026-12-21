@@ -310,5 +310,107 @@ class TestAuditProviderStamp(unittest.TestCase):
                             for p in problems))
 
 
+class TestFoldIdentityEvidence(unittest.TestCase):
+    """Identity canary chat calls are real probes (2026-12-21).
+
+    TokenRouter's carried model (dead /models key, discovery empty so
+    reverify never runs) published last_verified 8.9d old with no
+    health stamp while identity attempts ran daily and their outcomes
+    were discarded.
+    """
+
+    def _model(self):
+        return {"id": "m", "last_verified": 10, "last_probe_at": None,
+                "last_probe_outcome": None, "probe_ok": 0, "probe_total": 0}
+
+    def test_conclusive_run_stamps_ok_and_counters(self):
+        entry, model = {"models": [1]}, self._model()
+        multi._fold_identity_evidence(
+            entry, _Adapter(), model,
+            {"attempts": 3, "ok": 3, "outcomes": ["ok"] * 3}, 1000)
+        self.assertEqual(model["last_verified"], 1000)
+        self.assertEqual(model["last_probe_at"], 1000)
+        self.assertEqual(model["last_probe_outcome"], "ok")
+        self.assertEqual((model["probe_ok"], model["probe_total"]), (3, 3))
+        self.assertEqual(entry["last_probe_outcome"], "ok")
+        self.assertEqual(entry["last_probe_ok_at"], 1000)
+
+    def test_partial_ok_counts_attempts(self):
+        entry, model = {"models": [1]}, self._model()
+        multi._fold_identity_evidence(
+            entry, _Adapter(), model,
+            {"attempts": 3, "ok": 1,
+             "outcomes": ["ok", "transient", "transient"]}, 1000)
+        self.assertEqual(model["last_probe_outcome"], "ok")
+        self.assertEqual((model["probe_ok"], model["probe_total"]), (1, 3))
+
+    def test_all_auth_stamps_without_counters(self):
+        entry, model = {"models": [1]}, self._model()
+        multi._fold_identity_evidence(
+            entry, _Adapter(), model,
+            {"attempts": 3, "ok": 0, "outcomes": ["auth"] * 3}, 1000)
+        self.assertEqual(model["last_probe_at"], 1000)
+        self.assertEqual(model["last_probe_outcome"], "auth")
+        self.assertEqual(model["last_verified"], 10)
+        self.assertEqual((model["probe_ok"], model["probe_total"]), (0, 0))
+        # No fresh ok evidence on the provider: failure stamps there too.
+        self.assertEqual(entry["last_probe_outcome"], "auth")
+
+    def test_all_transient_counts_and_stamps(self):
+        entry, model = {"models": [1]}, self._model()
+        multi._fold_identity_evidence(
+            entry, _Adapter(), model,
+            {"attempts": 3, "ok": 0, "outcomes": ["transient"] * 3}, 1000)
+        self.assertEqual(model["last_probe_outcome"], "transient")
+        self.assertEqual(model["probe_total"], 3)
+
+    def test_mixed_failures_are_transient(self):
+        entry, model = {"models": [1]}, self._model()
+        multi._fold_identity_evidence(
+            entry, _Adapter(), model,
+            {"attempts": 2, "ok": 0, "outcomes": ["auth", "dead"]}, 1000)
+        self.assertEqual(model["last_probe_outcome"], "transient")
+
+    def test_no_attempts_no_stamp(self):
+        entry, model = {"models": [1]}, self._model()
+        multi._fold_identity_evidence(
+            entry, _Adapter(), model,
+            {"attempts": 0, "ok": 0, "outcomes": []}, 1000)
+        self.assertIsNone(model["last_probe_at"])
+        self.assertNotIn("last_probe_at", entry)
+
+    def test_identity_phase2_reports_evidence(self):
+        from src import verifier
+
+        class Adapter:
+            def chat_once(self, model_id, prompt, max_tokens=64):
+                return "ok", "carbon 63 paris", 10, "some/model"
+
+        status, _notes, evidence = verifier.identity_phase2(
+            Adapter(), "some/model", 0)
+        self.assertEqual(status, "verified")
+        self.assertEqual(evidence, {"attempts": 3, "ok": 3,
+                                    "outcomes": ["ok"] * 3})
+
+    def test_conclusive_identity_without_health_stamp_fails_audit(self):
+        model = {"id": "m", "canonical_id": "m", "is_alias": False,
+                 "canonical_siblings": [], "free": True, "price_micros": 0,
+                 "context_length": 0, "supports_tools": None,
+                 "supports_vision": None, "upstream_listed": None,
+                 "identity": "suspect", "identity_checked_at": 5000,
+                 "identity_attempted_at": 5000, "role_hint": "chat",
+                 "last_probe_at": None, "last_probe_outcome": None}
+        problems = audit_catalog(_catalog_with_provider(
+            _provider(models=[model])))
+        self.assertTrue(any("conclusive identity" in p for p in problems),
+                        problems)
+        model["last_probe_at"] = 5000
+        model["last_probe_outcome"] = "ok"
+        problems = audit_catalog(_catalog_with_provider(
+            _provider(models=[model])))
+        self.assertFalse(any("conclusive identity" in p for p in problems),
+                         problems)
+
+
 if __name__ == "__main__":
     unittest.main()

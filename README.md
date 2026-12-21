@@ -201,6 +201,10 @@ Model entries (in `provider_models`, `providers_catalog[].models`, and
   `last_probe_outcome` (`ok` / `transient` / `auth` / `dead`),
   `probe_ok`, `probe_total`, `success_rate`, `latency_ms`, `latency_p50_ms`,
   `samples`. Models that were never probed keep these `null`/`0`.
+  Identity canary chat calls count as probes here too: a conclusive
+  identity run stamps `ok` health at `identity_checked_at`, and an
+  all-failed run stamps its failure outcome — health never silently
+  ages while identity attempts are running.
 - Benchmarks, each with its source: `tier`, `quality_score` + `quality_source`,
   `coding_rating` + `coding_source`, `webdev_rating` + `webdev_source`.
   Coding/webdev ratings are separate raw scales, not blended into quality.

@@ -614,18 +614,25 @@ def _needle_prompt() -> str:
     )
 
 
-def identity_phase2(adapter, model_id: str, context_length: int) -> tuple[str, str | None]:
+def identity_phase2(adapter, model_id: str, context_length: int):
     """Lightweight active identity check (onboarding + weekly cadence).
 
     Three tiny rotating canary prompts with checkable answers, a
     prompt_tokens sanity band, and — only for >=128K context claims — a
     bounded needle test. Inconclusive runs (auth/transient upstream) keep
     "unknown"; a SKIPPED context check never marks a model suspect.
-    Returns (identity, identity_notes).
+    Returns (identity, identity_notes, evidence) where evidence counts
+    the real chat calls made (attempts/ok/outcomes) so the caller can
+    fold them into model/provider health: these are real probes, and
+    discarding them left a carried model whose discovery had died
+    (TokenRouter, dead /models key) publishing last_verified 8.9d old
+    with no health stamp at all while identity attempts ran daily
+    (live audit 2026-12-21).
     """
+    evidence = {"attempts": 0, "ok": 0, "outcomes": []}
     chat_once = getattr(adapter, "chat_once", None)
     if chat_once is None:
-        return "unknown", None
+        return "unknown", None, evidence
     week = int(time.time() // config.IDENTITY_RECHECK_SECS)
     canaries = _CANARY_SETS[week % len(_CANARY_SETS)]
     notes: list[str] = []
@@ -633,8 +640,11 @@ def identity_phase2(adapter, model_id: str, context_length: int) -> tuple[str, s
     conclusive = 0
     for prompt, expected in canaries:
         outcome, text, prompt_tokens, echoed = chat_once(model_id, prompt, max_tokens=64)
+        evidence["attempts"] += 1
+        evidence["outcomes"].append(outcome)
         if outcome != "ok":
             continue  # inconclusive call; says nothing about identity
+        evidence["ok"] += 1
         conclusive += 1
         if echoed:
             status, note = identity_phase1(
@@ -655,7 +665,10 @@ def identity_phase2(adapter, model_id: str, context_length: int) -> tuple[str, s
         outcome, text, _tokens, _echoed = chat_once(
             model_id, _needle_prompt(), max_tokens=32
         )
+        evidence["attempts"] += 1
+        evidence["outcomes"].append(outcome)
         if outcome == "ok":
+            evidence["ok"] += 1
             conclusive += 1
             if _NEEDLE_PASSCODE not in (text or ""):
                 failures += 1
@@ -665,7 +678,7 @@ def identity_phase2(adapter, model_id: str, context_length: int) -> tuple[str, s
     if failures:
         # One note per distinct failure: the same echo mismatch on all
         # three canaries is one fact, not three sentences.
-        return "suspect", "; ".join(dict.fromkeys(notes))[:300]
+        return "suspect", "; ".join(dict.fromkeys(notes))[:300], evidence
     if conclusive:
-        return "verified", None
-    return "unknown", None
+        return "verified", None, evidence
+    return "unknown", None, evidence

@@ -542,6 +542,18 @@ def audit_catalog(out: dict) -> list[str]:
         # absent is a build bug, "unknown" is the honest unprobed state.
         if m.get("identity") not in _IDENTITY_VALUES:
             problems.append(f"{where}: bad identity={m.get('identity')!r}")
+        # A conclusive identity run (checked == attempted) is real chat
+        # probes that answered: health must carry that evidence, not a
+        # stamp from days earlier (identity evidence was discarded
+        # until 2026-12-21; TokenRouter published last_verified 8.9d
+        # old with no health stamp while attempts ran daily).
+        checked, attempted = (m.get("identity_checked_at"),
+                              m.get("identity_attempted_at"))
+        if isinstance(checked, int) and checked == attempted and (
+                not isinstance(probe_at, int) or probe_at < checked - 3600):
+            problems.append(
+                f"{where}: conclusive identity at {checked} without "
+                f"health stamp (last_probe_at={probe_at!r})")
         if m.get("role_hint") not in ("chat", "vision", "code"):
             problems.append(f"{where}: bad role_hint={m.get('role_hint')!r}")
         limits = m.get("limits")

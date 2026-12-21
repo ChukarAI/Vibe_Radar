@@ -267,14 +267,14 @@ class TestIdentityCheck(unittest.TestCase):
 
     def test_phase2_good_canaries_verify(self):
         adapter = _StubAdapter(_spec("tokenharbor"))
-        status, _notes = verifier.identity_phase2(adapter, "some/model", 0)
+        status, _notes, _ev = verifier.identity_phase2(adapter, "some/model", 0)
         self.assertEqual(status, "verified")
 
     def test_phase2_wrong_canary_is_suspect(self):
         def bad_answers(prompt):
             return "ok", "I do not know", 5, "some/model"
         adapter = _StubAdapter(_spec("tokenharbor"), canary_answers=bad_answers)
-        status, notes = verifier.identity_phase2(adapter, "some/model", 0)
+        status, notes, _ev = verifier.identity_phase2(adapter, "some/model", 0)
         self.assertEqual(status, "suspect")
         self.assertTrue(notes)
 
@@ -282,7 +282,7 @@ class TestIdentityCheck(unittest.TestCase):
         def flaky(prompt):
             return "transient", "", None, None
         adapter = _StubAdapter(_spec("tokenharbor"), canary_answers=flaky)
-        status, _ = verifier.identity_phase2(adapter, "some/model", 200000)
+        status, _, _ev = verifier.identity_phase2(adapter, "some/model", 200000)
         self.assertEqual(status, "unknown")
 
     def test_phase2_needle_prompt_is_bounded(self):

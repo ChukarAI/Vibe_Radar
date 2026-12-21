@@ -165,7 +165,7 @@ class TestIdentityNotesAndCanonicalAudit(unittest.TestCase):
         class Adapter:
             def chat_once(self, model_id, prompt, max_tokens=64):
                 return "ok", "carbon 63 paris", 10, "other-model"
-        status, notes = verifier.identity_phase2(Adapter(), "some/model", 0)
+        status, notes, _ev = verifier.identity_phase2(Adapter(), "some/model", 0)
         self.assertEqual(status, "suspect")
         self.assertEqual(notes.count("echoed model"), 1)
 

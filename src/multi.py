@@ -498,6 +498,47 @@ def _stamp_provider_probe(entry: dict, adapter, probe: dict,
         entry["last_probe_ok_at"] = None
 
 
+def _fold_identity_evidence(entry: dict, adapter, model_entry: dict,
+                            evidence: dict, now: int) -> None:
+    """Fold identity canary chat calls into model/provider health.
+
+    They are real probes: a conclusive run proves the model answered
+    now (stamp ok + last_verified + counters), an all-failed run is
+    the freshest failure evidence there is. Without this, a carried
+    model whose discovery died (TokenRouter: /models 401, chat
+    identity attempts daily) published last_verified 8.9d old, health
+    stamp null, provider stamp ok@214h — while every attempt's
+    outcome was silently discarded (live audit 2026-12-21). Counter
+    semantics mirror reverify: ok/transient calls count toward
+    success_rate; auth/dead are credential/upstream events, stamped
+    but not counted as model unreliability. No latency is claimed:
+    chat_once does not measure it for these calls.
+    """
+    attempts = int(evidence.get("attempts") or 0)
+    if not attempts:
+        return
+    ok = int(evidence.get("ok") or 0)
+    if ok:
+        model_entry["last_verified"] = now
+        model_entry["last_probe_at"] = now
+        model_entry["last_probe_outcome"] = "ok"
+        model_entry["probe_ok"] = int(model_entry.get("probe_ok") or 0) + ok
+        model_entry["probe_total"] = (
+            int(model_entry.get("probe_total") or 0) + attempts)
+        _stamp_provider_probe(entry, adapter, {"outcome": "ok"}, now)
+        return
+    outcomes = set(evidence.get("outcomes") or [])
+    outcome = outcomes.pop() if len(outcomes) == 1 else "transient"
+    if outcome not in ("auth", "dead", "transient"):
+        outcome = "transient"
+    model_entry["last_probe_at"] = now
+    model_entry["last_probe_outcome"] = outcome
+    if outcome == "transient":
+        model_entry["probe_total"] = (
+            int(model_entry.get("probe_total") or 0) + attempts)
+    _stamp_provider_probe(entry, adapter, {"outcome": outcome}, now)
+
+
 def _refresh_stated_from_discovery(model_entry: dict, discovered: dict) -> None:
     """Fresh provider-stated context/vision win; stated tools only fill
     a gap (a probe-measured tools verdict outranks the catalog claim).
@@ -691,9 +732,15 @@ def _run_live(adapter, entry: dict, pstate: dict, discovered: list[dict],
                 break
             identity_budget["remaining"] -= 1
             model_entry["identity_attempted_at"] = now
-            status, notes = identity_phase2(
+            status, notes, evidence = identity_phase2(
                 adapter, model_entry["id"], model_entry.get("context_length", 0)
             )
+            _fold_identity_evidence(entry, adapter, model_entry,
+                                    evidence, now)
+            log.info("%s: identity %s status=%s attempts=%d ok=%d "
+                     "outcomes=%s", pid, model_entry["id"], status,
+                     evidence["attempts"], evidence["ok"],
+                     evidence["outcomes"])
             if status in ("verified", "suspect"):
                 model_entry["identity"] = status
                 model_entry["identity_checked_at"] = now
