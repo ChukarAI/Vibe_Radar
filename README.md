@@ -191,7 +191,11 @@ Model entries (in `provider_models`, `providers_catalog[].models`, and
   `supports_tools`, `supports_vision` (`null` = provider does not state it),
   `role_hint` (`chat` / `vision` / `code`, derived from the model id).
 - Pricing/access: `free`, `price_micros`, `billing`
-  (`offer_type`, `requires_card`, `requires_deposit`, …), `limits`
+  (`offer_type`, `requires_card`, `requires_deposit`, …; billing never
+  contradicts the provider's `access_section` — a `credits_only`
+  provider's models state `offer_type: free_credits`, a `truly_free`
+  model never states a card/deposit requirement, and `null` means
+  unpublished, never a clearance), `limits`
   (`rpm`/`rph`/`rpd`/`rpw`/`rpmo`/`tpm`/`tpd`/`tpw`/`tpmo`/`concurrency`,
   `grant_tokens_total` for a one-time token grant, `reset_window`,
   `limit_source`, and `limit_note` for scope the numbers cannot carry —

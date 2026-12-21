@@ -465,6 +465,14 @@ def public_base_url(url) -> str:
                   "/accounts/{account}", url)
 
 
+def _access_section(provider: dict) -> str:
+    """The one default every publisher path shares. write_catalog
+    used to stamp access_section="truly_free" on the provider while
+    deriving model free=False from the missing value, publishing a
+    provider that contradicted its own models."""
+    return provider.get("access_section") or "truly_free"
+
+
 def audit_catalog(out: dict) -> list[str]:
     """Hard invariants of the published catalog; [] means publishable.
 
@@ -496,7 +504,8 @@ def audit_catalog(out: dict) -> list[str]:
             problems.append(
                 f"{where}: base_url carries a credential parameter")
 
-    def check_model(where: str, m: dict) -> None:
+    def check_model(where: str, m: dict,
+                    access_section: str | None = None) -> None:
         if non_chat_family(m.get("id") or ""):
             problems.append(f"{where}: non-chat family model published")
         if not isinstance(m.get("canonical_id"), str) or not m["canonical_id"]:
@@ -512,6 +521,53 @@ def audit_catalog(out: dict) -> list[str]:
             problems.append(f"{where}: free but price_micros={price!r}")
         if free is False and price is not None:
             problems.append(f"{where}: not free but price_micros={price!r}")
+        # Billing must not contradict the provider's access_section:
+        # Cline published credits_only (free promos are IDE/CLI only,
+        # API use is pay-as-you-go credits) while every model claimed
+        # billing free_tier/no-card/no-deposit, so Router and the
+        # portal's free-credits filter read the opposite of the
+        # section (live audit 2026-12-21). Stated contradictions are
+        # hard failures; honest nulls (unpublished card/deposit) pass.
+        if access_section in ("truly_free", "card_or_deposit",
+                              "credits_only") \
+                and isinstance(free, bool) \
+                and free != (access_section == "truly_free"):
+            problems.append(
+                f"{where}: free={free!r} contradicts access_section "
+                f"{access_section!r}")
+        billing = m.get("billing")
+        if billing is not None:
+            if not isinstance(billing, dict):
+                problems.append(f"{where}: billing not a dict")
+            else:
+                offer = billing.get("offer_type")
+                if offer not in (None, "free_tier", "free_credits",
+                                 "discount", "trial"):
+                    problems.append(
+                        f"{where}: bad billing.offer_type={offer!r}")
+                for field in ("requires_card", "requires_deposit"):
+                    if billing.get(field) not in (True, False, None):
+                        problems.append(
+                            f"{where}: bad billing.{field}="
+                            f"{billing.get(field)!r}")
+                if access_section == "truly_free" and (
+                        offer in ("free_credits", "discount", "trial")
+                        or billing.get("requires_card") is True
+                        or billing.get("requires_deposit") is True):
+                    problems.append(
+                        f"{where}: billing {billing!r} contradicts "
+                        f"access_section 'truly_free'")
+                elif access_section == "credits_only" and offer not in (
+                        None, "free_credits"):
+                    problems.append(
+                        f"{where}: billing.offer_type={offer!r} "
+                        f"contradicts access_section 'credits_only'")
+                elif access_section == "card_or_deposit" and (
+                        billing.get("requires_card") is False
+                        and billing.get("requires_deposit") is False):
+                    problems.append(
+                        f"{where}: billing no-card/no-deposit "
+                        f"contradicts access_section 'card_or_deposit'")
         context = m.get("context_length", 0)
         if not isinstance(context, int) or isinstance(context, bool) \
                 or context < 0:
@@ -639,7 +695,7 @@ def audit_catalog(out: dict) -> list[str]:
         if m.get("id") in seen:
             problems.append(f"provider_models: duplicate {m.get('id')}")
         seen.add(m.get("id"))
-        check_model(f"provider_models/{m.get('id')}", m)
+        check_model(f"provider_models/{m.get('id')}", m, "truly_free")
         if m.get("canonical_siblings") != _pm_siblings.get(m.get("id"), []):
             problems.append(
                 f"provider_models/{m.get('id')}: canonical_siblings "
@@ -700,7 +756,8 @@ def audit_catalog(out: dict) -> list[str]:
         check_base_url(f"keyless/{endpoint.get('name')}",
                        endpoint.get("base_url"))
         for m in endpoint.get("models", []):
-            check_model(f"keyless/{endpoint.get('name')}/{m.get('id')}", m)
+            check_model(f"keyless/{endpoint.get('name')}/{m.get('id')}",
+                        m, "truly_free")
             # A keyless copy must carry its OWN provider's evidence;
             # borrowing another provider's identity/latency for the
             # same model id is how a suspect route published as
@@ -734,6 +791,13 @@ def audit_catalog(out: dict) -> list[str]:
             problems.append(f"providers_catalog: duplicate provider {pid}")
         provider_ids.add(pid)
         check_base_url(f"{pid}", provider.get("base_url"))
+        # Present-but-bad is a failure; write_catalog always stamps
+        # the section on the object actually published.
+        if provider.get("access_section") not in (
+                None, "truly_free", "card_or_deposit", "credits_only"):
+            problems.append(
+                f"{pid}: bad access_section="
+                f"{provider.get('access_section')!r}")
         if provider.get("verification_status") not in (
                 "live_probed", "catalog_listed", "stale"):
             problems.append(
@@ -783,7 +847,8 @@ def audit_catalog(out: dict) -> list[str]:
             if m.get("id") in model_ids:
                 problems.append(f"{pid}: duplicate model {m.get('id')}")
             model_ids.add(m.get("id"))
-            check_model(f"{pid}/{m.get('id')}", m)
+            check_model(f"{pid}/{m.get('id')}", m,
+                        provider.get("access_section"))
             if m.get("canonical_siblings") != _siblings.get(m.get("id"), []):
                 problems.append(
                     f"{pid}/{m.get('id')}: canonical_siblings "
@@ -1075,8 +1140,8 @@ def write_catalog(catalog: dict, affiliates: dict) -> None:
                 "probe_ok": int(m.get("probe_ok") or 0),
                 "probe_total": int(m.get("probe_total") or 0),
                 **_health_stamp(m),
-                "free": provider.get("access_section") == "truly_free",
-                "price_micros": 0 if provider.get("access_section") == "truly_free" else None,
+                "free": _access_section(provider) == "truly_free",
+                "price_micros": 0 if _access_section(provider) == "truly_free" else None,
                 **_probe_stats(m),
                 **quality_for(canonical_model_id(m["id"])),
             })
@@ -1085,7 +1150,7 @@ def write_catalog(catalog: dict, affiliates: dict) -> None:
             "name": provider.get("name", provider["provider_id"]),
             "base_url": public_base_url(provider.get("base_url")),
             "trust_tier": provider.get("trust_tier", "B"),
-            "access_section": provider.get("access_section", "truly_free"),
+            "access_section": _access_section(provider),
             "requires_key": bool(provider.get("requires_key", True)),
             "claim_url": merged,
             "direct_url": original,
@@ -1570,8 +1635,8 @@ def _router_provider_card(provider: dict, affiliates: dict) -> dict:
             "latency_ms": m.get("latency_ms"),
             "latency_measured_at": m.get("latency_measured_at"),
             "latency_samples": list(m.get("latency_samples") or []),
-            "free": provider.get("access_section") == "truly_free",
-            "price_micros": 0 if provider.get("access_section") == "truly_free" else None,
+            "free": _access_section(provider) == "truly_free",
+            "price_micros": 0 if _access_section(provider) == "truly_free" else None,
             **_probe_stats(m),
             **quality_for(canonical_model_id(m["id"])),
         })
@@ -1582,7 +1647,7 @@ def _router_provider_card(provider: dict, affiliates: dict) -> dict:
         "wire_format": provider.get("wire_format", "openai_compat"),
         "requires_key": bool(provider.get("requires_key", True)),
         "trust_tier": provider.get("trust_tier", "B"),
-        "access_section": provider.get("access_section", "truly_free"),
+        "access_section": _access_section(provider),
         "verification_status": provider.get("verification_status", "catalog_listed"),
         **_provider_health_stamp(provider),
         "claim_url": merged,
@@ -1606,7 +1671,7 @@ def build_router_feed(catalog: dict, affiliates: dict) -> dict:
             # watch with no live promo yet) — leave it out of the feed.
             # Stale entries (discovery dead >7d) never leak either.
             continue
-        section = provider.get("access_section")
+        section = _access_section(provider)
         if section == "truly_free" and provider.get("verification_status") == "live_probed":
             free.append(card)
         elif section == "truly_free":

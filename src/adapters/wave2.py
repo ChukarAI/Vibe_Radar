@@ -166,7 +166,13 @@ class ClineAdapter(OpenAICompatAdapter):
             requires_key=True,  # calling needs a key; keyless_fallback only syncs the public catalog
             key_env="CLINE_API_KEY",
             keyless_fallback=True,
-            default_billing=dict(_FREE_BILLING),
+            # Docs 2026-12-16: free-model promos are IDE/CLI only and
+            # explicitly not supported through the API; API use is
+            # pay-as-you-go credits. Publishing free_tier/no-card/
+            # no-deposit here told Router and the portal filters the
+            # opposite of access_section (live audit 2026-12-21).
+            # Card/deposit for buying credits is unpublished: null.
+            default_billing={"offer_type": "free_credits"},
         )
         super().__init__(
             spec,
