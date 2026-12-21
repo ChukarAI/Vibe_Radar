@@ -124,6 +124,7 @@
     "hn:50995322": 1797883153,
     "hn:50995779": 1797883154,
     "hn:50995970": 1797883154,
+    "hn:50996855": 1797885250,
     "rss:cloudflare:https://blog.cloudflare.com/1111-withdrawal-from-belgium/": 1797646388,
     "rss:cloudflare:https://blog.cloudflare.com/ai-discovery/": 1797649568,
     "rss:cloudflare:https://blog.cloudflare.com/bgp-during-rpki-outage/": 1797636798,
@@ -381,9 +382,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1797883166,
+      "last_promo_at": 1797885253,
       "pending": [],
-      "promo_cursor": 46,
+      "promo_cursor": 50,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -760,16 +761,8 @@
       "promo_cursor": 0,
       "snapshot_taken": false,
       "strikes": {
-        "glm-4.5-flash": [
-          1,
-          1797883166
-        ],
         "glm-4.6v-flash": [
           1,
-          1797883166
-        ],
-        "glm-4.7-flash": [
-          2,
           1797883166
         ]
       }
