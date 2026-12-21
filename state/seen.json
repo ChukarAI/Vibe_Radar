@@ -116,6 +116,14 @@
     "hn:50991552": 1797872001,
     "hn:50991763": 1797871998,
     "hn:50991787": 1797872001,
+    "hn:50993434": 1797883153,
+    "hn:50993629": 1797883153,
+    "hn:50993733": 1797883153,
+    "hn:50994412": 1797883153,
+    "hn:50995050": 1797883153,
+    "hn:50995322": 1797883153,
+    "hn:50995779": 1797883154,
+    "hn:50995970": 1797883154,
     "rss:cloudflare:https://blog.cloudflare.com/1111-withdrawal-from-belgium/": 1797646388,
     "rss:cloudflare:https://blog.cloudflare.com/ai-discovery/": 1797649568,
     "rss:cloudflare:https://blog.cloudflare.com/bgp-during-rpki-outage/": 1797636798,
@@ -156,8 +164,10 @@
     "rss:google_ai:https://developers.googleblog.com/thinking-less-answering-faster-rl-fine-tuning-gemma-4-for-bigquery-conversational-analytics-with-tunix-on-tpus/": 1797636798,
     "rss:google_ai:https://developers.googleblog.com/tuning-evaluation-metrics-to-your-agents-domain/": 1797646388,
     "rss:google_ai:https://developers.googleblog.com/upgrading-from-tensorflow-lite-to-litert-for-faster-smaller-more-capable-apps/": 1797636798,
+    "rss:google_ai:https://developers.googleblog.com/using-decision-models-with-a2ui/": 1797883153,
     "rss:google_ai:https://developers.googleblog.com/whats-new-in-tensorflow-222/": 1797649568,
     "rss:huggingface:https://huggingface.co/blog/Dharma-AI/lenovo-nvidia-hackathon-thinkstation-pgx": 1797650233,
+    "rss:huggingface:https://huggingface.co/blog/LiquidAI/lfm3-dflash2": 1797883153,
     "rss:huggingface:https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm": 1797646388,
     "rss:huggingface:https://huggingface.co/blog/allenai/molmo3-vllm": 1797636798,
     "rss:huggingface:https://huggingface.co/blog/color-speech": 1797650233,
@@ -168,6 +178,7 @@
     "rss:huggingface:https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2": 1797636798,
     "rss:huggingface:https://huggingface.co/blog/ibm-research/rad-tfm": 1797646388,
     "rss:huggingface:https://huggingface.co/blog/mapping-evaluation-ecosystem": 1797644960,
+    "rss:huggingface:https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck": 1797883153,
     "rss:huggingface:https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts": 1797636798,
     "rss:huggingface:https://huggingface.co/blog/phonon-15-languages": 1797649568,
     "rss:huggingface:https://huggingface.co/blog/phonon-small": 1797646388,
@@ -220,6 +231,7 @@
     "rss:together:https://www.together.ai/blog/tencent-hy4": 1797646388,
     "rss:together:https://www.together.ai/blog/together-compiler-continual-compilation-for-ai-inference": 1797649568,
     "rss:together:https://www.together.ai/blog/together-post-training": 1797650233,
+    "rss:together:https://www.together.ai/blog/zero-data-retention": 1797883153,
     "tg:AISaaSDealsPulse:297": 1797650233,
     "tg:AISaaSDealsPulse:298": 1797650234,
     "tg:AISaaSDealsPulse:299": 1797650233,
@@ -261,6 +273,7 @@
     "tg:AiwithISRA:268": 1797636798,
     "tg:AiwithISRA:269": 1797677568,
     "tg:AiwithISRA:270": 1797872001,
+    "tg:AiwithISRA:271": 1797883154,
     "tg:Runcomputer:1": 1797646388,
     "tg:Runcomputer:10": 1797636798,
     "tg:Runcomputer:11": 1797636798,
@@ -368,9 +381,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1797872003,
+      "last_promo_at": 1797883166,
       "pending": [],
-      "promo_cursor": 42,
+      "promo_cursor": 46,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -502,6 +515,10 @@
           3,
           1797764697
         ],
+        "prime-intellect/intellect-4:free": [
+          1,
+          1797883166
+        ],
         "scaledown/toolcall-fast:free": [
           3,
           1797646390
@@ -564,13 +581,12 @@
         "bigcode/starcoder2-15b": 1797812247,
         "google/gemma-3-12b-it": 1797812247,
         "google/gemma-3-4b-it": 1797812247,
-        "nvidia/cosmos-reason2-8b": 1797812247
+        "nvidia/cosmos-reason2-8b": 1797812247,
+        "nvidia/nemotron-3-ultra-550b-a55b": 1797883166
       },
       "last_canary_at": 0,
       "last_promo_at": 0,
-      "pending": [
-        "nvidia/nemotron-3-ultra-550b-a55b"
-      ],
+      "pending": [],
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {
@@ -744,14 +760,20 @@
       "promo_cursor": 0,
       "snapshot_taken": false,
       "strikes": {
-        "glm-4.7-flash": [
+        "glm-4.5-flash": [
           1,
-          1797872003
+          1797883166
+        ],
+        "glm-4.6v-flash": [
+          1,
+          1797883166
+        ],
+        "glm-4.7-flash": [
+          2,
+          1797883166
         ]
       }
     }
   },
-  "strikes": {
-    "z-ai/glm-5.3:free": 2
-  }
+  "strikes": {}
 }
