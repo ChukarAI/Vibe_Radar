@@ -93,7 +93,10 @@ class Wave2bLimits(unittest.TestCase):
                 "last_probe_at": None, "last_probe_outcome": None}
         good = {"provider_models": [dict(base, limits={
             "rph": 200, "grant_tokens_total": 100, "limit_note": "anon"})],
-            "daily_free_chain": ["openrouter/x"]}
+            "daily_free_chain": ["openrouter/x"],
+            "providers": [{"id": "openrouter", "models": [
+                {"id": "x", "context": 0, "supports_tools": False,
+                 "role_hint": "chat"}]}]}
         assert audit_catalog(good) == []
         bad = {"provider_models": [dict(base, limits={"rph": -1})],
                "daily_free_chain": ["openrouter/x"]}

@@ -162,10 +162,15 @@ def limits_highlights(limits) -> list[str]:
     return out
 
 
-def _remote_model(model_id: str, context: int, supports_tools: bool = False) -> dict:
-    role_hint = "code" if any(
-        marker in model_id.lower() for marker in ("coder", "codestral", "dev")
-    ) else "chat"
+def _remote_model(model_id: str, context: int, supports_tools: bool = False,
+                  role_hint: str | None = None) -> dict:
+    # The legacy providers[] view is Router's RemoteCatalog schema, so
+    # its role must be the same enriched role_hint provider_models
+    # carries. A private crude derivation here labelled every vision
+    # model "chat" (live audit 2026-12-21: nemotron-3-nano-omni and
+    # nemotron-3.5-super-vl in providers[] vs "vision" elsewhere).
+    if role_hint not in ("chat", "vision", "code"):
+        role_hint = _derive_role_hint(model_id)
     return {
         "id": model_id,
         "context": context,
@@ -535,6 +540,46 @@ def audit_catalog(out: dict) -> list[str]:
                 f"provider_models/{m.get('id')}: canonical_siblings "
                 f"{m.get('canonical_siblings')!r} != recomputed "
                 f"{_pm_siblings.get(m.get('id'), [])!r}")
+    # Legacy providers[] is the RemoteCatalog view Router syncs from;
+    # it must mirror provider_models exactly (id/context/tools/role),
+    # or Router routes on different facts than every other section
+    # publishes (vision models labelled "chat", 2026-12-21).
+    _pm_by_id = {m.get("id"): m for m in out.get("provider_models", [])}
+    _legacy = out.get("providers", [])
+    if _pm_by_id and (len(_legacy) != 1
+                      or _legacy[0].get("id") != "openrouter"):
+        problems.append("providers[] is not the single openrouter view")
+    _legacy_ids = []
+    for provider in _legacy:
+        for m in provider.get("models", []):
+            _legacy_ids.append(m.get("id"))
+            if non_chat_family(m.get("id") or ""):
+                problems.append(
+                    f"providers/{m.get('id')}: non-chat family model "
+                    f"published")
+            entry = _pm_by_id.get(m.get("id"))
+            if entry is None:
+                problems.append(
+                    f"providers/{m.get('id')}: not in provider_models")
+                continue
+            if m.get("context") != entry.get("context_length", 0):
+                problems.append(
+                    f"providers/{m.get('id')}: context "
+                    f"{m.get('context')!r} != provider_models "
+                    f"{entry.get('context_length', 0)!r}")
+            if m.get("supports_tools") is not bool(
+                    entry.get("supports_tools")):
+                problems.append(
+                    f"providers/{m.get('id')}: supports_tools "
+                    f"{m.get('supports_tools')!r} != provider_models "
+                    f"{entry.get('supports_tools')!r}")
+            if m.get("role_hint") != entry.get("role_hint"):
+                problems.append(
+                    f"providers/{m.get('id')}: role_hint "
+                    f"{m.get('role_hint')!r} != provider_models "
+                    f"{entry.get('role_hint')!r}")
+    if sorted(_legacy_ids) != sorted(_pm_by_id):
+        problems.append("providers[] model set != provider_models set")
     chain = daily_free_chain(out.get("provider_models", []))
     if out.get("daily_free_chain") != chain:
         problems.append("daily_free_chain does not match provider_models "
@@ -844,7 +889,9 @@ def write_catalog(catalog: dict, affiliates: dict) -> None:
             "id": "openrouter",
             "base_url": config.OPENROUTER_CHAT_URL,
             "models": [
-                _remote_model(m["id"], m.get("context_length", 0), bool(m.get("supports_tools")))
+                _remote_model(m["id"], m.get("context_length", 0),
+                              bool(m.get("supports_tools")),
+                              m.get("role_hint"))
                 for m in provider_models
             ],
         })

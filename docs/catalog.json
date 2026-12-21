@@ -1,5 +1,5 @@
 {
-  "generated_at": 1797817932,
+  "generated_at": 1797828737,
   "provider_models": [
     {
       "id": "liquid/lfm-3-1.7b:free",
@@ -14317,7 +14317,7 @@
       "verification": "researched_unverified"
     }
   ],
-  "updated_at": "2026-12-21T01:52:12Z",
+  "updated_at": "2026-12-21T04:52:17Z",
   "providers": [
     {
       "id": "openrouter",
@@ -14333,7 +14333,7 @@
           "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
           "context": 256000,
           "supports_tools": false,
-          "role_hint": "chat"
+          "role_hint": "vision"
         },
         {
           "id": "nvidia/nemotron-3.5-lightning:free",
@@ -14345,7 +14345,7 @@
           "id": "nvidia/nemotron-3.5-super-vl:free",
           "context": 1000000,
           "supports_tools": false,
-          "role_hint": "chat"
+          "role_hint": "vision"
         },
         {
           "id": "prime-intellect/intellect-4:free",

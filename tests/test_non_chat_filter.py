@@ -52,7 +52,10 @@ class StatedNonChat(unittest.TestCase):
         for mid in ("meta-llama/llama-prompt-guard-2-22m",
                     "openai/gpt-oss-safeguard-20b",
                     "@cf/meta/llama-guard-3-8b",
-                    "google/lyria-4", "google/lyria-3-clip-preview"):
+                    "google/lyria-4", "google/lyria-3-clip-preview",
+                    "nvidia/llama-3.1-nemoguard-8b-topic-control",
+                    "nvidia/llama-3.1-nemotron-safety-guard-8b-v3",
+                    "nvidia/nemotron-3.5-decision-8b"):
             self.assertTrue(non_chat_family(mid), mid)
         for mid in ("openai/gpt-oss-120b", "qwen/qwen3.8-27b",
                     "google/gemma-4-31b-it:free", ""):

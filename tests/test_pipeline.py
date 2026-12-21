@@ -250,6 +250,12 @@ class TestCatalogSchema(unittest.TestCase):
             {"id": "qwen/qwen3-coder:free", "provider": "qwen", "model_id": "qwen3-coder",
              "deal_type": "free_tier", "context_length": 256000, "supports_tools": True,
              "claim_url": "https://openrouter.ai/qwen/qwen3-coder:free", "summary": "s"},
+            {"id": "nvidia/nemotron-3.5-super-vl:free", "provider": "nvidia",
+             "model_id": "nemotron-3.5-super-vl", "deal_type": "free_tier",
+             "context_length": 1000000, "supports_tools": False,
+             "supports_vision": True,
+             "claim_url": "https://openrouter.ai/nvidia/nemotron-3.5-super-vl:free",
+             "summary": "s"},
         ]
         keyless_endpoints = [
             {"name": "Pollinations Text", "base_url": "https://text.pollinations.ai/openai",
@@ -292,6 +298,18 @@ class TestCatalogSchema(unittest.TestCase):
         for model_id in ("meta-llama/llama-3.3-70b-dev:free", "mistralai/codestral-latest:free", "qwen/qwen3-coder:free"):
             self.assertEqual(remote_models[model_id]["role_hint"], "code")
             self.assertIsInstance(remote_models[model_id]["supports_tools"], bool)
+        # Legacy view carries the enriched role: a vision model must
+        # not publish as "chat" in the section Router syncs from.
+        self.assertEqual(
+            remote_models["nvidia/nemotron-3.5-super-vl:free"]["role_hint"],
+            "vision")
+        # Audit hard-rejects a legacy view that disagrees with
+        # provider_models.
+        tampered = json.loads(json.dumps(out))
+        tampered["providers"][0]["models"][0]["role_hint"] = "vision"
+        problems = publishers.audit_catalog(tampered)
+        self.assertTrue(any("providers/" in p and "role_hint" in p
+                            for p in problems), problems)
 
         # Keyless models publish as objects (Router contract); endpoint
         # URLs and notes remain unchanged for the portal.

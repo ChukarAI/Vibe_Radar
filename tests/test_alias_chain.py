@@ -74,7 +74,12 @@ class TestAuditAlias(unittest.TestCase):
                                     entry("~z-ai/glm-latest:free",
                                           "glm-latest")],
                 "daily_free_chain": chain, "keyless_endpoints": [],
-                "providers_catalog": []}
+                "providers_catalog": [],
+                "providers": [{"id": "openrouter", "models": [
+                    {"id": "z-ai/glm-5.3:free", "context": 0,
+                     "supports_tools": False, "role_hint": "chat"},
+                    {"id": "~z-ai/glm-latest:free", "context": 0,
+                     "supports_tools": False, "role_hint": "chat"}]}]}
 
     def test_deduped_chain_audits_clean(self):
         problems = audit_catalog(
