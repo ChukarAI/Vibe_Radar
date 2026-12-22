@@ -237,6 +237,13 @@ A routable deal whose model is still live in `provider_models` never
 expires on age: its expiry is probe-driven. The 45-day stale rule
 (`reason: stale_45d`) applies only to non-routable promo deals and to
 routable deals whose model has left the catalog.
+When the source states an explicit end date, the deal carries it as
+`valid_until` (epoch, end of that UTC day; `null` when unstated, never
+inferred). An active deal past its `valid_until` expires with
+`reason: promo_ended` on the next sweep instead of staying active until
+the stale rule; a routable model still live in `provider_models` is
+exempt (probe-driven expiry). Deals already past their stated end at
+extraction time are dropped, never announced.
 A routable OpenRouter deal's `limits` are the same docs-verified :free
 limits its catalog entry carries (never all-null), and its `billing`
 states the same no-card/no-deposit terms; non-routable deals keep

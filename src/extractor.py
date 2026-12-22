@@ -9,6 +9,7 @@ import json
 import logging
 import re
 import time
+from datetime import datetime, timezone
 from urllib.parse import urljoin, urlparse
 
 import requests
@@ -172,6 +173,65 @@ def cap_text(text: str, limit: int) -> str:
 
 def cap_social(text: str) -> str:
     return cap_text(text, config.MAX_SOCIAL_CHARS)
+
+_MONTHS = {name: i for i, name in enumerate(
+    ("january", "february", "march", "april", "may", "june", "july",
+     "august", "september", "october", "november", "december"), 1)}
+_MONTHS.update({name[:3]: i for name, i in list(_MONTHS.items())})
+# An explicit end date stated in deal text: "until Dec 2, 2026",
+# "valid through 2027-01-15", "ends 15 January 2027". Deliberately
+# narrow: a bare date with no end marker is not an expiry claim.
+_STATED_END_RE = re.compile(
+    r"\b(?:until|through|ends?(?:\s+on)?|expires?(?:\s+on)?|"
+    r"valid\s+(?:until|through|to))\s+"
+    r"(?:(?P<iso>\d{4}-\d{2}-\d{2})"
+    r"|(?P<mon>[A-Za-z]+)\.?\s+(?P<day>\d{1,2})(?:st|nd|rd|th)?,?\s+(?P<year>\d{4})"
+    r"|(?P<day2>\d{1,2})(?:st|nd|rd|th)?\s+(?P<mon2>[A-Za-z]+)\.?\s+(?P<year2>\d{4}))",
+    re.IGNORECASE)
+
+
+def _end_of_day_epoch(year: int, month: int, day: int) -> int | None:
+    try:
+        dt = datetime(year, month, day, 23, 59, 59, tzinfo=timezone.utc)
+    except ValueError:
+        return None
+    return int(dt.timestamp())
+
+
+def parse_valid_until(value) -> int | None:
+    """Normalize a stated promo end to an epoch (end of that UTC day).
+
+    Accepts an int epoch or an ISO ``YYYY-MM-DD`` date; anything else
+    is unstated (None), never guessed.
+    """
+    if isinstance(value, bool):
+        return None
+    if isinstance(value, int) and value > 0:
+        return value
+    if isinstance(value, str):
+        m = re.fullmatch(r"(\d{4})-(\d{2})-(\d{2})", value.strip())
+        if m:
+            return _end_of_day_epoch(*(int(g) for g in m.groups()))
+    return None
+
+
+def stated_valid_until(*texts) -> int | None:
+    """End date a deal's own text states explicitly, else None."""
+    for text in texts:
+        if not isinstance(text, str):
+            continue
+        m = _STATED_END_RE.search(text)
+        if not m:
+            continue
+        if m.group("iso"):
+            return parse_valid_until(m.group("iso"))
+        month = _MONTHS.get((m.group("mon") or m.group("mon2") or "").lower())
+        if month:
+            return _end_of_day_epoch(
+                int(m.group("year") or m.group("year2")), month,
+                int(m.group("day") or m.group("day2")))
+    return None
+
 
 
 # ---------------------------------------------------------------------------
@@ -511,6 +571,9 @@ _SYSTEM = (
     "- summary: one factual sentence, no hype.\n"
     "- social_post: a concise announcement under 240 characters including the "
     "claim_url. No hashtags spam, at most one.\n"
+    "- valid_until: YYYY-MM-DD only when the post or its page excerpt states "
+    "an explicit end date for the offer, else null. Never infer it from "
+    "relative phrases or typical promo lengths.\n"
     "STRUCTURED FIELDS (billing, tiers, limits) — STRICT NULL DISCIPLINE:\n"
     "- Fill a subfield ONLY when the post or its page excerpt states it "
     "explicitly. If it is not stated, output null (or [] for tiers). NEVER "
@@ -583,6 +646,7 @@ _DEAL_ITEM_SCHEMA = {
         "claim_url": {"type": "string"},
         "summary": {"type": "string"},
         "social_post": {"type": "string"},
+        "valid_until": _NULLABLE_STR,
         "billing": _BILLING_SCHEMA,
         "tiers": {"type": "array", "items": _TIER_SCHEMA},
         "limits": _LIMITS_SCHEMA,
@@ -651,6 +715,18 @@ def _sanitize_deal(raw: dict, source: str) -> dict | None:
         return None
     summary = cap_text(summary_raw, 500)
     social = cap_social(social_raw)
+    # A stated end date is part of the offer: keep it structured so the
+    # feed can expire the deal when it passes instead of showing a dead
+    # promo as active until the 45-day stale rule (live 2026-12-22: a
+    # byNara "99% off until Dec 2, 2026" deal still active on Dec 22,
+    # price already back to full). The extractor field wins; the deal's
+    # own text is the fallback for shapes the model missed.
+    valid_until = (parse_valid_until(raw.get("valid_until"))
+                   or stated_valid_until(summary, social))
+    if valid_until is not None and valid_until < time.time():
+        log.info("Dropped already-ended deal for %s (valid_until %s)",
+                 claim_url, valid_until)
+        return None
     routable = raw.get("routable") is True
     or_id = (raw.get("openrouter_id") or "").strip()
     if routable and (not or_id.endswith(":free") or len(or_id) > 200):
@@ -664,6 +740,7 @@ def _sanitize_deal(raw: dict, source: str) -> dict | None:
         "claim_url": claim_url,
         "summary": summary,
         "social_post": social,
+        "valid_until": valid_until,
         "source": source,
         "billing": normalize_billing(raw.get("billing")),
         "tiers": normalize_tiers(raw.get("tiers")),

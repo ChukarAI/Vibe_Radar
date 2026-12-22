@@ -22,7 +22,9 @@ from .extractor import (
     normalize_billing,
     normalize_limits,
     normalize_tiers,
+    parse_valid_until,
     refresh_openrouter_text,
+    stated_valid_until,
 )
 
 from .adapters.base import non_chat_family, role_hint as _derive_role_hint
@@ -154,10 +156,31 @@ def _repair_feed_limits(deals: list[dict]) -> None:
 
 
 def audit_feed(deals: list[dict],
-               active_routable_ids: set | None = None) -> list[str]:
+               active_routable_ids: set | None = None,
+               now: int | None = None) -> list[str]:
     """Hard invariants of the published feed; [] means publishable."""
     problems: list[str] = []
+    now = int(time.time()) if now is None else now
+    live = active_routable_ids or set()
     for deal in deals:
+        # A stated promo end date that has passed must not publish as
+        # active (live 2026-12-22: "99% off until Dec 2, 2026" still
+        # active on Dec 22 at full price). A routable model still live
+        # in provider_models is exempt: its expiry is probe-driven.
+        valid_until = deal.get("valid_until")
+        if valid_until is not None and (
+                isinstance(valid_until, bool)
+                or not isinstance(valid_until, int) or valid_until <= 0):
+            problems.append(
+                f"feed {deal.get('key')}: valid_until "
+                f"{valid_until!r} is not an epoch or null")
+        elif (valid_until is not None and valid_until < now
+              and deal.get("status") == "active"
+              and not (deal.get("routable")
+                       and deal.get("openrouter_id") in live)):
+            problems.append(
+                f"feed {deal.get('key')}: active past its stated "
+                f"valid_until {valid_until}")
         if not (deal.get("routable") and deal.get("openrouter_id")):
             continue
         if (active_routable_ids is not None
@@ -218,6 +241,7 @@ def _deal_record(deal: dict, affiliates: dict) -> dict:
         "status": "active",
         "added_at": now,
         "expired_at": None,
+        "valid_until": parse_valid_until(deal.get("valid_until")),
         "billing": _deal_billing(deal),
         "tiers": normalize_tiers(deal.get("tiers")),
         "limits": _deal_limits(deal),
@@ -1572,6 +1596,7 @@ def update_feed(new_deals: list[dict], expired_entries: list[dict],
                 "added_at": entry.get("added_at", now),
                 "expired_at": entry.get("expired_at", now),
                 "reason": entry.get("reason", "expired"),
+                "valid_until": parse_valid_until(entry.get("valid_until")),
                 "billing": _deal_billing({
                     "routable": bool(entry.get("id")),
                     "openrouter_id": entry.get("id", ""),
@@ -1606,6 +1631,26 @@ def update_feed(new_deals: list[dict], expired_entries: list[dict],
     # the catalog without an expired entry. A deal already
     # stale-expired while its model stayed live is repaired; a
     # probe-driven expiry is not resurrected here.
+    # Stated promo end dates: backfill valid_until on records written
+    # before it existed (their own summary/social text states it), then
+    # expire an active deal whose stated end has passed. Live routable
+    # models stay exempt (probe-driven expiry, see stale rule below).
+    for deal in deals:
+        if "valid_until" not in deal:
+            deal["valid_until"] = stated_valid_until(
+                deal.get("summary"), deal.get("social_post"))
+        valid_until = parse_valid_until(deal.get("valid_until"))
+        deal["valid_until"] = valid_until
+        is_live_routable = bool(
+            deal.get("routable") and deal.get("openrouter_id")
+            and deal["openrouter_id"] in (active_routable_ids or set()))
+        if (valid_until is not None and valid_until < now
+                and deal.get("status") == "active"
+                and not is_live_routable):
+            deal["status"] = "expired"
+            deal["expired_at"] = valid_until
+            deal["reason"] = "promo_ended"
+
     live = active_routable_ids or set()
     for deal in deals:
         is_live_routable = bool(

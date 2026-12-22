@@ -210,7 +210,10 @@
 
     var foot = expired
       ? "EXPIRED " + fmtAgo(deal.expired_at) + (deal.reason ? " // " + String(deal.reason).toUpperCase() : "")
-      : "ADDED " + fmtAgo(deal.added_at);
+      : "ADDED " + fmtAgo(deal.added_at)
+        + (deal.valid_until
+          ? " // UNTIL " + new Date(deal.valid_until * 1000).toISOString().slice(0, 10)
+          : "");
     card.appendChild(el("div", "card-foot", foot));
     return card;
   }
