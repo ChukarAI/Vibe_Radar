@@ -53,15 +53,15 @@ class Wave3bSupplement(unittest.TestCase):
     def test_coding_and_webdev_raw_ratings(self):
         q = quality_for("glm-5.3")
         self.assertEqual(q["coding_rating"], 1522.8)
-        self.assertEqual(q["webdev_rating"], 1621.5)
-        self.assertIn("2026-12-18", q["coding_source"])
-        self.assertIn("2026-12-18", q["webdev_source"])
+        self.assertEqual(q["webdev_rating"], 1620.7)
+        self.assertIn("2026-12-20", q["coding_source"])
+        self.assertIn("2026-12-21", q["webdev_source"])
 
     def test_webdev_only_stays_tierless(self):
         q = quality_for("ergo")  # webdev only: no tier invention
         self.assertIsNone(q["tier"])
         self.assertIsNone(q["quality_score"])
-        self.assertEqual(q["webdev_rating"], 1613.9)
+        self.assertEqual(q["webdev_rating"], 1614.2)
 
     def test_suspect_excluded_everywhere(self):
         from src.benchmarks import (EPOCH_ECI, LMARENA_CODING_RATINGS,
@@ -73,7 +73,12 @@ class Wave3bSupplement(unittest.TestCase):
 
 class BenchmarkRefresh20261218(unittest.TestCase):
     """Snapshot refresh 2026-12-15 -> 2026-12-18 publish + alias canonicals
-    that the live catalog uses but the tables missed (tier was None)."""
+    that the live catalog uses but the tables missed (tier was None).
+    Refreshed again 2026-12-22 to the 2026-12-20 text_style_control /
+    2026-12-21 webdev publishes: every key's arena row was validated
+    against the 2026-12-18 snapshot value before regenerating, max
+    delta 4.3 rating points, no coverage change (mistral-medium stays
+    excluded)."""
 
     def test_alias_canonicals_scored(self):
         for cid, sibling in (("gemma4-31b", "gemma-4-31b-it"),
@@ -88,7 +93,7 @@ class BenchmarkRefresh20261218(unittest.TestCase):
 
     def test_source_dates_are_new_publish(self):
         q = quality_for("glm-5.3")
-        self.assertIn("2026-12-18", q["quality_source"])
+        self.assertIn("2026-12-20", q["quality_source"])
 
 
 class FoldedBenchmarkKeys(unittest.TestCase):

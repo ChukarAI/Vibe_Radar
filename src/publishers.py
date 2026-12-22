@@ -74,6 +74,63 @@ def apply_affiliate(url: str, affiliates: dict) -> str:
     return urlunparse(parts._replace(query=urlencode(query)))
 
 
+def _deal_limits(deal: dict) -> dict:
+    """Limits for a feed deal record, matching the catalog entry.
+
+    A routable OpenRouter deal's catalog entry carries the
+    docs-verified :free limits (config.OPENROUTER_FREE_LIMITS, merged
+    with probe-measured headers in verifier/main), but the feed record
+    used only the extractor deal's own limits, which are all-null for
+    OpenRouter-sourced deals. Live 2026-12-22: every active routable
+    feed deal published limit_basis=unknown/rpm=null/rpd=null while
+    its catalog entry stated 20/50, and expired routable deals (built
+    from catalog entries) stated 20/50, so the feed contradicted both
+    the catalog and itself, and the portal showed no limits for the
+    active deals. Non-routable deals keep their own reported limits.
+    """
+    if deal.get("routable") and deal.get("openrouter_id"):
+        return merge_measured_limits(
+            config.OPENROUTER_FREE_LIMITS, deal.get("measured_limits"))
+    return merge_measured_limits(deal.get("limits"),
+                                  deal.get("measured_limits"))
+
+
+def _repair_feed_limits(deals: list[dict]) -> None:
+    """Heal persisted routable feed deals to the catalog limits.
+
+    Same refresh main._refresh_metadata applies to catalog entries:
+    docs limits are authoritative, previously measured fields only
+    fill gaps. Runs at publish time so records written before
+    _deal_limits existed are repaired on the next sweep.
+    """
+    for deal in deals:
+        if not (deal.get("routable") and deal.get("openrouter_id")):
+            continue
+        old = deal.get("limits") or {}
+        deal["limits"] = merge_measured_limits(
+            config.OPENROUTER_FREE_LIMITS,
+            {k: v for k, v in old.items() if v is not None}
+            if old.get("limit_source") == "measured" else {})
+
+
+def audit_feed(deals: list[dict]) -> list[str]:
+    """Hard invariants of the published feed; [] means publishable."""
+    problems: list[str] = []
+    for deal in deals:
+        if not (deal.get("routable") and deal.get("openrouter_id")):
+            continue
+        limits = deal.get("limits") or {}
+        if (limits.get("rpm") != config.OPENROUTER_FREE_LIMITS["rpm"]
+                or limits.get("rpd") != config.OPENROUTER_FREE_LIMITS["rpd"]):
+            problems.append(
+                f"feed {deal.get('key')}: routable OpenRouter deal "
+                f"limits rpm={limits.get('rpm')} rpd={limits.get('rpd')} "
+                f"!= catalog docs limits "
+                f"{config.OPENROUTER_FREE_LIMITS['rpm']}/"
+                f"{config.OPENROUTER_FREE_LIMITS['rpd']}")
+    return problems
+
+
 def _deal_record(deal: dict, affiliates: dict) -> dict:
     # Transparent affiliates: claim_url keeps the affiliate-merged URL for
     # backward compatibility, while direct_url is guaranteed to be the
@@ -107,7 +164,7 @@ def _deal_record(deal: dict, affiliates: dict) -> dict:
         "expired_at": None,
         "billing": normalize_billing(deal.get("billing")),
         "tiers": normalize_tiers(deal.get("tiers")),
-        "limits": merge_measured_limits(deal.get("limits"), deal.get("measured_limits")),
+        "limits": _deal_limits(deal),
     }
 
 
@@ -1348,6 +1405,13 @@ def update_feed(new_deals: list[dict], expired_entries: list[dict], affiliates: 
             deal["status"] = "expired"
             deal["expired_at"] = now
             deal["reason"] = "stale_45d"
+
+    _repair_feed_limits(deals)
+    problems = audit_feed(deals)
+    if problems:
+        raise ValueError(
+            "feed audit failed, keeping last good feed: "
+            + "; ".join(problems[:20]))
 
     deals.sort(key=lambda d: d.get("added_at", 0), reverse=True)
     feed = {

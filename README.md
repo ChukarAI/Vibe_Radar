@@ -224,6 +224,9 @@ Model entries (in `provider_models`, `providers_catalog[].models`, and
 
 `{ updated_at, deals[], sponsored[] }`. Deals keep `status`
 (`active` / `expired`), `expired_at`, and expiry `reason` for the portal history.
+A routable OpenRouter deal's `limits` are the same docs-verified :free
+limits its catalog entry carries (never all-null); non-routable deals
+keep their own reported limits.
 
 ### `state/seen.json`
 
