@@ -127,9 +127,15 @@ Top level: `generated_at`, `updated_at`, `provider_models[]`,
   model's identity/health/latency evidence and its `billing` / `limits`
   / `tiers` / `category` / `added_at` are its own provider's, never
   borrowed from another provider serving the same model id (e.g. Kilo's
-  documented anonymous `rph` cap travels with its keyless models). An endpoint whose models all
-  died stays as an empty tombstone and is re-probed every sweep, so recovery
-  is automatic.
+  documented anonymous `rph` cap travels with its keyless models). Each
+  endpoint also carries an explicit `status` (`live` iff a working model
+  is published, else `down`), its probe stamp (`last_probe_at`,
+  `last_probe_outcome`, `last_probe_ok_at`), and `last_verified` (when a
+  model last actually worked; on a `down` endpoint it equals the last ok
+  probe, or `null` when none is on record — a reachable model list alone
+  never refreshes it). An endpoint whose models all died stays as an
+  empty `down` tombstone and is re-probed every sweep, so recovery is
+  automatic.
 - **`providers_catalog[]`** — every tracked provider: `provider_id`, `name`,
   `base_url` (a template for the consumer's own account: a `{account}`
   segment, e.g. Cloudflare Workers AI, is replaced with the consumer's

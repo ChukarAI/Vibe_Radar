@@ -1,5 +1,5 @@
 {
-  "generated_at": 1797948759,
+  "generated_at": 1797958306,
   "provider_models": [
     {
       "id": "google/gemma-4-26b-a4b-it:free",
@@ -1308,7 +1308,11 @@
       "added_at": 1796200728,
       "last_verified": 1797948724,
       "source": "adapter",
-      "provider_id": "kilo"
+      "provider_id": "kilo",
+      "status": "live",
+      "last_probe_at": 1797915588,
+      "last_probe_outcome": "ok",
+      "last_probe_ok_at": 1797915588
     },
     {
       "name": "LLM7",
@@ -1526,7 +1530,11 @@
       "added_at": 1797374305,
       "last_verified": 1797948724,
       "source": "adapter",
-      "provider_id": "llm7"
+      "provider_id": "llm7",
+      "status": "live",
+      "last_probe_at": 1797936960,
+      "last_probe_outcome": "ok",
+      "last_probe_ok_at": 1797936960
     },
     {
       "name": "Pollinations Text",
@@ -1548,8 +1556,12 @@
           "http_status": 400
         }
       },
-      "last_verified": 1797948724,
-      "provider_id": "pollinations"
+      "last_verified": null,
+      "provider_id": "pollinations",
+      "status": "down",
+      "last_probe_at": 1797948724,
+      "last_probe_outcome": "dead",
+      "last_probe_ok_at": null
     }
   ],
   "providers_catalog": [
@@ -14275,7 +14287,7 @@
       "verification": "researched_unverified"
     }
   ],
-  "updated_at": "2026-12-22T14:12:39Z",
+  "updated_at": "2026-12-22T16:51:46Z",
   "providers": [
     {
       "id": "openrouter",

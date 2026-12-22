@@ -475,6 +475,70 @@ def _provider_health_stamp(provider: dict) -> dict:
             "last_probe_ok_at": ok_at}
 
 
+def _keyless_endpoint_health(endpoint: dict, models: list,
+                             provider: dict | None) -> dict:
+    """Endpoint-level status + probe stamp for keyless_endpoints[].
+
+    Live audit 2026-12-22: the Pollinations tombstone (0 working
+    models, latest chat probe dead) published with a fresh
+    last_verified — verifier stamped it whenever the model-list
+    check_url answered, even though no model worked — and no status
+    field at all, so the portal rendered it exactly like the live
+    Kilo/LLM7 keyless cards and a consumer had to infer "down" from
+    models=[] plus the undocumented model_health map. status is
+    explicit now (live iff a working model is published), the probe
+    stamp comes from the endpoint's own model_health (config-seeded
+    endpoints) or its provider entry (adapter endpoints), and a down
+    endpoint's last_verified is repaired to its last ok probe (null
+    when none is on record), never the check_url-alive stamp.
+    """
+    candidates = []
+    ok_ats = []
+    health = endpoint.get("model_health") or {}
+    if isinstance(health, dict):
+        for h in health.values():
+            if not isinstance(h, dict):
+                continue
+            at, outcome = h.get("last_probe_at"), h.get(
+                "last_probe_outcome")
+            if isinstance(at, int) and not isinstance(at, bool) \
+                    and at > 0 and outcome in _PROBE_OUTCOMES:
+                candidates.append((at, outcome))
+                if outcome == "ok":
+                    ok_ats.append(at)
+    if not candidates and provider is not None:
+        stamp = _provider_health_stamp(provider)
+        if stamp["last_probe_at"] is not None:
+            candidates.append(
+                (stamp["last_probe_at"], stamp["last_probe_outcome"]))
+        if stamp["last_probe_ok_at"] is not None:
+            ok_ats.append(stamp["last_probe_ok_at"])
+    if not candidates:
+        for m in models:
+            stamp = _health_stamp(m)
+            if stamp["last_probe_at"] is not None:
+                candidates.append(
+                    (stamp["last_probe_at"], stamp["last_probe_outcome"]))
+                if stamp["last_probe_outcome"] == "ok":
+                    ok_ats.append(stamp["last_probe_at"])
+    if candidates:
+        at, outcome = max(candidates, key=lambda c: (c[0], c[1] == "ok"))
+    else:
+        at, outcome = None, None
+    ok_at = max(ok_ats) if ok_ats else None
+    if ok_at is not None and (at is None or ok_at > at):
+        at, outcome = ok_at, "ok"
+    verified = endpoint.get("last_verified")
+    if not isinstance(verified, int) or isinstance(verified, bool) \
+            or verified <= 0:
+        verified = None
+    if not models:
+        verified = ok_at
+    return {"status": "live" if models else "down",
+            "last_probe_at": at, "last_probe_outcome": outcome,
+            "last_probe_ok_at": ok_at, "last_verified": verified}
+
+
 def dedupe_identity_notes(notes):
     """Collapse repeated '; '-joined identity-note segments, order kept.
 
@@ -965,6 +1029,53 @@ def audit_catalog(out: dict) -> list[str]:
     for endpoint in out.get("keyless_endpoints", []):
         check_base_url(f"keyless/{endpoint.get('name')}",
                        endpoint.get("base_url"))
+        # Endpoint status/stamp is contract: a down tombstone (0
+        # working models, latest probe dead) once published with a
+        # fresh last_verified and no status, indistinguishable from a
+        # live endpoint (Pollinations, 2026-12-22).
+        e_models = endpoint.get("models") or []
+        e_status = endpoint.get("status")
+        if e_status not in ("live", "down"):
+            problems.append(
+                f"keyless/{endpoint.get('name')}: bad status="
+                f"{e_status!r}")
+        elif (e_status == "live") != bool(e_models):
+            problems.append(
+                f"keyless/{endpoint.get('name')}: status={e_status} "
+                f"with {len(e_models)} models")
+        for field in ("last_probe_at", "last_probe_outcome",
+                      "last_probe_ok_at", "last_verified"):
+            if field not in endpoint:
+                problems.append(
+                    f"keyless/{endpoint.get('name')}: missing {field}")
+        e_at = endpoint.get("last_probe_at")
+        e_outcome = endpoint.get("last_probe_outcome")
+        e_ok_at = endpoint.get("last_probe_ok_at")
+        e_verified = endpoint.get("last_verified")
+        if (e_at is None) != (e_outcome is None) or e_outcome not in (
+                None,) + _PROBE_OUTCOMES:
+            problems.append(
+                f"keyless/{endpoint.get('name')}: unpaired probe stamp "
+                f"{e_at!r}/{e_outcome!r}")
+        for field, value in (("last_probe_at", e_at),
+                             ("last_probe_ok_at", e_ok_at),
+                             ("last_verified", e_verified)):
+            if value is not None and (
+                    not isinstance(value, int)
+                    or isinstance(value, bool) or value <= 0):
+                problems.append(
+                    f"keyless/{endpoint.get('name')}: bad {field}="
+                    f"{value!r}")
+        if isinstance(e_ok_at, int) and isinstance(e_at, int) \
+                and e_ok_at > e_at:
+            problems.append(
+                f"keyless/{endpoint.get('name')}: last_probe_ok_at "
+                f"after last_probe_at")
+        if e_status == "down" and e_verified != e_ok_at:
+            problems.append(
+                f"keyless/{endpoint.get('name')}: down endpoint "
+                f"last_verified={e_verified!r} != last ok probe "
+                f"{e_ok_at!r}")
         for m in endpoint.get("models", []):
             check_model(f"keyless/{endpoint.get('name')}/{m.get('id')}",
                         m, "truly_free")
@@ -1288,6 +1399,12 @@ def write_catalog(catalog: dict, affiliates: dict) -> None:
                             endpoint.get("base_url")),
                         **({"provider_id": endpoint_pid}
                            if endpoint_pid else {}),
+                        # Explicit live/down + probe stamp; a down
+                        # tombstone must not read as a working
+                        # endpoint (Pollinations, 2026-12-22).
+                        **_keyless_endpoint_health(
+                            endpoint, models,
+                            _providers_by_id.get(endpoint_pid)),
                         "models": models})
 
     # Vibe Router RemoteCatalog schema (consumed by sync_remote_catalog).

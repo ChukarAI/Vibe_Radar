@@ -529,7 +529,12 @@ def reverify_catalog(catalog: dict, state: dict, api_key, deadline: float | None
             alive = bool(kept) or alive
         if alive:
             strikes.pop(key, None)
-            endpoint["last_verified"] = int(time.time())
+            # last_verified means a model actually worked, not just
+            # that the model-list check_url answered: the Pollinations
+            # tombstone (0 working models, probe dead) carried a
+            # fresh last_verified every sweep (2026-12-22 audit).
+            if endpoint.get("models"):
+                endpoint["last_verified"] = int(time.time())
             kept_keyless.append(endpoint)
         else:
             strikes[key] = strikes.get(key, 0) + 1

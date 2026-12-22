@@ -238,14 +238,26 @@
   }
 
   function keylessCard(endpoint) {
-    var card = el("article", "card");
+    /* A down tombstone (0 working models, latest probe dead) must not
+       render like a live endpoint: status is explicit in the catalog,
+       models.length is the fallback for older catalogs. */
+    var down = endpoint.status === "down"
+      || (endpoint.status !== "live"
+          && !(Array.isArray(endpoint.models) && endpoint.models.length));
+    var card = el("article", "card" + (down ? " expired" : ""));
     var head = el("div", "card-head");
     head.appendChild(el("div", "card-title", endpoint.name || "Endpoint"));
     var badges = el("div", "badges");
-    badges.appendChild(el("span", "badge", "KEYLESS"));
+    badges.appendChild(el("span", "badge " + (down ? "status-expired" : "status-live"),
+      down ? "KEYLESS · DOWN" : "KEYLESS · LIVE"));
     head.appendChild(badges);
     card.appendChild(head);
-    if (endpoint.notes) card.appendChild(el("p", "card-summary", endpoint.notes));
+    if (down) {
+      card.appendChild(el("p", "card-summary",
+        "No working models right now; re-probed every sweep, recovery is automatic."));
+    } else if (endpoint.notes) {
+      card.appendChild(el("p", "card-summary", endpoint.notes));
+    }
     var row = el("div", "model-id-row");
     row.appendChild(el("code", null, endpoint.base_url || ""));
     var btn = el("button", "copy-btn", "COPY");
@@ -443,7 +455,11 @@
       : [];
     els.keyless.textContent = "";
     if (keyless.length) {
-      keyless.forEach(function (ep) { els.keyless.appendChild(keylessCard(ep)); });
+      keyless.slice().sort(function (a, b) {
+        var da = a.status === "down" ? 1 : 0;
+        var db = b.status === "down" ? 1 : 0;
+        return da - db;
+      }).forEach(function (ep) { els.keyless.appendChild(keylessCard(ep)); });
       els.keylessSection.hidden = false;
     }
     var rawInfra = state.catalog && state.catalog.infra_catalog;
