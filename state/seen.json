@@ -132,6 +132,7 @@
     "hn:51001211": 1797915586,
     "hn:51001764": 1797915587,
     "hn:51003559": 1797932491,
+    "hn:51004466": 1797936958,
     "rss:cloudflare:https://blog.cloudflare.com/1111-withdrawal-from-belgium/": 1797646388,
     "rss:cloudflare:https://blog.cloudflare.com/ai-discovery/": 1797649568,
     "rss:cloudflare:https://blog.cloudflare.com/bgp-during-rpki-outage/": 1797636798,
@@ -392,9 +393,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1797932492,
+      "last_promo_at": 1797936960,
       "pending": [],
-      "promo_cursor": 0,
+      "promo_cursor": 4,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -505,9 +506,9 @@
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {
-        "glm-4-7-flash:free": [
-          2,
-          1797932492
+        "nemotron-3-nano-omni-30b-a3b-reasoning:free": [
+          1,
+          1797936960
         ],
         "nemotron-3-ultra-550b-a55b:free": [
           3,
@@ -615,8 +616,8 @@
           1797646390
         ],
         "nvidia/ising-calibration-1.5-31b": [
-          2,
-          1797932492
+          3,
+          1797936960
         ],
         "nvidia/nemotron-3-ultra-550b-a55b": [
           1,
@@ -783,5 +784,8 @@
       }
     }
   },
-  "strikes": {}
+  "strikes": {
+    "google/gemma-4-31b-it:free": 1,
+    "prime-intellect/intellect-4:free": 1
+  }
 }
