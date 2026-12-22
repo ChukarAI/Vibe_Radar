@@ -189,7 +189,9 @@ Model entries (in `provider_models`, `providers_catalog[].models`, and
   unknown — unknown is never published as delisted).
 - Stated metadata, harvested from provider payloads: `context_length`,
   `supports_tools`, `supports_vision` (`null` = provider does not state it),
-  `role_hint` (`chat` / `vision` / `code`, derived from the model id).
+  `role_hint` (`chat` / `vision` / `code`, derived from the model id;
+  a stated `supports_vision: false` on the route overrides a
+  name-derived `vision` role, so the two never contradict).
 - Pricing/access: `free`, `price_micros`, `billing`
   (`offer_type`, `requires_card`, `requires_deposit`, …; billing never
   contradicts the provider's `access_section` — a `credits_only`

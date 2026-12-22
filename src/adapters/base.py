@@ -88,11 +88,17 @@ def stated_non_chat(raw: dict) -> bool:
     return bool(outputs) and "text" not in outputs
 
 
-def role_hint(model_id: str) -> str:
+def role_hint(model_id: str, supports_vision=None) -> str:
     lowered = (model_id or "").lower()
     if any(marker in lowered for marker in ("coder", "codestral", "dev", "code")):
         return "code"
-    if any(marker in lowered for marker in ("vl", "vision", "omni", "image")):
+    # A stated supports_vision=False on this route beats the name: the
+    # model may be multimodal elsewhere, but this provider says the
+    # route takes no images, so routing vision work here would fail
+    # (live audit 2026-12-22: requesty nemotron-3-nano-omni published
+    # role_hint=vision with supports_vision=False stated per-model).
+    if supports_vision is not False and any(
+            marker in lowered for marker in ("vl", "vision", "omni", "image")):
         return "vision"
     return "chat"
 

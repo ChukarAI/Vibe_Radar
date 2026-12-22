@@ -163,14 +163,16 @@ def limits_highlights(limits) -> list[str]:
 
 
 def _remote_model(model_id: str, context: int, supports_tools: bool = False,
-                  role_hint: str | None = None) -> dict:
+                  role_hint: str | None = None,
+                  supports_vision=None) -> dict:
     # The legacy providers[] view is Router's RemoteCatalog schema, so
     # its role must be the same enriched role_hint provider_models
     # carries. A private crude derivation here labelled every vision
     # model "chat" (live audit 2026-12-21: nemotron-3-nano-omni and
     # nemotron-3.5-super-vl in providers[] vs "vision" elsewhere).
-    if role_hint not in ("chat", "vision", "code"):
-        role_hint = _derive_role_hint(model_id)
+    if role_hint not in ("chat", "vision", "code") or (
+            role_hint == "vision" and supports_vision is False):
+        role_hint = _derive_role_hint(model_id, supports_vision)
     return {
         "id": model_id,
         "context": context,
@@ -392,11 +394,20 @@ def _role_hint(entry: dict, fallback: dict | None = None) -> str:
     same derivation multi.py stamps on providers_catalog entries, so
     every published copy of a model agrees. Was absent from
     provider_models/keyless entirely (live audit 2026-12-20)."""
+    # Stated supports_vision=False beats a stored name-derived
+    # "vision" role (live audit 2026-12-22: requesty
+    # nemotron-3-nano-omni, vision stated False per-model, role
+    # vision from "omni"); repair persisted entries at publish.
+    stated_vision = next(
+        (source.get("supports_vision") for source in (entry, fallback or {})
+         if isinstance(source.get("supports_vision"), bool)), None)
+    model_id = entry.get("id") or (fallback or {}).get("id") or ""
     for source in (entry, fallback or {}):
         if source.get("role_hint") in _ROLE_HINTS:
+            if source["role_hint"] == "vision" and stated_vision is False:
+                return _derive_role_hint(model_id, False)
             return source["role_hint"]
-    model_id = entry.get("id") or (fallback or {}).get("id") or ""
-    return _derive_role_hint(model_id)
+    return _derive_role_hint(model_id, stated_vision)
 
 
 def _identity_fields(entry: dict, fallback: dict | None = None) -> dict:
@@ -685,6 +696,11 @@ def audit_catalog(out: dict) -> list[str]:
                 f"probe evidence (canary blanket stamp)")
         if m.get("role_hint") not in ("chat", "vision", "code"):
             problems.append(f"{where}: bad role_hint={m.get('role_hint')!r}")
+        elif m.get("role_hint") == "vision" \
+                and m.get("supports_vision") is False:
+            problems.append(
+                f"{where}: role_hint vision contradicts stated "
+                f"supports_vision=False")
         limits = m.get("limits")
         if limits is not None:
             if not isinstance(limits, dict):
@@ -1153,7 +1169,8 @@ def write_catalog(catalog: dict, affiliates: dict) -> None:
             "models": [
                 _remote_model(m["id"], m.get("context_length", 0),
                               bool(m.get("supports_tools")),
-                              m.get("role_hint"))
+                              m.get("role_hint"),
+                              m.get("supports_vision"))
                 for m in provider_models
             ],
         })

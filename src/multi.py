@@ -161,7 +161,7 @@ def _model_entry(spec, model: dict, now: int) -> dict:
         # fetched, None when unknown); non-fixed models stay None.
         "upstream_listed": model.get("upstream_listed")
         if isinstance(model.get("upstream_listed"), bool) else None,
-        "role_hint": role_hint(model["id"]),
+        "role_hint": role_hint(model["id"], model.get("supports_vision")),
         "category": config.CATEGORY_LLM_API,
         "billing": normalize_billing(spec.default_billing),
         "tiers": normalize_tiers(spec.default_tiers),
@@ -853,7 +853,7 @@ def _openrouter_entry(catalog: dict, now: int) -> dict | None:
             "context_length": m.get("context_length", 0),
             "supports_tools": bool(m.get("supports_tools")),
             "supports_vision": m.get("supports_vision"),
-            "role_hint": role_hint(m["id"]),
+            "role_hint": role_hint(m["id"], m.get("supports_vision")),
             "category": config.CATEGORY_LLM_API,
             "billing": normalize_billing(m.get("billing")),
             "tiers": normalize_tiers(m.get("tiers")),
@@ -900,7 +900,7 @@ def _keyless_provider_entries(catalog: dict, now: int) -> list[dict]:
                     "context_length") or 0,
                 "supports_tools": (stated.get(mid) or {}).get("supports_tools"),
                 "supports_vision": (stated.get(mid) or {}).get("supports_vision"),
-                "role_hint": role_hint(mid),
+                "role_hint": role_hint(mid, (stated.get(mid) or {}).get("supports_vision")),
                 "category": config.CATEGORY_LLM_API,
                 "billing": normalize_billing({"offer_type": "free_tier", "requires_card": False, "requires_deposit": False}),
                 "tiers": [],
