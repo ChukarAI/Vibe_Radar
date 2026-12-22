@@ -306,6 +306,11 @@
       var d = (TIER_RANK[a.trust_tier] !== undefined ? TIER_RANK[a.trust_tier] : 1)
             - (TIER_RANK[b.trust_tier] !== undefined ? TIER_RANK[b.trust_tier] : 1);
       if (d) return d;
+      /* Zero-model providers stay in the directory (ALL PROVIDERS) but
+         never above a same-tier provider with models to actually use. */
+      var emptyA = a.models && a.models.length ? 0 : 1;
+      var emptyB = b.models && b.models.length ? 0 : 1;
+      if (emptyA !== emptyB) return emptyA - emptyB;
       var bestA = Math.min.apply(null, a.models.map(identityRank).concat([1]));
       var bestB = Math.min.apply(null, b.models.map(identityRank).concat([1]));
       if (bestA !== bestB) return bestA - bestB;
@@ -365,14 +370,21 @@
       "TIER " + (provider.trust_tier || "B")));
     /* Verification badge states only what the last probe proved: a
        live_probed provider whose latest outcome is auth/dead/gated is
-       not "live verified", and catalog_listed says nothing about
-       card/deposit (the access-section badge carries that). */
+       not "live verified", a live_probed provider with no published
+       models and no probe outcome has verified nothing either, and
+       catalog_listed says nothing about card/deposit (the
+       access-section badge carries that). */
+    var hasModels = Array.isArray(provider.models) && provider.models.length > 0;
     if (provider.verification_status === "live_probed"
-        && (!provider.last_probe_outcome || provider.last_probe_outcome === "ok")) {
+        && (provider.last_probe_outcome === "ok"
+            || (!provider.last_probe_outcome && hasModels))) {
       badges.appendChild(el("span", "badge status-live", "LIVE VERIFIED"));
-    } else if (provider.verification_status === "live_probed") {
+    } else if (provider.verification_status === "live_probed"
+        && provider.last_probe_outcome) {
       badges.appendChild(el("span", "badge status-catalog",
         "PROBE: " + String(provider.last_probe_outcome).replace(/_/g, " ").toUpperCase()));
+    } else if (provider.verification_status === "live_probed") {
+      badges.appendChild(el("span", "badge status-catalog", "NO MODELS RIGHT NOW"));
     } else {
       badges.appendChild(el("span", "badge status-catalog", "CATALOG LISTED"));
     }
@@ -390,6 +402,24 @@
     baseBtn.addEventListener("click", function () { copyText(provider.base_url || ""); });
     baseRow.appendChild(baseBtn);
     card.appendChild(baseRow);
+
+    if (!hasModels) {
+      /* Say why the card is empty instead of hiding the provider: the
+         reason is whatever the last probe/catalog check actually
+         proved, and recovery is automatic on a later sweep. */
+      var emptyNotes = {
+        account_gated: "No models published right now: free models are gated on this account. Re-probed every sweep; publishing resumes automatically once the gate lifts.",
+        auth: "No models published right now: the latest probe was rejected (auth). Re-probed every sweep; publishing resumes automatically once access works.",
+        dead: "No models published right now: the latest probe found the endpoint down. Re-probed every sweep; recovery is automatic.",
+        transient: "No models published right now: the latest probe failed transiently. Re-probed every sweep; recovery is automatic.",
+        not_free: "No models published right now: the latest probe found no free route. Re-checked every sweep."
+      };
+      card.appendChild(el("p", "card-summary",
+        emptyNotes[provider.last_probe_outcome]
+        || (provider.verification_status === "catalog_listed"
+          ? "No free models listed right now; the catalog is re-checked every sweep."
+          : "No free models discovered right now; re-checked every sweep.")));
+    }
 
     sortModels(models).forEach(function (m) { card.appendChild(modelRow(m)); });
 
@@ -420,6 +450,21 @@
     var shown = 0;
     sortProviders(state.providers).forEach(function (provider) {
       if (state.section !== "all" && provider.access_section !== state.section) return;
+      if (!provider.models || !provider.models.length) {
+        /* Zero-model providers belong in ALL PROVIDERS with their
+           empty reason, but a model-level quick filter (tools, no
+           card, ...) has no model to match, so they only show under
+           "all" and when the search names the provider. */
+        if (state.quick !== "all") return;
+        if (state.query) {
+          var providerHay = ((provider.name || "") + " "
+            + (provider.provider_id || "")).toLowerCase();
+          if (providerHay.indexOf(state.query) === -1) return;
+        }
+        els.providers.appendChild(providerCard(provider, []));
+        shown++;
+        return;
+      }
       var models = (provider.models || []).filter(function (m) {
         if (!modelMatchesQuick(m)) return false;
         if (!state.query) return true;
@@ -614,7 +659,10 @@
       var rawProviders = catalog && catalog.providers_catalog;
       state.providers = Array.isArray(rawProviders)
         ? rawProviders.filter(function (p) {
-            return p && typeof p === "object" && Array.isArray(p.models) && p.models.length;
+            /* Keep zero-model providers: the section is ALL PROVIDERS,
+               and a gated/auth/dead provider hidden entirely gives
+               the reader no way to learn why it publishes nothing. */
+            return p && typeof p === "object" && Array.isArray(p.models);
           })
         : [];
       var ts = (feed && feed.updated_at) || (catalog && catalog.generated_at);
