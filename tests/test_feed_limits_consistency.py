@@ -71,6 +71,9 @@ class TestFeedRepairAndAudit(unittest.TestCase):
             "key": "google:gemma-4-31b-it", "status": "active",
             "routable": True,
             "openrouter_id": "google/gemma-4-31b-it:free",
+            "billing": {"offer_type": "free_tier",
+                        "requires_card": False,
+                        "requires_deposit": False},
             "limits": {"limit_basis": "unknown", "rpm": None,
                        "rpd": None, "limit_source": None},
         }

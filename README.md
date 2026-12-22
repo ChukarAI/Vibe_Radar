@@ -197,7 +197,10 @@ Model entries (in `provider_models`, `providers_catalog[].models`, and
   contradicts the provider's `access_section` — a `credits_only`
   provider's models state `offer_type: free_credits`, a `truly_free`
   model never states a card/deposit requirement, and `null` means
-  unpublished, never a clearance), `limits`
+  unpublished, never a clearance; OpenRouter `:free` models always
+  state `requires_card: false` / `requires_deposit: false`, the
+  docs-verified Free-plan terms — buying credits is optional and
+  only raises the daily cap), `limits`
   (`rpm`/`rph`/`rpd`/`rpw`/`rpmo`/`tpm`/`tpd`/`tpw`/`tpmo`/`concurrency`,
   `grant_tokens_total` for a one-time token grant, `reset_window`,
   `limit_source`, and `limit_note` for scope the numbers cannot carry —
@@ -225,8 +228,9 @@ Model entries (in `provider_models`, `providers_catalog[].models`, and
 `{ updated_at, deals[], sponsored[] }`. Deals keep `status`
 (`active` / `expired`), `expired_at`, and expiry `reason` for the portal history.
 A routable OpenRouter deal's `limits` are the same docs-verified :free
-limits its catalog entry carries (never all-null); non-routable deals
-keep their own reported limits.
+limits its catalog entry carries (never all-null), and its `billing`
+states the same no-card/no-deposit terms; non-routable deals keep
+their own reported limits and billing.
 
 ### `state/seen.json`
 

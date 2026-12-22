@@ -95,6 +95,46 @@ def _deal_limits(deal: dict) -> dict:
                                   deal.get("measured_limits"))
 
 
+def _deal_billing(deal: dict) -> dict:
+    """Billing for a feed deal record, matching the catalog entry.
+
+    A routable OpenRouter deal's billing is the docs-verified :free
+    billing (config.OPENROUTER_FREE_BILLING: no card, no credit
+    purchase), but the extractor deal's own billing leaves
+    requires_card/requires_deposit null. Live 2026-12-22: all 10
+    OpenRouter models published null/null in every section while
+    every other truly_free provider stated false/false, so the
+    portal's NO CARD / NO DEPOSIT filters (=== false) dropped the
+    flagship truly_free provider and its cards showed no badge.
+    Non-routable deals keep their own reported billing.
+    """
+    if deal.get("routable") and deal.get("openrouter_id"):
+        return normalize_billing(config.OPENROUTER_FREE_BILLING)
+    return normalize_billing(deal.get("billing"))
+
+
+def _model_billing(provider_id, billing) -> dict:
+    """Published billing for a catalog/feed model. OpenRouter :free
+    models always state the docs-verified no-card/no-deposit billing
+    (see _deal_billing); every other provider publishes its own
+    stated billing, honest nulls included."""
+    if provider_id == "openrouter":
+        return normalize_billing(config.OPENROUTER_FREE_BILLING)
+    return normalize_billing(billing)
+
+
+def _repair_feed_billing(deals: list[dict]) -> None:
+    """Heal persisted routable feed deals to the catalog billing.
+
+    Runs at publish time so records written before _deal_billing
+    existed are repaired on the next sweep.
+    """
+    for deal in deals:
+        if deal.get("routable") and deal.get("openrouter_id"):
+            deal["billing"] = normalize_billing(
+                config.OPENROUTER_FREE_BILLING)
+
+
 def _repair_feed_limits(deals: list[dict]) -> None:
     """Heal persisted routable feed deals to the catalog limits.
 
@@ -128,6 +168,14 @@ def audit_feed(deals: list[dict]) -> list[str]:
                 f"!= catalog docs limits "
                 f"{config.OPENROUTER_FREE_LIMITS['rpm']}/"
                 f"{config.OPENROUTER_FREE_LIMITS['rpd']}")
+        billing = deal.get("billing") or {}
+        if (billing.get("requires_card") is not False
+                or billing.get("requires_deposit") is not False):
+            problems.append(
+                f"feed {deal.get('key')}: routable OpenRouter deal "
+                f"billing requires_card={billing.get('requires_card')!r} "
+                f"requires_deposit={billing.get('requires_deposit')!r} "
+                f"!= docs no-card/no-deposit")
     return problems
 
 
@@ -162,7 +210,7 @@ def _deal_record(deal: dict, affiliates: dict) -> dict:
         "status": "active",
         "added_at": now,
         "expired_at": None,
-        "billing": normalize_billing(deal.get("billing")),
+        "billing": _deal_billing(deal),
         "tiers": normalize_tiers(deal.get("tiers")),
         "limits": _deal_limits(deal),
     }
@@ -614,7 +662,8 @@ def audit_catalog(out: dict) -> list[str]:
                 f"{where}: base_url carries a credential parameter")
 
     def check_model(where: str, m: dict,
-                    access_section: str | None = None) -> None:
+                    access_section: str | None = None,
+                    openrouter: bool = False) -> None:
         if non_chat_family(m.get("id") or ""):
             problems.append(f"{where}: non-chat family model published")
         if not isinstance(m.get("canonical_id"), str) or not m["canonical_id"]:
@@ -677,6 +726,20 @@ def audit_catalog(out: dict) -> list[str]:
                     problems.append(
                         f"{where}: billing no-card/no-deposit "
                         f"contradicts access_section 'card_or_deposit'")
+                # OpenRouter :free billing is docs-verified
+                # no-card/no-deposit (config.OPENROUTER_FREE_BILLING);
+                # a null there is not an honest unknown, it drops the
+                # model from every no-card filter (2026-12-22 audit:
+                # all 10 OpenRouter models null/null).
+                if openrouter and (
+                        billing.get("requires_card") is not False
+                        or billing.get("requires_deposit") is not False):
+                    problems.append(
+                        f"{where}: OpenRouter billing "
+                        f"requires_card={billing.get('requires_card')!r} "
+                        f"requires_deposit="
+                        f"{billing.get('requires_deposit')!r} "
+                        f"!= docs no-card/no-deposit")
         context = m.get("context_length", 0)
         if not isinstance(context, int) or isinstance(context, bool) \
                 or context < 0:
@@ -833,7 +896,8 @@ def audit_catalog(out: dict) -> list[str]:
         if m.get("id") in seen:
             problems.append(f"provider_models: duplicate {m.get('id')}")
         seen.add(m.get("id"))
-        check_model(f"provider_models/{m.get('id')}", m, "truly_free")
+        check_model(f"provider_models/{m.get('id')}", m,
+                    "truly_free", openrouter=True)
         if m.get("canonical_siblings") != _pm_siblings.get(m.get("id"), []):
             problems.append(
                 f"provider_models/{m.get('id')}: canonical_siblings "
@@ -986,7 +1050,8 @@ def audit_catalog(out: dict) -> list[str]:
                 problems.append(f"{pid}: duplicate model {m.get('id')}")
             model_ids.add(m.get("id"))
             check_model(f"{pid}/{m.get('id')}", m,
-                        provider.get("access_section"))
+                        provider.get("access_section"),
+                        openrouter=(pid == "openrouter"))
             if m.get("canonical_siblings") != _siblings.get(m.get("id"), []):
                 problems.append(
                     f"{pid}/{m.get('id')}: canonical_siblings "
@@ -1109,7 +1174,7 @@ def write_catalog(catalog: dict, affiliates: dict) -> None:
             "claim_url": merged,
             "direct_url": m.get("direct_url", original),
             "has_affiliate": merged != original,
-            "billing": normalize_billing(m.get("billing")),
+            "billing": _model_billing("openrouter", m.get("billing")),
             "tiers": normalize_tiers(m.get("tiers")),
             "limits": normalize_limits(m.get("limits")),
         })
@@ -1264,7 +1329,8 @@ def write_catalog(catalog: dict, affiliates: dict) -> None:
                 if isinstance(m.get("upstream_listed"), bool) else None,
                 "role_hint": _role_hint(m),
                 "category": m.get("category", config.CATEGORY_LLM_API),
-                "billing": normalize_billing(m.get("billing")),
+                "billing": _model_billing(provider["provider_id"],
+                                          m.get("billing")),
                 "tiers": normalize_tiers(m.get("tiers")),
                 "limits": normalize_limits(m.get("limits")),
                 **_repair_probe_claims(m),
@@ -1379,7 +1445,10 @@ def update_feed(new_deals: list[dict], expired_entries: list[dict], affiliates: 
                 "added_at": entry.get("added_at", now),
                 "expired_at": entry.get("expired_at", now),
                 "reason": entry.get("reason", "expired"),
-                "billing": normalize_billing(entry.get("billing")),
+                "billing": _deal_billing({
+                    "routable": bool(entry.get("id")),
+                    "openrouter_id": entry.get("id", ""),
+                    "billing": entry.get("billing")}),
                 "tiers": normalize_tiers(entry.get("tiers")),
                 "limits": normalize_limits(entry.get("limits")),
             }
@@ -1407,6 +1476,7 @@ def update_feed(new_deals: list[dict], expired_entries: list[dict], affiliates: 
             deal["reason"] = "stale_45d"
 
     _repair_feed_limits(deals)
+    _repair_feed_billing(deals)
     problems = audit_feed(deals)
     if problems:
         raise ValueError(
@@ -1763,7 +1833,8 @@ def _router_provider_card(provider: dict, affiliates: dict) -> dict:
             "supports_vision": m.get("supports_vision"),
             "role_hint": _role_hint(m),
             "category": m.get("category", config.CATEGORY_LLM_API),
-            "billing": normalize_billing(m.get("billing")),
+            "billing": _model_billing(provider["provider_id"],
+                                      m.get("billing")),
             "tiers": normalize_tiers(m.get("tiers")),
             "limits": normalize_limits(m.get("limits")),
             **_repair_probe_claims(m),

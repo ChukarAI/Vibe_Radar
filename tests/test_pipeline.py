@@ -704,7 +704,10 @@ class TestDiscordPublisher(unittest.TestCase):
         blob = json.dumps(embed)
         self.assertIn("Direct link (no ref)", blob)
         self.assertIn("No Card", blob)
-        self.assertIn("Deposit $10", blob)
+        # Routable OpenRouter deals state docs billing (no deposit),
+        # overriding the extractor deal's reported billing.
+        self.assertIn("No Deposit", blob)
+        self.assertNotIn("Deposit $10", blob)
         self.assertIn("50 RPD", blob)
 
     def test_embed_omits_direct_link_when_clean(self):

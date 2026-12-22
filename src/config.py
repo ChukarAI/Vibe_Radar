@@ -32,6 +32,16 @@ OPENROUTER_FREE_LIMITS = {
     "limit_basis": "requests", "rpm": 20, "rpd": 50,
     "reset_window": "daily 00:00 UTC", "limit_source": "docs",
 }
+# Same docs (re-verified 2026-12-22): the Free plan needs no card and
+# :free models need no credit purchase; buying credits is optional and
+# only raises the daily cap (50 -> 1,000 RPD). Stated on every
+# OpenRouter entry/deal so no-card/no-deposit filters (portal
+# requires_card === false) do not drop the flagship truly_free
+# provider for an unpublished null.
+OPENROUTER_FREE_BILLING = {
+    "offer_type": "free_tier", "requires_card": False,
+    "requires_deposit": False,
+}
 # Pollinations Classic anonymous tier (docs 2026-12-18).
 POLLINATIONS_ANON_LIMITS = {
     "limit_basis": "requests", "rpd": 100, "concurrency": 1,

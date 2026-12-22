@@ -313,7 +313,7 @@ def _entry_from_deal(deal: dict) -> dict:
         "latency_ms": latency,
         "latency_measured_at": verified_at if latency is not None else None,
         "latency_samples": [latency] if latency is not None else [],
-        "billing": normalize_billing(deal.get("billing")),
+        "billing": normalize_billing(config.OPENROUTER_FREE_BILLING),
         "tiers": normalize_tiers(deal.get("tiers")),
         "supports_vision": deal.get("supports_vision"),
         "limits": merge_measured_limits(

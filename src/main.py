@@ -10,6 +10,7 @@ from .extractor import (
     load_state,
     merge_measured_limits,
     mark_entities,
+    normalize_billing,
     mark_posts_seen,
     openrouter_deals,
     prefilter,
@@ -74,6 +75,11 @@ def _refresh_metadata(catalog: dict, models: list[dict]) -> None:
                 entry["supports_tools"] = m["supports_tools"]
             if m.get("supports_vision") is not None:
                 entry["supports_vision"] = m["supports_vision"]
+        # Stated docs billing refreshes every sweep too: persisted
+        # entries carried requires_card/deposit null while the docs
+        # state no-card/no-deposit (2026-12-22 audit).
+        entry["billing"] = normalize_billing(
+            config.OPENROUTER_FREE_BILLING)
         # Stated docs limits refresh every sweep; measured fills gaps.
         _old = entry.get("limits") or {}
         entry["limits"] = merge_measured_limits(
