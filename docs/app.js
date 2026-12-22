@@ -113,10 +113,14 @@
     if (typeof b.discount_percent === "number") out.push(b.discount_percent + "% OFF");
     if (b.promo_code) out.push("CODE: " + b.promo_code);
     var l = deal.limits || {};
-    [["rpm", "RPM"], ["rpd", "RPD"], ["rpw", "RPW"], ["rpmo", "RP/MO"],
-     ["tpm", "TPM"], ["tpd", "TPD"], ["concurrency", "CONC"]].forEach(function (pair) {
+    [["rpm", "RPM"], ["rph", "RPH"], ["rpd", "RPD"], ["rpw", "RPW"], ["rpmo", "RP/MO"],
+     ["tpm", "TPM"], ["tpd", "TPD"], ["tpw", "TPW"], ["tpmo", "TP/MO"],
+     ["concurrency", "CONC"]].forEach(function (pair) {
       if (typeof l[pair[0]] === "number") out.push(l[pair[0]] + " " + pair[1]);
     });
+    if (typeof l.grant_tokens_total === "number") {
+      out.push(Math.round(l.grant_tokens_total / 1000000) + "M GRANT TOKENS");
+    }
     return out;
   }
 
@@ -166,7 +170,7 @@
     var meta = el("div", "card-meta");
     var ctx = fmtCtx(deal.context_length);
     if (ctx) meta.appendChild(el("span", null, ctx));
-    if (deal.routable) {
+    if (deal.routable && typeof deal.supports_tools === "boolean") {
       meta.appendChild(el("span", deal.supports_tools ? "yes" : "no",
         "TOOLS: " + (deal.supports_tools ? "YES" : "NO")));
     }
@@ -344,12 +348,22 @@
     var badges = el("div", "badges");
     badges.appendChild(el("span", "badge tier-" + (provider.trust_tier || "B").toLowerCase(),
       "TIER " + (provider.trust_tier || "B")));
-    if (provider.verification_status === "live_probed") {
+    /* Verification badge states only what the last probe proved: a
+       live_probed provider whose latest outcome is auth/dead/gated is
+       not "live verified", and catalog_listed says nothing about
+       card/deposit (the access-section badge carries that). */
+    if (provider.verification_status === "live_probed"
+        && (!provider.last_probe_outcome || provider.last_probe_outcome === "ok")) {
       badges.appendChild(el("span", "badge status-live", "LIVE VERIFIED"));
+    } else if (provider.verification_status === "live_probed") {
+      badges.appendChild(el("span", "badge status-catalog",
+        "PROBE: " + String(provider.last_probe_outcome).replace(/_/g, " ").toUpperCase()));
     } else {
-      badges.appendChild(el("span", "badge status-catalog", "CATALOG LISTED · CARD/DEPOSIT"));
+      badges.appendChild(el("span", "badge status-catalog", "CATALOG LISTED"));
     }
-    badges.appendChild(el("span", "badge fact", SECTION_LABELS[provider.access_section] || "TRULY FREE"));
+    if (SECTION_LABELS[provider.access_section]) {
+      badges.appendChild(el("span", "badge fact", SECTION_LABELS[provider.access_section]));
+    }
     badges.appendChild(el("span", "badge fact", provider.requires_key ? "KEY REQUIRED" : "KEYLESS"));
     head.appendChild(badges);
     card.appendChild(head);
