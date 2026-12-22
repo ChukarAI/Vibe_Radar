@@ -1,5 +1,5 @@
 {
-  "updated_at": 1797906547,
+  "updated_at": 1797915612,
   "deals": [
     {
       "key": "nvidia:nemotron-3-ultra-550b-a55b",
@@ -25,10 +25,10 @@
       },
       "tiers": [],
       "limits": {
-        "limit_basis": "unknown",
-        "rpm": null,
+        "limit_basis": "requests",
+        "rpm": 20,
         "rph": null,
-        "rpd": null,
+        "rpd": 50,
         "rpw": null,
         "rpmo": null,
         "tpm": null,
@@ -37,8 +37,8 @@
         "tpmo": null,
         "concurrency": null,
         "grant_tokens_total": null,
-        "reset_window": null,
-        "limit_source": null,
+        "reset_window": "daily 00:00 UTC",
+        "limit_source": "docs",
         "limit_note": null
       },
       "category": "llm_api",
@@ -71,10 +71,10 @@
       },
       "tiers": [],
       "limits": {
-        "limit_basis": "unknown",
-        "rpm": null,
+        "limit_basis": "requests",
+        "rpm": 20,
         "rph": null,
-        "rpd": null,
+        "rpd": 50,
         "rpw": null,
         "rpmo": null,
         "tpm": null,
@@ -83,8 +83,8 @@
         "tpmo": null,
         "concurrency": null,
         "grant_tokens_total": null,
-        "reset_window": null,
-        "limit_source": null,
+        "reset_window": "daily 00:00 UTC",
+        "limit_source": "docs",
         "limit_note": null
       },
       "category": "llm_api",
@@ -117,10 +117,10 @@
       },
       "tiers": [],
       "limits": {
-        "limit_basis": "unknown",
-        "rpm": null,
+        "limit_basis": "requests",
+        "rpm": 20,
         "rph": null,
-        "rpd": null,
+        "rpd": 50,
         "rpw": null,
         "rpmo": null,
         "tpm": null,
@@ -129,8 +129,8 @@
         "tpmo": null,
         "concurrency": null,
         "grant_tokens_total": null,
-        "reset_window": null,
-        "limit_source": null,
+        "reset_window": "daily 00:00 UTC",
+        "limit_source": "docs",
         "limit_note": null
       },
       "category": "llm_api",
@@ -298,9 +298,10 @@
       },
       "tiers": [],
       "limits": {
-        "limit_basis": "unknown",
-        "rpm": null,
-        "rpd": null,
+        "limit_basis": "requests",
+        "rpm": 20,
+        "rph": null,
+        "rpd": 50,
         "rpw": null,
         "rpmo": null,
         "tpm": null,
@@ -308,8 +309,10 @@
         "tpw": null,
         "tpmo": null,
         "concurrency": null,
-        "reset_window": null,
-        "limit_source": null
+        "grant_tokens_total": null,
+        "reset_window": "daily 00:00 UTC",
+        "limit_source": "docs",
+        "limit_note": null
       }
     },
     {

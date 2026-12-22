@@ -128,6 +128,8 @@
     "hn:50996855": 1797885250,
     "hn:50997745": 1797894521,
     "hn:50998757": 1797894522,
+    "hn:51001211": 1797915586,
+    "hn:51001764": 1797915587,
     "rss:cloudflare:https://blog.cloudflare.com/1111-withdrawal-from-belgium/": 1797646388,
     "rss:cloudflare:https://blog.cloudflare.com/ai-discovery/": 1797649568,
     "rss:cloudflare:https://blog.cloudflare.com/bgp-during-rpki-outage/": 1797636798,
@@ -388,9 +390,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1797906531,
+      "last_promo_at": 1797915588,
       "pending": [],
-      "promo_cursor": 62,
+      "promo_cursor": 66,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -525,8 +527,8 @@
           1797764697
         ],
         "prime-intellect/intellect-4:free": [
-          1,
-          1797904324
+          2,
+          1797915588
         ],
         "scaledown/toolcall-fast:free": [
           3,
@@ -607,8 +609,8 @@
           1797646390
         ],
         "nvidia/ising-calibration-1.5-31b": [
-          1,
-          1797904324
+          2,
+          1797915588
         ],
         "nvidia/nemotron-3-ultra-550b-a55b": [
           1,
@@ -771,8 +773,8 @@
       "snapshot_taken": true,
       "strikes": {
         "glm-4.6v-flash": [
-          1,
-          1797904324
+          2,
+          1797915588
         ]
       }
     }
