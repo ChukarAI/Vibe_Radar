@@ -1,5 +1,5 @@
 {
-  "updated_at": 1797964234,
+  "updated_at": 1797969104,
   "deals": [
     {
       "key": "~z-ai:glm-latest",
@@ -45,7 +45,8 @@
       "context_length": 1048576,
       "supports_tools": true,
       "social_post": "FREE on OpenRouter: ~z-ai/glm-latest:free - 1,048,576 context, tool calling supported. https://openrouter.ai/~z-ai/glm-latest:free",
-      "source": "openrouter"
+      "source": "openrouter",
+      "valid_until": null
     },
     {
       "key": "nvidia:nemotron-3-ultra-550b-a55b",
@@ -91,7 +92,8 @@
       "context_length": 1000000,
       "supports_tools": false,
       "social_post": "FREE on OpenRouter: nvidia/nemotron-3-ultra-550b-a55b:free - 1,000,000 context, tool calling not supported. https://openrouter.ai/nvidia/nemotron-3-ultra-550b-a55b:free",
-      "source": "openrouter"
+      "source": "openrouter",
+      "valid_until": null
     },
     {
       "key": "google:gemma-4-26b-a4b-it",
@@ -104,9 +106,9 @@
       "direct_url": "https://openrouter.ai/google/gemma-4-26b-a4b-it:free",
       "has_affiliate": false,
       "summary": "Google: Gemma 4 26B A4B  (free) is now free on OpenRouter (262,144 ctx, tools: yes).",
-      "status": "active",
+      "status": "expired",
       "added_at": 1797872034,
-      "expired_at": null,
+      "expired_at": 1797969087,
       "billing": {
         "offer_type": "free_tier",
         "requires_card": false,
@@ -137,7 +139,9 @@
       "context_length": 262144,
       "supports_tools": true,
       "social_post": "FREE on OpenRouter: google/gemma-4-26b-a4b-it:free - 262,144 context, tool calling supported. https://openrouter.ai/google/gemma-4-26b-a4b-it:free",
-      "source": "openrouter"
+      "source": "openrouter",
+      "reason": "repeated_failures",
+      "valid_until": null
     },
     {
       "key": "google:gemma-4-31b-it",
@@ -184,7 +188,8 @@
       "supports_tools": true,
       "social_post": "FREE on OpenRouter: google/gemma-4-31b-it:free - 262,144 context, tool calling supported. https://openrouter.ai/google/gemma-4-31b-it:free",
       "source": "openrouter",
-      "reason": "repeated_failures"
+      "reason": "repeated_failures",
+      "valid_until": null
     },
     {
       "key": "mistral:mistral-5-0-nano",
@@ -230,7 +235,8 @@
         "reset_window": null,
         "limit_source": "reported",
         "limit_note": "Maximum usage 150M tokens per user, limited to first 1,000 users"
-      }
+      },
+      "valid_until": null
     },
     {
       "key": "z-ai:glm-5.3",
@@ -272,7 +278,8 @@
         "reset_window": "daily 00:00 UTC",
         "limit_source": "docs",
         "limit_note": null
-      }
+      },
+      "valid_until": null
     },
     {
       "key": "prime-intellect:intellect-4",
@@ -319,7 +326,8 @@
         "limit_source": "docs",
         "limit_note": null
       },
-      "reason": "repeated_failures"
+      "reason": "repeated_failures",
+      "valid_until": null
     },
     {
       "key": "deepseek:deepseek-v4.1-flash-eco",
@@ -337,9 +345,9 @@
       "summary": "DeepSeek v4.1 Flash Eco is available at up to 99% off for usage paid with credits until December 2, 2026.",
       "social_post": "DeepSeek v4.1 Flash Eco promo: up to 99% off API usage paid with credits until Dec 2, 2026. See all prices at https://router.bynara.id/pricing #DeepSeek",
       "source": "llm",
-      "status": "active",
+      "status": "expired",
       "added_at": 1797656133,
-      "expired_at": null,
+      "expired_at": 1796255999,
       "billing": {
         "offer_type": "discount",
         "requires_card": null,
@@ -362,7 +370,9 @@
         "concurrency": null,
         "reset_window": null,
         "limit_source": null
-      }
+      },
+      "valid_until": 1796255999,
+      "reason": "promo_ended"
     },
     {
       "key": "keyless:Pollinations Text",
@@ -401,7 +411,8 @@
         "concurrency": null,
         "reset_window": null,
         "limit_source": null
-      }
+      },
+      "valid_until": null
     }
   ],
   "sponsored": []

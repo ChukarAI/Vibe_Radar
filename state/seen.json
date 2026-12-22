@@ -2,7 +2,6 @@
   "baseline_announced": false,
   "baseline_complete": false,
   "baseline_pending": [
-    "scaledown/toolcall-fast:free",
     "scaledown/toolcall:free"
   ],
   "baseline_snapshot_taken": true,
@@ -148,6 +147,10 @@
     "hn:51010140": 1797964205,
     "hn:51010142": 1797964204,
     "hn:51010468": 1797964204,
+    "hn:51011099": 1797969087,
+    "hn:51011919": 1797969086,
+    "hn:51012039": 1797969086,
+    "hn:51012217": 1797969087,
     "rss:cloudflare:https://blog.cloudflare.com/1111-withdrawal-from-belgium/": 1797646388,
     "rss:cloudflare:https://blog.cloudflare.com/ai-discovery/": 1797649568,
     "rss:cloudflare:https://blog.cloudflare.com/bgp-during-rpki-outage/": 1797636798,
@@ -223,6 +226,7 @@
     "rss:openai:https://openai.com/business/customer-stories/mixi-codex": 1797650233,
     "rss:openai:https://openai.com/business/customer-stories/perfectted": 1797646388,
     "rss:openai:https://openai.com/business/customer-stories/qodo": 1797644960,
+    "rss:openai:https://openai.com/index/chatgpt-financial-services-updates": 1797969086,
     "rss:openai:https://openai.com/index/dynamic-weird-machine-programming": 1797646388,
     "rss:openai:https://openai.com/index/enterprise-ai-in-2027": 1797649568,
     "rss:openai:https://openai.com/index/faster-inference-with-etched": 1797636798,
@@ -237,6 +241,7 @@
     "rss:openai:https://openai.com/index/meet-skydive": 1797650233,
     "rss:openai:https://openai.com/index/next-generation-game-development": 1797862442,
     "rss:openai:https://openai.com/index/norad-tracks-santa-2026": 1797649568,
+    "rss:openai:https://openai.com/index/openai-safety-cases-update": 1797969086,
     "rss:openai:https://openai.com/index/opening-an-openai-office-in-canada": 1797958402,
     "rss:openai:https://openai.com/index/preserving-human-understanding": 1797650233,
     "rss:openai:https://openai.com/index/the-judgement-bubble": 1797649568,
@@ -413,9 +418,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1797964206,
+      "last_promo_at": 1797969088,
       "pending": [],
-      "promo_cursor": 16,
+      "promo_cursor": 20,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -539,9 +544,7 @@
       "dead": {},
       "last_canary_at": 0,
       "last_promo_at": 0,
-      "pending": [
-        "particle-ai/particle-1:free"
-      ],
+      "pending": [],
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {
@@ -804,7 +807,5 @@
       }
     }
   },
-  "strikes": {
-    "google/gemma-4-26b-a4b-it:free": 2
-  }
+  "strikes": {}
 }
