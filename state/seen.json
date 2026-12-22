@@ -12,7 +12,8 @@
     "google:gemma-4-31b-it": 1797846947,
     "mistral:mistral-5-0-nano": 1797793234,
     "nvidia:nemotron-3-ultra-550b-a55b": 1797904346,
-    "prime-intellect:intellect-4": 1797656134
+    "prime-intellect:intellect-4": 1797656134,
+    "~z-ai:glm-latest": 1797932517
   },
   "keyless_seeded": [
     "Kilo Gateway",
@@ -130,6 +131,7 @@
     "hn:50998757": 1797894522,
     "hn:51001211": 1797915586,
     "hn:51001764": 1797915587,
+    "hn:51003559": 1797932491,
     "rss:cloudflare:https://blog.cloudflare.com/1111-withdrawal-from-belgium/": 1797646388,
     "rss:cloudflare:https://blog.cloudflare.com/ai-discovery/": 1797649568,
     "rss:cloudflare:https://blog.cloudflare.com/bgp-during-rpki-outage/": 1797636798,
@@ -390,9 +392,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1797926255,
+      "last_promo_at": 1797932492,
       "pending": [],
-      "promo_cursor": 70,
+      "promo_cursor": 0,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -504,8 +506,8 @@
       "snapshot_taken": true,
       "strikes": {
         "glm-4-7-flash:free": [
-          1,
-          1797926255
+          2,
+          1797932492
         ],
         "nemotron-3-ultra-550b-a55b:free": [
           3,
@@ -520,9 +522,7 @@
       "dead": {},
       "last_canary_at": 0,
       "last_promo_at": 0,
-      "pending": [
-        "prime-intellect/intellect-4:free"
-      ],
+      "pending": [],
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {
@@ -615,8 +615,8 @@
           1797646390
         ],
         "nvidia/ising-calibration-1.5-31b": [
-          1,
-          1797926255
+          2,
+          1797932492
         ],
         "nvidia/nemotron-3-ultra-550b-a55b": [
           1,
@@ -767,14 +767,12 @@
     },
     "zai": {
       "auth_holds": {},
-      "baseline_done": false,
+      "baseline_done": true,
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
       "last_promo_at": 0,
-      "pending": [
-        "glm-4.6v-flash"
-      ],
+      "pending": [],
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {
