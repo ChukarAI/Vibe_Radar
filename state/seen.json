@@ -137,6 +137,7 @@
     "hn:51007067": 1797958403,
     "hn:51007656": 1797958402,
     "hn:51008079": 1797958402,
+    "hn:51008142": 1797979972,
     "hn:51008665": 1797958402,
     "hn:51008667": 1797958402,
     "hn:51008754": 1797958403,
@@ -151,8 +152,11 @@
     "hn:51011919": 1797969086,
     "hn:51012039": 1797969086,
     "hn:51012217": 1797969087,
+    "hn:51012583": 1797979961,
+    "hn:51014101": 1797979972,
     "rss:cloudflare:https://blog.cloudflare.com/1111-withdrawal-from-belgium/": 1797646388,
     "rss:cloudflare:https://blog.cloudflare.com/ai-discovery/": 1797649568,
+    "rss:cloudflare:https://blog.cloudflare.com/autonomous-waf/": 1797979961,
     "rss:cloudflare:https://blog.cloudflare.com/bgp-during-rpki-outage/": 1797636798,
     "rss:cloudflare:https://blog.cloudflare.com/consent-aware-rum-zaraz/": 1797649568,
     "rss:cloudflare:https://blog.cloudflare.com/crawler-waste-freshness/": 1797636798,
@@ -184,6 +188,7 @@
     "rss:google_ai:https://developers.googleblog.com/evaluating-personal-ai-agents-with-longitudinal-simulation/": 1797650233,
     "rss:google_ai:https://developers.googleblog.com/evaluating-sandbox-agents-with-harbor-on-gemini-platform/": 1797644960,
     "rss:google_ai:https://developers.googleblog.com/go-agentic-across-robotics-domains-with-gemini-helium-and-google-antigravity/": 1797636798,
+    "rss:google_ai:https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/": 1797979961,
     "rss:google_ai:https://developers.googleblog.com/on-device-structured-decisions-in-google-ai-edge-gallery/": 1797650233,
     "rss:google_ai:https://developers.googleblog.com/optimizing-splash-attention-with-jax-and-xla-on-ironwood-tpu-v7x/": 1797649568,
     "rss:google_ai:https://developers.googleblog.com/publish-more-apps-google-ai-studio/": 1797646389,
@@ -418,9 +423,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1797969088,
+      "last_promo_at": 1797979984,
       "pending": [],
-      "promo_cursor": 20,
+      "promo_cursor": 24,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -803,6 +808,10 @@
         "glm-4.6v-flash": [
           3,
           1797926255
+        ],
+        "glm-4.7-flash": [
+          1,
+          1797979984
         ]
       }
     }
