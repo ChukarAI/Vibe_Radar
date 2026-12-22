@@ -1,6 +1,52 @@
 {
-  "updated_at": 1797894543,
+  "updated_at": 1797904345,
   "deals": [
+    {
+      "key": "nvidia:nemotron-3-ultra-550b-a55b",
+      "provider": "nvidia",
+      "model_id": "nemotron-3-ultra-550b-a55b",
+      "deal_type": "free_tier",
+      "routable": true,
+      "openrouter_id": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "claim_url": "https://openrouter.ai/nvidia/nemotron-3-ultra-550b-a55b:free",
+      "direct_url": "https://openrouter.ai/nvidia/nemotron-3-ultra-550b-a55b:free",
+      "has_affiliate": false,
+      "summary": "NVIDIA: Nemotron 3 Ultra (free) is now free on OpenRouter (1,000,000 ctx, tools: no).",
+      "status": "active",
+      "added_at": 1797904345,
+      "expired_at": null,
+      "billing": {
+        "offer_type": "free_tier",
+        "requires_card": null,
+        "requires_deposit": null,
+        "deposit_amount_usd": null,
+        "discount_percent": null,
+        "promo_code": null
+      },
+      "tiers": [],
+      "limits": {
+        "limit_basis": "unknown",
+        "rpm": null,
+        "rph": null,
+        "rpd": null,
+        "rpw": null,
+        "rpmo": null,
+        "tpm": null,
+        "tpd": null,
+        "tpw": null,
+        "tpmo": null,
+        "concurrency": null,
+        "grant_tokens_total": null,
+        "reset_window": null,
+        "limit_source": null,
+        "limit_note": null
+      },
+      "category": "llm_api",
+      "context_length": 1000000,
+      "supports_tools": false,
+      "social_post": "FREE on OpenRouter: nvidia/nemotron-3-ultra-550b-a55b:free - 1,000,000 context, tool calling not supported. https://openrouter.ai/nvidia/nemotron-3-ultra-550b-a55b:free",
+      "source": "openrouter"
+    },
     {
       "key": "google:gemma-4-26b-a4b-it",
       "provider": "google",
@@ -307,45 +353,6 @@
         "concurrency": null,
         "reset_window": null,
         "limit_source": null
-      }
-    },
-    {
-      "key": "nvidia:nemotron-3-ultra-550b-a55b",
-      "provider": "nvidia",
-      "model_id": "nemotron-3-ultra-550b-a55b",
-      "deal_type": "free_tier",
-      "routable": true,
-      "openrouter_id": "nvidia/nemotron-3-ultra-550b-a55b:free",
-      "claim_url": "https://openrouter.ai/nvidia/nemotron-3-ultra-550b-a55b:free",
-      "direct_url": "https://openrouter.ai/nvidia/nemotron-3-ultra-550b-a55b:free",
-      "has_affiliate": false,
-      "summary": "NVIDIA: Nemotron 3 Ultra (free) is now free on OpenRouter (1,000,000 ctx, tools: yes).",
-      "status": "expired",
-      "added_at": 1796159213,
-      "expired_at": 1797720683,
-      "reason": "repeated_failures",
-      "billing": {
-        "offer_type": "free_tier",
-        "requires_card": null,
-        "requires_deposit": null,
-        "deposit_amount_usd": null,
-        "discount_percent": null,
-        "promo_code": null
-      },
-      "tiers": [],
-      "limits": {
-        "limit_basis": "requests",
-        "rpm": 20,
-        "rpd": 50,
-        "rpw": null,
-        "rpmo": null,
-        "tpm": null,
-        "tpd": null,
-        "tpw": null,
-        "tpmo": null,
-        "concurrency": null,
-        "reset_window": "daily 00:00 UTC",
-        "limit_source": "docs"
       }
     },
     {

@@ -11,6 +11,7 @@
     "google:gemma-4-26b-a4b-it": 1797872034,
     "google:gemma-4-31b-it": 1797846947,
     "mistral:mistral-5-0-nano": 1797793234,
+    "nvidia:nemotron-3-ultra-550b-a55b": 1797904346,
     "prime-intellect:intellect-4": 1797656134
   },
   "keyless_seeded": [
@@ -194,6 +195,7 @@
     "rss:openai:https://openai.com/business/customer-stories/abundance-wealth-counselors": 1797644960,
     "rss:openai:https://openai.com/business/customer-stories/brex-daybreak-security-reviews": 1797646388,
     "rss:openai:https://openai.com/business/customer-stories/deutsche-telekom-iaw": 1797646388,
+    "rss:openai:https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra": 1797904321,
     "rss:openai:https://openai.com/business/customer-stories/meesho-code-review-codex": 1797649568,
     "rss:openai:https://openai.com/business/customer-stories/mixi-codex": 1797650233,
     "rss:openai:https://openai.com/business/customer-stories/perfectted": 1797646388,
@@ -231,6 +233,7 @@
     "rss:together:https://www.together.ai/blog/qwen4-max": 1797646388,
     "rss:together:https://www.together.ai/blog/road-to-together-compiler": 1797649568,
     "rss:together:https://www.together.ai/blog/security-event-prompt-leakage-for-requests-in-june-and-july-of-2026": 1797644960,
+    "rss:together:https://www.together.ai/blog/skypilot-gpu-clusters": 1797904321,
     "rss:together:https://www.together.ai/blog/step-5-api": 1797636798,
     "rss:together:https://www.together.ai/blog/tencent-hy4": 1797646388,
     "rss:together:https://www.together.ai/blog/together-compiler-continual-compilation-for-ai-inference": 1797649568,
@@ -385,9 +388,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1797894523,
+      "last_promo_at": 1797904324,
       "pending": [],
-      "promo_cursor": 54,
+      "promo_cursor": 58,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -432,7 +435,7 @@
       "baseline_done": false,
       "canary_cursor": 0,
       "dead": {},
-      "last_canary_at": 1797812247,
+      "last_canary_at": 1797904324,
       "last_promo_at": 0,
       "pending": [],
       "promo_cursor": 0,
@@ -466,9 +469,9 @@
     "gemini": {
       "auth_holds": {},
       "baseline_done": false,
-      "canary_cursor": 2,
+      "canary_cursor": 3,
       "dead": {},
-      "last_canary_at": 1797812247,
+      "last_canary_at": 1797904324,
       "last_promo_at": 0,
       "pending": [],
       "promo_cursor": 0,
@@ -511,7 +514,9 @@
       "dead": {},
       "last_canary_at": 0,
       "last_promo_at": 0,
-      "pending": [],
+      "pending": [
+        "prime-intellect/intellect-4:free"
+      ],
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {
@@ -520,8 +525,8 @@
           1797764697
         ],
         "prime-intellect/intellect-4:free": [
-          2,
-          1797894523
+          1,
+          1797904324
         ],
         "scaledown/toolcall-fast:free": [
           3,
@@ -543,12 +548,7 @@
       "pending": [],
       "promo_cursor": 0,
       "snapshot_taken": true,
-      "strikes": {
-        "mistral-Nemo-Instruct-2407": [
-          1,
-          1797812247
-        ]
-      }
+      "strikes": {}
     },
     "nararouter": {
       "auth_holds": {},
@@ -605,6 +605,10 @@
         "nvidia/ai-synthetic-video-detector": [
           3,
           1797646390
+        ],
+        "nvidia/ising-calibration-1.5-31b": [
+          1,
+          1797904324
         ],
         "nvidia/nemotron-3-ultra-550b-a55b": [
           1,
@@ -760,13 +764,15 @@
       "dead": {},
       "last_canary_at": 0,
       "last_promo_at": 0,
-      "pending": [],
+      "pending": [
+        "glm-4.6v-flash"
+      ],
       "promo_cursor": 0,
-      "snapshot_taken": false,
+      "snapshot_taken": true,
       "strikes": {
         "glm-4.6v-flash": [
-          2,
-          1797894523
+          1,
+          1797904324
         ]
       }
     }
