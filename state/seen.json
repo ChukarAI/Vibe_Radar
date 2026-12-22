@@ -142,11 +142,19 @@
     "hn:51008667": 1797958402,
     "hn:51008754": 1797958403,
     "hn:51009163": 1797958402,
+    "hn:51009524": 1797964204,
+    "hn:51009963": 1797964204,
+    "hn:51009977": 1797964204,
+    "hn:51010140": 1797964205,
+    "hn:51010142": 1797964204,
+    "hn:51010468": 1797964204,
     "rss:cloudflare:https://blog.cloudflare.com/1111-withdrawal-from-belgium/": 1797646388,
     "rss:cloudflare:https://blog.cloudflare.com/ai-discovery/": 1797649568,
     "rss:cloudflare:https://blog.cloudflare.com/bgp-during-rpki-outage/": 1797636798,
     "rss:cloudflare:https://blog.cloudflare.com/consent-aware-rum-zaraz/": 1797649568,
     "rss:cloudflare:https://blog.cloudflare.com/crawler-waste-freshness/": 1797636798,
+    "rss:cloudflare:https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/": 1797964204,
+    "rss:cloudflare:https://blog.cloudflare.com/dos-protection-stun-turn/": 1797964204,
     "rss:cloudflare:https://blog.cloudflare.com/freedom-on-the-net/": 1797649568,
     "rss:cloudflare:https://blog.cloudflare.com/global-rate-limiting/": 1797862442,
     "rss:cloudflare:https://blog.cloudflare.com/introducing-cloud-workload-security/": 1797646388,
@@ -169,6 +177,7 @@
     "rss:google_ai:https://developers.googleblog.com/bringing-health-ai-to-the-edge-with-medgemma-2/": 1797650233,
     "rss:google_ai:https://developers.googleblog.com/catch-token-misuse-with-agent-anomaly-detection/": 1797650233,
     "rss:google_ai:https://developers.googleblog.com/connecting-the-agentic-web-with-ard-and-ai-catalog/": 1797646388,
+    "rss:google_ai:https://developers.googleblog.com/disaggregated-serving-for-hybrid-moe-models-scaling-glm-53-flash-on-ironwood-tpu-with-sglang-torchtpu/": 1797964204,
     "rss:google_ai:https://developers.googleblog.com/evaluating-personal-ai-agents-with-longitudinal-simulation/": 1797650233,
     "rss:google_ai:https://developers.googleblog.com/evaluating-sandbox-agents-with-harbor-on-gemini-platform/": 1797644960,
     "rss:google_ai:https://developers.googleblog.com/go-agentic-across-robotics-domains-with-gemini-helium-and-google-antigravity/": 1797636798,
@@ -404,9 +413,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1797958405,
+      "last_promo_at": 1797964206,
       "pending": [],
-      "promo_cursor": 12,
+      "promo_cursor": 16,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -517,10 +526,6 @@
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {
-        "glm-4-6v-flash:free": [
-          1,
-          1797958405
-        ],
         "nemotron-3-ultra-550b-a55b:free": [
           3,
           1797786683
@@ -545,8 +550,8 @@
           1797764697
         ],
         "particle-ai/particle-1:free": [
-          2,
-          1797958405
+          3,
+          1797964206
         ],
         "prime-intellect/intellect-4:free": [
           3,
@@ -800,6 +805,6 @@
     }
   },
   "strikes": {
-    "google/gemma-4-26b-a4b-it:free": 1
+    "google/gemma-4-26b-a4b-it:free": 2
   }
 }
