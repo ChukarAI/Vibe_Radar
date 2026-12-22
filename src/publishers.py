@@ -153,12 +153,20 @@ def _repair_feed_limits(deals: list[dict]) -> None:
             if old.get("limit_source") == "measured" else {})
 
 
-def audit_feed(deals: list[dict]) -> list[str]:
+def audit_feed(deals: list[dict],
+               active_routable_ids: set | None = None) -> list[str]:
     """Hard invariants of the published feed; [] means publishable."""
     problems: list[str] = []
     for deal in deals:
         if not (deal.get("routable") and deal.get("openrouter_id")):
             continue
+        if (active_routable_ids is not None
+                and deal["openrouter_id"] in active_routable_ids
+                and deal.get("status") == "expired"
+                and deal.get("reason") == "stale_45d"):
+            problems.append(
+                f"feed {deal.get('key')}: routable deal stale-expired "
+                f"while its model is still live in provider_models")
         limits = deal.get("limits") or {}
         if (limits.get("rpm") != config.OPENROUTER_FREE_LIMITS["rpm"]
                 or limits.get("rpd") != config.OPENROUTER_FREE_LIMITS["rpd"]):
@@ -1408,7 +1416,9 @@ def write_catalog(catalog: dict, affiliates: dict) -> None:
              len(provider_models), len(keyless), len(providers))
 
 
-def update_feed(new_deals: list[dict], expired_entries: list[dict], affiliates: dict) -> dict:
+def update_feed(new_deals: list[dict], expired_entries: list[dict],
+                affiliates: dict,
+                active_routable_ids: set | None = None) -> dict:
     try:
         with open(config.FEED_PATH, encoding="utf-8") as fh:
             feed = json.load(fh)
@@ -1466,9 +1476,31 @@ def update_feed(new_deals: list[dict], expired_entries: list[dict], affiliates: 
             by_key[record["key"]] = record
 
     # Deals never expire on their own (audit 2026-12-16): an active deal
-    # not refreshed for 45 days is stale news, mark it expired. Refreshed
-    # deals get a fresh added_at from _deal_record, so live offers stay.
+    # not refreshed for 45 days is stale news, mark it expired. But a
+    # routable model carried in provider_models is never re-announced,
+    # so its deal's added_at never refreshes either (audit 2026-12-22:
+    # 5 active routable deals for 11 catalog models, the oldest catalog
+    # models added 2026-12-01 would stale-expire mid-Jan 2027 while
+    # still live in the chain, and the portal never resurrects an
+    # expired feed entry from the catalog). A routable deal whose model
+    # is still live therefore never stale-expires: its expiry is
+    # probe-driven via expired_entries. The rule still applies to
+    # non-routable promo deals and to routable deals whose model left
+    # the catalog without an expired entry. A deal already
+    # stale-expired while its model stayed live is repaired; a
+    # probe-driven expiry is not resurrected here.
+    live = active_routable_ids or set()
     for deal in deals:
+        is_live_routable = bool(
+            deal.get("routable") and deal.get("openrouter_id")
+            and deal["openrouter_id"] in live)
+        if is_live_routable:
+            if (deal.get("status") == "expired"
+                    and deal.get("reason") == "stale_45d"):
+                deal["status"] = "active"
+                deal["expired_at"] = None
+                deal.pop("reason", None)
+            continue
         if (deal.get("status") == "active"
                 and now - int(deal.get("added_at") or now) > 45 * 86400):
             deal["status"] = "expired"
@@ -1477,7 +1509,7 @@ def update_feed(new_deals: list[dict], expired_entries: list[dict], affiliates: 
 
     _repair_feed_limits(deals)
     _repair_feed_billing(deals)
-    problems = audit_feed(deals)
+    problems = audit_feed(deals, active_routable_ids)
     if problems:
         raise ValueError(
             "feed audit failed, keeping last good feed: "

@@ -262,7 +262,10 @@ def main() -> None:
     # is saved in finally so a publisher crash cannot roll back the sweep.
     try:
         write_catalog(catalog, affiliates)
-        update_feed(verified, expired, affiliates)
+        update_feed(
+            verified, expired, affiliates,
+            active_routable_ids={
+                m["id"] for m in catalog["provider_models"]})
 
         # Phase 2: push the protected router feed (never committed to git;
         # skipped silently until the Worker is deployed and configured).

@@ -227,6 +227,10 @@ Model entries (in `provider_models`, `providers_catalog[].models`, and
 
 `{ updated_at, deals[], sponsored[] }`. Deals keep `status`
 (`active` / `expired`), `expired_at`, and expiry `reason` for the portal history.
+A routable deal whose model is still live in `provider_models` never
+expires on age: its expiry is probe-driven. The 45-day stale rule
+(`reason: stale_45d`) applies only to non-routable promo deals and to
+routable deals whose model has left the catalog.
 A routable OpenRouter deal's `limits` are the same docs-verified :free
 limits its catalog entry carries (never all-null), and its `billing`
 states the same no-card/no-deposit terms; non-routable deals keep
