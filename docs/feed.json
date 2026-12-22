@@ -1,5 +1,5 @@
 {
-  "updated_at": 1797915612,
+  "updated_at": 1797926294,
   "deals": [
     {
       "key": "nvidia:nemotron-3-ultra-550b-a55b",
@@ -17,8 +17,8 @@
       "expired_at": null,
       "billing": {
         "offer_type": "free_tier",
-        "requires_card": null,
-        "requires_deposit": null,
+        "requires_card": false,
+        "requires_deposit": false,
         "deposit_amount_usd": null,
         "discount_percent": null,
         "promo_code": null
@@ -63,8 +63,8 @@
       "expired_at": null,
       "billing": {
         "offer_type": "free_tier",
-        "requires_card": null,
-        "requires_deposit": null,
+        "requires_card": false,
+        "requires_deposit": false,
         "deposit_amount_usd": null,
         "discount_percent": null,
         "promo_code": null
@@ -109,8 +109,8 @@
       "expired_at": null,
       "billing": {
         "offer_type": "free_tier",
-        "requires_card": null,
-        "requires_deposit": null,
+        "requires_card": false,
+        "requires_deposit": false,
         "deposit_amount_usd": null,
         "discount_percent": null,
         "promo_code": null
@@ -202,8 +202,8 @@
       "reason": "repeated_failures",
       "billing": {
         "offer_type": "free_tier",
-        "requires_card": null,
-        "requires_deposit": null,
+        "requires_card": false,
+        "requires_deposit": false,
         "deposit_amount_usd": null,
         "discount_percent": null,
         "promo_code": null
@@ -244,8 +244,8 @@
       "reason": "repeated_failures",
       "billing": {
         "offer_type": "free_tier",
-        "requires_card": null,
-        "requires_deposit": null,
+        "requires_card": false,
+        "requires_deposit": false,
         "deposit_amount_usd": null,
         "discount_percent": null,
         "promo_code": null
@@ -290,8 +290,8 @@
       "expired_at": null,
       "billing": {
         "offer_type": "free_tier",
-        "requires_card": null,
-        "requires_deposit": null,
+        "requires_card": false,
+        "requires_deposit": false,
         "deposit_amount_usd": null,
         "discount_percent": null,
         "promo_code": null

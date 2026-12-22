@@ -390,9 +390,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1797915588,
+      "last_promo_at": 1797926255,
       "pending": [],
-      "promo_cursor": 66,
+      "promo_cursor": 70,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -503,6 +503,10 @@
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {
+        "glm-4-7-flash:free": [
+          1,
+          1797926255
+        ],
         "nemotron-3-ultra-550b-a55b:free": [
           3,
           1797786683
@@ -527,8 +531,8 @@
           1797764697
         ],
         "prime-intellect/intellect-4:free": [
-          2,
-          1797915588
+          3,
+          1797926255
         ],
         "scaledown/toolcall-fast:free": [
           3,
@@ -592,7 +596,9 @@
       },
       "last_canary_at": 0,
       "last_promo_at": 0,
-      "pending": [],
+      "pending": [
+        "nvidia/ising-calibration-1.5-31b"
+      ],
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {
@@ -609,8 +615,8 @@
           1797646390
         ],
         "nvidia/ising-calibration-1.5-31b": [
-          2,
-          1797915588
+          1,
+          1797926255
         ],
         "nvidia/nemotron-3-ultra-550b-a55b": [
           1,
@@ -773,8 +779,8 @@
       "snapshot_taken": true,
       "strikes": {
         "glm-4.6v-flash": [
-          2,
-          1797915588
+          3,
+          1797926255
         ]
       }
     }
