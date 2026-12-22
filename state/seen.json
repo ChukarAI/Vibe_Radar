@@ -134,6 +134,14 @@
     "hn:51003559": 1797932491,
     "hn:51004466": 1797936958,
     "hn:51005825": 1797948714,
+    "hn:51006898": 1797958402,
+    "hn:51007067": 1797958403,
+    "hn:51007656": 1797958402,
+    "hn:51008079": 1797958402,
+    "hn:51008665": 1797958402,
+    "hn:51008667": 1797958402,
+    "hn:51008754": 1797958403,
+    "hn:51009163": 1797958402,
     "rss:cloudflare:https://blog.cloudflare.com/1111-withdrawal-from-belgium/": 1797646388,
     "rss:cloudflare:https://blog.cloudflare.com/ai-discovery/": 1797649568,
     "rss:cloudflare:https://blog.cloudflare.com/bgp-during-rpki-outage/": 1797636798,
@@ -220,6 +228,7 @@
     "rss:openai:https://openai.com/index/meet-skydive": 1797650233,
     "rss:openai:https://openai.com/index/next-generation-game-development": 1797862442,
     "rss:openai:https://openai.com/index/norad-tracks-santa-2026": 1797649568,
+    "rss:openai:https://openai.com/index/opening-an-openai-office-in-canada": 1797958402,
     "rss:openai:https://openai.com/index/preserving-human-understanding": 1797650233,
     "rss:openai:https://openai.com/index/the-judgement-bubble": 1797649568,
     "rss:openai:https://openai.com/index/voyager": 1797862442,
@@ -287,6 +296,7 @@
     "tg:AiwithISRA:269": 1797677568,
     "tg:AiwithISRA:270": 1797872001,
     "tg:AiwithISRA:271": 1797883154,
+    "tg:AiwithISRA:272": 1797958402,
     "tg:Runcomputer:1": 1797646388,
     "tg:Runcomputer:10": 1797636798,
     "tg:Runcomputer:11": 1797636798,
@@ -394,9 +404,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1797948724,
+      "last_promo_at": 1797958405,
       "pending": [],
-      "promo_cursor": 8,
+      "promo_cursor": 12,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -507,6 +517,10 @@
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {
+        "glm-4-6v-flash:free": [
+          1,
+          1797958405
+        ],
         "nemotron-3-ultra-550b-a55b:free": [
           3,
           1797786683
@@ -531,8 +545,8 @@
           1797764697
         ],
         "particle-ai/particle-1:free": [
-          1,
-          1797948724
+          2,
+          1797958405
         ],
         "prime-intellect/intellect-4:free": [
           3,
@@ -786,7 +800,6 @@
     }
   },
   "strikes": {
-    "google/gemma-4-31b-it:free": 2,
-    "prime-intellect/intellect-4:free": 2
+    "google/gemma-4-26b-a4b-it:free": 1
   }
 }
