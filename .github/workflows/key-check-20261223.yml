@@ -96,7 +96,6 @@ jobs:
               echoed = payload.get("model") if isinstance(payload, dict) else None
               print(f"RESULT {name} ping model={model} status={status} "
                     f"echoed={echoed} err={err(payload)}")
-          PY
 
           # Round 2: shape details for adapter markers.
           key = os.environ.get("BYTEPLUS_API_KEY", "")
@@ -143,3 +142,4 @@ jobs:
                         f"ctx={r.get('context_window_tokens')} "
                         f"mods={r.get('input_modalities')} "
                         f"pricing={str(r.get('pricing'))[:200]}")
+          PY
