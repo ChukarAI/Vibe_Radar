@@ -423,9 +423,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1797979984,
+      "last_promo_at": 1797987183,
       "pending": [],
-      "promo_cursor": 24,
+      "promo_cursor": 28,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -592,8 +592,8 @@
       "baseline_done": true,
       "canary_cursor": 0,
       "dead": {
-        "gpt-6-luna-free": 1797812247,
-        "mistral-5-0-nano": 1797812247
+        "gpt-6-luna-free": 1797987183,
+        "mistral-5-0-nano": 1797987183
       },
       "last_canary_at": 0,
       "last_promo_at": 0,
@@ -619,10 +619,10 @@
       "baseline_done": true,
       "canary_cursor": 0,
       "dead": {
-        "bigcode/starcoder2-15b": 1797812247,
-        "google/gemma-3-12b-it": 1797812247,
-        "google/gemma-3-4b-it": 1797812247,
-        "nvidia/cosmos-reason2-8b": 1797812247,
+        "bigcode/starcoder2-15b": 1797987183,
+        "google/gemma-3-12b-it": 1797987183,
+        "google/gemma-3-4b-it": 1797987183,
+        "nvidia/cosmos-reason2-8b": 1797987183,
         "nvidia/nemotron-3-ultra-550b-a55b": 1797883166
       },
       "last_canary_at": 0,
@@ -808,10 +808,6 @@
         "glm-4.6v-flash": [
           3,
           1797926255
-        ],
-        "glm-4.7-flash": [
-          1,
-          1797979984
         ]
       }
     }
