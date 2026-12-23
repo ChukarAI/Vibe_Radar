@@ -176,6 +176,8 @@
     "hn:51024018": 1798038885,
     "hn:51024113": 1798038885,
     "hn:51024123": 1798038885,
+    "hn:51025096": 1798044635,
+    "hn:51025235": 1798044636,
     "rss:cloudflare:https://blog.cloudflare.com/1111-withdrawal-from-belgium/": 1797646388,
     "rss:cloudflare:https://blog.cloudflare.com/ai-discovery/": 1797649568,
     "rss:cloudflare:https://blog.cloudflare.com/autonomous-waf/": 1797979961,
@@ -343,6 +345,7 @@
     "tg:AiwithISRA:277": 1798022949,
     "tg:AiwithISRA:278": 1798033908,
     "tg:AiwithISRA:279": 1798033908,
+    "tg:AiwithISRA:280": 1798044636,
     "tg:Runcomputer:1": 1797646388,
     "tg:Runcomputer:10": 1797636798,
     "tg:Runcomputer:11": 1797636798,
@@ -463,9 +466,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1798041076,
+      "last_promo_at": 1798044638,
       "pending": [],
-      "promo_cursor": 0,
+      "promo_cursor": 4,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -667,12 +670,12 @@
         "gpt-6-luna-free": 1797987183,
         "grok-imagine-video": 1798038889,
         "kling-4.0-1080p": 1798041076,
-        "mistral-5-0-nano": 1797987183
+        "mistral-5-0-nano": 1797987183,
+        "seedance-2.5": 1798044638
       },
       "last_canary_at": 0,
       "last_promo_at": 0,
       "pending": [
-        "seedance-2.5",
         "veo-3.1"
       ],
       "promo_cursor": 0,
@@ -687,8 +690,8 @@
           1798038889
         ],
         "veo-3.1": [
-          1,
-          1798038889
+          2,
+          1798044638
         ]
       }
     },

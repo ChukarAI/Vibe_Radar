@@ -1,5 +1,5 @@
 {
-  "updated_at": 1798041105,
+  "updated_at": 1798044658,
   "deals": [
     {
       "key": "byteplus:credits",
@@ -9,8 +9,8 @@
       "deal_type": "credits",
       "routable": false,
       "openrouter_id": "",
-      "context_length": 1048576,
-      "supports_tools": false,
+      "context_length": 0,
+      "supports_tools": null,
       "claim_url": "https://ai.byteplus.com/ark",
       "direct_url": "https://ai.byteplus.com/ark",
       "has_affiliate": false,
@@ -18,7 +18,7 @@
       "social_post": "One-time credits on BytePlus ModelArk: 500,000 grant tokens per model, 17 model(s), not a recurring free tier. https://ai.byteplus.com/ark",
       "source": "catalog_credit_offer",
       "status": "active",
-      "added_at": 1798041105,
+      "added_at": 1798044658,
       "expired_at": null,
       "valid_until": null,
       "billing": {
@@ -73,7 +73,7 @@
       "social_post": "One-time credits on APMix: 5,000,000 grant tokens, 1 model(s), not a recurring free tier. https://apmix.ai/pricing",
       "source": "catalog_credit_offer",
       "status": "active",
-      "added_at": 1798041105,
+      "added_at": 1798044658,
       "expired_at": null,
       "valid_until": null,
       "billing": {
