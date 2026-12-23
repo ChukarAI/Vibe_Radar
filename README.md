@@ -144,7 +144,12 @@ Top level: `generated_at`, `updated_at`, `provider_models[]`,
   `access_section` (`truly_free` / `card_or_deposit` / `credits_only`),
   `verification_status` (`live_probed` = models answered real probes;
   `catalog_listed` = synced from the provider's public catalog, not probed;
-  `stale` = carried from a previous sweep), `last_discovery_at`, and the
+  `stale` = no successful discovery and no ok probe for over 7 days;
+  its models are cleared, the entry stays so recovery is automatic),
+  `last_discovery_at` (refreshed only when the provider's primary
+  catalog fetch answers 200 — a fixed model set alone never refreshes
+  it, so a dead upstream ages honestly; models survive a stale
+  discovery stamp while ok-probe evidence is fresh), and the
   provider health stamp `last_probe_at` / `last_probe_outcome` /
   `last_probe_ok_at` (when this provider last answered a real probe, how
   that attempt ended — `ok` / `transient` / `auth` / `dead`, plus

@@ -1412,6 +1412,22 @@ def audit_catalog(out: dict) -> list[str]:
                             f"{m.get('id')}: {field} {m.get(field)!r} "
                             f"!= {endpoint.get('provider_id')} entry "
                             f"{entry.get(field)!r}")
+    # The catalog's internal "now": the newest discovery/probe stamp
+    # anywhere in it. Audit invariants stay relative to the catalog
+    # itself, never the wall clock (a round-tripped old catalog is a
+    # migration state, not corruption; in production some provider
+    # stamps within the sweep, so internal now tracks generated_at).
+    _stamps = []
+    for _p in out.get("providers_catalog", []):
+        if not isinstance(_p, dict):
+            continue
+        _stamps += [_p.get("last_discovery_at"), _p.get("last_probe_at"),
+                    _p.get("last_probe_ok_at")]
+        _stamps += [m.get("last_verified") for m in _p.get("models") or []
+                    if isinstance(m, dict)]
+    catalog_now = max((t for t in _stamps
+                       if isinstance(t, int) and not isinstance(t, bool)),
+                      default=None)
     provider_ids: set = set()
     for provider in out.get("providers_catalog", []):
         pid = provider.get("provider_id")
@@ -1437,6 +1453,33 @@ def audit_catalog(out: dict) -> list[str]:
                 or isinstance(discovery_at, bool) or discovery_at <= 0):
             problems.append(
                 f"{pid}: bad last_discovery_at={discovery_at!r}")
+        # Stale means the models were cleared; publishing models under
+        # a stale status, or past 7d without discovery AND without a
+        # fresh ok probe, is the fixed-set false-freshness shape
+        # (Atria stamped fresh on a 410 API, 2026-12-24) reaching the
+        # catalog. Fresh ok-probe evidence legitimately keeps models
+        # while the discovery stamp ages (catalog endpoint dead, chat
+        # alive), so both signals must be quiet to flag.
+        provider_models = provider.get("models") or []
+        if provider.get("verification_status") == "stale" \
+                and provider_models:
+            problems.append(
+                f"{pid}: stale provider still publishes "
+                f"{len(provider_models)} models")
+        if provider_models and isinstance(discovery_at, int) \
+                and catalog_now is not None \
+                and catalog_now - discovery_at > 7 * 86400:
+            ok_evidence = [provider.get("last_probe_ok_at")]
+            ok_evidence += [m.get("last_verified")
+                            for m in provider_models
+                            if isinstance(m, dict)]
+            if not any(isinstance(t, int) and not isinstance(t, bool)
+                       and catalog_now - t <= 7 * 86400
+                       for t in ok_evidence):
+                problems.append(
+                    f"{pid}: {len(provider_models)} models published "
+                    f"with discovery {catalog_now - discovery_at}s old "
+                    f"and no ok probe in 7d (stale expiry missed)")
         # Provider health stamp is contract on every entry; absent is
         # a build bug, null is the honest never-probed state.
         for field in ("last_probe_at", "last_probe_outcome",

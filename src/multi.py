@@ -62,13 +62,24 @@ _STALE_AFTER_SECS = 7 * 86400
 def _apply_freshness(entry: dict, discovery_ok: bool, now: int) -> None:
     """Stamp last_discovery_at on successful discovery; expire stale entries.
 
-    discover() returns [] both on fetch failure and on a genuinely empty
-    free list, so the caller passes discovery_ok = non-empty discovery
-    OR a primary catalog fetch that answered 200 this run
-    (adapter.discovery_fetch_ok). Healthy-but-empty providers (Novita,
-    TokenRa, Airforce all-major-outage) therefore stamp fresh instead
-    of ageing toward a false "stale", while a dead key (TokenRouter
-    /models 401) still ages and expires on schedule.
+    discovery_ok means exactly one thing: the primary catalog fetch
+    answered 200 this run (adapter.discovery_fetch_ok). A non-empty
+    discover() result is NOT discovery success — fixed-set adapters
+    (Atria/AIMLAPI/Typhoon/SEA-LION/Z.ai/Gemini) return their hardcoded
+    set whether or not /models answered, so keying freshness on
+    bool(discovered) stamped Atria fresh every sweep while its whole
+    API answered 410 Gone and upstream_listed stayed None (live audit
+    2026-12-24: discovery age 46s on a dead provider, stale expiry
+    could never fire). Healthy-but-empty providers (Novita, TokenRa,
+    Airforce all-major-outage) still stamp fresh via the 200 fetch,
+    and a dead key (TokenRouter /models 401) still ages and expires.
+
+    Expiry additionally requires no fresh ok-probe evidence: if the
+    catalog endpoint dies but chat probes keep answering (Z.ai flash
+    ids are unlisted yet live), clearing probe-verified models on
+    discovery age alone would kill a working route. The discovery
+    stamp still ages honestly; only the clear waits for both signals
+    to go quiet for _STALE_AFTER_SECS.
     Entries predating the field initialize to now (migration) so nothing
     instantly stales on the first sweep after this ships.
     """
@@ -79,13 +90,29 @@ def _apply_freshness(entry: dict, discovery_ok: bool, now: int) -> None:
     if discovery_ok:
         entry["last_discovery_at"] = now
         return
-    if entry.get("models") and now - int(last) > _STALE_AFTER_SECS:
-        log.warning(
-            "%s: no successful discovery for >7d; clearing %d stale models",
-            entry.get("provider_id"), len(entry["models"]),
+    if not entry.get("models") or now - int(last) <= _STALE_AFTER_SECS:
+        return
+    ok_evidence = [entry.get("last_probe_ok_at")]
+    ok_evidence += [m.get("last_verified") for m in entry["models"]
+                    if isinstance(m, dict)]
+    fresh_ok = [int(t) for t in ok_evidence
+                if isinstance(t, (int, float))
+                and not isinstance(t, bool)
+                and now - int(t) <= _STALE_AFTER_SECS]
+    if fresh_ok:
+        log.info(
+            "%s: discovery stale >7d but ok probe %ds ago; keeping %d models",
+            entry.get("provider_id"), now - max(fresh_ok),
+            len(entry["models"]),
         )
-        entry["models"] = []
-        entry["verification_status"] = "stale"
+        return
+    log.warning(
+        "%s: no successful discovery or ok probe for >7d; "
+        "clearing %d stale models",
+        entry.get("provider_id"), len(entry["models"]),
+    )
+    entry["models"] = []
+    entry["verification_status"] = "stale"
 
 
 def _pstate(state: dict, provider_id: str) -> dict:
@@ -1176,11 +1203,10 @@ def run_adapters(state: dict, catalog: dict, deadline: float | None = None) -> d
         except Exception as exc:  # noqa: BLE001
             log.warning("%s: runner crashed (non-fatal): %s", pid, exc)
         _refresh_stated_model_fields(entry, spec)
-        _apply_freshness(
-            entry,
-            bool(discovered) or adapter.discovery_fetch_ok,
-            now,
-        )
+        # Freshness keys on the primary fetch answering 200, never on
+        # a non-empty discover() list: fixed sets are non-empty by
+        # construction even when upstream is gone (Atria 410).
+        _apply_freshness(entry, adapter.discovery_fetch_ok, now)
         providers[pid] = entry
         if spec.keyless_name:
             _emit_keyless_endpoint(catalog, spec, entry, now)
