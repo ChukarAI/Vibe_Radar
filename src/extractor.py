@@ -341,11 +341,20 @@ def merge_measured_limits(limits, measured) -> dict:
     merged = normalize_limits(limits)
     if not isinstance(measured, dict):
         return merged
+    filled = False
     for field in _LIMIT_INT_FIELDS:
         value = _int_or_none(measured.get(field))
         if value is not None and merged[field] is None:
             merged[field] = value
-    if measured.get("limit_source") == "measured" and merged["limit_source"] is None:
+            filled = True
+    # "measured" sources the numbers the probe actually landed. A
+    # measured dict whose values all lost to stated numbers (or that
+    # carries no numeric at all, the persisted shape the stated
+    # refresh kept re-stamping) must not claim the source: live
+    # 2026-12-23, zai/llm7/tokenrouter published
+    # limit_source="measured" with every numeric limit null.
+    if filled and measured.get("limit_source") == "measured" \
+            and merged["limit_source"] is None:
         merged["limit_source"] = "measured"
     return merged
 
@@ -364,6 +373,23 @@ def normalize_limits(raw) -> dict:
     # Scope qualifier the numbers alone cannot carry (e.g. Kilo's hourly
     # cap is documented for anonymous per-IP callers only).
     limits["limit_note"] = _str_or_none(raw.get("limit_note"), 160)
+    # A source must source something. "measured" means probe headers
+    # gave numbers, so it is false with every numeric null; any source
+    # with no numeric, no note, no reset window and an unknown basis
+    # claims provenance for an empty record (live 2026-12-23: 4
+    # models). Stated basis/reset/note without numbers stays sourced
+    # (Gemini basis+reset, AI/ML API note: limits exist, the numeric
+    # cap is unpublished). Dropping here heals persisted entries at
+    # publish, since every section normalizes limits.
+    if limits["limit_source"] is not None:
+        has_numeric = any(limits[field] is not None
+                          for field in _LIMIT_INT_FIELDS)
+        if limits["limit_source"] == "measured" and not has_numeric:
+            limits["limit_source"] = None
+        elif not has_numeric and not limits["limit_note"] \
+                and not limits["reset_window"] \
+                and limits["limit_basis"] == "unknown":
+            limits["limit_source"] = None
     return limits
 
 

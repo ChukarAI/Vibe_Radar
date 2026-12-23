@@ -212,7 +212,11 @@ Model entries (in `provider_models`, `providers_catalog[].models`, and
   only raises the daily cap), `limits`
   (`rpm`/`rph`/`rpd`/`rpw`/`rpmo`/`tpm`/`tpd`/`tpw`/`tpmo`/`concurrency`,
   `grant_tokens_total` for a one-time token grant, `reset_window`,
-  `limit_source`, and `limit_note` for scope the numbers cannot carry —
+  `limit_source` (`docs` / `reported` / `measured`; a source always
+  sources something present — `measured` only beside a numeric limit
+  the probe headers actually gave, never over an all-null record;
+  stated basis/reset/note with unpublished numbers keeps its source),
+  and `limit_note` for scope the numbers cannot carry —
   e.g. an hourly cap documented for anonymous per-IP callers only),
   `tiers[]`.
 - Health, from real probes: `last_verified`, `last_probe_at`,

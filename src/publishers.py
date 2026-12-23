@@ -146,6 +146,15 @@ def _repair_feed_limits(deals: list[dict]) -> None:
     _deal_limits existed are repaired on the next sweep.
     """
     for deal in deals:
+        # Heal a limit_source that sources nothing (measured with no
+        # numeric, or any source over an empty record) on every
+        # persisted deal, so audit_feed cannot lock the sweep on a
+        # record written before normalize_limits dropped the shape.
+        limits = deal.get("limits")
+        if isinstance(limits, dict) and limits.get("limit_source"):
+            normalized = normalize_limits(limits)
+            if normalized["limit_source"] is None:
+                limits["limit_source"] = None
         if not (deal.get("routable") and deal.get("openrouter_id")):
             continue
         old = deal.get("limits") or {}
@@ -216,6 +225,31 @@ def audit_feed(deals: list[dict],
             problems.append(
                 f"feed {deal.get('key')}: active past its stated "
                 f"valid_until {valid_until}")
+        # Same limit_source honesty as audit_catalog, every deal:
+        # "measured" without a numeric, or any source over an empty
+        # limits record, must not publish.
+        deal_limits = deal.get("limits") or {}
+        deal_source = deal_limits.get("limit_source")
+        if deal_source is not None:
+            has_numeric = any(
+                isinstance(deal_limits.get(field), int)
+                and not isinstance(deal_limits.get(field), bool)
+                for field in ("rpm", "rph", "rpd", "rpw", "rpmo",
+                              "tpm", "tpd", "tpw", "tpmo",
+                              "concurrency", "grant_tokens_total"))
+            if deal_source == "measured" and not has_numeric:
+                problems.append(
+                    f"feed {deal.get('key')}: "
+                    f"limits.limit_source=measured with no numeric "
+                    f"limit")
+            elif not has_numeric and not deal_limits.get("limit_note") \
+                    and not deal_limits.get("reset_window") \
+                    and deal_limits.get("limit_basis") in (
+                        None, "unknown"):
+                problems.append(
+                    f"feed {deal.get('key')}: "
+                    f"limits.limit_source={deal_source!r} sources an "
+                    f"empty limits record")
         if not (deal.get("routable") and deal.get("openrouter_id")):
             continue
         if (active_routable_ids is not None
@@ -1067,6 +1101,34 @@ def audit_catalog(out: dict) -> list[str]:
                 note = limits.get("limit_note")
                 if note is not None and not isinstance(note, str):
                     problems.append(f"{where}: bad limits.limit_note")
+                # A limit_source must source something: "measured"
+                # with every numeric null claims probe headers gave
+                # numbers that are not there (live 2026-12-23: zai,
+                # llm7 x2, tokenrouter, re-stamped every sweep by
+                # the stated refresh), and any source over an empty
+                # record (no numeric/note/reset, basis unknown) is
+                # provenance for nothing. normalize_limits drops
+                # both shapes; this keeps them from returning.
+                source = limits.get("limit_source")
+                if source is not None:
+                    has_numeric = any(
+                        isinstance(limits.get(field), int)
+                        and not isinstance(limits.get(field), bool)
+                        for field in ("rpm", "rph", "rpd", "rpw",
+                                      "rpmo", "tpm", "tpd", "tpw",
+                                      "tpmo", "concurrency",
+                                      "grant_tokens_total"))
+                    if source == "measured" and not has_numeric:
+                        problems.append(
+                            f"{where}: limits.limit_source=measured "
+                            f"with no numeric limit")
+                    elif not has_numeric and not note \
+                            and not limits.get("reset_window") \
+                            and limits.get("limit_basis") in (
+                                None, "unknown"):
+                        problems.append(
+                            f"{where}: limits.limit_source={source!r} "
+                            f"sources an empty limits record")
         if m.get("is_alias") is not is_alias_id(m.get("id") or ""):
             problems.append(f"{where}: is_alias={m.get('is_alias')!r} "
                             f"disagrees with id")
