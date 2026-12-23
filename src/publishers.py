@@ -465,6 +465,17 @@ def _repair_probe_claims(m: dict) -> dict:
             if checked == verified:
                 checked = clamped
             verified = clamped
+        elif probe_at is not None and verified == probe_at \
+                and outcome != "ok" \
+                and not int(m.get("probe_ok") or 0):
+            # last_verified stamped by the failed probe itself, with
+            # no ok probe ever behind it (Pollinations openai-fast:
+            # transient, counters 0/0, fresh last_verified,
+            # 2026-12-23). A model with a real earlier ok keeps its
+            # timestamp; this shape has none.
+            if checked == verified:
+                checked = None
+            verified = None
         elif probe_at is None and not int(m.get("probe_total") or 0) \
                 and identity == "verified" and checked == verified:
             identity, checked, verified = "unknown", None, None
@@ -621,6 +632,13 @@ def _keyless_endpoint_health(endpoint: dict, models: list,
         verified = None
     if not models:
         verified = ok_at
+    elif ok_at is None and outcome not in (None, "ok") \
+            and verified is not None and at is not None \
+            and verified >= at:
+        # Models published only inside strike grace after a failed
+        # probe: a last_verified at/after that probe claims a
+        # success that never happened (Pollinations, 2026-12-23).
+        verified = None
     return {"status": "live" if models else "down",
             "last_probe_at": at, "last_probe_outcome": outcome,
             "last_probe_ok_at": ok_at, "last_verified": verified}
@@ -991,6 +1009,12 @@ def audit_catalog(out: dict) -> list[str]:
             problems.append(
                 f"{where}: last_verified {verified} after last probe "
                 f"{probe_at}")
+        elif isinstance(verified, int) and isinstance(probe_at, int) \
+                and verified == probe_at and outcome != "ok" \
+                and not int(m.get("probe_ok") or 0):
+            problems.append(
+                f"{where}: last_verified {verified} stamped by a "
+                f"{outcome} probe with no ok probe ever")
         elif isinstance(verified, int) and probe_at is None \
                 and not int(m.get("probe_total") or 0) \
                 and m.get("identity") == "verified" \
@@ -1183,6 +1207,13 @@ def audit_catalog(out: dict) -> list[str]:
             problems.append(
                 f"keyless/{endpoint.get('name')}: last_probe_ok_at "
                 f"after last_probe_at")
+        if e_ok_at is None and e_outcome not in (None, "ok") \
+                and isinstance(e_verified, int) \
+                and isinstance(e_at, int) and e_verified >= e_at:
+            problems.append(
+                f"keyless/{endpoint.get('name')}: last_verified="
+                f"{e_verified!r} at/after {e_outcome} probe with no "
+                f"ok probe ever")
         if e_status == "down" and e_verified != e_ok_at:
             problems.append(
                 f"keyless/{endpoint.get('name')}: down endpoint "

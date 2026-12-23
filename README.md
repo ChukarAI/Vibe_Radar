@@ -227,7 +227,10 @@ Model entries (in `provider_models`, `providers_catalog[].models`, and
   discovered catalog on a healthy canary, but per-model
   `identity`/`last_verified` only ever claim what that model's own
   probes proved; unprobed models keep their older verdict and
-  timestamp, or `unknown`/`null` when never probed.
+  timestamp, or `unknown`/`null` when never probed. A model kept
+  published inside its strike grace after a failed probe does not
+  gain a fresh `last_verified` from that probe — only an `ok` probe
+  stamps it.
 - Benchmarks, each with its source: `tier`, `quality_score` + `quality_source`,
   `coding_rating` + `coding_source`, `webdev_rating` + `webdev_source`.
   Coding/webdev ratings are separate raw scales, not blended into quality.

@@ -413,6 +413,7 @@ def reverify_catalog(catalog: dict, state: dict, api_key, deadline: float | None
     kept_keyless = []
     for endpoint in catalog.get("keyless_endpoints", []):
         key = f"keyless:{endpoint['name']}"
+        any_ok = False
         try:
             resp = requests.get(
                 endpoint["check_url"],
@@ -505,6 +506,7 @@ def reverify_catalog(catalog: dict, state: dict, api_key, deadline: float | None
                     "http_status": status,
                 }
                 if status in (200, 429):
+                    any_ok = True
                     strikes.pop(mkey, None)
                     kept.append(mid)
                 else:
@@ -533,7 +535,12 @@ def reverify_catalog(catalog: dict, state: dict, api_key, deadline: float | None
             # that the model-list check_url answered: the Pollinations
             # tombstone (0 working models, probe dead) carried a
             # fresh last_verified every sweep (2026-12-22 audit).
-            if endpoint.get("models"):
+            # Non-empty models is not proof either: a model inside
+            # its strike grace stays published after a transient
+            # probe, and Pollinations openai-fast (probe transient,
+            # 0 ok ever) published a fresh last_verified on
+            # 2026-12-23. Only an ok probe this sweep stamps it.
+            if endpoint.get("models") and any_ok:
                 endpoint["last_verified"] = int(time.time())
             kept_keyless.append(endpoint)
         else:
