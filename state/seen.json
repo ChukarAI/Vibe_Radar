@@ -156,6 +156,8 @@
     "hn:51012583": 1797979961,
     "hn:51014101": 1797979972,
     "hn:51017780": 1798001446,
+    "hn:51018530": 1798006673,
+    "hn:51018734": 1798006672,
     "rss:cloudflare:https://blog.cloudflare.com/1111-withdrawal-from-belgium/": 1797646388,
     "rss:cloudflare:https://blog.cloudflare.com/ai-discovery/": 1797649568,
     "rss:cloudflare:https://blog.cloudflare.com/autonomous-waf/": 1797979961,
@@ -425,9 +427,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1798001448,
+      "last_promo_at": 1798006674,
       "pending": [],
-      "promo_cursor": 36,
+      "promo_cursor": 40,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -441,7 +443,24 @@
       "pending": [],
       "promo_cursor": 0,
       "snapshot_taken": false,
-      "strikes": {}
+      "strikes": {
+        "nvidia/nemotron-3.5-lightning-free:free": [
+          1,
+          1798006674
+        ],
+        "qwen/qwen3.7-flash:free": [
+          1,
+          1798006674
+        ],
+        "reflection/beam-contributor:free": [
+          1,
+          1798006674
+        ],
+        "stealth/glyph-cluster:free": [
+          1,
+          1798006674
+        ]
+      }
     },
     "cerebras": {
       "auth_holds": {},
@@ -578,7 +597,9 @@
       }
     },
     "llm7": {
-      "auth_holds": {},
+      "auth_holds": {
+        "gemma4:31b": 1
+      },
       "baseline_done": true,
       "canary_cursor": 0,
       "dead": {},
