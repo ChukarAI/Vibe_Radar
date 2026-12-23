@@ -182,7 +182,7 @@ class TestExperientialLabsOffer(unittest.TestCase):
         with mock.patch.object(adapter, "get_json", side_effect=fake_get):
             discovered = adapter.discover()
         self.assertEqual([m["id"] for m in discovered],
-                         ["gpt-6-luna", "deepseek-v4.1-flash"])
+                         ["gpt-6-luna", "deepseek-v4.1-flash-1017"])
         self.assertTrue(all(m["upstream_listed"] for m in discovered))
         self.assertTrue(all(m["supports_tools"] for m in discovered))
         self.assertTrue(all(m["supports_vision"] for m in discovered))

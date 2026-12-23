@@ -367,7 +367,7 @@ class ExperientialLabsAdapter(CatalogOnlyAdapter):
     endpoint, not chat, and is excluded. Stated context/vision/tools
     refresh from the public catalog slug pages each sweep."""
 
-    FIXED = ("gpt-6-luna", "deepseek-v4.1-flash")
+    FIXED = ("gpt-6-luna", "deepseek-v4.1-flash-1017")
 
     def __init__(self):
         spec = ProviderSpec(
@@ -385,7 +385,9 @@ class ExperientialLabsAdapter(CatalogOnlyAdapter):
                 "tpd": 1000000, "reset_window": "daily 00:00 UTC",
                 "limit_source": "docs",
                 "limit_note": "1M tokens/day shared across core models "
-                              "after $1 card verification hold",
+                              "after $1 card verification hold; Free-plan "
+                              "stored content joins their data licensing "
+                              "program and cannot be disabled",
             },
         )
         super().__init__(spec)
