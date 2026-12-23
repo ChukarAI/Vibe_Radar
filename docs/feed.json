@@ -1,6 +1,116 @@
 {
-  "updated_at": 1798038942,
+  "updated_at": 1798041105,
   "deals": [
+    {
+      "key": "byteplus:credits",
+      "provider": "byteplus",
+      "model_id": "",
+      "category": "llm_api",
+      "deal_type": "credits",
+      "routable": false,
+      "openrouter_id": "",
+      "context_length": 1048576,
+      "supports_tools": false,
+      "claim_url": "https://ai.byteplus.com/ark",
+      "direct_url": "https://ai.byteplus.com/ark",
+      "has_affiliate": false,
+      "summary": "One-time credit grant, not a recurring free tier: 500,000 grant tokens per model across 17 model(s) (deepseek-v4-1-flash-260910, deepseek-v4-1-flash-261017, deepseek-v4-1-flash-261214, deepseek-v4-1-flash-economy-261017, deepseek-v4-1-flash-economy-261214 and 12 more), catalog-listed, not yet live-probed. one-time free inference quota per model for new users; model service must be activated in the console before calling; no recurring free tier",
+      "social_post": "One-time credits on BytePlus ModelArk: 500,000 grant tokens per model, 17 model(s), not a recurring free tier. https://ai.byteplus.com/ark",
+      "source": "catalog_credit_offer",
+      "status": "active",
+      "added_at": 1798041105,
+      "expired_at": null,
+      "valid_until": null,
+      "billing": {
+        "offer_type": "free_credits",
+        "requires_card": null,
+        "requires_deposit": null,
+        "deposit_amount_usd": null,
+        "discount_percent": null,
+        "promo_code": null
+      },
+      "tiers": [
+        {
+          "condition": "One-time 500K free tokens per model (new users, activation required)",
+          "credits_usd": null,
+          "rpm": null,
+          "rpd": null,
+          "notes": null
+        }
+      ],
+      "limits": {
+        "limit_basis": "tokens",
+        "rpm": null,
+        "rph": null,
+        "rpd": null,
+        "rpw": null,
+        "rpmo": null,
+        "tpm": null,
+        "tpd": null,
+        "tpw": null,
+        "tpmo": null,
+        "concurrency": null,
+        "grant_tokens_total": 500000,
+        "reset_window": null,
+        "limit_source": "docs",
+        "limit_note": "one-time free inference quota per model for new users; model service must be activated in the console before calling; no recurring free tier"
+      }
+    },
+    {
+      "key": "apmix:hy4-flash-free",
+      "provider": "apmix",
+      "model_id": "hy4-flash-free",
+      "category": "llm_api",
+      "deal_type": "credits",
+      "routable": false,
+      "openrouter_id": "",
+      "context_length": 1024000,
+      "supports_tools": true,
+      "claim_url": "https://apmix.ai/pricing",
+      "direct_url": "https://apmix.ai/pricing",
+      "has_affiliate": false,
+      "summary": "One-time credit grant, not a recurring free tier: 5,000,000 grant tokens across 1 model(s) (hy4-flash-free), live-probed. one-time 5M free weighted tokens per new account, no expiry, no card; this model counts 0.1x per token (~50M tokens); no recurring free tier",
+      "social_post": "One-time credits on APMix: 5,000,000 grant tokens, 1 model(s), not a recurring free tier. https://apmix.ai/pricing",
+      "source": "catalog_credit_offer",
+      "status": "active",
+      "added_at": 1798041105,
+      "expired_at": null,
+      "valid_until": null,
+      "billing": {
+        "offer_type": "free_credits",
+        "requires_card": false,
+        "requires_deposit": false,
+        "deposit_amount_usd": null,
+        "discount_percent": null,
+        "promo_code": null
+      },
+      "tiers": [
+        {
+          "condition": "One-time 5M free weighted tokens (new accounts, no card, no expiry)",
+          "credits_usd": null,
+          "rpm": null,
+          "rpd": null,
+          "notes": null
+        }
+      ],
+      "limits": {
+        "limit_basis": "tokens",
+        "rpm": null,
+        "rph": null,
+        "rpd": null,
+        "rpw": null,
+        "rpmo": null,
+        "tpm": null,
+        "tpd": null,
+        "tpw": null,
+        "tpmo": null,
+        "concurrency": null,
+        "grant_tokens_total": 5000000,
+        "reset_window": null,
+        "limit_source": "docs",
+        "limit_note": "one-time 5M free weighted tokens per new account, no expiry, no card; this model counts 0.1x per token (~50M tokens); no recurring free tier"
+      }
+    },
     {
       "key": "google:gemma-4-31b-it",
       "provider": "google",

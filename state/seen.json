@@ -5,6 +5,10 @@
     "scaledown/toolcall:free"
   ],
   "baseline_snapshot_taken": true,
+  "credit_offers_announced": [
+    "apmix:hy4-flash-free=5000000",
+    "byteplus:deepseek-v4-1-flash-260910=500000,deepseek-v4-1-flash-261017=500000,deepseek-v4-1-flash-261214=500000,deepseek-v4-1-flash-economy-261017=500000,deepseek-v4-1-flash-economy-261214=500000,deepseek-v4-flash-260425=500000,deepseek-v4-flash-ga-260731=500000,deepseek-v4-pro-260425=500000,deepseek-v4-pro-ga-260813=500000,dola-seed-2-1-turbo-260628=500000,glm-5-2-260617=500000,glm-5-3-flash-260828=500000,glm-5-4-261123=500000,seed-2-0-code-preview-260328=500000,seed-2-0-lite-260428=500000,seed-2-0-mini-260428=500000,seed-2-0-pro-260328=500000"
+  ],
   "entities": {
     "deepseek:deepseek-v4.1-flash-eco": 1797656134,
     "google:gemma-4-26b-a4b-it": 1798022979,
@@ -459,9 +463,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1798038889,
+      "last_promo_at": 1798041076,
       "pending": [],
-      "promo_cursor": 72,
+      "promo_cursor": 0,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -604,10 +608,6 @@
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {
-        "glm-4-7-flash:free": [
-          2,
-          1798038889
-        ],
         "nemotron-3-ultra-550b-a55b:free": [
           3,
           1797786683
@@ -666,12 +666,12 @@
       "dead": {
         "gpt-6-luna-free": 1797987183,
         "grok-imagine-video": 1798038889,
+        "kling-4.0-1080p": 1798041076,
         "mistral-5-0-nano": 1797987183
       },
       "last_canary_at": 0,
       "last_promo_at": 0,
       "pending": [
-        "kling-4.0-1080p",
         "seedance-2.5",
         "veo-3.1"
       ],
