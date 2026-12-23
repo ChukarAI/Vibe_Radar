@@ -192,7 +192,14 @@ Model entries (in `provider_models`, `providers_catalog[].models`, and
   the same provider with the same `canonical_id` — e.g. a zero-priced bare
   id plus its vendor `:free` route; both stay published as real routes, a
   fallback walk should dedupe per provider+canonical), `identity` (`verified` / `suspect` / `unknown`),
-  `identity_checked_at`, `identity_attempted_at`, `identity_notes`,
+  `identity_checked_at`, `identity_attempted_at`, `identity_phase2_at`
+  (last conclusive Phase 2 canary run on Tier B/C gateways; `null` =
+  never conclusively checked — Phase 1 echo verification re-stamps
+  `identity_checked_at` on every ok probe, so the onboarding + weekly
+  Phase 2 cadence keys on `identity_phase2_at`, never on
+  `identity_checked_at`, and a Phase 1 echo match never clears a
+  Phase 2 `suspect` verdict inside its recheck window),
+  `identity_notes`,
   `upstream_listed` (fixed-set models
   only: `true`/`false` when the provider's `/models` was fetched, `null` when
   unknown — unknown is never published as delisted).

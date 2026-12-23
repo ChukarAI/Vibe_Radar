@@ -84,6 +84,7 @@ class TestAuditChainOrder(unittest.TestCase):
                     "price_micros": 0, "context_length": 0,
                     "supports_tools": None, "supports_vision": None,
                     "upstream_listed": None, "identity": "verified",
+                    "identity_phase2_at": None,
                     "role_hint": "chat", "probe_ok": 1, "probe_total": 1,
                     "success_rate": 1.0, "latency_p50_ms": 100,
                     "samples": 1,

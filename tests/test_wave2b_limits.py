@@ -88,6 +88,7 @@ class Wave2bLimits(unittest.TestCase):
                 "price_micros": 0, "context_length": 0,
                 "supports_tools": None, "supports_vision": None,
                 "upstream_listed": None, "identity": "unknown",
+                "identity_phase2_at": None,
                 "role_hint": "chat", "is_alias": False,
                 "canonical_siblings": [],
                 "last_probe_at": None, "last_probe_outcome": None,

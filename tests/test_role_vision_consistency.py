@@ -31,6 +31,7 @@ def _model(mid=OMNI, **over):
         "supports_vision": False, "upstream_listed": None,
         "role_hint": "vision", "identity": "verified",
         "identity_checked_at": 1, "identity_attempted_at": 1,
+        "identity_phase2_at": None,
         "identity_notes": None, "added_at": 1, "last_verified": 1,
         "latency_ms": 100, "latency_measured_at": 1,
         "latency_samples": [100], "probe_ok": 1, "probe_total": 1,

@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 # Fields a consumer (Vibe Router) depends on; each must stay documented.
 MODEL_FIELDS = [
     "canonical_id", "is_alias", "canonical_siblings", "identity",
-    "upstream_listed",
+    "identity_phase2_at", "upstream_listed",
     "context_length", "supports_tools", "supports_vision",
     "free", "price_micros", "billing", "limits", "tiers",
     "last_verified", "last_probe_at", "last_probe_outcome",

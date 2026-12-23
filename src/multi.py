@@ -170,6 +170,12 @@ def _model_entry(spec, model: dict, now: int) -> dict:
         "identity": "unknown",
         "identity_checked_at": None,
         "identity_attempted_at": None,
+        # Last CONCLUSIVE Phase 2 (canary) run. Phase 1 stamps
+        # identity_checked_at on every ok probe, so checked_at can
+        # never drive the Phase 2 weekly cadence (live audit
+        # 2026-12-23: 28 Tier B verified models had never had a
+        # Phase 2 run because the echo check kept checked_at fresh).
+        "identity_phase2_at": None,
         "identity_notes": None,
         "added_at": now,
         "last_verified": None,
@@ -199,6 +205,17 @@ def _apply_probe_identity(entry: dict, spec, probe: dict, now: int) -> None:
         entry["identity_checked_at"] = now
         entry["identity_notes"] = notes
     elif status == "verified":
+        # An echo match is weaker evidence than a conclusive Phase 2
+        # suspect verdict (canary answers / needle / token band): a
+        # substituting gateway can echo the requested name while
+        # serving a cheaper model. Phase 1 must not clear a Phase 2
+        # suspect inside its recheck window; the daily anomaly
+        # recheck decides, not the next liveness probe.
+        phase2_at = entry.get("identity_phase2_at")
+        if entry.get("identity") == "suspect" and isinstance(
+                phase2_at, (int, float)) and \
+                now - int(phase2_at) < config.IDENTITY_RECHECK_SECS:
+            return
         entry["identity"] = "verified"
         entry["identity_checked_at"] = now
         entry["identity_notes"] = None
@@ -268,7 +285,7 @@ def _carry_stated(fresh: dict, old: dict | None) -> None:
     for field in ("last_probe_at", "last_probe_outcome", "latency_ms",
                   "latency_measured_at", "last_verified",
                   "identity_checked_at", "identity_attempted_at",
-                  "identity_notes"):
+                  "identity_phase2_at", "identity_notes"):
         if fresh.get(field) is None and old.get(field) is not None:
             fresh[field] = old[field]
     if fresh.get("identity") in (None, "unknown") \
@@ -747,8 +764,17 @@ def _run_live(adapter, entry: dict, pstate: dict, discovered: list[dict],
         # 9 calls on an invalid key, 2026-12-23).
         candidates = []
         for model_entry in entry["models"]:
-            checked = model_entry.get("identity_checked_at")
-            stale = not isinstance(checked, (int, float)) or now - int(checked) >= config.IDENTITY_RECHECK_SECS
+            # Due-ness keys on the last conclusive Phase 2 run, never
+            # on identity_checked_at: Phase 1 (echo match) re-stamps
+            # checked_at on every ok reverify probe, so a regularly
+            # probed gateway model was never stale and Phase 2
+            # onboarding/weekly simply never ran for it (live audit
+            # 2026-12-23: 28 of 34 live Tier B verified models had
+            # identity_attempted_at null). A model with no conclusive
+            # Phase 2 yet is due (onboarding), then weekly.
+            phase2_at = model_entry.get("identity_phase2_at")
+            stale = not isinstance(phase2_at, (int, float)) or \
+                now - int(phase2_at) >= config.IDENTITY_RECHECK_SECS
             # Suspects get a daily recheck, not every sweep: anomaly-first
             # ordering let one suspect eat the whole budget forever and
             # starve weekly checks (audit 2026-12-16). Same for attempts
@@ -756,12 +782,15 @@ def _run_live(adapter, entry: dict, pstate: dict, discovered: list[dict],
             attempted = model_entry.get("identity_attempted_at")
             recent_attempt = isinstance(attempted, (int, float)) and now - int(attempted) < 86400
             anomaly = (model_entry.get("identity") == "suspect"
-                       and isinstance(checked, (int, float))
-                       and now - int(checked) >= 86400)
+                       and isinstance(phase2_at, (int, float))
+                       and now - int(phase2_at) >= 86400)
             if (stale or anomaly) and not recent_attempt:
                 candidates.append(model_entry)
-        # Fair rotation: oldest check first, no suspect priority.
-        candidates.sort(key=lambda m: m.get("identity_checked_at") or 0)
+        # Fair rotation: never-checked first, then oldest conclusive
+        # Phase 2, then oldest attempt; no suspect priority.
+        candidates.sort(key=lambda m: (
+            m.get("identity_phase2_at") or 0,
+            m.get("identity_attempted_at") or 0))
         for model_entry in candidates:
             if identity_budget["remaining"] <= 0 or over_deadline():
                 break
@@ -779,6 +808,7 @@ def _run_live(adapter, entry: dict, pstate: dict, discovered: list[dict],
             if status in ("verified", "suspect"):
                 model_entry["identity"] = status
                 model_entry["identity_checked_at"] = now
+                model_entry["identity_phase2_at"] = now
                 model_entry["identity_notes"] = notes
 
 
@@ -876,6 +906,8 @@ def _openrouter_entry(catalog: dict, now: int) -> dict | None:
             "limits": normalize_limits(m.get("limits")),
             "identity": "verified",  # Tier A, first-party route
             "identity_checked_at": m.get("last_verified"),
+            "identity_attempted_at": None,
+            "identity_phase2_at": None,  # Tier A: no Phase 2, ever
             "identity_notes": None,
             "added_at": m.get("added_at", now),
             "last_verified": m.get("last_verified"),
@@ -934,6 +966,8 @@ def _keyless_provider_entries(catalog: dict, now: int) -> list[dict]:
                     "limits": normalize_limits(config.POLLINATIONS_ANON_LIMITS),
                     "identity": "unknown",
                     "identity_checked_at": None,
+                    "identity_attempted_at": None,
+                    "identity_phase2_at": None,
                     "identity_notes": None,
                     "added_at": endpoint.get("added_at", now),
                     "last_verified": last_ok,

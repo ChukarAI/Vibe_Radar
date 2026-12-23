@@ -814,6 +814,7 @@ def _identity_fields(entry: dict, fallback: dict | None = None) -> dict:
         "identity": identity if identity in _IDENTITY_VALUES else "unknown",
         "identity_checked_at": pick("identity_checked_at"),
         "identity_attempted_at": pick("identity_attempted_at"),
+        "identity_phase2_at": pick("identity_phase2_at"),
         "identity_notes": dedupe_identity_notes(pick("identity_notes")),
         "probe_ok": _probe_counters(entry, fallback)[0],
         "probe_total": _probe_counters(entry, fallback)[1],
@@ -1087,6 +1088,35 @@ def audit_catalog(out: dict) -> list[str]:
                 not isinstance(probe_at, int) or probe_at < checked - 3600):
             problems.append(
                 f"{where}: conclusive identity at {checked} without "
+                f"health stamp (last_probe_at={probe_at!r})")
+        # identity_phase2_at is the last CONCLUSIVE Phase 2 canary
+        # run; presence is contract in every section (null = never
+        # conclusively checked, the honest state for Tier A and for
+        # gateway models Phase 1 alone has verified — Phase 1
+        # re-stamps checked_at on every ok probe, which is exactly
+        # why the weekly Phase 2 cadence keys on this field instead,
+        # 2026-12-23). A conclusive run stamps attempted_at with the
+        # same now, so phase2_at can never be after the last attempt,
+        # and its chat calls fold into health like any probe.
+        if "identity_phase2_at" not in m:
+            problems.append(f"{where}: identity_phase2_at absent")
+        phase2_at = m.get("identity_phase2_at")
+        if phase2_at is not None and (
+                not isinstance(phase2_at, int)
+                or isinstance(phase2_at, bool) or phase2_at <= 0):
+            problems.append(
+                f"{where}: bad identity_phase2_at={phase2_at!r}")
+        elif isinstance(phase2_at, int) and (
+                not isinstance(attempted, int)
+                or phase2_at > attempted):
+            problems.append(
+                f"{where}: identity_phase2_at {phase2_at} after last "
+                f"identity attempt {attempted!r}")
+        elif isinstance(phase2_at, int) and (
+                not isinstance(probe_at, int)
+                or probe_at < phase2_at - 3600):
+            problems.append(
+                f"{where}: conclusive Phase 2 at {phase2_at} without "
                 f"health stamp (last_probe_at={probe_at!r})")
         # last_verified is probe evidence: every ok probe stamps it
         # together with last_probe_at, so it can never be newer than
@@ -1369,7 +1399,9 @@ def audit_catalog(out: dict) -> list[str]:
                         f"{m.get('canonical_siblings')!r} != "
                         f"{endpoint.get('provider_id')} entry "
                         f"{entry.get('canonical_siblings')!r}")
-                for field in ("identity", "last_verified",
+                for field in ("identity", "identity_checked_at",
+                              "identity_attempted_at",
+                              "identity_phase2_at", "last_verified",
                               "latency_ms", "latency_measured_at",
                               "latency_samples", "context_length",
                               "category", "billing", "tiers", "limits",
@@ -1747,6 +1779,7 @@ def write_catalog(catalog: dict, affiliates: dict) -> None:
                 "limits": normalize_limits(m.get("limits")),
                 **_repair_probe_claims(m),
                 "identity_attempted_at": m.get("identity_attempted_at"),
+                "identity_phase2_at": m.get("identity_phase2_at"),
                 "identity_notes": dedupe_identity_notes(m.get("identity_notes")),
                 "added_at": m.get("added_at", generated_at),
                 "latency_ms": m.get("latency_ms"),
@@ -2433,6 +2466,7 @@ def _router_provider_card(provider: dict, affiliates: dict) -> dict:
             "upstream_listed": m.get("upstream_listed")
             if isinstance(m.get("upstream_listed"), bool) else None,
             "identity_attempted_at": m.get("identity_attempted_at"),
+            "identity_phase2_at": m.get("identity_phase2_at"),
             "identity_notes": dedupe_identity_notes(m.get("identity_notes")),
             **_health_stamp(m),
             # Same probe evidence every catalog section carries; the

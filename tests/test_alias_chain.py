@@ -69,6 +69,7 @@ class TestAuditAlias(unittest.TestCase):
                     "price_micros": 0, "context_length": 0,
                     "supports_tools": None, "supports_vision": None,
                     "upstream_listed": None, "identity": "verified",
+                    "identity_phase2_at": None,
                     "role_hint": "chat", "probe_ok": 0, "probe_total": 0,
                     "latency_measured_at": None, "latency_samples": []}
         return {"provider_models": [entry("z-ai/glm-5.3:free", "glm-5-3"),
