@@ -250,7 +250,11 @@ extraction time are dropped, never announced.
 A routable OpenRouter deal's `limits` are the same docs-verified :free
 limits its catalog entry carries (never all-null), and its `billing`
 states the same no-card/no-deposit terms; non-routable deals keep
-their own reported limits and billing.
+their own reported limits and billing. An active routable deal's
+`supports_tools` / `context_length` (and the generated summary/social
+clause) mirror its live `provider_models` entry, so a probe flipping
+tool support after announcement never leaves the feed claiming the
+old value; expired deals keep their announcement-time claim.
 
 ### `state/seen.json`
 

@@ -155,9 +155,44 @@ def _repair_feed_limits(deals: list[dict]) -> None:
             if old.get("limit_source") == "measured" else {})
 
 
+def _repair_feed_stated(deals: list[dict],
+                        active_models: dict | None) -> None:
+    """Heal an active routable deal's stated tools/context to the
+    live catalog entry, and re-sync its generated summary/social
+    clause.
+
+    A feed record is written once, when the deal is announced; the
+    catalog entry keeps moving (a later probe flips supports_tools,
+    context changes upstream). Live 2026-12-23:
+    nvidia/nemotron-3-ultra-550b-a55b:free published feed
+    supports_tools=False / "tools: no" while provider_models stated
+    True / "tools: yes", and the portal only fills supports_tools
+    when the key is absent, so the board showed the stale claim.
+    Expired deals are history and keep the claim they were announced
+    with; non-routable deals have no catalog entry to mirror.
+    """
+    if not active_models:
+        return
+    for deal in deals:
+        if deal.get("status") != "active":
+            continue
+        model = active_models.get(deal.get("openrouter_id") or "")
+        if not (deal.get("routable") and model):
+            continue
+        tools = model.get("supports_tools")
+        if isinstance(tools, bool):
+            deal["supports_tools"] = tools
+        context = model.get("context_length")
+        if isinstance(context, int) and not isinstance(context, bool) \
+                and context > 0:
+            deal["context_length"] = context
+        refresh_openrouter_text(deal)
+
+
 def audit_feed(deals: list[dict],
                active_routable_ids: set | None = None,
-               now: int | None = None) -> list[str]:
+               now: int | None = None,
+               active_models: dict | None = None) -> list[str]:
     """Hard invariants of the published feed; [] means publishable."""
     problems: list[str] = []
     now = int(time.time()) if now is None else now
@@ -207,6 +242,34 @@ def audit_feed(deals: list[dict],
                 f"billing requires_card={billing.get('requires_card')!r} "
                 f"requires_deposit={billing.get('requires_deposit')!r} "
                 f"!= docs no-card/no-deposit")
+        # An active routable deal mirrors its live catalog entry's
+        # stated tools/context (see _repair_feed_stated); a stale
+        # announcement-time claim must not publish beside it.
+        model = (active_models or {}).get(deal.get("openrouter_id") or "")
+        if model and deal.get("status") == "active":
+            tools = model.get("supports_tools")
+            if isinstance(tools, bool) \
+                    and deal.get("supports_tools") is not tools:
+                problems.append(
+                    f"feed {deal.get('key')}: active routable deal "
+                    f"supports_tools={deal.get('supports_tools')!r} "
+                    f"!= catalog {tools!r}")
+            context = model.get("context_length")
+            if isinstance(context, int) \
+                    and not isinstance(context, bool) and context > 0 \
+                    and deal.get("context_length") != context:
+                problems.append(
+                    f"feed {deal.get('key')}: active routable deal "
+                    f"context_length={deal.get('context_length')!r} "
+                    f"!= catalog {context!r}")
+            summary = deal.get("summary")
+            if isinstance(tools, bool) and isinstance(summary, str) \
+                    and "tools:" in summary \
+                    and ("tools: yes" in summary) != tools:
+                problems.append(
+                    f"feed {deal.get('key')}: active routable deal "
+                    f"summary tools clause contradicts catalog "
+                    f"supports_tools={tools!r}")
     return problems
 
 
@@ -1584,7 +1647,8 @@ def write_catalog(catalog: dict, affiliates: dict) -> None:
 
 def update_feed(new_deals: list[dict], expired_entries: list[dict],
                 affiliates: dict,
-                active_routable_ids: set | None = None) -> dict:
+                active_routable_ids: set | None = None,
+                active_routable_models: dict | None = None) -> dict:
     try:
         with open(config.FEED_PATH, encoding="utf-8") as fh:
             feed = json.load(fh)
@@ -1696,7 +1760,9 @@ def update_feed(new_deals: list[dict], expired_entries: list[dict],
 
     _repair_feed_limits(deals)
     _repair_feed_billing(deals)
-    problems = audit_feed(deals, active_routable_ids)
+    _repair_feed_stated(deals, active_routable_models)
+    problems = audit_feed(deals, active_routable_ids,
+                          active_models=active_routable_models)
     if problems:
         raise ValueError(
             "feed audit failed, keeping last good feed: "

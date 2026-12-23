@@ -265,7 +265,9 @@ def main() -> None:
         update_feed(
             verified, expired, affiliates,
             active_routable_ids={
-                m["id"] for m in catalog["provider_models"]})
+                m["id"] for m in catalog["provider_models"]},
+            active_routable_models={
+                m["id"]: m for m in catalog["provider_models"]})
 
         # Phase 2: push the protected router feed (never committed to git;
         # skipped silently until the Worker is deployed and configured).
