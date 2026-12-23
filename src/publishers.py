@@ -381,6 +381,28 @@ def _remote_model(model_id: str, context: int, supports_tools: bool = False,
     }
 
 
+def _probe_counters(m: dict, fallback: dict | None = None) -> tuple:
+    """(probe_ok, probe_total) for a published model copy.
+
+    An ok last-probe stamp is itself evidence at least one ok probe
+    happened, so counters 0/0 beside it (Pollinations openai-fast,
+    whose keyless chat probe recorded outcome only until
+    2026-12-23) seed to the honest minimum 1/1 instead of
+    publishing success_rate null next to a proven ok. Real recorded
+    counters always win."""
+    fallback = fallback or {}
+
+    def pick(field):
+        value = m.get(field)
+        return fallback.get(field) if value is None else value
+
+    ok = int(pick("probe_ok") or 0)
+    total = int(pick("probe_total") or 0)
+    if total == 0 and pick("last_probe_outcome") == "ok":
+        ok, total = 1, 1
+    return ok, total
+
+
 def _probe_stats(m: dict) -> dict:
     """Router-facing probe statistics, derived from the rolling window
     stored on the entry. Honest nulls when nothing was measured yet."""
@@ -395,8 +417,7 @@ def _probe_stats(m: dict) -> dict:
         p50, samples = int(m["latency_ms"]), [m["latency_ms"]]
     else:
         p50 = None
-    total = int(m.get("probe_total") or 0)
-    ok = int(m.get("probe_ok") or 0)
+    ok, total = _probe_counters(m)
     return {
         "latency_p50_ms": p50,
         "samples": len(samples),
@@ -719,8 +740,8 @@ def _identity_fields(entry: dict, fallback: dict | None = None) -> dict:
         "identity_checked_at": pick("identity_checked_at"),
         "identity_attempted_at": pick("identity_attempted_at"),
         "identity_notes": dedupe_identity_notes(pick("identity_notes")),
-        "probe_ok": int(pick("probe_ok") or 0),
-        "probe_total": int(pick("probe_total") or 0),
+        "probe_ok": _probe_counters(entry, fallback)[0],
+        "probe_total": _probe_counters(entry, fallback)[1],
         "upstream_listed": pick("upstream_listed"),
     }
 
@@ -1067,6 +1088,14 @@ def audit_catalog(out: dict) -> list[str]:
                 or isinstance(total, bool) \
                 or not (0 <= ok <= total):
             problems.append(f"{where}: probe counters {ok!r}/{total!r}")
+        elif outcome == "ok" and not (ok >= 1 and total >= 1):
+            # An ok stamp beside 0/0 counters: the probe happened
+            # but its evidence was discarded (Pollinations keyless
+            # chat probe, 2026-12-23) — success_rate published null
+            # next to a proven ok. _probe_counters seeds the honest
+            # minimum at publish; this keeps the shape from returning.
+            problems.append(
+                f"{where}: ok probe stamp with counters {ok}/{total}")
         if "latency_measured_at" not in m or (
                 m["latency_measured_at"] is not None and (
                     not isinstance(m["latency_measured_at"], int)
@@ -1622,8 +1651,8 @@ def write_catalog(catalog: dict, affiliates: dict) -> None:
                 # Raw probe window/counters round-trip through the
                 # catalog; stripping them would reset stats each sweep.
                 "latency_samples": list(m.get("latency_samples") or []),
-                "probe_ok": int(m.get("probe_ok") or 0),
-                "probe_total": int(m.get("probe_total") or 0),
+                "probe_ok": _probe_counters(m)[0],
+                "probe_total": _probe_counters(m)[1],
                 **_health_stamp(m),
                 "free": _access_section(provider) == "truly_free",
                 "price_micros": 0 if _access_section(provider) == "truly_free" else None,
@@ -2184,8 +2213,8 @@ def _router_provider_card(provider: dict, affiliates: dict) -> dict:
             # feed card used to drop the counters and the raw window,
             # leaving Router success_rate/latency_p50 with no way to
             # tell 1 sample from 20 (live audit 2026-12-21).
-            "probe_ok": int(m.get("probe_ok") or 0),
-            "probe_total": int(m.get("probe_total") or 0),
+            "probe_ok": _probe_counters(m)[0],
+            "probe_total": _probe_counters(m)[1],
             "latency_ms": m.get("latency_ms"),
             "latency_measured_at": m.get("latency_measured_at"),
             "latency_samples": list(m.get("latency_samples") or []),

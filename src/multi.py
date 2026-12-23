@@ -910,25 +910,43 @@ def _keyless_provider_entries(catalog: dict, now: int) -> list[dict]:
         name = endpoint.get("name", "")
         if name == "Pollinations Text":
             stated = endpoint.get("model_metadata") or {}
-            models = [{
-                "id": mid,
-                "context_length": (stated.get(mid) or {}).get(
-                    "context_length") or 0,
-                "supports_tools": (stated.get(mid) or {}).get("supports_tools"),
-                "supports_vision": (stated.get(mid) or {}).get("supports_vision"),
-                "role_hint": role_hint(mid, (stated.get(mid) or {}).get("supports_vision")),
-                "category": config.CATEGORY_LLM_API,
-                "billing": normalize_billing({"offer_type": "free_tier", "requires_card": False, "requires_deposit": False}),
-                "tiers": [],
-                "limits": normalize_limits(config.POLLINATIONS_ANON_LIMITS),
-                "identity": "unknown",
-                "identity_checked_at": None,
-                "identity_notes": None,
-                "added_at": endpoint.get("added_at", now),
-                "last_verified": endpoint.get("last_verified"),
-                "last_probe_at": (endpoint.get("model_health") or {}).get(mid, {}).get("last_probe_at"),
-                "last_probe_outcome": (endpoint.get("model_health") or {}).get(mid, {}).get("last_probe_outcome"),
-            } for mid in (
+            health_by_id = endpoint.get("model_health") or {}
+
+            def _model(mid):
+                # Per-model probe evidence from model_health: counters
+                # and latency accumulate there (verifier), and
+                # last_verified is this model's last ok probe, not the
+                # endpoint stamp a sibling's ok may have set.
+                h = health_by_id.get(mid) or {}
+                last_ok = h.get("last_ok_at") or (
+                    h.get("last_probe_at")
+                    if h.get("last_probe_outcome") == "ok" else None)
+                return {
+                    "id": mid,
+                    "context_length": (stated.get(mid) or {}).get(
+                        "context_length") or 0,
+                    "supports_tools": (stated.get(mid) or {}).get("supports_tools"),
+                    "supports_vision": (stated.get(mid) or {}).get("supports_vision"),
+                    "role_hint": role_hint(mid, (stated.get(mid) or {}).get("supports_vision")),
+                    "category": config.CATEGORY_LLM_API,
+                    "billing": normalize_billing({"offer_type": "free_tier", "requires_card": False, "requires_deposit": False}),
+                    "tiers": [],
+                    "limits": normalize_limits(config.POLLINATIONS_ANON_LIMITS),
+                    "identity": "unknown",
+                    "identity_checked_at": None,
+                    "identity_notes": None,
+                    "added_at": endpoint.get("added_at", now),
+                    "last_verified": last_ok,
+                    "latency_ms": h.get("latency_ms"),
+                    "latency_measured_at": h.get("latency_measured_at"),
+                    "latency_samples": list(h.get("latency_samples") or []),
+                    "probe_ok": int(h.get("probe_ok") or 0),
+                    "probe_total": int(h.get("probe_total") or 0),
+                    "last_probe_at": h.get("last_probe_at"),
+                    "last_probe_outcome": h.get("last_probe_outcome"),
+                }
+
+            models = [_model(mid) for mid in (
                 item if isinstance(item, str)
                 else item.get("id") if isinstance(item, dict) else None
                 for item in endpoint.get("models", [])

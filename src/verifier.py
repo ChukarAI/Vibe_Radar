@@ -470,6 +470,7 @@ def reverify_catalog(catalog: dict, state: dict, api_key, deadline: float | None
             kept = []
             for mid in candidates[:5]:
                 mkey = f"{key}:{mid}"
+                started = time.time()
                 try:
                     probe = requests.post(
                         endpoint["base_url"],
@@ -486,6 +487,21 @@ def reverify_catalog(catalog: dict, state: dict, api_key, deadline: float | None
                 except requests.RequestException:
                     status, body = 0, ""
                 health = endpoint.setdefault("model_health", {})
+                # Probe evidence accumulates in model_health (it
+                # round-trips through the published catalog): the
+                # chat probe recorded outcome only, so Pollinations
+                # openai-fast published last_probe_outcome=ok with
+                # probe counters 0/0, success_rate/latency null
+                # forever (2026-12-23 live audit) — the one live
+                # keyless route Router could not rank by reliability.
+                prior = health.get(mid) if isinstance(
+                    health.get(mid), dict) else {}
+                probe_ok = int(prior.get("probe_ok") or 0)
+                probe_total = int(prior.get("probe_total") or 0) + 1
+                samples = [s for s in (prior.get("latency_samples") or [])
+                           if isinstance(s, (int, float))
+                           and not isinstance(s, bool)]
+                now = int(time.time())
                 if status == 400 and ("invalid model" in body
                                       or "invalid alias" in body
                                       or "model not found" in body):
@@ -493,18 +509,36 @@ def reverify_catalog(catalog: dict, state: dict, api_key, deadline: float | None
                     # openai-fast -> invalid gpt-6-luna alias, Router
                     # report 2026-12-19): dead now, not after strikes,
                     # so assignment never picks it.
-                    health[mid] = {"last_probe_at": int(time.time()),
+                    health[mid] = {**prior,
+                                   "last_probe_at": now,
                                    "last_probe_outcome": "dead",
-                                   "http_status": status}
+                                   "http_status": status,
+                                   "probe_ok": probe_ok,
+                                   "probe_total": probe_total,
+                                   "latency_samples": samples}
                     strikes.pop(mkey, None)
                     log.info("Keyless %s model %s invalid upstream alias; removed",
                              endpoint["name"], mid)
                     continue
-                health[mid] = {
-                    "last_probe_at": int(time.time()),
+                record = {
+                    **prior,
+                    "last_probe_at": now,
                     "last_probe_outcome": "ok" if status in (200, 429) else "transient",
                     "http_status": status,
+                    "probe_ok": probe_ok + (1 if status in (200, 429) else 0),
+                    "probe_total": probe_total,
+                    "latency_samples": samples,
                 }
+                if status in (200, 429):
+                    record["last_ok_at"] = now
+                if status == 200:
+                    # Only a real completion measures model latency;
+                    # a 429 answers fast precisely because no model ran.
+                    latency = int(round((time.time() - started) * 1000))
+                    record["latency_ms"] = latency
+                    record["latency_measured_at"] = now
+                    record["latency_samples"] = (samples + [latency])[-20:]
+                health[mid] = record
                 if status in (200, 429):
                     any_ok = True
                     strikes.pop(mkey, None)
