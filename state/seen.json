@@ -181,6 +181,10 @@
     "hn:51026560": 1798050260,
     "hn:51026774": 1798050260,
     "hn:51026864": 1798055790,
+    "hn:51028508": 1798066469,
+    "hn:51028572": 1798066469,
+    "hn:51029255": 1798066469,
+    "hn:51029465": 1798066469,
     "rss:cloudflare:https://blog.cloudflare.com/1111-withdrawal-from-belgium/": 1797646388,
     "rss:cloudflare:https://blog.cloudflare.com/ai-discovery/": 1797649568,
     "rss:cloudflare:https://blog.cloudflare.com/autonomous-waf/": 1797979961,
@@ -203,6 +207,7 @@
     "rss:cloudflare:https://blog.cloudflare.com/radar-2026-year-in-review/": 1797636798,
     "rss:cloudflare:https://blog.cloudflare.com/scaling-artifacts-to-40-million-repos/": 1797646388,
     "rss:cloudflare:https://blog.cloudflare.com/search-for-agents/": 1797650233,
+    "rss:cloudflare:https://blog.cloudflare.com/tepd-disaggregation/": 1798066469,
     "rss:cloudflare:https://blog.cloudflare.com/terms-and-privacy-policy-update/": 1797644960,
     "rss:cloudflare:https://blog.cloudflare.com/varlock-joins-cloudflare/": 1797650233,
     "rss:google_ai:https://developers.googleblog.com/announcing-adk-for-java-20-graph-based-workflows-for-production-jvm-agents/": 1797644960,
@@ -471,9 +476,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1798055792,
+      "last_promo_at": 1798066487,
       "pending": [],
-      "promo_cursor": 12,
+      "promo_cursor": 16,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -617,8 +622,8 @@
       "snapshot_taken": true,
       "strikes": {
         "glm-4-6v-flash:free": [
-          1,
-          1798055792
+          2,
+          1798066487
         ],
         "nemotron-3-ultra-550b-a55b:free": [
           3,
@@ -723,7 +728,7 @@
         "google/gemma-3-12b-it": 1797987183,
         "google/gemma-3-4b-it": 1797987183,
         "nvidia/cosmos-reason2-8b": 1797987183,
-        "nvidia/nemotron-3-ultra-550b-a55b": 1797883166
+        "nvidia/nemotron-3-ultra-550b-a55b": 1798066487
       },
       "last_canary_at": 0,
       "last_promo_at": 0,
@@ -903,6 +908,10 @@
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {
+        "glm-4.5-flash": [
+          1,
+          1798066487
+        ],
         "glm-4.6v-flash": [
           3,
           1797926255
