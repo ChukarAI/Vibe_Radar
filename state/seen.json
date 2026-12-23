@@ -427,9 +427,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1798008381,
+      "last_promo_at": 1798008706,
       "pending": [],
-      "promo_cursor": 48,
+      "promo_cursor": 52,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -459,16 +459,18 @@
     },
     "cerebras": {
       "auth_holds": {
-        "gpt-oss-120b": 2
+        "inkling-2-small": 1
       },
-      "baseline_done": false,
+      "baseline_done": true,
       "canary_cursor": 0,
-      "dead": {},
+      "dead": {
+        "gpt-oss-120b": 1798008706
+      },
       "last_canary_at": 0,
       "last_promo_at": 0,
       "pending": [],
       "promo_cursor": 0,
-      "snapshot_taken": false,
+      "snapshot_taken": true,
       "strikes": {}
     },
     "cline": {
@@ -497,16 +499,18 @@
     },
     "dahl": {
       "auth_holds": {
-        "MiniMaxAI/MiniMax-M2.7": 2
+        "deepseek-ai/DeepSeek-V4-Flash-0731": 1
       },
-      "baseline_done": false,
+      "baseline_done": true,
       "canary_cursor": 0,
-      "dead": {},
+      "dead": {
+        "MiniMaxAI/MiniMax-M2.7": 1798008706
+      },
       "last_canary_at": 0,
       "last_promo_at": 0,
       "pending": [],
       "promo_cursor": 0,
-      "snapshot_taken": false,
+      "snapshot_taken": true,
       "strikes": {}
     },
     "empero": {
