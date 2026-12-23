@@ -180,6 +180,7 @@
     "hn:51025235": 1798044636,
     "hn:51026560": 1798050260,
     "hn:51026774": 1798050260,
+    "hn:51026864": 1798055790,
     "rss:cloudflare:https://blog.cloudflare.com/1111-withdrawal-from-belgium/": 1797646388,
     "rss:cloudflare:https://blog.cloudflare.com/ai-discovery/": 1797649568,
     "rss:cloudflare:https://blog.cloudflare.com/autonomous-waf/": 1797979961,
@@ -349,6 +350,7 @@
     "tg:AiwithISRA:278": 1798033908,
     "tg:AiwithISRA:279": 1798033908,
     "tg:AiwithISRA:280": 1798044636,
+    "tg:AiwithISRA:281": 1798055790,
     "tg:Runcomputer:1": 1797646388,
     "tg:Runcomputer:10": 1797636798,
     "tg:Runcomputer:11": 1797636798,
@@ -469,9 +471,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1798050262,
+      "last_promo_at": 1798055792,
       "pending": [],
-      "promo_cursor": 8,
+      "promo_cursor": 12,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -614,6 +616,10 @@
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {
+        "glm-4-6v-flash:free": [
+          1,
+          1798055792
+        ],
         "nemotron-3-ultra-550b-a55b:free": [
           3,
           1797786683
