@@ -1790,6 +1790,106 @@ def write_catalog(catalog: dict, affiliates: dict) -> None:
              len(provider_models), len(keyless), len(providers))
 
 
+def credit_offer_deals(catalog: dict) -> list[dict]:
+    """One announcement/feed deal per credits_only provider carrying a
+    stated one-time grant (owner decision 2026-12-23: one-time-credit
+    providers belong in Vibe Router and the announcement channels too,
+    not only truly-free/daily providers). APMix hy4-flash-free was
+    live in the catalog and Router offers but invisible in feed.json
+    and every announcement channel, because those paths only ever saw
+    extractor/OpenRouter deals.
+
+    Provider-level, not per-model: BytePlus grants 500K tokens on each
+    of 17 models and must not become 17 cards. Only models with a
+    stated grant_tokens_total qualify, so unquantified credits_only
+    rows (Cline IDE promos, Ollama credits) never invent a grant.
+    Wording always says one-time and never implies a recurring tier.
+    """
+    deals = []
+    for provider in catalog.get("providers_catalog", []):
+        if not isinstance(provider, dict):
+            continue
+        if _access_section(provider) != "credits_only":
+            continue
+        if provider.get("verification_status") == "stale":
+            continue
+        granted = [
+            m for m in provider.get("models", [])
+            if isinstance(m, dict) and isinstance(m.get("id"), str)
+            and isinstance((m.get("limits") or {}).get("grant_tokens_total"), int)
+            and not isinstance((m.get("limits") or {}).get("grant_tokens_total"), bool)
+            and (m.get("limits") or {}).get("grant_tokens_total") > 0
+        ]
+        if not granted:
+            continue
+        granted.sort(key=lambda m: m["id"])
+        grants = sorted({m["limits"]["grant_tokens_total"] for m in granted})
+        grant = grants[-1]
+        per_model = " per model" if len(granted) > 1 else ""
+        ids = [m["id"] for m in granted]
+        shown = ", ".join(ids[:5])
+        if len(ids) > 5:
+            shown += f" and {len(ids) - 5} more"
+        status = provider.get("verification_status", "catalog_listed")
+        proof = ("live-probed" if status == "live_probed"
+                 else "catalog-listed, not yet live-probed")
+        note = (granted[0].get("limits") or {}).get("limit_note") or ""
+        summary = (
+            f"One-time credit grant, not a recurring free tier: "
+            f"{grant:,} grant tokens{per_model} across "
+            f"{len(granted)} model(s) ({shown}), {proof}."
+            + (f" {note}" if note else ""))
+        claim = provider.get("claim_url", "")
+        deals.append({
+            "provider": provider["provider_id"],
+            "model_id": ids[0] if len(ids) == 1 else "",
+            "category": provider.get("category", config.CATEGORY_LLM_API),
+            "deal_type": "credits",
+            "routable": False,
+            "openrouter_id": "",
+            "context_length": granted[0].get("context_length", 0),
+            "supports_tools": bool(granted[0].get("supports_tools")),
+            "claim_url": claim,
+            "summary": summary,
+            "social_post": (
+                f"One-time credits on {provider.get('name', provider['provider_id'])}: "
+                f"{grant:,} grant tokens{per_model}, {len(granted)} model(s), "
+                f"not a recurring free tier. {claim}"),
+            "source": "catalog_credit_offer",
+            "billing": granted[0].get("billing"),
+            "tiers": granted[0].get("tiers"),
+            "limits": granted[0].get("limits"),
+            "_credit_signature": (
+                provider["provider_id"] + ":"
+                + ",".join(f"{m['id']}={m['limits']['grant_tokens_total']}"
+                           for m in granted)),
+        })
+    return deals
+
+
+def new_credit_offer_deals(catalog: dict, state: dict) -> list[dict]:
+    """Credit-offer deals not yet announced, marking them announced.
+
+    Dedupe lives in state/seen.json (credit_offers_announced): the
+    signature covers provider + granted model ids + grant sizes, so a
+    repeat sweep stays silent while a genuinely new granted model or
+    a changed grant announces once. Marking happens whether or not a
+    channel is configured, matching verified-deal handling; channels
+    stay unconfigured by owner choice and disable silently.
+    """
+    announced = state.get("credit_offers_announced")
+    if not isinstance(announced, list):
+        announced = []
+    seen = {x for x in announced if isinstance(x, str)}
+    fresh = []
+    for deal in credit_offer_deals(catalog):
+        if deal["_credit_signature"] not in seen:
+            fresh.append(deal)
+            seen.add(deal["_credit_signature"])
+    state["credit_offers_announced"] = sorted(seen)[-200:]
+    return fresh
+
+
 def update_feed(new_deals: list[dict], expired_entries: list[dict],
                 affiliates: dict,
                 active_routable_ids: set | None = None,
@@ -1929,7 +2029,7 @@ def update_feed(new_deals: list[dict], expired_entries: list[dict],
 
 
 def _telegram_card(deal: dict) -> str:
-    label = {"free_tier": "FREE TIER", "credits": "FREE CREDITS", "promo": "PROMO"}[deal["deal_type"]]
+    label = {"free_tier": "FREE TIER", "credits": "ONE-TIME CREDITS", "promo": "PROMO"}[deal["deal_type"]]
     title = deal["provider"] + (f"/{deal['model_id']}" if deal.get("model_id") else "")
     lines = [f"<b>[{label}] {html.escape(title)}</b>", html.escape(deal["summary"])]
     if deal.get("routable") and deal.get("openrouter_id"):
@@ -1992,7 +2092,7 @@ def publish_telegram(deals: list[dict], affiliates: dict) -> None:
 
 
 def _discord_embed(record: dict) -> dict:
-    label = {"free_tier": "FREE TIER", "credits": "FREE CREDITS", "promo": "PROMO"}[record["deal_type"]]
+    label = {"free_tier": "FREE TIER", "credits": "ONE-TIME CREDITS", "promo": "PROMO"}[record["deal_type"]]
     title = record["provider"] + (f"/{record['model_id']}" if record.get("model_id") else "")
     fields = []
     billing = billing_highlights(record.get("billing"), record.get("tiers"))
@@ -2197,7 +2297,7 @@ def _bluesky_texts(deals: list[dict], affiliates: dict) -> list[str]:
         ]
     texts = []
     for r in records:
-        label = {"free_tier": "FREE TIER", "credits": "FREE CREDITS", "promo": "PROMO"}[r["deal_type"]]
+        label = {"free_tier": "FREE TIER", "credits": "ONE-TIME CREDITS", "promo": "PROMO"}[r["deal_type"]]
         title = r["provider"] + (f"/{r['model_id']}" if r.get("model_id") else "")
         text = f"[{label}] {title}\n{r['summary']}\n{r['claim_url']}"
         if r.get("has_affiliate") and r.get("direct_url"):
@@ -2268,6 +2368,9 @@ def _router_provider_card(provider: dict, affiliates: dict) -> dict:
             "tiers": normalize_tiers(m.get("tiers")),
             "limits": normalize_limits(m.get("limits")),
             **_repair_probe_claims(m),
+            "added_at": m.get("added_at"),
+            "upstream_listed": m.get("upstream_listed")
+            if isinstance(m.get("upstream_listed"), bool) else None,
             "identity_attempted_at": m.get("identity_attempted_at"),
             "identity_notes": dedupe_identity_notes(m.get("identity_notes")),
             **_health_stamp(m),
@@ -2301,6 +2404,58 @@ def _router_provider_card(provider: dict, affiliates: dict) -> dict:
         "category": provider.get("category", config.CATEGORY_LLM_API),
         "models": sorted(models, key=lambda m: m["id"]),
     }
+
+
+def audit_router_feed(feed: dict, catalog: dict) -> list[str]:
+    """Every non-stale card/credits provider with models must reach
+    Router in offers with its stated grant/billing/claim fields
+    intact (owner decision 2026-12-23). A stripped grant_tokens_total
+    would leave Router unable to label a one-time credit as one-time.
+    """
+    problems = []
+    offers = {c.get("provider_id"): c
+              for c in feed.get("sections", {}).get("offers", [])
+              if isinstance(c, dict)}
+    for provider in catalog.get("providers_catalog", []):
+        if not isinstance(provider, dict):
+            continue
+        if _access_section(provider) not in ("card_or_deposit", "credits_only"):
+            continue
+        models = [m for m in provider.get("models", [])
+                  if isinstance(m, dict) and isinstance(m.get("id"), str)]
+        if not models or provider.get("verification_status") == "stale":
+            continue
+        card = offers.get(provider.get("provider_id"))
+        if card is None:
+            problems.append(
+                f"router feed offers missing {provider.get('provider_id')}")
+            continue
+        if card.get("access_section") != _access_section(provider):
+            problems.append(
+                f"router feed {provider.get('provider_id')}: access_section "
+                f"{card.get('access_section')!r} != catalog")
+        if not card.get("claim_url"):
+            problems.append(
+                f"router feed {provider.get('provider_id')}: claim_url stripped")
+        by_id = {m.get("id"): m for m in card.get("models", [])}
+        for m in models:
+            got = by_id.get(m["id"])
+            if got is None:
+                problems.append(
+                    f"router feed {provider.get('provider_id')}: "
+                    f"model {m['id']} missing from offers")
+                continue
+            want_grant = (m.get("limits") or {}).get("grant_tokens_total")
+            if want_grant is not None and \
+                    (got.get("limits") or {}).get("grant_tokens_total") != want_grant:
+                problems.append(
+                    f"router feed {provider.get('provider_id')}/{m['id']}: "
+                    f"grant_tokens_total stripped")
+            if got.get("free") is not False:
+                problems.append(
+                    f"router feed {provider.get('provider_id')}/{m['id']}: "
+                    f"credits/card model must not state free=True")
+    return problems
 
 
 def build_router_feed(catalog: dict, affiliates: dict) -> dict:

@@ -119,7 +119,7 @@
       if (typeof l[pair[0]] === "number") out.push(l[pair[0]] + " " + pair[1]);
     });
     if (typeof l.grant_tokens_total === "number") {
-      out.push(Math.round(l.grant_tokens_total / 1000000) + "M GRANT TOKENS");
+      out.push(Math.round(l.grant_tokens_total / 1000000) + "M ONE-TIME GRANT TOKENS");
     }
     return out;
   }

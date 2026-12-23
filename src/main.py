@@ -19,7 +19,10 @@ from .extractor import (
 from .adapters.base import non_chat_family
 from .multi import run_adapters
 from .publishers import (
+    audit_router_feed,
     build_router_feed,
+    credit_offer_deals,
+    new_credit_offer_deals,
     load_affiliates,
     publish_baseline_summary,
     publish_bluesky,
@@ -262,8 +265,13 @@ def main() -> None:
     # is saved in finally so a publisher crash cannot roll back the sweep.
     try:
         write_catalog(catalog, affiliates)
+        # One-time-credit providers surface in feed + announcement
+        # channels too (owner 2026-12-23), provider-level and deduped
+        # via state so repeat sweeps never re-announce.
+        credit_deals = credit_offer_deals(catalog)
+        fresh_credit_deals = new_credit_offer_deals(catalog, state)
         update_feed(
-            verified, expired, affiliates,
+            verified + credit_deals, expired, affiliates,
             active_routable_ids={
                 m["id"] for m in catalog["provider_models"]},
             active_routable_models={
@@ -272,6 +280,10 @@ def main() -> None:
         # Phase 2: push the protected router feed (never committed to git;
         # skipped silently until the Worker is deployed and configured).
         router_feed = build_router_feed(catalog, affiliates)
+        feed_problems = audit_router_feed(router_feed, catalog)
+        if feed_problems:
+            raise ValueError(
+                "router feed audit failed: " + "; ".join(feed_problems[:20]))
         push_router_feed_to_worker(router_feed)
 
         if (
@@ -283,11 +295,12 @@ def main() -> None:
             state["baseline_announced"] = True
             publish_baseline_summary(len(catalog["provider_models"]), affiliates)
 
-        if verified:
-            publish_telegram(verified, affiliates)
-            publish_discord(verified, affiliates)
-            publish_x(verified, affiliates)
-            publish_bluesky(verified, affiliates)
+        announce = verified + fresh_credit_deals
+        if announce:
+            publish_telegram(announce, affiliates)
+            publish_discord(announce, affiliates)
+            publish_x(announce, affiliates)
+            publish_bluesky(announce, affiliates)
             mark_entities(verified, state)
     finally:
         save_state(state)

@@ -62,6 +62,10 @@ def load_state() -> dict:
     # Round A: per-provider adapter state (pending drain queues, strikes,
     # identity cadence). Free-form dict; the multi-provider runner owns its
     # inner shape and normalizes defensively on every run.
+    if not isinstance(state.get("credit_offers_announced"), list):
+        state["credit_offers_announced"] = []
+    state["credit_offers_announced"] = sorted(
+        {x for x in state["credit_offers_announced"] if isinstance(x, str)})[-200:]
     if not isinstance(state.get("providers_state"), dict):
         state["providers_state"] = {}
     return state

@@ -254,6 +254,21 @@ inferred). An active deal past its `valid_until` expires with
 the stale rule; a routable model still live in `provider_models` is
 exempt (probe-driven expiry). Deals already past their stated end at
 extraction time are dropped, never announced.
+One-time-credit providers surface here too, not only truly-free/daily
+ones: each `credits_only` provider carrying a stated
+`grant_tokens_total` gets one provider-level `deal_type: credits`
+deal (never per-model spam), labelled one-time with the grant size,
+model count, verification status, and claim link, and never implying
+a recurring free tier. The same deal is announced once on the
+configured announcement channels (Telegram/Discord/X/Bluesky, all
+off until credentials are set); dedupe signatures in
+`state/seen.json` (`credit_offers_announced`) keep repeat sweeps
+silent while a new granted model or changed grant announces once.
+In the protected Router feed these providers sit in `offers` with
+`access_section`, `verification_status`, `claim_url`, `billing`, and
+the full `limits` (including `grant_tokens_total` and `limit_note`)
+intact, `free: false` and `price_micros: null`; an audit fails the
+sweep if an offer or its grant is stripped.
 A routable OpenRouter deal's `limits` are the same docs-verified :free
 limits its catalog entry carries (never all-null), and its `billing`
 states the same no-card/no-deposit terms; non-routable deals keep
@@ -266,7 +281,8 @@ old value; expired deals keep their announcement-time claim.
 ### `state/seen.json`
 
 Post-ID dedup (30-day retention), entity cooldowns (7 days),
-transient-failure strike counters, and baseline/keyless lifecycle markers.
+transient-failure strike counters, baseline/keyless lifecycle markers,
+and one-time-credit announcement dedupe signatures.
 
 ## Safety notes
 
