@@ -186,3 +186,47 @@ class TestExperientialLabsOffer(unittest.TestCase):
         self.assertTrue(all(m["upstream_listed"] for m in discovered))
         self.assertTrue(all(m["supports_tools"] for m in discovered))
         self.assertTrue(all(m["supports_vision"] for m in discovered))
+
+
+class TestLiveProbedHonesty(unittest.TestCase):
+    def test_auth_only_provider_stays_catalog_listed(self):
+        # Cerebras/Dahl shape: models carried from catalog-only era,
+        # first live probe auths, none has ever answered.
+        import time as _time
+        from src import multi
+        from src.adapters.base import ProviderSpec
+
+        class Stub:
+            keys = ["k"]
+
+            def __init__(self, spec):
+                self.spec = spec
+                self.chat_calls = 0
+
+            def probe(self, model_id):
+                return {"outcome": "auth", "supports_tools": None,
+                        "measured_limits": {}, "quota": False,
+                        "latency_ms": 5, "echoed_model": None,
+                        "prompt_tokens": None, "detail": "status=402"}
+
+            def chat_once(self, model_id, prompt, max_tokens=64):
+                self.chat_calls += 1
+                return "auth", "", None, None
+
+        spec = ProviderSpec(provider_id="dahl", name="Dahl",
+                            base_url="https://example.invalid/v1",
+                            claim_url="https://example.invalid",
+                            access_section="credits_only")
+        adapter = Stub(spec)
+        now = int(_time.time())
+        entry = {"provider_id": "dahl", "models": [
+            {"id": "m1", "context_length": 0, "supports_tools": None,
+             "identity": "unknown", "probe_ok": 0, "probe_total": 0}]}
+        pstate = {"pending": [], "strikes": {}, "snapshot_taken": True,
+                  "baseline_done": True, "last_canary_at": 0}
+        discovered = [{"id": "m1", "context_length": 0,
+                       "supports_tools": None}]
+        multi._run_live(adapter, entry, pstate, discovered, now, None,
+                        {"remaining": 3})
+        self.assertEqual(entry["verification_status"], "catalog_listed")
+        self.assertEqual(adapter.chat_calls, 0)  # no identity burn on auth

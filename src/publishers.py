@@ -1274,6 +1274,18 @@ def audit_catalog(out: dict) -> list[str]:
                 f"{pid}: provider stamp {p_outcome} at {p_at} is a "
                 f"failure contradicted by ok evidence "
                 f"at {p_ok_at}")
+        # live_probed means models answered real probes; a provider
+        # with published models but zero ok evidence anywhere is a
+        # catalog listing wearing a live badge (Cerebras/Dahl
+        # owner-key wave, 2026-12-23).
+        if provider.get("verification_status") == "live_probed" \
+                and provider.get("models") and not any(
+                    (m.get("probe_ok") or 0) > 0
+                    or m.get("last_probe_outcome") == "ok"
+                    or m.get("last_verified")
+                    for m in provider["models"]):
+            problems.append(
+                f"{pid}: live_probed with no ok probe evidence")
         model_ids: set = set()
         _siblings = canonical_siblings(provider.get("models", []))
         for m in provider.get("models", []):
@@ -1599,7 +1611,18 @@ def write_catalog(catalog: dict, affiliates: dict) -> None:
             "has_affiliate": merged != original,
             "category": provider.get("category", config.CATEGORY_LLM_API),
             "wire_format": provider.get("wire_format", "openai_compat"),
-            "verification_status": provider.get("verification_status", "catalog_listed"),
+            # Repair: live_probed with published models but zero ok
+            # probe evidence is a catalog listing (Cerebras/Dahl
+            # owner-key wave, 2026-12-23); audit rejects the shape.
+            "verification_status": (
+                "catalog_listed"
+                if provider.get("verification_status") == "live_probed"
+                and models and not any(
+                    (m.get("probe_ok") or 0) > 0
+                    or m.get("last_probe_outcome") == "ok"
+                    or m.get("last_verified") for m in models)
+                else provider.get("verification_status",
+                                  "catalog_listed")),
             # Must round-trip: run_adapters loads previous entries from the
             # written catalog, so stripping this would re-stamp every sweep
             # and staleness could never trigger.

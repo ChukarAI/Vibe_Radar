@@ -726,9 +726,25 @@ def _run_live(adapter, entry: dict, pstate: dict, discovered: list[dict],
 
     entry["models"] = sorted(existing.values(), key=lambda m: m["id"])
 
+    # live_probed means models answered real probes (README contract).
+    # A provider whose models were carried from a catalog-only era and
+    # have never answered (Cerebras 402 payment-required, Dahl invalid
+    # key, 2026-12-23) stays catalog_listed until one probe succeeds;
+    # the auth stamp still shows why. Zero-model providers keep
+    # live_probed (their stamp carries the gate reason).
+    if entry["models"] and not any(
+            (m.get("probe_ok") or 0) > 0
+            or m.get("last_probe_outcome") == "ok"
+            or m.get("last_verified")
+            for m in entry["models"]):
+        entry["verification_status"] = "catalog_listed"
+
     # 4) Identity Phase 2 (Tier B/C gateways only): onboarding + weekly,
     #    early on a Phase-1 anomaly, hard-capped across all gateways.
-    if spec.trust_tier in ("B", "C"):
+    if spec.trust_tier in ("B", "C") and not auth_hold:
+        # Auth-held provider: identity canaries would only burn the
+        # shared budget on the same credential failure (Dahl burned
+        # 9 calls on an invalid key, 2026-12-23).
         candidates = []
         for model_entry in entry["models"]:
             checked = model_entry.get("identity_checked_at")
