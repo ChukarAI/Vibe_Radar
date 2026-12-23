@@ -352,6 +352,7 @@
     "tg:bynara_ai:234": 1797752848,
     "tg:bynara_ai:235": 1797793213,
     "tg:bynara_ai:236": 1797828832,
+    "tg:bynara_ai:237": 1798012341,
     "tg:deepseek_ai:100": 1797644960,
     "tg:deepseek_ai:101": 1797644960,
     "tg:deepseek_ai:102": 1797636798,
@@ -427,9 +428,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1798008706,
+      "last_promo_at": 1798012346,
       "pending": [],
-      "promo_cursor": 52,
+      "promo_cursor": 56,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -459,7 +460,7 @@
     },
     "cerebras": {
       "auth_holds": {
-        "inkling-2-small": 1
+        "inkling-2-small": 2
       },
       "baseline_done": true,
       "canary_cursor": 0,
@@ -499,7 +500,7 @@
     },
     "dahl": {
       "auth_holds": {
-        "deepseek-ai/DeepSeek-V4-Flash-0731": 1
+        "deepseek-ai/DeepSeek-V4-Flash-0731": 2
       },
       "baseline_done": true,
       "canary_cursor": 0,
