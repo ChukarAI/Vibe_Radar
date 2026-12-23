@@ -107,17 +107,14 @@ jobs:
                         f"task={r.get('task_type')} domain={r.get('domain')} "
                         f"status={r.get('status')} ctx={r.get('context_window')} "
                         f"mods={r.get('modalities')} api={r.get('api_supported')}")
-          chat = [r["id"] for r in rows(payload) if isinstance(r, dict)
-                  and isinstance(r.get("id"), str)
-                  and "seed" in r["id"] and "seedance" not in r["id"]
-                  and "seedream" not in r["id"]]
-          if chat:
+          chat = ["seed-2-0-mini-260428", "deepseek-v4-1-flash-261214"]
+          for chat_model in chat:
               status, payload = call("POST",
                   "https://ark.ap-southeast.bytepluses.com/api/v3/chat/completions",
-                  key, {"model": chat[0], "max_tokens": 5,
+                  key, {"model": chat_model, "max_tokens": 5,
                         "messages": [{"role": "user", "content": "ping"}]})
               echoed = payload.get("model") if isinstance(payload, dict) else None
-              print(f"RESULT byteplus ping model={chat[0]} status={status} "
+              print(f"RESULT byteplus ping model={chat_model} status={status} "
                     f"echoed={echoed} err={err(payload)}")
 
           key = os.environ.get("EXPERIENTIALLABS_API_KEY", "")
