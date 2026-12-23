@@ -174,6 +174,7 @@ DOMAIN_ALLOWLIST = [
     "byteplus.com",
     "bytepluses.com",
     "experientiallabs.ai",
+    "apmix.ai",
     "github.com",
     "reddit.com",
     "news.ycombinator.com",
@@ -265,6 +266,7 @@ TRUST_TIERS = {
     # Owner-key wave 2026-12-23
     "byteplus": "A",
     "experientiallabs": "B",
+    "apmix": "B",
 }
 
 # Additive category on catalog/directory/feed items. The first category is

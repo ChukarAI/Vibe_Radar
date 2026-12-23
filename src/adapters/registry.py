@@ -38,7 +38,7 @@ from .wave2 import (
     SiliconFlowAdapter,
 )
 from .wave3 import GeminiAdapter, SeaLionAdapter, TyphoonAdapter
-from .wave4 import AimlApiAdapter, EmperoAdapter
+from .wave4 import AimlApiAdapter, ApmixAdapter, EmperoAdapter
 
 
 def build_adapters() -> list:
@@ -83,4 +83,6 @@ def build_adapters() -> list:
         # Owner-key wave 2026-12-23: catalog-listed offers
         BytePlusAdapter(),
         ExperientialLabsAdapter(),
+        # APMix re-probe 2026-12-23: one-time grant, credits_only
+        ApmixAdapter(),
     ]

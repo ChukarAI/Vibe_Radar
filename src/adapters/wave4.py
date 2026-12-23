@@ -120,3 +120,65 @@ class AimlApiAdapter(OpenAICompatAdapter):
 
     def discover(self) -> list[dict]:
         return self.discover_fixed(self.FIXED)
+
+
+class ApmixAdapter(OpenAICompatAdapter):
+    """APMix (apmix.ai): one-time free-token grant, credits_only.
+
+    Rejected 2026-12-23 morning (keyed /models answered 200 with zero
+    rows, grant terms unstated, substitution reports). Same day the
+    provider activated hy4-flash-free on the owner's account and the
+    re-probe with the existing key proved it: /v1/models lists exactly
+    one row (hy4-flash-free, owned_by hunyuan, context_window 1024000,
+    multiplier 0.1, plan free), chat ping 200 with exact echoed model
+    and zero credit charged, and a needle inside a 25,285-token prompt
+    was retrieved with the exact echo. Docs state every new account
+    gets 5M free weighted tokens, no daily limit, no expiry, no card;
+    hy4-flash-free counts 0.1x per token, so the grant buys ~50M
+    tokens on this model. That is a one-time grant, not a recurring
+    free tier: access_section stays credits_only. Marker is the
+    provider-stated plan == "free" row field, never the id suffix
+    alone, so a paid-plan account listing more models cannot leak
+    paid rows into the catalog. Gateway routing -> Tier B identity
+    checks stay on (substitution reports are why this was rejected
+    first); suspect means demote + badge, never auto-delete. Docs
+    state image input and tool calling supported for this model; the
+    /models row states neither, so vision stays unstated here and
+    tools are measured by the probe instead of claimed."""
+
+    @staticmethod
+    def _is_free(raw: dict) -> bool:
+        return raw.get("plan") == "free"
+
+    def __init__(self):
+        spec = ProviderSpec(
+            provider_id="apmix", name="APMix",
+            base_url="https://api.apmix.ai/v1",
+            claim_url="https://apmix.ai/pricing",
+            access_section="credits_only",
+            requires_key=True,  # calling needs an account key
+            key_env="APMIX_API_KEY",
+            default_billing={"offer_type": "free_credits",
+                             "requires_card": False,
+                             "requires_deposit": False},
+            default_limits={
+                "limit_basis": "tokens", "grant_tokens_total": 5000000,
+                "limit_source": "docs",
+                "limit_note": "one-time 5M free weighted tokens per new "
+                              "account, no expiry, no card; this model "
+                              "counts 0.1x per token (~50M tokens); "
+                              "no recurring free tier",
+            },
+            default_tiers=[{
+                "condition": "One-time 5M free weighted tokens "
+                             "(new accounts, no card, no expiry)",
+                "credits_usd": None, "rpm": None, "rpd": None,
+                "notes": None,
+            }],
+        )
+        super().__init__(
+            spec,
+            "https://api.apmix.ai/v1/models",
+            "https://api.apmix.ai/v1/chat/completions",
+            self._is_free,
+        )
