@@ -684,14 +684,38 @@ def daily_free_chain(provider_models: list[dict]) -> list[str]:
     the chain when a concrete same-vendor sibling of its stem is
     present. An alias with no concrete sibling is the only route to
     that family and stays.
+
+    Order is the fallback walk order, so it ranks by evidence, not by
+    the alphabetical provider_models order it used to inherit (live
+    2026-12-23: the 1.7B lfm-3 headed the chain and the 550B
+    nemotron-3-ultra sat third, purely because "liquid" < "nvidia").
+    Proven quality first (quality_score desc); a model with no
+    benchmark row ranks behind every proven one, never ahead on a
+    guess. Ties and the unproven tail break by success_rate desc,
+    then latency_p50_ms asc; unmeasured values rank last within
+    their group. The sort is stable, so fully-unmeasured models keep
+    provider_models order and the chain stays deterministic.
     """
     def parts(model_id: str) -> tuple[str, str]:
         vendor, _, model = model_id.lstrip("~").partition("/")
         return vendor, model.removesuffix(":free")
 
+    def rank(m: dict) -> tuple:
+        quality = m.get("quality_score")
+        success = m.get("success_rate")
+        latency = m.get("latency_p50_ms")
+        return (
+            quality is None,
+            -quality if isinstance(quality, (int, float)) else 0,
+            success is None,
+            -success if isinstance(success, (int, float)) else 0,
+            latency is None,
+            latency if isinstance(latency, (int, float)) else 0,
+        )
+
     concrete = [parts(m["id"]) for m in provider_models
                 if not is_alias_id(m.get("id") or "")]
-    chain = []
+    kept = []
     for m in provider_models:
         model_id = m["id"]
         if is_alias_id(model_id):
@@ -701,8 +725,9 @@ def daily_free_chain(provider_models: list[dict]) -> list[str]:
                     v == vendor and (c == stem or c.startswith(stem + "-"))
                     for v, c in concrete):
                 continue
-        chain.append(f"openrouter/{model_id}")
-    return chain
+        kept.append(m)
+    kept.sort(key=rank)
+    return [f"openrouter/{m['id']}" for m in kept]
 
 
 def public_base_url(url) -> str:

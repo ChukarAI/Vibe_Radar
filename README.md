@@ -178,6 +178,9 @@ Top level: `generated_at`, `updated_at`, `provider_models[]`,
   concrete same-vendor sibling (`z-ai/glm-5.3:free`) is already in the chain,
   so a fallback walk never tries the same underlying model twice. The alias
   itself stays in `provider_models` / `providers_catalog` as a real route.
+  Order is the walk order: proven `quality_score` descending first, models
+  with no benchmark row behind every proven one, ties and the unproven tail
+  by `success_rate` descending then `latency_p50_ms` ascending.
 
 Model entries (in `provider_models`, `providers_catalog[].models`, and
 `keyless_endpoints[].models`, as applicable) carry:

@@ -275,7 +275,12 @@ class TestCatalogSchema(unittest.TestCase):
 
         self.assertIn("updated_at", out)
         self.assertIn("providers", out)
-        self.assertEqual(out["daily_free_chain"][0], "openrouter/a/b:free")
+        # Chain order is the fallback walk order (2026-12-23): proven
+        # quality first, so nemotron-3.5-super-vl heads it and the
+        # unproven a/b no longer leads on alphabetical order.
+        self.assertEqual(out["daily_free_chain"][0],
+                         "openrouter/nvidia/nemotron-3.5-super-vl:free")
+        self.assertIn("openrouter/a/b:free", out["daily_free_chain"])
         self.assertTrue(all(mid.startswith("openrouter/") for mid in out["daily_free_chain"]))
         self.assertNotIn("a/b:free", out["daily_free_chain"])
         self.assertEqual(len(out["daily_free_chain"]), len(provider_models))
