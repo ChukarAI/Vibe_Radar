@@ -1,5 +1,5 @@
 {
-  "updated_at": 1797990956,
+  "updated_at": 1798001466,
   "deals": [
     {
       "key": "particle-ai:particle-1",
@@ -105,7 +105,7 @@
       "claim_url": "https://openrouter.ai/nvidia/nemotron-3-ultra-550b-a55b:free",
       "direct_url": "https://openrouter.ai/nvidia/nemotron-3-ultra-550b-a55b:free",
       "has_affiliate": false,
-      "summary": "NVIDIA: Nemotron 3 Ultra (free) is now free on OpenRouter (1,000,000 ctx, tools: no).",
+      "summary": "NVIDIA: Nemotron 3 Ultra (free) is now free on OpenRouter (1,000,000 ctx, tools: yes).",
       "status": "active",
       "added_at": 1797904345,
       "expired_at": null,
@@ -137,8 +137,8 @@
       },
       "category": "llm_api",
       "context_length": 1000000,
-      "supports_tools": false,
-      "social_post": "FREE on OpenRouter: nvidia/nemotron-3-ultra-550b-a55b:free - 1,000,000 context, tool calling not supported. https://openrouter.ai/nvidia/nemotron-3-ultra-550b-a55b:free",
+      "supports_tools": true,
+      "social_post": "FREE on OpenRouter: nvidia/nemotron-3-ultra-550b-a55b:free - 1,000,000 context, tool calling supported. https://openrouter.ai/nvidia/nemotron-3-ultra-550b-a55b:free",
       "source": "openrouter",
       "valid_until": null
     },
