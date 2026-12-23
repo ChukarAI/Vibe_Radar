@@ -168,6 +168,10 @@
     "hn:51022559": 1798033906,
     "hn:51022626": 1798033906,
     "hn:51022786": 1798033906,
+    "hn:51023443": 1798038885,
+    "hn:51024018": 1798038885,
+    "hn:51024113": 1798038885,
+    "hn:51024123": 1798038885,
     "rss:cloudflare:https://blog.cloudflare.com/1111-withdrawal-from-belgium/": 1797646388,
     "rss:cloudflare:https://blog.cloudflare.com/ai-discovery/": 1797649568,
     "rss:cloudflare:https://blog.cloudflare.com/autonomous-waf/": 1797979961,
@@ -425,6 +429,18 @@
       "snapshot_taken": false,
       "strikes": {}
     },
+    "apmix": {
+      "auth_holds": {},
+      "baseline_done": true,
+      "canary_cursor": 0,
+      "dead": {},
+      "last_canary_at": 0,
+      "last_promo_at": 0,
+      "pending": [],
+      "promo_cursor": 0,
+      "snapshot_taken": true,
+      "strikes": {}
+    },
     "atria": {
       "auth_holds": {},
       "baseline_done": false,
@@ -443,9 +459,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1798033909,
+      "last_promo_at": 1798038889,
       "pending": [],
-      "promo_cursor": 68,
+      "promo_cursor": 72,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -589,8 +605,8 @@
       "snapshot_taken": true,
       "strikes": {
         "glm-4-7-flash:free": [
-          1,
-          1798033909
+          2,
+          1798038889
         ],
         "nemotron-3-ultra-550b-a55b:free": [
           3,
@@ -649,14 +665,32 @@
       "canary_cursor": 0,
       "dead": {
         "gpt-6-luna-free": 1797987183,
+        "grok-imagine-video": 1798038889,
         "mistral-5-0-nano": 1797987183
       },
       "last_canary_at": 0,
       "last_promo_at": 0,
-      "pending": [],
+      "pending": [
+        "kling-4.0-1080p",
+        "seedance-2.5",
+        "veo-3.1"
+      ],
       "promo_cursor": 0,
       "snapshot_taken": true,
-      "strikes": {}
+      "strikes": {
+        "kling-4.0-1080p": [
+          1,
+          1798038889
+        ],
+        "seedance-2.5": [
+          1,
+          1798038889
+        ],
+        "veo-3.1": [
+          1,
+          1798038889
+        ]
+      }
     },
     "novita": {
       "auth_holds": {},
@@ -866,7 +900,5 @@
       }
     }
   },
-  "strikes": {
-    "~z-ai/glm-latest:free": 2
-  }
+  "strikes": {}
 }
