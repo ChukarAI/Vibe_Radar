@@ -201,7 +201,8 @@ def _repair_feed_stated(deals: list[dict],
 def audit_feed(deals: list[dict],
                active_routable_ids: set | None = None,
                now: int | None = None,
-               active_models: dict | None = None) -> list[str]:
+               active_models: dict | None = None,
+               active_credit_deals: dict | None = None) -> list[str]:
     """Hard invariants of the published feed; [] means publishable."""
     problems: list[str] = []
     now = int(time.time()) if now is None else now
@@ -250,6 +251,42 @@ def audit_feed(deals: list[dict],
                     f"feed {deal.get('key')}: "
                     f"limits.limit_source={deal_source!r} sources an "
                     f"empty limits record")
+        # supports_tools is a stated claim: bool or null (unstated),
+        # never a coerced False for "provider does not say" (live
+        # 2026-12-23: the BytePlus provider-level credits deal
+        # published supports_tools=False while all 17 granted models
+        # state null, and context_length=1048576 while 5 of the 17
+        # state 262144 — the deal copied granted[0]).
+        tools_value = deal.get("supports_tools")
+        if tools_value is not None and not isinstance(tools_value, bool):
+            problems.append(
+                f"feed {deal.get('key')}: supports_tools "
+                f"{tools_value!r} is not a bool or null")
+        context_value = deal.get("context_length")
+        if context_value is not None and (
+                isinstance(context_value, bool)
+                or not isinstance(context_value, int)
+                or context_value < 0):
+            problems.append(
+                f"feed {deal.get('key')}: context_length "
+                f"{context_value!r} is not a non-negative int or null")
+        # An active provider-level credits deal mirrors the uniform
+        # stated tools/context of its granted models (see
+        # credit_offer_deals); a copied first-model claim must not
+        # publish beside the catalog it was synthesized from.
+        credit = (active_credit_deals or {}).get(deal.get("key") or "")
+        if credit and deal.get("status") == "active":
+            if deal.get("supports_tools") is not credit.get(
+                    "supports_tools"):
+                problems.append(
+                    f"feed {deal.get('key')}: active credits deal "
+                    f"supports_tools={deal.get('supports_tools')!r} "
+                    f"!= uniform granted {credit.get('supports_tools')!r}")
+            if deal.get("context_length") != credit.get("context_length"):
+                problems.append(
+                    f"feed {deal.get('key')}: active credits deal "
+                    f"context_length={deal.get('context_length')!r} "
+                    f"!= uniform granted {credit.get('context_length')!r}")
         if not (deal.get("routable") and deal.get("openrouter_id")):
             continue
         if (active_routable_ids is not None
@@ -328,7 +365,11 @@ def _deal_record(deal: dict, affiliates: dict) -> dict:
         "routable": bool(deal.get("routable")),
         "openrouter_id": deal.get("openrouter_id", ""),
         "context_length": deal.get("context_length", 0),
-        "supports_tools": bool(deal.get("supports_tools", False)),
+        # Unstated stays null; bool(None) published a false
+        # "tools: no" claim for providers that state nothing.
+        "supports_tools": (deal.get("supports_tools")
+                           if isinstance(deal.get("supports_tools"), bool)
+                           else None),
         "claim_url": url,
         "direct_url": direct_url,
         "has_affiliate": url != direct_url,
@@ -1840,6 +1881,20 @@ def credit_offer_deals(catalog: dict) -> list[dict]:
             f"{len(granted)} model(s) ({shown}), {proof}."
             + (f" {note}" if note else ""))
         claim = provider.get("claim_url", "")
+        # Provider-level stated fields only when every granted model
+        # states the same value: copying granted[0] published
+        # BytePlus supports_tools=False (all 17 state null) and
+        # context_length=1048576 (5 of 17 state 262144) on
+        # 2026-12-23. Mixed or unstated publishes 0 / null.
+        contexts = {m.get("context_length") for m in granted}
+        only_context = contexts.pop() if len(contexts) == 1 else None
+        context_length = (only_context
+                          if isinstance(only_context, int)
+                          and not isinstance(only_context, bool)
+                          and only_context > 0 else 0)
+        tools_values = {m.get("supports_tools") for m in granted}
+        only_tools = tools_values.pop() if len(tools_values) == 1 else None
+        supports_tools = only_tools if isinstance(only_tools, bool) else None
         deals.append({
             "provider": provider["provider_id"],
             "model_id": ids[0] if len(ids) == 1 else "",
@@ -1847,8 +1902,8 @@ def credit_offer_deals(catalog: dict) -> list[dict]:
             "deal_type": "credits",
             "routable": False,
             "openrouter_id": "",
-            "context_length": granted[0].get("context_length", 0),
-            "supports_tools": bool(granted[0].get("supports_tools")),
+            "context_length": context_length,
+            "supports_tools": supports_tools,
             "claim_url": claim,
             "summary": summary,
             "social_post": (
@@ -2006,8 +2061,12 @@ def update_feed(new_deals: list[dict], expired_entries: list[dict],
     _repair_feed_limits(deals)
     _repair_feed_billing(deals)
     _repair_feed_stated(deals, active_routable_models)
-    problems = audit_feed(deals, active_routable_ids,
-                          active_models=active_routable_models)
+    problems = audit_feed(
+        deals, active_routable_ids,
+        active_models=active_routable_models,
+        active_credit_deals={
+            entity_key(d): d for d in new_deals
+            if d.get("source") == "catalog_credit_offer"})
     if problems:
         raise ValueError(
             "feed audit failed, keeping last good feed: "
@@ -2036,7 +2095,9 @@ def _telegram_card(deal: dict) -> str:
         meta = []
         if deal.get("context_length"):
             meta.append(f"ctx {deal['context_length']:,}")
-        meta.append("tools: yes" if deal.get("supports_tools") else "tools: no")
+        if isinstance(deal.get("supports_tools"), bool):
+            meta.append("tools: yes" if deal["supports_tools"]
+                        else "tools: no")
         lines.append(f"<code>{html.escape(deal['openrouter_id'])}</code> ({', '.join(meta)})")
     facts = billing_highlights(deal.get("billing"), deal.get("tiers")) + limits_highlights(deal.get("limits"))
     if facts:

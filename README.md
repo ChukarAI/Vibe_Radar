@@ -277,6 +277,10 @@ their own reported limits and billing. An active routable deal's
 clause) mirror its live `provider_models` entry, so a probe flipping
 tool support after announcement never leaves the feed claiming the
 old value; expired deals keep their announcement-time claim.
+A provider-level credits deal claims `context_length` /
+`supports_tools` only when every granted model states the same
+value; mixed or unstated publishes `0` / `null` (unstated tools is
+never coerced to `false`).
 
 ### `state/seen.json`
 
