@@ -50,9 +50,11 @@ def _supports_vision(raw: dict):
     for key in ("input_modalities", "modalities"):
         value = raw.get(key)
         # Kenari/LLM7 state modalities as {"input": [...], "output": [...]}
-        # (payload shape, sweep 50308549677).
+        # (payload shape, sweep 50308549677); BytePlus ModelArk uses
+        # {"input_modalities": [...], "output_modalities": [...]}
+        # (keyed /models shape, verified 2026-12-23).
         if isinstance(value, dict):
-            value = value.get("input")
+            value = value.get("input") or value.get("input_modalities")
         mods = _modalities(value)
         if mods:
             return "image" in mods
@@ -247,10 +249,16 @@ class OpenAICompatAdapter(BaseAdapter):
     # -- discovery ---------------------------------------------------------
     def fetch_models_payload(self):
         """GET the models list with key rotation on auth. -> list[dict]"""
-        attempts = max(1, len(self.keys)) if self.spec.requires_key else 1
+        attempts = max(1, len(self.keys)) if self.spec.requires_key else 2
         for _ in range(attempts):
             status, payload = self.get_json(self.models_url, key=self.key)
             if status in (401, 402, 403) and self.rotate_key():
+                continue
+            if status in (401, 403) and not self.spec.requires_key \
+                    and self.key:
+                # Invalid optional key on a keyless provider: retry
+                # anonymous instead of reporting discovery failure.
+                self.reject_key()
                 continue
             if status != 200:
                 log.info("%s: models fetch -> %s", self.spec.provider_id, status)
@@ -371,7 +379,7 @@ class OpenAICompatAdapter(BaseAdapter):
     def probe(self, model_id: str) -> dict:
         result = empty_probe()
         self._pace()
-        attempts = max(1, len(self.keys)) if self.spec.requires_key else 1
+        attempts = max(1, len(self.keys)) if self.spec.requires_key else 2
         status = payload = None
         for _ in range(attempts):
             status, payload, latency, headers = self.post_chat(
@@ -389,6 +397,13 @@ class OpenAICompatAdapter(BaseAdapter):
             outcome = payload_outcome(status, payload)
             result["outcome"] = outcome
             if outcome == "auth" and self.rotate_key():
+                continue
+            if outcome == "auth" and not self.spec.requires_key \
+                    and self.key:
+                # Invalid optional key on a keyless provider (LLM7
+                # 2026-12-23): the anonymous route is the published
+                # truth, so retry keyless before stamping auth.
+                self.reject_key()
                 continue
             break
         if result["outcome"] != "ok":
@@ -434,17 +449,21 @@ class OpenAICompatAdapter(BaseAdapter):
 
         Returns (outcome, text, prompt_tokens, echoed_model).
         """
+        body = {
+            "model": model_id,
+            "max_tokens": max_tokens,
+            "messages": [{"role": "user", "content": prompt}],
+        }
         status, payload, _latency, _headers = self.post_chat(
-            self.chat_url,
-            self.key,
-            {
-                "model": model_id,
-                "max_tokens": max_tokens,
-                "messages": [{"role": "user", "content": prompt}],
-            },
-            timeout=config.PROBE_TIMEOUT,
+            self.chat_url, self.key, body, timeout=config.PROBE_TIMEOUT,
         )
         outcome = payload_outcome(status, payload)
+        if outcome == "auth" and not self.spec.requires_key and self.key:
+            self.reject_key()
+            status, payload, _latency, _headers = self.post_chat(
+                self.chat_url, None, body, timeout=config.PROBE_TIMEOUT,
+            )
+            outcome = payload_outcome(status, payload)
         text, tokens, echoed = "", None, None
         if isinstance(payload, dict):
             echoed = payload.get("model") if isinstance(payload.get("model"), str) else None

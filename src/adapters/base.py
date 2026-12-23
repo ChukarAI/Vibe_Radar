@@ -220,6 +220,12 @@ class BaseAdapter:
         raw = config.env(spec.key_env) if spec.key_env else ""
         self.keys = config.parse_api_keys(raw)
         self._key_idx = 0
+        # A keyless provider (requires_key=False) whose optional key is
+        # rejected must fall back to anonymous calls instead of
+        # auth-holding the whole provider (LLM7, 2026-12-23: a newly
+        # added LLM7_API_KEY was invalid, and the keyed probe 401
+        # stamped auth on a model that answers keyless).
+        self.key_rejected = False
         self.extras = {name: config.env(name) for name in spec.extra_env}
         if spec.keyless_fallback and not self.keys:
             # Zero-spend today: sync the public catalog as an Offer until
@@ -308,9 +314,21 @@ class BaseAdapter:
             return True
         return False
 
+    def reject_key(self) -> None:
+        """Stop sending the configured key for the rest of this run.
+
+        Only for keyless providers: an invalid optional key must never
+        make a working anonymous endpoint look auth-gated."""
+        if not self.key_rejected:
+            self.key_rejected = True
+            log.warning(
+                "%s: configured key rejected; falling back to keyless",
+                self.spec.provider_id,
+            )
+
     @property
     def key(self) -> str | None:
-        if self.keys:
+        if self.keys and not self.key_rejected:
             return self.keys[self._key_idx]
         return None
 

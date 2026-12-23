@@ -171,6 +171,9 @@ DOMAIN_ALLOWLIST = [
     "aimlapi.com",
     "tokenra.io",
     "dahl.global",
+    "byteplus.com",
+    "bytepluses.com",
+    "experientiallabs.ai",
     "github.com",
     "reddit.com",
     "news.ycombinator.com",
@@ -259,6 +262,9 @@ TRUST_TIERS = {
     # Wave 4 (screenshot checks 2026-12-21): gateways, proving
     "empero": "B",
     "aimlapi": "B",
+    # Owner-key wave 2026-12-23
+    "byteplus": "A",
+    "experientiallabs": "B",
 }
 
 # Additive category on catalog/directory/feed items. The first category is

@@ -5,8 +5,10 @@ keys are unset simply report configured() == False and are skipped.
 """
 from .offers import (
     AiHubMixAdapter,
+    BytePlusAdapter,
     CerebrasAdapter,
     DahlAdapter,
+    ExperientialLabsAdapter,
     OllamaOfferAdapter,
     SambaNovaOfferAdapter,
     TokenRaAdapter,
@@ -78,4 +80,7 @@ def build_adapters() -> list:
         DahlAdapter(),
         SambaNovaOfferAdapter(),
         OllamaOfferAdapter(),
+        # Owner-key wave 2026-12-23: catalog-listed offers
+        BytePlusAdapter(),
+        ExperientialLabsAdapter(),
     ]
