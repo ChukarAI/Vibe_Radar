@@ -747,9 +747,20 @@ def _keyless_endpoint_health(endpoint: dict, models: list,
     if not isinstance(verified, int) or isinstance(verified, bool) \
             or verified <= 0:
         verified = None
-    if not models:
+    if ok_at is not None:
+        # last_verified means "a model last actually worked", which
+        # is exactly the last ok probe. The adapter emit path
+        # re-stamped it to sweep time whenever models were published
+        # (live 2026-12-24: LLM7 last_verified 12.0h after its last
+        # ok probe, models reverify on a 24h cadence so most sweeps
+        # probe nothing) — same class as the Pollinations check_url
+        # stamp fixed 2026-12-22, still live on adapter endpoints.
         verified = ok_at
-    elif ok_at is None and outcome not in (None, "ok") \
+    elif not models or at is None:
+        # Down tombstone, or a stamp with no probe evidence at all:
+        # nothing on record ever worked, so nothing is verified.
+        verified = ok_at
+    elif outcome not in (None, "ok") \
             and verified is not None and at is not None \
             and verified >= at:
         # Models published only inside strike grace after a failed
@@ -1446,6 +1457,18 @@ def audit_catalog(out: dict) -> list[str]:
                 f"keyless/{endpoint.get('name')}: down endpoint "
                 f"last_verified={e_verified!r} != last ok probe "
                 f"{e_ok_at!r}")
+        if isinstance(e_ok_at, int) and e_verified != e_ok_at:
+            # Live too, not only down: last_verified is the last ok
+            # probe by definition; a fresher stamp claims a success
+            # no probe recorded (LLM7 +12.0h, 2026-12-24).
+            problems.append(
+                f"keyless/{endpoint.get('name')}: last_verified="
+                f"{e_verified!r} != last ok probe {e_ok_at!r}")
+        if e_ok_at is None and e_at is None \
+                and isinstance(e_verified, int):
+            problems.append(
+                f"keyless/{endpoint.get('name')}: last_verified="
+                f"{e_verified!r} with no probe evidence")
         for m in endpoint.get("models", []):
             check_model(f"keyless/{endpoint.get('name')}/{m.get('id')}",
                         m, "truly_free")

@@ -90,7 +90,7 @@ class TestKeylessEndpointStatus(unittest.TestCase):
         self.assertEqual(live["last_probe_at"], 940)
         self.assertEqual(live["last_probe_outcome"], "ok")
         self.assertEqual(live["last_probe_ok_at"], 940)
-        self.assertEqual(live["last_verified"], 950)
+        self.assertEqual(live["last_verified"], 940)  # last ok probe, not sweep stamp
 
     def test_audit_rejects_old_shape(self):
         out = self._write(_catalog())

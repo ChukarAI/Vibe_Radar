@@ -1161,6 +1161,15 @@ def _emit_keyless_endpoint(catalog: dict, spec, entry: dict, now: int) -> None:
                 log.info("%s: keyless endpoint models cleared", spec.provider_id)
         return
     ids = [m["id"] for m in entry["models"]]
+    # last_verified = when a model last actually worked (newest own
+    # ok evidence), never sweep time: models reverify on a 24h
+    # cadence, so stamping now claimed a fresh success on sweeps
+    # that probed nothing (LLM7 +12.0h, 2026-12-24). Publish-time
+    # repair in publishers clamps persisted stamps the same way.
+    evidence = [t for t in [entry.get("last_probe_ok_at")] + [
+        m.get("last_verified") for m in entry["models"]]
+        if isinstance(t, int) and not isinstance(t, bool) and t > 0]
+    last_verified = max(evidence) if evidence else None
     for endpoint in endpoints:
         if endpoint.get("name") == spec.keyless_name:
             endpoint["models"] = ids
@@ -1168,7 +1177,7 @@ def _emit_keyless_endpoint(catalog: dict, spec, entry: dict, now: int) -> None:
             # Provider scope for publish-time enrichment: model ids
             # repeat across providers, evidence must not cross over.
             endpoint["provider_id"] = spec.provider_id
-            endpoint["last_verified"] = now
+            endpoint["last_verified"] = last_verified
             return
     endpoints.append({
         "name": spec.keyless_name,
@@ -1179,7 +1188,7 @@ def _emit_keyless_endpoint(catalog: dict, spec, entry: dict, now: int) -> None:
         "models": ids,
         "notes": f"Keyless free models via {spec.name}; an optional API key raises limits.",
         "added_at": now,
-        "last_verified": now,
+        "last_verified": last_verified,
     })
 
 
