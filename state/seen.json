@@ -486,29 +486,23 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1798111743,
+      "last_promo_at": 1798120152,
       "pending": [],
-      "promo_cursor": 44,
+      "promo_cursor": 48,
       "snapshot_taken": false,
       "strikes": {}
     },
     "bazaarlink": {
       "auth_holds": {},
-      "baseline_done": false,
+      "baseline_done": true,
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
       "last_promo_at": 0,
-      "pending": [
-        "glyph-cluster"
-      ],
+      "pending": [],
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {
-        "glyph-cluster": [
-          1,
-          1798111743
-        ],
         "stealth/glyph-cluster:free": [
           2,
           1798105078
@@ -706,6 +700,7 @@
       "baseline_done": true,
       "canary_cursor": 0,
       "dead": {
+        "gemini-omni-flash-1.2": 1798120152,
         "gpt-6-luna-free": 1797987183,
         "grok-imagine-video": 1798038889,
         "kling-4.0-1080p": 1798041076,
@@ -717,6 +712,7 @@
       "last_canary_at": 0,
       "last_promo_at": 0,
       "pending": [
+        "magi-2",
         "muse-video-2",
         "seedance-2.6",
         "seedance-2.6-flash"
@@ -728,21 +724,25 @@
           1,
           1798038889
         ],
-        "muse-video-2": [
+        "magi-2": [
           1,
-          1798111743
+          1798120152
+        ],
+        "muse-video-2": [
+          2,
+          1798120152
         ],
         "seedance-2.5": [
           1,
           1798038889
         ],
         "seedance-2.6": [
-          2,
-          1798111743
+          3,
+          1798120152
         ],
         "seedance-2.6-flash": [
-          2,
-          1798111743
+          3,
+          1798120152
         ],
         "veo-3.1": [
           2,
