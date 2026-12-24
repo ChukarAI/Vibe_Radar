@@ -197,6 +197,9 @@
     "hn:51038456": 1798131162,
     "hn:51039208": 1798131163,
     "hn:51039215": 1798131162,
+    "hn:51039976": 1798135412,
+    "hn:51040177": 1798135411,
+    "hn:51040489": 1798135412,
     "rss:cloudflare:https://blog.cloudflare.com/1111-withdrawal-from-belgium/": 1797646388,
     "rss:cloudflare:https://blog.cloudflare.com/ai-discovery/": 1797649568,
     "rss:cloudflare:https://blog.cloudflare.com/autonomous-waf/": 1797979961,
@@ -477,8 +480,8 @@
       "snapshot_taken": true,
       "strikes": {
         "hy4-flash-free": [
-          1,
-          1798131165
+          2,
+          1798135414
         ]
       }
     },
@@ -500,9 +503,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1798131165,
+      "last_promo_at": 1798135414,
       "pending": [],
-      "promo_cursor": 52,
+      "promo_cursor": 56,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -658,10 +661,6 @@
           2,
           1798111743
         ],
-        "nemotron-3-nano-omni-30b-a3b-reasoning:free": [
-          1,
-          1798131165
-        ],
         "nemotron-3-ultra-550b-a55b:free": [
           3,
           1797786683
@@ -722,6 +721,7 @@
         "gpt-6-luna-free": 1797987183,
         "grok-imagine-video": 1798038889,
         "kling-v4": 1798131165,
+        "kling-v4-flash": 1798135414,
         "minimax-h3": 1798111743,
         "minimax-h3-hyper": 1798105078,
         "seedance-2.5": 1798044638,
@@ -730,9 +730,7 @@
       "last_canary_at": 0,
       "last_promo_at": 0,
       "pending": [
-        "kling-v4-flash",
         "magi-2",
-        "muse-video-2",
         "seedance-2.0-mini-turbo"
       ],
       "promo_cursor": 0,
@@ -747,16 +745,16 @@
           1798131165
         ],
         "magi-2": [
-          2,
-          1798131165
+          3,
+          1798135414
         ],
         "muse-video-2": [
           3,
           1798131165
         ],
         "seedance-2.0-mini-turbo": [
-          1,
-          1798131165
+          2,
+          1798135414
         ],
         "seedance-2.5": [
           1,
@@ -828,6 +826,10 @@
         "nvidia/nemotron-3.5-bolt-e4b": [
           3,
           1797742610
+        ],
+        "qwen/qwen4-35b-a3b": [
+          1,
+          1798135414
         ],
         "stepfun-ai/step-5-preview": [
           3,
@@ -985,6 +987,6 @@
     }
   },
   "strikes": {
-    "google/gemma-4-31b-it:free": 1
+    "google/gemma-4-31b-it:free": 2
   }
 }
