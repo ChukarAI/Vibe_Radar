@@ -377,7 +377,12 @@ def _deal_record(deal: dict, affiliates: dict) -> dict:
         "social_post": social,
         "source": deal.get("source", ""),
         "status": "active",
-        "added_at": now,
+        # A synthesized deal (credit offer) carries its first-seen
+        # time; anything else is announced now.
+        "added_at": (deal["added_at"]
+                     if isinstance(deal.get("added_at"), int)
+                     and not isinstance(deal.get("added_at"), bool)
+                     and deal["added_at"] > 0 else now),
         "expired_at": None,
         "valid_until": parse_valid_until(deal.get("valid_until")),
         "billing": _deal_billing(deal),
@@ -1987,6 +1992,16 @@ def credit_offer_deals(catalog: dict) -> list[dict]:
                 f"{grant:,} grant tokens{per_model}, {len(granted)} model(s), "
                 f"not a recurring free tier. {claim}"),
             "source": "catalog_credit_offer",
+            # First seen = when the granted models entered the catalog.
+            # This deal is re-synthesized every sweep, so stamping now
+            # reset added_at each run: the portal showed both live
+            # credit deals as just added forever and pinned them atop
+            # the feed sort (audit 2026-12-24).
+            "added_at": min(
+                (m["added_at"] for m in granted
+                 if isinstance(m.get("added_at"), int)
+                 and not isinstance(m.get("added_at"), bool)),
+                default=None),
             "billing": granted[0].get("billing"),
             "tiers": granted[0].get("tiers"),
             "limits": granted[0].get("limits"),
@@ -2076,6 +2091,22 @@ def update_feed(new_deals: list[dict], expired_entries: list[dict],
         record = _deal_record(deal, affiliates)
         existing = by_key.get(record["key"])
         if existing:
+            # Refreshing an active deal must never reset its age:
+            # credit-offer deals are re-synthesized every sweep, so
+            # update() stamped added_at=now each run and the portal
+            # showed them as just added forever (audit 2026-12-24).
+            # Keep the earliest first-seen time, which also heals a
+            # persisted reset value when the record carries the real
+            # one. A deal returning from expired is genuinely new.
+            if existing.get("status") == "active":
+                seen = [t for t in (existing.get("added_at"),
+                                    record.get("added_at"))
+                        if isinstance(t, int) and not isinstance(t, bool)
+                        and t > 0]
+                if seen:
+                    record["added_at"] = min(seen)
+            else:
+                record["added_at"] = now
             existing.update(record)
             existing.pop("reason", None)
         else:
@@ -2117,7 +2148,15 @@ def update_feed(new_deals: list[dict], expired_entries: list[dict],
             deal["reason"] = "promo_ended"
 
     live = active_routable_ids or set()
+    # Credit-offer deals refreshed this sweep are live offers, however
+    # old their first-seen added_at is; the 45-day rule only ages them
+    # out once the grant stops being synthesized (audit 2026-12-24).
+    refreshed_credit_keys = {
+        entity_key(d) for d in new_deals
+        if d.get("source") == "catalog_credit_offer"}
     for deal in deals:
+        if deal.get("key") in refreshed_credit_keys:
+            continue
         is_live_routable = bool(
             deal.get("routable") and deal.get("openrouter_id")
             and deal["openrouter_id"] in live)
