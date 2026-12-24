@@ -672,6 +672,55 @@ def _fold_identity_evidence(entry: dict, adapter, model_entry: dict,
     _stamp_provider_probe(entry, adapter, {"outcome": outcome}, now)
 
 
+def _identity_candidates(entry: dict, now: int) -> list:
+    """Models due a Phase 2 identity check this sweep.
+
+    Due-ness keys on the last conclusive Phase 2 run, never on
+    identity_checked_at: Phase 1 (echo match) re-stamps checked_at
+    on every ok reverify probe, so a regularly probed gateway model
+    was never stale and Phase 2 onboarding/weekly simply never ran
+    for it (live audit 2026-12-23: 28 of 34 live Tier B verified
+    models had identity_attempted_at null). A model with no
+    conclusive Phase 2 yet is due (onboarding), then weekly.
+    Suspects get a daily recheck, not every sweep: anomaly-first
+    ordering let one suspect eat the whole budget forever and
+    starve weekly checks (audit 2026-12-16). Same for attempts
+    that returned "unknown" — stamp and back off a day.
+    """
+    candidates = []
+    for model_entry in entry["models"]:
+        phase2_at = model_entry.get("identity_phase2_at")
+        stale = not isinstance(phase2_at, (int, float)) or \
+            now - int(phase2_at) >= config.IDENTITY_RECHECK_SECS
+        attempted = model_entry.get("identity_attempted_at")
+        recent_attempt = isinstance(attempted, (int, float)) \
+            and now - int(attempted) < 86400
+        anomaly = (model_entry.get("identity") == "suspect"
+                   and isinstance(phase2_at, (int, float))
+                   and now - int(phase2_at) >= 86400)
+        if (stale or anomaly) and not recent_attempt:
+            candidates.append(model_entry)
+    return candidates
+
+
+def _execute_identity(adapter, entry: dict, model_entry: dict,
+                      now: int) -> None:
+    """Run one due Phase 2 check and fold its evidence in."""
+    model_entry["identity_attempted_at"] = now
+    status, notes, evidence = identity_phase2(
+        adapter, model_entry["id"], model_entry.get("context_length", 0)
+    )
+    _fold_identity_evidence(entry, adapter, model_entry, evidence, now)
+    log.info("%s: identity %s status=%s attempts=%d ok=%d outcomes=%s",
+             entry.get("provider_id"), model_entry["id"], status,
+             evidence["attempts"], evidence["ok"], evidence["outcomes"])
+    if status in ("verified", "suspect"):
+        model_entry["identity"] = status
+        model_entry["identity_checked_at"] = now
+        model_entry["identity_phase2_at"] = now
+        model_entry["identity_notes"] = notes
+
+
 def _refresh_stated_from_discovery(model_entry: dict, discovered: dict) -> None:
     """Fresh provider-stated context/vision win; stated tools only fill
     a gap (a probe-measured tools verdict outranks the catalog claim).
@@ -864,54 +913,29 @@ def _run_live(adapter, entry: dict, pstate: dict, discovered: list[dict],
         # Auth-held provider: identity canaries would only burn the
         # shared budget on the same credential failure (Dahl burned
         # 9 calls on an invalid key, 2026-12-23).
-        candidates = []
-        for model_entry in entry["models"]:
-            # Due-ness keys on the last conclusive Phase 2 run, never
-            # on identity_checked_at: Phase 1 (echo match) re-stamps
-            # checked_at on every ok reverify probe, so a regularly
-            # probed gateway model was never stale and Phase 2
-            # onboarding/weekly simply never ran for it (live audit
-            # 2026-12-23: 28 of 34 live Tier B verified models had
-            # identity_attempted_at null). A model with no conclusive
-            # Phase 2 yet is due (onboarding), then weekly.
-            phase2_at = model_entry.get("identity_phase2_at")
-            stale = not isinstance(phase2_at, (int, float)) or \
-                now - int(phase2_at) >= config.IDENTITY_RECHECK_SECS
-            # Suspects get a daily recheck, not every sweep: anomaly-first
-            # ordering let one suspect eat the whole budget forever and
-            # starve weekly checks (audit 2026-12-16). Same for attempts
-            # that returned "unknown" — stamp and back off a day.
-            attempted = model_entry.get("identity_attempted_at")
-            recent_attempt = isinstance(attempted, (int, float)) and now - int(attempted) < 86400
-            anomaly = (model_entry.get("identity") == "suspect"
-                       and isinstance(phase2_at, (int, float))
-                       and now - int(phase2_at) >= 86400)
-            if (stale or anomaly) and not recent_attempt:
-                candidates.append(model_entry)
-        # Fair rotation: never-checked first, then oldest conclusive
-        # Phase 2, then oldest attempt; no suspect priority.
-        candidates.sort(key=lambda m: (
-            m.get("identity_phase2_at") or 0,
-            m.get("identity_attempted_at") or 0))
-        for model_entry in candidates:
-            if identity_budget["remaining"] <= 0 or over_deadline():
-                break
-            identity_budget["remaining"] -= 1
-            model_entry["identity_attempted_at"] = now
-            status, notes, evidence = identity_phase2(
-                adapter, model_entry["id"], model_entry.get("context_length", 0)
-            )
-            _fold_identity_evidence(entry, adapter, model_entry,
-                                    evidence, now)
-            log.info("%s: identity %s status=%s attempts=%d ok=%d "
-                     "outcomes=%s", pid, model_entry["id"], status,
-                     evidence["attempts"], evidence["ok"],
-                     evidence["outcomes"])
-            if status in ("verified", "suspect"):
-                model_entry["identity"] = status
-                model_entry["identity_checked_at"] = now
-                model_entry["identity_phase2_at"] = now
-                model_entry["identity_notes"] = notes
+        candidates = _identity_candidates(entry, now)
+        pool = identity_budget.get("pool")
+        if pool is not None:
+            # Defer to the sweep-wide pool: executing inline let
+            # registry order decide who got the shared budget, so
+            # early gateways' daily suspect rechecks (Requesty 3,
+            # Kilo 6) repeatedly ate all 3 slots while late-registry
+            # gateways (NaraRouter, APMix) had never been attempted
+            # at all (live audit 2026-12-24). run_adapters executes
+            # the pool oldest-first across every gateway.
+            pool.extend((adapter, entry, m) for m in candidates)
+        else:
+            # Fair rotation: never-checked first, then oldest
+            # conclusive Phase 2, then oldest attempt; no suspect
+            # priority.
+            candidates.sort(key=lambda m: (
+                m.get("identity_phase2_at") or 0,
+                m.get("identity_attempted_at") or 0))
+            for model_entry in candidates:
+                if identity_budget["remaining"] <= 0 or over_deadline():
+                    break
+                identity_budget["remaining"] -= 1
+                _execute_identity(adapter, entry, model_entry, now)
 
 
 def _run_promo_watch(adapter, entry: dict, pstate: dict, discovered: list[dict],
@@ -1203,7 +1227,8 @@ def run_adapters(state: dict, catalog: dict, deadline: float | None = None) -> d
     }
     providers: dict[str, dict] = {}
     summary: dict[str, dict] = {}
-    identity_budget = {"remaining": config.MAX_IDENTITY_CHECKS_PER_RUN}
+    identity_budget = {"remaining": config.MAX_IDENTITY_CHECKS_PER_RUN,
+                       "pool": []}
 
     openrouter = _openrouter_entry(catalog, now)
     if openrouter:
@@ -1302,6 +1327,44 @@ def run_adapters(state: dict, catalog: dict, deadline: float | None = None) -> d
             "%s: %d discovered, %d published (%s)",
             pid, len(discovered), len(entry.get("models", [])), entry.get("verification_status"),
         )
+
+    # Identity Phase 2, sweep-wide: the shared budget goes to the
+    # oldest due checks across every gateway (never-checked first,
+    # then oldest conclusive Phase 2, then oldest attempt), not to
+    # whichever gateway the registry happens to process first.
+    pool = identity_budget["pool"]
+    pool.sort(key=lambda item: (
+        item[2].get("identity_phase2_at") or 0,
+        item[2].get("identity_attempted_at") or 0,
+        item[1].get("provider_id") or "",
+        item[2].get("id") or ""))
+    for adapter, entry, model_entry in pool:
+        if identity_budget["remaining"] <= 0:
+            break
+        if deadline is not None and time.time() > deadline:
+            break
+        # The model may have been pruned after candidate selection
+        # (non-chat family backstop runs before _run_live, but a
+        # later adapter stage must never resurrect a removed model).
+        if not any(m is model_entry for m in entry.get("models", [])):
+            continue
+        identity_budget["remaining"] -= 1
+        _execute_identity(adapter, entry, model_entry, now)
+    if pool:
+        log.info("identity pool: %d due, %d executed, %d deferred",
+                 len(pool),
+                 config.MAX_IDENTITY_CHECKS_PER_RUN
+                 - identity_budget["remaining"],
+                 len(pool) - (config.MAX_IDENTITY_CHECKS_PER_RUN
+                              - identity_budget["remaining"]))
+        # Summary identity counts were taken before the pool ran.
+        for pid, entry in providers.items():
+            if pid in summary:
+                counts = {"verified": 0, "suspect": 0, "unknown": 0}
+                for m in entry.get("models", []):
+                    counts[m.get("identity", "unknown")] = \
+                        counts.get(m.get("identity", "unknown"), 0) + 1
+                summary[pid]["identity"] = counts
 
     tier_rank = {"A": 0, "B": 1, "C": 2}
     catalog["providers_catalog"] = sorted(
