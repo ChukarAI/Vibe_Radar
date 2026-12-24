@@ -1,5 +1,5 @@
 {
-  "generated_at": 1798105161,
+  "generated_at": 1798111843,
   "provider_models": [
     {
       "id": "google/gemma-4-26b-a4b-it:free",
@@ -11,15 +11,16 @@
       "claim_url": "https://openrouter.ai/google/gemma-4-26b-a4b-it:free",
       "summary": "Google: Gemma 4 26B A4B  (free) is now free on OpenRouter (262,144 ctx, tools: yes).",
       "added_at": 1798022951,
-      "last_verified": 1798022949,
-      "last_probe_at": 1798022949,
+      "last_verified": 1798111742,
+      "last_probe_at": 1798111742,
       "last_probe_outcome": "ok",
-      "probe_ok": 1,
-      "probe_total": 1,
-      "latency_ms": 4618,
-      "latency_measured_at": 1798022949,
+      "probe_ok": 2,
+      "probe_total": 2,
+      "latency_ms": 454,
+      "latency_measured_at": 1798111742,
       "latency_samples": [
-        4618
+        4618,
+        454
       ],
       "billing": {
         "offer_type": "free_tier",
@@ -54,13 +55,13 @@
       "free": true,
       "price_micros": 0,
       "identity": "verified",
-      "identity_checked_at": 1798022949,
+      "identity_checked_at": 1798111742,
       "identity_attempted_at": null,
       "identity_notes": null,
       "upstream_listed": null,
       "role_hint": "chat",
-      "latency_p50_ms": 4618,
-      "samples": 1,
+      "latency_p50_ms": 2536,
+      "samples": 2,
       "success_rate": 1.0,
       "tier": "standard",
       "quality_score": 0.5545,
@@ -72,7 +73,8 @@
       "category": "llm_api",
       "direct_url": "https://openrouter.ai/google/gemma-4-26b-a4b-it:free",
       "has_affiliate": false,
-      "identity_phase2_at": null
+      "identity_phase2_at": null,
+      "upstream_delisted_since": null
     },
     {
       "id": "google/gemma-4-31b-it:free",
@@ -145,7 +147,8 @@
       "category": "llm_api",
       "direct_url": "https://openrouter.ai/google/gemma-4-31b-it:free",
       "has_affiliate": false,
-      "identity_phase2_at": null
+      "identity_phase2_at": null,
+      "upstream_delisted_since": null
     },
     {
       "id": "liquid/lfm-3-1.7b:free",
@@ -224,7 +227,8 @@
       "role_hint": "chat",
       "is_alias": false,
       "canonical_siblings": [],
-      "identity_phase2_at": null
+      "identity_phase2_at": null,
+      "upstream_delisted_since": null
     },
     {
       "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
@@ -303,7 +307,8 @@
       "role_hint": "vision",
       "is_alias": false,
       "canonical_siblings": [],
-      "identity_phase2_at": null
+      "identity_phase2_at": null,
+      "upstream_delisted_since": null
     },
     {
       "id": "nvidia/nemotron-3.5-lightning:free",
@@ -382,7 +387,8 @@
       "role_hint": "chat",
       "is_alias": false,
       "canonical_siblings": [],
-      "identity_phase2_at": null
+      "identity_phase2_at": null,
+      "upstream_delisted_since": null
     },
     {
       "id": "nvidia/nemotron-3.5-super-vl:free",
@@ -461,7 +467,8 @@
       "role_hint": "vision",
       "is_alias": false,
       "canonical_siblings": [],
-      "identity_phase2_at": null
+      "identity_phase2_at": null,
+      "upstream_delisted_since": null
     },
     {
       "id": "recursive/flint-v1.1:free",
@@ -540,7 +547,8 @@
       "role_hint": "chat",
       "is_alias": false,
       "canonical_siblings": [],
-      "identity_phase2_at": null
+      "identity_phase2_at": null,
+      "upstream_delisted_since": null
     },
     {
       "id": "~recursive/flint-latest:free",
@@ -619,7 +627,8 @@
       "role_hint": "chat",
       "is_alias": true,
       "canonical_siblings": [],
-      "identity_phase2_at": null
+      "identity_phase2_at": null,
+      "upstream_delisted_since": null
     }
   ],
   "keyless_endpoints": [
@@ -685,6 +694,7 @@
           "probe_ok": 18,
           "probe_total": 18,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "last_verified": 1798050262,
           "last_probe_at": 1798050262,
           "last_probe_outcome": "ok",
@@ -755,6 +765,7 @@
           "probe_ok": 8,
           "probe_total": 9,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "last_verified": 1798074113,
           "last_probe_at": 1798074113,
           "last_probe_outcome": "ok",
@@ -827,6 +838,7 @@
           "probe_ok": 11,
           "probe_total": 11,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "last_verified": 1798074113,
           "last_probe_at": 1798074113,
           "last_probe_outcome": "ok",
@@ -899,6 +911,7 @@
           "probe_ok": 11,
           "probe_total": 11,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "last_verified": 1798077074,
           "last_probe_at": 1798077074,
           "last_probe_outcome": "ok",
@@ -971,6 +984,7 @@
           "probe_ok": 11,
           "probe_total": 11,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "last_verified": 1798077074,
           "last_probe_at": 1798077074,
           "last_probe_outcome": "ok",
@@ -1042,6 +1056,7 @@
           "probe_ok": 10,
           "probe_total": 10,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "last_verified": 1798077074,
           "last_probe_at": 1798077074,
           "last_probe_outcome": "ok",
@@ -1113,6 +1128,7 @@
           "probe_ok": 10,
           "probe_total": 10,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "last_verified": 1798087786,
           "last_probe_at": 1798087786,
           "last_probe_outcome": "ok",
@@ -1130,7 +1146,7 @@
       ],
       "notes": "Keyless free models via Kilo Gateway; an optional API key raises limits.",
       "added_at": 1796200728,
-      "last_verified": 1798105078,
+      "last_verified": 1798111743,
       "source": "adapter",
       "provider_id": "kilo",
       "status": "live",
@@ -1201,6 +1217,7 @@
           "probe_ok": 7,
           "probe_total": 11,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "last_verified": 1798098884,
           "last_probe_at": 1798098884,
           "last_probe_outcome": "ok",
@@ -1272,6 +1289,7 @@
           "probe_ok": 7,
           "probe_total": 10,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "last_verified": 1798087786,
           "last_probe_at": 1798087786,
           "last_probe_outcome": "ok",
@@ -1343,6 +1361,7 @@
           "probe_ok": 6,
           "probe_total": 10,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "last_verified": 1798088355,
           "last_probe_at": 1798088355,
           "last_probe_outcome": "ok",
@@ -1360,7 +1379,7 @@
       ],
       "notes": "Keyless free models via LLM7; an optional API key raises limits.",
       "added_at": 1797374305,
-      "last_verified": 1798105078,
+      "last_verified": 1798111743,
       "source": "adapter",
       "provider_id": "llm7",
       "status": "live",
@@ -1383,8 +1402,8 @@
           "supports_tools": true,
           "supports_vision": false,
           "context_length": 0,
-          "latency_ms": 316,
-          "latency_measured_at": 1798105078,
+          "latency_ms": 213,
+          "latency_measured_at": 1798111743,
           "latency_samples": [
             273,
             300,
@@ -1399,7 +1418,8 @@
             228,
             245,
             259,
-            316
+            316,
+            213
           ],
           "role_hint": "chat",
           "category": "llm_api",
@@ -1435,14 +1455,15 @@
           "identity_attempted_at": null,
           "identity_phase2_at": null,
           "identity_notes": null,
-          "probe_ok": 14,
-          "probe_total": 14,
+          "probe_ok": 15,
+          "probe_total": 15,
           "upstream_listed": null,
-          "last_verified": 1798105078,
-          "last_probe_at": 1798105078,
+          "upstream_delisted_since": null,
+          "last_verified": 1798111743,
+          "last_probe_at": 1798111743,
           "last_probe_outcome": "ok",
-          "latency_p50_ms": 279,
-          "samples": 14,
+          "latency_p50_ms": 273,
+          "samples": 15,
           "success_rate": 1.0,
           "tier": null,
           "quality_score": null,
@@ -1463,11 +1484,11 @@
       },
       "model_health": {
         "openai-fast": {
-          "last_probe_at": 1798105078,
+          "last_probe_at": 1798111743,
           "last_probe_outcome": "ok",
           "http_status": 200,
-          "probe_ok": 14,
-          "probe_total": 14,
+          "probe_ok": 15,
+          "probe_total": 15,
           "latency_samples": [
             273,
             300,
@@ -1482,19 +1503,20 @@
             228,
             245,
             259,
-            316
+            316,
+            213
           ],
-          "last_ok_at": 1798105078,
-          "latency_ms": 316,
-          "latency_measured_at": 1798105078
+          "last_ok_at": 1798111743,
+          "latency_ms": 213,
+          "latency_measured_at": 1798111743
         }
       },
-      "last_verified": 1798105078,
+      "last_verified": 1798111743,
       "provider_id": "pollinations",
       "status": "live",
-      "last_probe_at": 1798105078,
+      "last_probe_at": 1798111743,
       "last_probe_outcome": "ok",
-      "last_probe_ok_at": 1798105078
+      "last_probe_ok_at": 1798111743
     }
   ],
   "providers_catalog": [
@@ -1511,7 +1533,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1798105078,
+      "last_discovery_at": 1798111743,
       "last_probe_at": null,
       "last_probe_outcome": null,
       "last_probe_ok_at": null,
@@ -1525,6 +1547,7 @@
           "supports_tools": null,
           "supports_vision": true,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -1597,6 +1620,7 @@
           "supports_tools": null,
           "supports_vision": true,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -1669,6 +1693,7 @@
           "supports_tools": null,
           "supports_vision": true,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -1741,6 +1766,7 @@
           "supports_tools": null,
           "supports_vision": true,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -1813,6 +1839,7 @@
           "supports_tools": null,
           "supports_vision": true,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -1885,6 +1912,7 @@
           "supports_tools": null,
           "supports_vision": false,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -1957,6 +1985,7 @@
           "supports_tools": null,
           "supports_vision": false,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -2029,6 +2058,7 @@
           "supports_tools": null,
           "supports_vision": false,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -2101,6 +2131,7 @@
           "supports_tools": null,
           "supports_vision": false,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -2173,6 +2204,7 @@
           "supports_tools": null,
           "supports_vision": true,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -2245,6 +2277,7 @@
           "supports_tools": null,
           "supports_vision": false,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -2317,6 +2350,7 @@
           "supports_tools": null,
           "supports_vision": true,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -2389,6 +2423,7 @@
           "supports_tools": null,
           "supports_vision": true,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -2461,6 +2496,7 @@
           "supports_tools": null,
           "supports_vision": true,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "code",
           "category": "llm_api",
           "billing": {
@@ -2533,6 +2569,7 @@
           "supports_tools": null,
           "supports_vision": true,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -2605,6 +2642,7 @@
           "supports_tools": null,
           "supports_vision": true,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -2677,6 +2715,7 @@
           "supports_tools": null,
           "supports_vision": true,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -2755,7 +2794,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1798105078,
+      "last_discovery_at": 1798111743,
       "last_probe_at": 1798033909,
       "last_probe_outcome": "auth",
       "last_probe_ok_at": null,
@@ -2774,7 +2813,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1798105078,
+      "last_discovery_at": 1798111743,
       "last_probe_at": null,
       "last_probe_outcome": null,
       "last_probe_ok_at": null,
@@ -2788,6 +2827,7 @@
           "supports_tools": true,
           "supports_vision": true,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -2852,6 +2892,7 @@
           "supports_tools": true,
           "supports_vision": true,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -2916,6 +2957,7 @@
           "supports_tools": true,
           "supports_vision": true,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -2980,6 +3022,7 @@
           "supports_tools": true,
           "supports_vision": false,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -3044,6 +3087,7 @@
           "supports_tools": true,
           "supports_vision": false,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -3108,6 +3152,7 @@
           "supports_tools": true,
           "supports_vision": false,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -3178,7 +3223,7 @@
       "category": "llm_api",
       "wire_format": "cloudflare_workers_ai",
       "verification_status": "live_probed",
-      "last_discovery_at": 1798105078,
+      "last_discovery_at": 1798111743,
       "last_probe_at": 1798087786,
       "last_probe_outcome": "ok",
       "last_probe_ok_at": 1798087786,
@@ -3192,6 +3237,7 @@
           "supports_tools": null,
           "supports_vision": null,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -3256,6 +3302,7 @@
           "supports_tools": null,
           "supports_vision": true,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -3320,6 +3367,7 @@
           "supports_tools": null,
           "supports_vision": true,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -3384,6 +3432,7 @@
           "supports_tools": null,
           "supports_vision": true,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -3448,6 +3497,7 @@
           "supports_tools": null,
           "supports_vision": true,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -3512,6 +3562,7 @@
           "supports_tools": null,
           "supports_vision": true,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -3576,6 +3627,7 @@
           "supports_tools": null,
           "supports_vision": true,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "vision",
           "category": "llm_api",
           "billing": {
@@ -3640,6 +3692,7 @@
           "supports_tools": true,
           "supports_vision": null,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -3704,6 +3757,7 @@
           "supports_tools": true,
           "supports_vision": true,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -3768,6 +3822,7 @@
           "supports_tools": true,
           "supports_vision": null,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -3832,6 +3887,7 @@
           "supports_tools": null,
           "supports_vision": true,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "vision",
           "category": "llm_api",
           "billing": {
@@ -3896,6 +3952,7 @@
           "supports_tools": true,
           "supports_vision": null,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -3960,6 +4017,7 @@
           "supports_tools": true,
           "supports_vision": true,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -4024,6 +4082,7 @@
           "supports_tools": null,
           "supports_vision": null,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -4094,6 +4153,7 @@
           "supports_tools": true,
           "supports_vision": true,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -4158,6 +4218,7 @@
           "supports_tools": true,
           "supports_vision": null,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -4222,6 +4283,7 @@
           "supports_tools": true,
           "supports_vision": null,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -4286,6 +4348,7 @@
           "supports_tools": null,
           "supports_vision": null,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "code",
           "category": "llm_api",
           "billing": {
@@ -4350,6 +4413,7 @@
           "supports_tools": true,
           "supports_vision": true,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -4414,6 +4478,7 @@
           "supports_tools": true,
           "supports_vision": true,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -4478,6 +4543,7 @@
           "supports_tools": true,
           "supports_vision": null,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -4542,6 +4608,7 @@
           "supports_tools": true,
           "supports_vision": null,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -4612,7 +4679,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1798105078,
+      "last_discovery_at": 1798111743,
       "last_probe_at": 1798087786,
       "last_probe_outcome": "ok",
       "last_probe_ok_at": 1798087786,
@@ -4626,6 +4693,7 @@
           "supports_tools": true,
           "supports_vision": null,
           "upstream_listed": true,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -4692,6 +4760,7 @@
           "supports_tools": true,
           "supports_vision": null,
           "upstream_listed": true,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -4758,6 +4827,7 @@
           "supports_tools": false,
           "supports_vision": null,
           "upstream_listed": true,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -4824,6 +4894,7 @@
           "supports_tools": null,
           "supports_vision": null,
           "upstream_listed": true,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -4888,6 +4959,7 @@
           "supports_tools": false,
           "supports_vision": null,
           "upstream_listed": true,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -4961,7 +5033,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1798105078,
+      "last_discovery_at": 1798111743,
       "last_probe_at": 1798066487,
       "last_probe_outcome": "ok",
       "last_probe_ok_at": 1798066487,
@@ -4975,6 +5047,7 @@
           "supports_tools": null,
           "supports_vision": false,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -5047,6 +5120,7 @@
           "supports_tools": true,
           "supports_vision": false,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -5119,6 +5193,7 @@
           "supports_tools": true,
           "supports_vision": false,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -5191,6 +5266,7 @@
           "supports_tools": true,
           "supports_vision": true,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -5269,7 +5345,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1798105078,
+      "last_discovery_at": 1798111743,
       "last_probe_at": null,
       "last_probe_outcome": null,
       "last_probe_ok_at": null,
@@ -5288,10 +5364,10 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1798105078,
-      "last_probe_at": 1798038889,
+      "last_discovery_at": 1798111743,
+      "last_probe_at": 1798111743,
       "last_probe_outcome": "ok",
-      "last_probe_ok_at": 1798038889,
+      "last_probe_ok_at": 1798111743,
       "models": [
         {
           "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
@@ -5302,6 +5378,7 @@
           "supports_tools": false,
           "supports_vision": null,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "vision",
           "category": "llm_api",
           "billing": {
@@ -5331,26 +5408,27 @@
             "limit_note": null
           },
           "identity": "verified",
-          "identity_checked_at": 1797852222,
-          "last_verified": 1797852222,
+          "identity_checked_at": 1798111743,
+          "last_verified": 1798111743,
           "identity_attempted_at": null,
           "identity_phase2_at": null,
           "identity_notes": null,
           "added_at": 1796422498,
-          "latency_ms": 322,
-          "latency_measured_at": 1797852222,
+          "latency_ms": 860,
+          "latency_measured_at": 1798111743,
           "latency_samples": [
             263,
-            322
+            322,
+            860
           ],
-          "probe_ok": 2,
-          "probe_total": 2,
-          "last_probe_at": 1797852222,
+          "probe_ok": 3,
+          "probe_total": 3,
+          "last_probe_at": 1798111743,
           "last_probe_outcome": "ok",
           "free": true,
           "price_micros": 0,
-          "latency_p50_ms": 292,
-          "samples": 2,
+          "latency_p50_ms": 322,
+          "samples": 3,
           "success_rate": 1.0,
           "tier": null,
           "quality_score": null,
@@ -5369,6 +5447,7 @@
           "supports_tools": false,
           "supports_vision": null,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -5436,6 +5515,7 @@
           "supports_tools": false,
           "supports_vision": null,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "vision",
           "category": "llm_api",
           "billing": {
@@ -5503,6 +5583,7 @@
           "supports_tools": true,
           "supports_vision": null,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -5570,6 +5651,7 @@
           "supports_tools": true,
           "supports_vision": null,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -5637,6 +5719,7 @@
           "supports_tools": true,
           "supports_vision": null,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -5704,6 +5787,7 @@
           "supports_tools": true,
           "supports_vision": null,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -5777,7 +5861,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1798105078,
+      "last_discovery_at": 1798111743,
       "last_probe_at": null,
       "last_probe_outcome": null,
       "last_probe_ok_at": null,
@@ -5791,6 +5875,7 @@
           "supports_tools": null,
           "supports_vision": null,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -5855,6 +5940,7 @@
           "supports_tools": null,
           "supports_vision": null,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -5919,6 +6005,7 @@
           "supports_tools": null,
           "supports_vision": null,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -5983,6 +6070,7 @@
           "supports_tools": null,
           "supports_vision": null,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -6047,6 +6135,7 @@
           "supports_tools": null,
           "supports_vision": null,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -6111,6 +6200,7 @@
           "supports_tools": null,
           "supports_vision": null,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -6175,6 +6265,7 @@
           "supports_tools": null,
           "supports_vision": null,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -6239,6 +6330,7 @@
           "supports_tools": null,
           "supports_vision": null,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -6303,6 +6395,7 @@
           "supports_tools": null,
           "supports_vision": null,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -6367,6 +6460,7 @@
           "supports_tools": null,
           "supports_vision": null,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -6431,6 +6525,7 @@
           "supports_tools": null,
           "supports_vision": null,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -6495,6 +6590,7 @@
           "supports_tools": null,
           "supports_vision": null,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -6559,6 +6655,7 @@
           "supports_tools": null,
           "supports_vision": null,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -6623,6 +6720,7 @@
           "supports_tools": null,
           "supports_vision": null,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -6687,6 +6785,7 @@
           "supports_tools": null,
           "supports_vision": null,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -6751,6 +6850,7 @@
           "supports_tools": null,
           "supports_vision": null,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -6815,6 +6915,7 @@
           "supports_tools": null,
           "supports_vision": null,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -6879,6 +6980,7 @@
           "supports_tools": null,
           "supports_vision": null,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -6943,6 +7045,7 @@
           "supports_tools": null,
           "supports_vision": null,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "code",
           "category": "llm_api",
           "billing": {
@@ -7007,6 +7110,7 @@
           "supports_tools": null,
           "supports_vision": null,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -7071,6 +7175,7 @@
           "supports_tools": null,
           "supports_vision": null,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -7135,6 +7240,7 @@
           "supports_tools": null,
           "supports_vision": null,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -7199,6 +7305,7 @@
           "supports_tools": null,
           "supports_vision": null,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -7263,6 +7370,7 @@
           "supports_tools": null,
           "supports_vision": null,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -7327,6 +7435,7 @@
           "supports_tools": null,
           "supports_vision": null,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -7391,6 +7500,7 @@
           "supports_tools": null,
           "supports_vision": null,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -7455,6 +7565,7 @@
           "supports_tools": null,
           "supports_vision": null,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -7519,6 +7630,7 @@
           "supports_tools": null,
           "supports_vision": null,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -7583,6 +7695,7 @@
           "supports_tools": null,
           "supports_vision": null,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -7647,6 +7760,7 @@
           "supports_tools": null,
           "supports_vision": null,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -7717,10 +7831,10 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1798105078,
-      "last_probe_at": 1798066486,
+      "last_discovery_at": 1798111743,
+      "last_probe_at": 1798111742,
       "last_probe_outcome": "ok",
-      "last_probe_ok_at": 1798066486,
+      "last_probe_ok_at": 1798111742,
       "models": [
         {
           "id": "google/gemma-4-26b-a4b-it:free",
@@ -7731,6 +7845,7 @@
           "supports_tools": true,
           "supports_vision": true,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -7760,25 +7875,26 @@
             "limit_note": null
           },
           "identity": "verified",
-          "identity_checked_at": 1798022949,
-          "last_verified": 1798022949,
+          "identity_checked_at": 1798111742,
+          "last_verified": 1798111742,
           "identity_attempted_at": null,
           "identity_phase2_at": null,
           "identity_notes": null,
           "added_at": 1798022951,
-          "latency_ms": 4618,
-          "latency_measured_at": 1798022949,
+          "latency_ms": 454,
+          "latency_measured_at": 1798111742,
           "latency_samples": [
-            4618
+            4618,
+            454
           ],
-          "probe_ok": 1,
-          "probe_total": 1,
-          "last_probe_at": 1798022949,
+          "probe_ok": 2,
+          "probe_total": 2,
+          "last_probe_at": 1798111742,
           "last_probe_outcome": "ok",
           "free": true,
           "price_micros": 0,
-          "latency_p50_ms": 4618,
-          "samples": 1,
+          "latency_p50_ms": 2536,
+          "samples": 2,
           "success_rate": 1.0,
           "tier": "standard",
           "quality_score": 0.5545,
@@ -7797,6 +7913,7 @@
           "supports_tools": true,
           "supports_vision": true,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -7863,6 +7980,7 @@
           "supports_tools": false,
           "supports_vision": false,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -7935,6 +8053,7 @@
           "supports_tools": false,
           "supports_vision": true,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "vision",
           "category": "llm_api",
           "billing": {
@@ -8007,6 +8126,7 @@
           "supports_tools": false,
           "supports_vision": false,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -8079,6 +8199,7 @@
           "supports_tools": false,
           "supports_vision": true,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "vision",
           "category": "llm_api",
           "billing": {
@@ -8151,6 +8272,7 @@
           "supports_tools": false,
           "supports_vision": false,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -8223,6 +8345,7 @@
           "supports_tools": true,
           "supports_vision": false,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -8301,7 +8424,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1798105078,
+      "last_discovery_at": 1798111743,
       "last_probe_at": null,
       "last_probe_outcome": null,
       "last_probe_ok_at": null,
@@ -8315,6 +8438,7 @@
           "supports_tools": null,
           "supports_vision": null,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -8379,6 +8503,7 @@
           "supports_tools": null,
           "supports_vision": null,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -8443,6 +8568,7 @@
           "supports_tools": null,
           "supports_vision": null,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -8507,6 +8633,7 @@
           "supports_tools": null,
           "supports_vision": null,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -8577,7 +8704,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1798105078,
+      "last_discovery_at": 1798111743,
       "last_probe_at": 1798038889,
       "last_probe_outcome": "ok",
       "last_probe_ok_at": 1798038889,
@@ -8591,6 +8718,7 @@
           "supports_tools": null,
           "supports_vision": null,
           "upstream_listed": false,
+          "upstream_delisted_since": 1798111743,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -8631,7 +8759,7 @@
           "latency_samples": [],
           "probe_ok": 0,
           "probe_total": 0,
-          "last_probe_at": 1798105078,
+          "last_probe_at": 1798111743,
           "last_probe_outcome": "auth",
           "free": true,
           "price_micros": 0,
@@ -8655,6 +8783,7 @@
           "supports_tools": false,
           "supports_vision": null,
           "upstream_listed": true,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -8731,7 +8860,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1798105078,
+      "last_discovery_at": 1798111743,
       "last_probe_at": null,
       "last_probe_outcome": null,
       "last_probe_ok_at": null,
@@ -8745,6 +8874,7 @@
           "supports_tools": null,
           "supports_vision": null,
           "upstream_listed": false,
+          "upstream_delisted_since": 1798111743,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -8809,6 +8939,7 @@
           "supports_tools": null,
           "supports_vision": null,
           "upstream_listed": true,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -8879,7 +9010,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1798105078,
+      "last_discovery_at": 1798111743,
       "last_probe_at": 1798087786,
       "last_probe_outcome": "ok",
       "last_probe_ok_at": 1798087786,
@@ -8893,6 +9024,7 @@
           "supports_tools": false,
           "supports_vision": null,
           "upstream_listed": false,
+          "upstream_delisted_since": 1798111743,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -8965,6 +9097,7 @@
           "supports_tools": false,
           "supports_vision": null,
           "upstream_listed": false,
+          "upstream_delisted_since": 1798111743,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -9042,7 +9175,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1798105078,
+      "last_discovery_at": 1798111743,
       "last_probe_at": null,
       "last_probe_outcome": null,
       "last_probe_ok_at": null,
@@ -9056,6 +9189,7 @@
           "supports_tools": null,
           "supports_vision": true,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -9120,6 +9254,7 @@
           "supports_tools": true,
           "supports_vision": false,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -9184,6 +9319,7 @@
           "supports_tools": true,
           "supports_vision": false,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -9248,6 +9384,7 @@
           "supports_tools": true,
           "supports_vision": false,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -9312,6 +9449,7 @@
           "supports_tools": true,
           "supports_vision": false,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -9376,6 +9514,7 @@
           "supports_tools": true,
           "supports_vision": false,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -9440,6 +9579,7 @@
           "supports_tools": true,
           "supports_vision": false,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -9504,6 +9644,7 @@
           "supports_tools": true,
           "supports_vision": true,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -9568,6 +9709,7 @@
           "supports_tools": true,
           "supports_vision": false,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -9632,6 +9774,7 @@
           "supports_tools": true,
           "supports_vision": true,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -9696,6 +9839,7 @@
           "supports_tools": true,
           "supports_vision": false,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -9760,6 +9904,7 @@
           "supports_tools": true,
           "supports_vision": false,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -9824,6 +9969,7 @@
           "supports_tools": true,
           "supports_vision": false,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -9888,6 +10034,7 @@
           "supports_tools": true,
           "supports_vision": false,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -9952,6 +10099,7 @@
           "supports_tools": true,
           "supports_vision": true,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -10016,6 +10164,7 @@
           "supports_tools": true,
           "supports_vision": true,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -10080,6 +10229,7 @@
           "supports_tools": null,
           "supports_vision": false,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -10144,6 +10294,7 @@
           "supports_tools": null,
           "supports_vision": false,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -10208,6 +10359,7 @@
           "supports_tools": null,
           "supports_vision": false,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -10272,6 +10424,7 @@
           "supports_tools": true,
           "supports_vision": false,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -10336,6 +10489,7 @@
           "supports_tools": true,
           "supports_vision": true,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -10400,6 +10554,7 @@
           "supports_tools": true,
           "supports_vision": true,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -10464,6 +10619,7 @@
           "supports_tools": true,
           "supports_vision": false,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -10528,6 +10684,7 @@
           "supports_tools": null,
           "supports_vision": false,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -10592,6 +10749,7 @@
           "supports_tools": null,
           "supports_vision": false,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -10656,6 +10814,7 @@
           "supports_tools": true,
           "supports_vision": false,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -10720,6 +10879,7 @@
           "supports_tools": null,
           "supports_vision": true,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -10784,6 +10944,7 @@
           "supports_tools": true,
           "supports_vision": false,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -10848,6 +11009,7 @@
           "supports_tools": null,
           "supports_vision": false,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -10912,6 +11074,7 @@
           "supports_tools": null,
           "supports_vision": false,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -10976,6 +11139,7 @@
           "supports_tools": true,
           "supports_vision": true,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "vision",
           "category": "llm_api",
           "billing": {
@@ -11040,6 +11204,7 @@
           "supports_tools": true,
           "supports_vision": false,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -11104,6 +11269,7 @@
           "supports_tools": true,
           "supports_vision": false,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -11168,6 +11334,7 @@
           "supports_tools": null,
           "supports_vision": true,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "vision",
           "category": "llm_api",
           "billing": {
@@ -11232,6 +11399,7 @@
           "supports_tools": true,
           "supports_vision": false,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "code",
           "category": "llm_api",
           "billing": {
@@ -11296,6 +11464,7 @@
           "supports_tools": null,
           "supports_vision": true,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -11360,6 +11529,7 @@
           "supports_tools": true,
           "supports_vision": false,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -11424,6 +11594,7 @@
           "supports_tools": true,
           "supports_vision": true,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -11488,6 +11659,7 @@
           "supports_tools": true,
           "supports_vision": true,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -11558,7 +11730,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1798105078,
+      "last_discovery_at": 1798111743,
       "last_probe_at": null,
       "last_probe_outcome": null,
       "last_probe_ok_at": null,
@@ -11572,6 +11744,7 @@
           "supports_tools": null,
           "supports_vision": false,
           "upstream_listed": true,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -11642,7 +11815,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1798105078,
+      "last_discovery_at": 1798111743,
       "last_probe_at": null,
       "last_probe_outcome": null,
       "last_probe_ok_at": null,
@@ -11661,7 +11834,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1798105078,
+      "last_discovery_at": 1798111743,
       "last_probe_at": 1798038889,
       "last_probe_outcome": "ok",
       "last_probe_ok_at": 1798038889,
@@ -11675,6 +11848,7 @@
           "supports_tools": true,
           "supports_vision": null,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -11769,6 +11943,7 @@
           "supports_tools": null,
           "supports_vision": null,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -11839,8 +12014,8 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1798105078,
-      "last_probe_at": 1798105078,
+      "last_discovery_at": 1798111743,
+      "last_probe_at": 1798111743,
       "last_probe_outcome": "auth",
       "last_probe_ok_at": null,
       "models": []
@@ -11858,10 +12033,10 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1798105078,
-      "last_probe_at": 1798105078,
+      "last_discovery_at": 1798111743,
+      "last_probe_at": 1798111743,
       "last_probe_outcome": "ok",
-      "last_probe_ok_at": 1798105078,
+      "last_probe_ok_at": 1798111743,
       "models": [
         {
           "id": "auto:free",
@@ -11872,6 +12047,7 @@
           "supports_tools": true,
           "supports_vision": false,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -11941,6 +12117,7 @@
           "supports_tools": false,
           "supports_vision": false,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -12007,6 +12184,7 @@
           "supports_tools": true,
           "supports_vision": false,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -12066,74 +12244,6 @@
           "webdev_source": null
         },
         {
-          "id": "glyph-cluster",
-          "canonical_id": "glyph-cluster",
-          "is_alias": false,
-          "canonical_siblings": [
-            "stealth/glyph-cluster:free"
-          ],
-          "context_length": 256000,
-          "supports_tools": null,
-          "supports_vision": false,
-          "upstream_listed": null,
-          "role_hint": "chat",
-          "category": "llm_api",
-          "billing": {
-            "offer_type": "free_tier",
-            "requires_card": false,
-            "requires_deposit": false,
-            "deposit_amount_usd": null,
-            "discount_percent": null,
-            "promo_code": null
-          },
-          "tiers": [],
-          "limits": {
-            "limit_basis": "both",
-            "rpm": 10,
-            "rph": null,
-            "rpd": 60,
-            "rpw": null,
-            "rpmo": null,
-            "tpm": null,
-            "tpd": null,
-            "tpw": null,
-            "tpmo": null,
-            "concurrency": 2,
-            "grant_tokens_total": null,
-            "reset_window": "daily 00:00 UTC",
-            "limit_source": "docs",
-            "limit_note": null
-          },
-          "identity": "verified",
-          "identity_checked_at": 1798006674,
-          "last_verified": 1798006674,
-          "identity_attempted_at": 1798098884,
-          "identity_phase2_at": null,
-          "identity_notes": null,
-          "added_at": 1796211668,
-          "latency_ms": 1686,
-          "latency_measured_at": 1798006674,
-          "latency_samples": [
-            1686
-          ],
-          "probe_ok": 1,
-          "probe_total": 7,
-          "last_probe_at": 1798105078,
-          "last_probe_outcome": "transient",
-          "free": true,
-          "price_micros": 0,
-          "latency_p50_ms": 1686,
-          "samples": 1,
-          "success_rate": 0.1429,
-          "tier": null,
-          "quality_score": null,
-          "quality_source": null,
-          "coding_rating": null,
-          "coding_source": null,
-          "webdev_rating": null,
-          "webdev_source": null
-        },
-        {
           "id": "nemotron-3.5-lightning-free",
           "canonical_id": "nemotron-3-5-lightning",
           "is_alias": false,
@@ -12144,6 +12254,7 @@
           "supports_tools": false,
           "supports_vision": false,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -12213,6 +12324,7 @@
           "supports_tools": false,
           "supports_vision": false,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -12280,6 +12392,7 @@
           "supports_tools": true,
           "supports_vision": true,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -12309,10 +12422,10 @@
             "limit_note": null
           },
           "identity": "verified",
-          "identity_checked_at": 1798098884,
-          "last_verified": 1798098884,
-          "identity_attempted_at": 1798006674,
-          "identity_phase2_at": null,
+          "identity_checked_at": 1798111743,
+          "last_verified": 1798111743,
+          "identity_attempted_at": 1798111743,
+          "identity_phase2_at": 1798111743,
           "identity_notes": null,
           "added_at": 1796211668,
           "latency_ms": 1319,
@@ -12321,15 +12434,15 @@
             2018,
             1319
           ],
-          "probe_ok": 2,
-          "probe_total": 7,
-          "last_probe_at": 1798098884,
+          "probe_ok": 6,
+          "probe_total": 11,
+          "last_probe_at": 1798111743,
           "last_probe_outcome": "ok",
           "free": true,
           "price_micros": 0,
           "latency_p50_ms": 1668,
           "samples": 2,
-          "success_rate": 0.2857,
+          "success_rate": 0.5455,
           "tier": null,
           "quality_score": null,
           "quality_source": null,
@@ -12349,6 +12462,7 @@
           "supports_tools": true,
           "supports_vision": false,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -12411,13 +12525,12 @@
           "id": "stealth/glyph-cluster:free",
           "canonical_id": "glyph-cluster",
           "is_alias": false,
-          "canonical_siblings": [
-            "glyph-cluster"
-          ],
+          "canonical_siblings": [],
           "context_length": 256000,
           "supports_tools": null,
           "supports_vision": false,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -12490,7 +12603,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1798105078,
+      "last_discovery_at": 1798111743,
       "last_probe_at": 1798033909,
       "last_probe_outcome": "auth",
       "last_probe_ok_at": null,
@@ -12509,7 +12622,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1798105078,
+      "last_discovery_at": 1798111743,
       "last_probe_at": null,
       "last_probe_outcome": null,
       "last_probe_ok_at": null,
@@ -12528,7 +12641,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1798105078,
+      "last_discovery_at": 1798111743,
       "last_probe_at": null,
       "last_probe_outcome": null,
       "last_probe_ok_at": null,
@@ -12542,6 +12655,7 @@
           "supports_tools": true,
           "supports_vision": true,
           "upstream_listed": true,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -12606,6 +12720,7 @@
           "supports_tools": true,
           "supports_vision": true,
           "upstream_listed": true,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -12676,10 +12791,10 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1798105078,
-      "last_probe_at": 1798105078,
+      "last_discovery_at": 1798111743,
+      "last_probe_at": 1798111743,
       "last_probe_outcome": "ok",
-      "last_probe_ok_at": 1798105078,
+      "last_probe_ok_at": 1798111743,
       "models": [
         {
           "id": "glm-4-7-flash:free",
@@ -12690,6 +12805,7 @@
           "supports_tools": false,
           "supports_vision": false,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -12760,6 +12876,7 @@
           "supports_tools": true,
           "supports_vision": false,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -12789,10 +12906,10 @@
             "limit_note": null
           },
           "identity": "verified",
-          "identity_checked_at": 1798017675,
-          "last_verified": 1798017675,
-          "identity_attempted_at": null,
-          "identity_phase2_at": null,
+          "identity_checked_at": 1798111743,
+          "last_verified": 1798111743,
+          "identity_attempted_at": 1798111743,
+          "identity_phase2_at": 1798111743,
           "identity_notes": null,
           "added_at": 1797570892,
           "latency_ms": 884,
@@ -12804,15 +12921,15 @@
             6558,
             884
           ],
-          "probe_ok": 5,
-          "probe_total": 7,
-          "last_probe_at": 1798105078,
-          "last_probe_outcome": "transient",
+          "probe_ok": 6,
+          "probe_total": 12,
+          "last_probe_at": 1798111743,
+          "last_probe_outcome": "ok",
           "free": true,
           "price_micros": 0,
           "latency_p50_ms": 4966,
           "samples": 5,
-          "success_rate": 0.7143,
+          "success_rate": 0.5,
           "tier": null,
           "quality_score": null,
           "quality_source": null,
@@ -12830,6 +12947,7 @@
           "supports_tools": false,
           "supports_vision": false,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -12901,6 +13019,7 @@
           "supports_tools": false,
           "supports_vision": false,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -12971,6 +13090,7 @@
           "supports_tools": false,
           "supports_vision": true,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "vision",
           "category": "llm_api",
           "billing": {
@@ -13041,6 +13161,7 @@
           "supports_tools": false,
           "supports_vision": true,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "vision",
           "category": "llm_api",
           "billing": {
@@ -13072,7 +13193,7 @@
           "identity": "verified",
           "identity_checked_at": 1798038889,
           "last_verified": 1798038889,
-          "identity_attempted_at": null,
+          "identity_attempted_at": 1798111743,
           "identity_phase2_at": null,
           "identity_notes": null,
           "added_at": 1797656465,
@@ -13086,14 +13207,14 @@
             1121
           ],
           "probe_ok": 5,
-          "probe_total": 7,
-          "last_probe_at": 1798038889,
-          "last_probe_outcome": "ok",
+          "probe_total": 11,
+          "last_probe_at": 1798111743,
+          "last_probe_outcome": "transient",
           "free": true,
           "price_micros": 0,
           "latency_p50_ms": 1121,
           "samples": 5,
-          "success_rate": 0.7143,
+          "success_rate": 0.4545,
           "tier": null,
           "quality_score": null,
           "quality_source": null,
@@ -13111,6 +13232,7 @@
           "supports_tools": true,
           "supports_vision": false,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -13187,7 +13309,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1798105078,
+      "last_discovery_at": 1798111743,
       "last_probe_at": 1798087786,
       "last_probe_outcome": "ok",
       "last_probe_ok_at": 1798087786,
@@ -13201,6 +13323,7 @@
           "supports_tools": true,
           "supports_vision": false,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -13272,6 +13395,7 @@
           "supports_tools": false,
           "supports_vision": false,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -13342,6 +13466,7 @@
           "supports_tools": false,
           "supports_vision": true,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "vision",
           "category": "llm_api",
           "billing": {
@@ -13414,6 +13539,7 @@
           "supports_tools": false,
           "supports_vision": false,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -13486,6 +13612,7 @@
           "supports_tools": false,
           "supports_vision": true,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "vision",
           "category": "llm_api",
           "billing": {
@@ -13558,6 +13685,7 @@
           "supports_tools": false,
           "supports_vision": false,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -13629,6 +13757,7 @@
           "supports_tools": true,
           "supports_vision": false,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -13706,7 +13835,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1798105078,
+      "last_discovery_at": 1798111743,
       "last_probe_at": 1798098884,
       "last_probe_outcome": "ok",
       "last_probe_ok_at": 1798098884,
@@ -13720,6 +13849,7 @@
           "supports_tools": true,
           "supports_vision": true,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -13792,6 +13922,7 @@
           "supports_tools": true,
           "supports_vision": false,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -13863,6 +13994,7 @@
           "supports_tools": false,
           "supports_vision": false,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -13940,7 +14072,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1798105078,
+      "last_discovery_at": 1798111743,
       "last_probe_at": 1798074113,
       "last_probe_outcome": "ok",
       "last_probe_ok_at": 1798074113,
@@ -13954,6 +14086,7 @@
           "supports_tools": true,
           "supports_vision": true,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -14026,6 +14159,7 @@
           "supports_tools": true,
           "supports_vision": true,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -14104,8 +14238,8 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1798105078,
-      "last_probe_at": 1798105078,
+      "last_discovery_at": 1798111743,
+      "last_probe_at": 1798111743,
       "last_probe_outcome": "account_gated",
       "last_probe_ok_at": null,
       "models": []
@@ -14123,10 +14257,10 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1798105078,
-      "last_probe_at": 1798105078,
+      "last_discovery_at": 1798111743,
+      "last_probe_at": 1798111743,
       "last_probe_outcome": "ok",
-      "last_probe_ok_at": 1798105078,
+      "last_probe_ok_at": 1798111743,
       "models": [
         {
           "id": "openai-fast",
@@ -14137,6 +14271,7 @@
           "supports_tools": true,
           "supports_vision": false,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -14167,13 +14302,13 @@
           },
           "identity": "unknown",
           "identity_checked_at": null,
-          "last_verified": 1798105078,
+          "last_verified": 1798111743,
           "identity_attempted_at": null,
           "identity_phase2_at": null,
           "identity_notes": null,
           "added_at": 1797667137,
-          "latency_ms": 316,
-          "latency_measured_at": 1798105078,
+          "latency_ms": 213,
+          "latency_measured_at": 1798111743,
           "latency_samples": [
             273,
             300,
@@ -14188,16 +14323,17 @@
             228,
             245,
             259,
-            316
+            316,
+            213
           ],
-          "probe_ok": 14,
-          "probe_total": 14,
-          "last_probe_at": 1798105078,
+          "probe_ok": 15,
+          "probe_total": 15,
+          "last_probe_at": 1798111743,
           "last_probe_outcome": "ok",
           "free": true,
           "price_micros": 0,
-          "latency_p50_ms": 279,
-          "samples": 14,
+          "latency_p50_ms": 273,
+          "samples": 15,
           "success_rate": 1.0,
           "tier": null,
           "quality_score": null,
@@ -14222,7 +14358,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1798105078,
+      "last_discovery_at": 1798111743,
       "last_probe_at": 1798074113,
       "last_probe_outcome": "ok",
       "last_probe_ok_at": 1798074113,
@@ -14236,6 +14372,7 @@
           "supports_tools": false,
           "supports_vision": true,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -14308,6 +14445,7 @@
           "supports_tools": false,
           "supports_vision": false,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -14380,6 +14518,7 @@
           "supports_tools": false,
           "supports_vision": false,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -14457,7 +14596,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "live_probed",
-      "last_discovery_at": 1798105078,
+      "last_discovery_at": 1798111743,
       "last_probe_at": 1798105078,
       "last_probe_outcome": "ok",
       "last_probe_ok_at": 1798105078,
@@ -14471,6 +14610,7 @@
           "supports_tools": true,
           "supports_vision": null,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -14542,6 +14682,7 @@
           "supports_tools": true,
           "supports_vision": null,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -14613,6 +14754,7 @@
           "supports_tools": true,
           "supports_vision": null,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -14684,6 +14826,7 @@
           "supports_tools": true,
           "supports_vision": null,
           "upstream_listed": null,
+          "upstream_delisted_since": null,
           "role_hint": "chat",
           "category": "llm_api",
           "billing": {
@@ -14757,7 +14900,7 @@
       "category": "llm_api",
       "wire_format": "openai_compat",
       "verification_status": "catalog_listed",
-      "last_discovery_at": 1798105078,
+      "last_discovery_at": 1798111743,
       "last_probe_at": null,
       "last_probe_outcome": null,
       "last_probe_ok_at": null,
@@ -15260,7 +15403,7 @@
       "verification": "researched_unverified"
     }
   ],
-  "updated_at": "2026-12-24T09:39:21Z",
+  "updated_at": "2026-12-24T11:30:43Z",
   "providers": [
     {
       "id": "openrouter",
