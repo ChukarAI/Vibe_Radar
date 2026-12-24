@@ -553,6 +553,13 @@
     var badges = el("div", "badges");
     badges.appendChild(el("span", "badge fact", "#" + (entry.rank || "?") + " " + String(entry.category || "host").toUpperCase()));
     badges.appendChild(el("span", "badge status-catalog", "RESEARCHED · UNVERIFIED"));
+    /* The viable verdict is the point of the catalog: viable=true is
+       researched usable with no card/KYC, viable=null is conditional
+       (unconfirmed card rule, eligibility clause, cannot run
+       services...). Rendering both identically hid that 6 of 19
+       entries are conditional, Altare at rank 2 included. */
+    badges.appendChild(el("span", "badge " + (entry.viable === true ? "status-live" : "identity-suspect"),
+      entry.viable === true ? "VIABLE" : "CONDITIONAL"));
     if (entry.card === false) badges.appendChild(el("span", "badge fact", "NO CARD"));
     if (entry.kyc === false) badges.appendChild(el("span", "badge fact", "NO KYC"));
     if (entry.phone === false) badges.appendChild(el("span", "badge fact", "NO PHONE"));
@@ -578,6 +585,10 @@
       card.appendChild(el("p", "card-summary",
         "Country-eligibility clause in its terms: check your own country."));
     }
+    /* The research caveats live in notes (17 of 19 entries): ToS scope
+       may kill agent workloads, outbound allowlist only, cannot run
+       services. A card that hides them oversells the entry. */
+    if (entry.notes) card.appendChild(el("p", "card-summary", entry.notes));
     var actions = el("div", "card-actions");
     var url = safeUrl(entry.claim_url);
     if (url) {
