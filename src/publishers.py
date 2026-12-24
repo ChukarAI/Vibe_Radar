@@ -815,6 +815,9 @@ def _identity_fields(entry: dict, fallback: dict | None = None) -> dict:
         return fallback.get(field) if value is None else value
 
     identity = pick("identity")
+    listed = pick("upstream_listed")
+    if listed not in (True, False):
+        listed = None
     return {
         "identity": identity if identity in _IDENTITY_VALUES else "unknown",
         "identity_checked_at": pick("identity_checked_at"),
@@ -823,8 +826,28 @@ def _identity_fields(entry: dict, fallback: dict | None = None) -> dict:
         "identity_notes": dedupe_identity_notes(pick("identity_notes")),
         "probe_ok": _probe_counters(entry, fallback)[0],
         "probe_total": _probe_counters(entry, fallback)[1],
-        "upstream_listed": pick("upstream_listed"),
+        "upstream_listed": listed,
+        # Paired with upstream_listed, never independent: the stamp
+        # is set exactly while the fixed id is observed delisted.
+        "upstream_delisted_since": _delisted_since(
+            {"upstream_listed": listed,
+             "upstream_delisted_since": pick("upstream_delisted_since")}),
     }
+
+
+def _delisted_since(model: dict, fallback_now: int | None = None):
+    """upstream_delisted_since as published: an int exactly while
+    upstream_listed is False, else None. Entries persisted before
+    the stamp existed repair to fallback_now (the first publish
+    that observed them delisted under it) and round-trip from
+    there, so the delisting clock never restarts."""
+    if model.get("upstream_listed") is not False:
+        return None
+    since = model.get("upstream_delisted_since")
+    if isinstance(since, int) and not isinstance(since, bool) \
+            and since > 0:
+        return since
+    return fallback_now
 
 
 def canonical_siblings(models: list[dict]) -> dict[str, list[str]]:
@@ -1052,6 +1075,27 @@ def audit_catalog(out: dict) -> list[str]:
                       "upstream_listed"):
             if m.get(field) not in (True, False, None):
                 problems.append(f"{where}: bad {field}={m.get(field)!r}")
+        # Delisting age is paired evidence: set exactly while the
+        # fixed id is observed delisted (typhoon v2.1 / SEA-LION
+        # Llama published upstream_listed=False with no age on the
+        # delisting, 2026-12-24 audit), absent never — presence is
+        # contract in every section like identity_phase2_at.
+        if "upstream_delisted_since" not in m:
+            problems.append(f"{where}: upstream_delisted_since absent")
+        delisted_since = m.get("upstream_delisted_since")
+        if delisted_since is not None and (
+                not isinstance(delisted_since, int)
+                or isinstance(delisted_since, bool)
+                or delisted_since <= 0):
+            problems.append(
+                f"{where}: bad upstream_delisted_since="
+                f"{delisted_since!r}")
+        elif (m.get("upstream_listed") is False) != (
+                delisted_since is not None):
+            problems.append(
+                f"{where}: upstream_delisted_since "
+                f"{delisted_since!r} unpaired with upstream_listed="
+                f"{m.get('upstream_listed')!r}")
         for rating, source in (("quality_score", "quality_source"),
                                ("coding_rating", "coding_source"),
                                ("webdev_rating", "webdev_source")):
@@ -1819,6 +1863,8 @@ def write_catalog(catalog: dict, affiliates: dict) -> None:
                 "supports_vision": m.get("supports_vision"),
                 "upstream_listed": m.get("upstream_listed")
                 if isinstance(m.get("upstream_listed"), bool) else None,
+                "upstream_delisted_since": _delisted_since(
+                    m, generated_at),
                 "role_hint": _role_hint(m),
                 "category": m.get("category", config.CATEGORY_LLM_API),
                 "billing": _model_billing(provider["provider_id"],
@@ -2547,6 +2593,7 @@ def _router_provider_card(provider: dict, affiliates: dict) -> dict:
             "added_at": m.get("added_at"),
             "upstream_listed": m.get("upstream_listed")
             if isinstance(m.get("upstream_listed"), bool) else None,
+            "upstream_delisted_since": _delisted_since(m),
             "identity_attempted_at": m.get("identity_attempted_at"),
             "identity_phase2_at": m.get("identity_phase2_at"),
             "identity_notes": dedupe_identity_notes(m.get("identity_notes")),

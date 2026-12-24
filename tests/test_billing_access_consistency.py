@@ -25,7 +25,7 @@ def _model(mid="m", **over):
         "id": mid, "canonical_id": mid, "is_alias": False,
         "canonical_siblings": [], "context_length": 0,
         "supports_tools": None, "supports_vision": None,
-        "upstream_listed": None, "role_hint": "chat",
+        "upstream_listed": None, "upstream_delisted_since": None, "role_hint": "chat",
         "identity": "unknown", "identity_checked_at": None,
         "identity_attempted_at": None, "identity_phase2_at": None,
         "identity_notes": None,

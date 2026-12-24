@@ -364,6 +364,19 @@
     row.appendChild(idCell);
     var badges = el("div", "badges");
     badges.appendChild(identityBadge(model));
+    /* A fixed-set model the provider no longer lists upstream must
+       not render like a listed one (typhoon v2.1 / SEA-LION Llama,
+       2026-12-24 audit); the since date is the delisting age. */
+    if (model.upstream_listed === false) {
+      var delisted = el("span", "badge identity-suspect",
+        "NOT LISTED UPSTREAM");
+      if (model.upstream_delisted_since) {
+        delisted.title = "Not listed upstream since "
+          + new Date(model.upstream_delisted_since * 1000)
+            .toISOString().slice(0, 10);
+      }
+      badges.appendChild(delisted);
+    }
     var ctx = fmtCtx(model.context_length);
     if (ctx) badges.appendChild(el("span", "badge fact", ctx));
     if (model.supports_tools === true) badges.appendChild(el("span", "badge fact", "TOOLS"));

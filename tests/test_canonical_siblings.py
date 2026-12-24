@@ -25,7 +25,7 @@ def entry(model_id, canonical, siblings):
             "is_alias": False, "canonical_siblings": siblings,
             "free": True, "price_micros": 0, "context_length": 0,
             "supports_tools": None, "supports_vision": None,
-            "upstream_listed": None, "identity": "unknown",
+            "upstream_listed": None, "upstream_delisted_since": None, "identity": "unknown",
             "identity_phase2_at": None,
             "role_hint": "chat", "probe_ok": 0, "probe_total": 0,
             "latency_measured_at": None, "latency_samples": []}

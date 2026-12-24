@@ -207,7 +207,13 @@ Model entries (in `provider_models`, `providers_catalog[].models`, and
   `identity_notes`,
   `upstream_listed` (fixed-set models
   only: `true`/`false` when the provider's `/models` was fetched, `null` when
-  unknown — unknown is never published as delisted).
+  unknown — unknown is never published as delisted),
+  `upstream_delisted_since` (set exactly while `upstream_listed` is
+  `false`: the first sweep that observed the fixed id delisted, so a
+  one-sweep glitch and a week-long delisting never read the same;
+  a fresh `true` clears it, an unknown sweep keeps the last verdict
+  and its stamp, and delisting alone never deletes a model — an
+  unlisted id can still answer probes, as Z.ai's flash ids do).
 - Stated metadata, harvested from provider payloads: `context_length`,
   `supports_tools`, `supports_vision` (`null` = provider does not state it),
   `role_hint` (`chat` / `vision` / `code`, derived from the model id;

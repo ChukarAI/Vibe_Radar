@@ -115,6 +115,49 @@ def _apply_freshness(entry: dict, discovery_ok: bool, now: int) -> None:
     entry["verification_status"] = "stale"
 
 
+def _stamp_delisted_since(entry: dict, discovered: list[dict],
+                          now: int) -> None:
+    """Stamp when a fixed-set model was first observed delisted.
+
+    upstream_listed=False alone cannot tell a one-sweep glitch from
+    a model delisted for a week: live 2026-12-24, typhoon
+    typhoon-v2.1-12b-instruct (catalog_listed, never probed, no key)
+    and SEA-LION Llama-SEA-LION-v3.5-70B-R (auth on every probe)
+    published truly_free with upstream_listed=False and no age on
+    the delisting, while discovery succeeding every sweep kept
+    last_discovery_at fresh so no expiry could ever fire — and the
+    portal rendered both exactly like listed models. Z.ai flash ids
+    are the counter-case (unlisted yet probe-verified alive), so
+    delisting never deletes here; the stamp only makes its age
+    visible evidence for the consumer and for the removal decision.
+    A fresh True clears it; an unknown (None) sweep keeps the last
+    verdict and its stamp; entries predating the stamp initialize
+    to now (first sweep that observed them delisted under it).
+    """
+    discovered_by_id = {
+        m["id"]: m for m in discovered
+        if isinstance(m, dict) and isinstance(m.get("id"), str)}
+    for model in entry.get("models", []):
+        if not isinstance(model, dict):
+            continue
+        fresh = discovered_by_id.get(model.get("id"), {})
+        listed = fresh.get("upstream_listed")
+        if not isinstance(listed, bool):
+            listed = model.get("upstream_listed")
+        if listed is True:
+            model["upstream_listed"] = True
+            model["upstream_delisted_since"] = None
+        elif listed is False:
+            model["upstream_listed"] = False
+            since = model.get("upstream_delisted_since")
+            if not isinstance(since, int) or isinstance(since, bool) \
+                    or since <= 0:
+                model["upstream_delisted_since"] = now
+        else:
+            model["upstream_listed"] = None
+            model["upstream_delisted_since"] = None
+
+
 def _pstate(state: dict, provider_id: str) -> dict:
     providers_state = state.setdefault("providers_state", {})
     raw = providers_state.get(provider_id)
@@ -188,6 +231,11 @@ def _model_entry(spec, model: dict, now: int) -> dict:
         # fetched, None when unknown); non-fixed models stay None.
         "upstream_listed": model.get("upstream_listed")
         if isinstance(model.get("upstream_listed"), bool) else None,
+        # First sweep that observed the fixed id delisted upstream
+        # (stamped by _stamp_delisted_since, which owns the clock;
+        # a fresh entry alone cannot know whether this sweep is the
+        # first delisted one or the fiftieth).
+        "upstream_delisted_since": None,
         "role_hint": role_hint(model["id"], model.get("supports_vision")),
         "category": config.CATEGORY_LLM_API,
         "billing": normalize_billing(spec.default_billing),
@@ -300,6 +348,14 @@ def _carry_stated(fresh: dict, old: dict | None) -> None:
     for field in ("supports_tools", "supports_vision", "upstream_listed"):
         if fresh.get(field) is None and old.get(field) is not None:
             fresh[field] = old[field]
+    # The delisted-since stamp is evidence with its own age: a
+    # catalog-only/canary rebuild must carry the first-observed
+    # timestamp, never restart the delisting clock every sweep.
+    if fresh.get("upstream_listed") is True:
+        fresh["upstream_delisted_since"] = None
+    elif isinstance(old.get("upstream_delisted_since"), int) \
+            and not isinstance(old.get("upstream_delisted_since"), bool):
+        fresh["upstream_delisted_since"] = old["upstream_delisted_since"]
     # Last known probe health survives a catalog-only sync (timestamped,
     # so staleness is visible rather than blanked). Identity and
     # last_verified are the same kind of evidence: a rebuild that did
@@ -1151,8 +1207,10 @@ def run_adapters(state: dict, catalog: dict, deadline: float | None = None) -> d
 
     openrouter = _openrouter_entry(catalog, now)
     if openrouter:
+        _stamp_delisted_since(openrouter, [], now)
         providers["openrouter"] = openrouter
     for entry in _keyless_provider_entries(catalog, now):
+        _stamp_delisted_since(entry, [], now)
         providers[entry["provider_id"]] = entry
 
     for adapter in build_adapters():
@@ -1176,6 +1234,7 @@ def run_adapters(state: dict, catalog: dict, deadline: float | None = None) -> d
                 })
                 _prune_non_chat_family(previous[pid], pid)
                 _refresh_stated_model_fields(previous[pid], spec)
+                _stamp_delisted_since(previous[pid], [], now)
                 _apply_freshness(previous[pid], False, now)
                 providers[pid] = previous[pid]
             continue
@@ -1222,6 +1281,7 @@ def run_adapters(state: dict, catalog: dict, deadline: float | None = None) -> d
         except Exception as exc:  # noqa: BLE001
             log.warning("%s: runner crashed (non-fatal): %s", pid, exc)
         _refresh_stated_model_fields(entry, spec)
+        _stamp_delisted_since(entry, discovered, now)
         # Freshness keys on the primary fetch answering 200, never on
         # a non-empty discover() list: fixed sets are non-empty by
         # construction even when upstream is gone (Atria 410).

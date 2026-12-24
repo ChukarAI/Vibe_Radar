@@ -87,7 +87,7 @@ class Wave2bLimits(unittest.TestCase):
         base = {"id": "x", "canonical_id": "x", "free": True,
                 "price_micros": 0, "context_length": 0,
                 "supports_tools": None, "supports_vision": None,
-                "upstream_listed": None, "identity": "unknown",
+                "upstream_listed": None, "upstream_delisted_since": None, "identity": "unknown",
                 "identity_phase2_at": None,
                 "role_hint": "chat", "is_alias": False,
                 "canonical_siblings": [],

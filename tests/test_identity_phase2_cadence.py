@@ -205,7 +205,7 @@ class TestPhase2AtPublishAudit(unittest.TestCase):
                     "id": "a/b", "canonical_id": "b", "is_alias": False,
                     "canonical_siblings": [], "context_length": 0,
                     "supports_tools": None, "supports_vision": None,
-                    "upstream_listed": None, "role_hint": "chat",
+                    "upstream_listed": None, "upstream_delisted_since": None, "role_hint": "chat",
                     "category": config.CATEGORY_LLM_API,
                     "billing": {"offer_type": "free_tier",
                                 "requires_card": False,

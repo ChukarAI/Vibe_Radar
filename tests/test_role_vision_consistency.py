@@ -28,7 +28,7 @@ def _model(mid=OMNI, **over):
         "id": mid, "canonical_id": "nemotron-3-nano-omni-30b-a3b-reasoning",
         "is_alias": False, "canonical_siblings": [],
         "context_length": 131072, "supports_tools": False,
-        "supports_vision": False, "upstream_listed": None,
+        "supports_vision": False, "upstream_listed": None, "upstream_delisted_since": None,
         "role_hint": "vision", "identity": "verified",
         "identity_checked_at": 1, "identity_attempted_at": 1,
         "identity_phase2_at": None,
