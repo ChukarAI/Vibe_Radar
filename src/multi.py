@@ -90,10 +90,16 @@ def _apply_freshness(entry: dict, discovery_ok: bool, now: int) -> None:
     if discovery_ok:
         entry["last_discovery_at"] = now
         return
-    if not entry.get("models") or now - int(last) <= _STALE_AFTER_SECS:
+    if now - int(last) <= _STALE_AFTER_SECS:
         return
+    # Zero models is not an exemption: once stale expiry cleared the
+    # models, the runners re-stamped live_probed every sweep and this
+    # early return meant stale could never re-apply (TokenRouter:
+    # discovery 8.1d old, last ok probe 12.3d old, still live_probed,
+    # 2026-12-24 live audit). The status must keep saying stale until
+    # discovery or an ok probe actually recovers.
     ok_evidence = [entry.get("last_probe_ok_at")]
-    ok_evidence += [m.get("last_verified") for m in entry["models"]
+    ok_evidence += [m.get("last_verified") for m in entry.get("models") or []
                     if isinstance(m, dict)]
     fresh_ok = [int(t) for t in ok_evidence
                 if isinstance(t, (int, float))
@@ -113,6 +119,36 @@ def _apply_freshness(entry: dict, discovery_ok: bool, now: int) -> None:
     )
     entry["models"] = []
     entry["verification_status"] = "stale"
+
+
+def _has_ok_evidence(entry: dict) -> bool:
+    """Any recorded ok probe, provider stamp or per-model."""
+    if isinstance(entry.get("last_probe_ok_at"), int) \
+            and not isinstance(entry.get("last_probe_ok_at"), bool):
+        return True
+    return any(
+        (m.get("probe_ok") or 0) > 0
+        or m.get("last_probe_outcome") == "ok"
+        or m.get("last_verified")
+        for m in entry.get("models") or [] if isinstance(m, dict))
+
+
+def _downgrade_unproven_live(entry: dict) -> None:
+    """live_probed means a model answered a real probe (README).
+
+    A provider with zero ok evidence ever is a catalog listing,
+    however many models it publishes and however its probes ended:
+    auth (Cerebras 402 / Dahl invalid key, 2026-12-23), account_gated
+    (OrcaRouter), not_free (B.AI), or never probed at all (Novita,
+    healthy-but-empty). Zero-model providers used to keep live_probed
+    on the theory that the stamp carries the reason, but consumers
+    reading verification_status alone got "models answered" for 5
+    providers where none ever had (2026-12-24 live audit). The stamp
+    still carries the reason; the status stops claiming the success.
+    Stale is untouched: it is the stronger, fresher verdict."""
+    if entry.get("verification_status") == "live_probed" \
+            and not _has_ok_evidence(entry):
+        entry["verification_status"] = "catalog_listed"
 
 
 def _stamp_delisted_since(entry: dict, discovered: list[dict],
@@ -894,18 +930,10 @@ def _run_live(adapter, entry: dict, pstate: dict, discovered: list[dict],
 
     entry["models"] = sorted(existing.values(), key=lambda m: m["id"])
 
-    # live_probed means models answered real probes (README contract).
-    # A provider whose models were carried from a catalog-only era and
-    # have never answered (Cerebras 402 payment-required, Dahl invalid
-    # key, 2026-12-23) stays catalog_listed until one probe succeeds;
-    # the auth stamp still shows why. Zero-model providers keep
-    # live_probed (their stamp carries the gate reason).
-    if entry["models"] and not any(
-            (m.get("probe_ok") or 0) > 0
-            or m.get("last_probe_outcome") == "ok"
-            or m.get("last_verified")
-            for m in entry["models"]):
-        entry["verification_status"] = "catalog_listed"
+    # live_probed means a model answered a real probe; zero ok
+    # evidence ever (models or none) is a catalog listing until one
+    # probe succeeds (see _downgrade_unproven_live).
+    _downgrade_unproven_live(entry)
 
     # 4) Identity Phase 2 (Tier B/C gateways only): onboarding + weekly,
     #    early on a Phase-1 anomaly, hard-capped across all gateways.
@@ -1140,7 +1168,14 @@ def _keyless_provider_entries(catalog: dict, now: int) -> list[dict]:
                 "claim_url": "https://pollinations.ai",
                 "category": config.CATEGORY_LLM_API,
                 "wire_format": "openai_compat",
-                "verification_status": "live_probed",
+                # live_probed only with an ok probe behind it; a
+                # tombstone that has only ever answered dead is a
+                # catalog listing with a dead stamp, not a success.
+                "verification_status": (
+                    "live_probed"
+                    if stamp["last_probe_ok_at"] is not None
+                    or any(m.get("probe_ok") for m in models)
+                    else "catalog_listed"),
                 "last_discovery_at": now,
                 **stamp,
                 "models": models,
@@ -1270,6 +1305,7 @@ def run_adapters(state: dict, catalog: dict, deadline: float | None = None) -> d
                 _refresh_stated_model_fields(previous[pid], spec)
                 _stamp_delisted_since(previous[pid], [], now)
                 _apply_freshness(previous[pid], False, now)
+                _downgrade_unproven_live(previous[pid])
                 providers[pid] = previous[pid]
             continue
         pstate = _pstate(state, pid)
@@ -1320,6 +1356,10 @@ def run_adapters(state: dict, catalog: dict, deadline: float | None = None) -> d
         # a non-empty discover() list: fixed sets are non-empty by
         # construction even when upstream is gone (Atria 410).
         _apply_freshness(entry, adapter.discovery_fetch_ok, now)
+        # Promo-watch/canary runners stamp live_probed on entry; the
+        # downgrade is central so no runner can publish the claim
+        # without an ok probe behind it (B.AI not_free, 2026-12-24).
+        _downgrade_unproven_live(entry)
         providers[pid] = entry
         if spec.keyless_name:
             _emit_keyless_endpoint(catalog, spec, entry, now)

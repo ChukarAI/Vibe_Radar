@@ -397,14 +397,20 @@
        not "live verified", a live_probed provider with no published
        models and no probe outcome has verified nothing either, and
        catalog_listed says nothing about card/deposit (the
-       access-section badge carries that). */
+       access-section badge carries that). A failure outcome badges
+       as itself whatever the status: an unproven provider is now
+       catalog_listed (no ok probe ever), and its auth/gated/not-free
+       stamp is still the reason the card is empty. Stale is its own
+       badge, never CATALOG LISTED. */
     var hasModels = Array.isArray(provider.models) && provider.models.length > 0;
-    if (provider.verification_status === "live_probed"
+    if (provider.verification_status === "stale") {
+      badges.appendChild(el("span", "badge status-catalog", "STALE"));
+    } else if (provider.verification_status === "live_probed"
         && (provider.last_probe_outcome === "ok"
             || (!provider.last_probe_outcome && hasModels))) {
       badges.appendChild(el("span", "badge status-live", "LIVE VERIFIED"));
-    } else if (provider.verification_status === "live_probed"
-        && provider.last_probe_outcome) {
+    } else if (provider.last_probe_outcome
+        && provider.last_probe_outcome !== "ok") {
       badges.appendChild(el("span", "badge status-catalog",
         "PROBE: " + String(provider.last_probe_outcome).replace(/_/g, " ").toUpperCase()));
     } else if (provider.verification_status === "live_probed") {
@@ -439,10 +445,12 @@
         not_free: "No models published right now: the latest probe found no free route. Re-checked every sweep."
       };
       card.appendChild(el("p", "card-summary",
-        emptyNotes[provider.last_probe_outcome]
-        || (provider.verification_status === "catalog_listed"
-          ? "No free models listed right now; the catalog is re-checked every sweep."
-          : "No free models discovered right now; re-checked every sweep.")));
+        provider.verification_status === "stale"
+          ? "No models published right now: no successful catalog check or probe for over 7 days. Re-checked every sweep; publishing resumes automatically on recovery."
+          : emptyNotes[provider.last_probe_outcome]
+            || (provider.verification_status === "catalog_listed"
+              ? "No free models listed right now; the catalog is re-checked every sweep."
+              : "No free models discovered right now; re-checked every sweep.")));
     }
 
     sortModels(models).forEach(function (m) { card.appendChild(modelRow(m)); });

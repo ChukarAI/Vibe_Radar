@@ -142,10 +142,14 @@ Top level: `generated_at`, `updated_at`, `provider_models[]`,
   own account id — Radar never publishes its own), `claim_url`,
   `requires_key`, `trust_tier` (`A`/`B`/`C`),
   `access_section` (`truly_free` / `card_or_deposit` / `credits_only`),
-  `verification_status` (`live_probed` = models answered real probes;
-  `catalog_listed` = synced from the provider's public catalog, not probed;
-  `stale` = no successful discovery and no ok probe for over 7 days;
-  its models are cleared, the entry stays so recovery is automatic),
+  `verification_status` (`live_probed` = a model has answered a real
+  probe, provider `last_probe_ok_at` or per-model evidence behind it;
+  `catalog_listed` = no ok probe yet, whether never probed or every
+  probe so far ended auth / account-gated / not-free — the health
+  stamp says which; `stale` = no successful discovery and no ok probe
+  for over 7 days, models cleared, and the status stays `stale` until
+  discovery or an ok probe recovers — the entry stays so recovery is
+  automatic),
   `last_discovery_at` (refreshed only when the provider's primary
   catalog fetch answers 200 — a fixed model set alone never refreshes
   it, so a dead upstream ages honestly; models survive a stale

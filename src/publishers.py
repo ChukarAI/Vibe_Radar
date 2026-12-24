@@ -625,6 +625,48 @@ def _pending_failure_stamp(provider: dict) -> bool:
             and 0 < ok_at <= at and at - ok_at < 86400)
 
 
+_STALE_AFTER_SECS = 7 * 86400
+
+
+def _verification_status(provider: dict, models: list, ok_at,
+                         now: int) -> str:
+    """The status the evidence supports, repairing persisted claims.
+
+    live_probed means a model answered a real probe: zero ok evidence
+    ever (provider stamp and every model) is catalog_listed, with or
+    without published models — 5 zero-model providers published
+    live_probed on auth/account_gated/not_free/never-probed stamps
+    (2026-12-24 live audit). Zero models with discovery and ok
+    probes both quiet past 7d is stale even if a runner re-stamped
+    live_probed after the models were cleared (TokenRouter, same
+    audit); a stale entry whose discovery or ok probe is fresh again
+    has recovered and says so. Models present + stale-shaped is left
+    for the audit to reject: clearing models is multi's call, never a
+    silent publish-time edit."""
+    status = provider.get("verification_status") or "catalog_listed"
+    discovery_at = provider.get("last_discovery_at")
+    ok_times = [t for t in [ok_at] + [
+        m.get("last_verified") for m in models if isinstance(m, dict)]
+        if isinstance(t, int) and not isinstance(t, bool) and t > 0]
+    ok_ever = bool(ok_times) or any(
+        (m.get("probe_ok") or 0) > 0
+        or m.get("last_probe_outcome") == "ok"
+        for m in models if isinstance(m, dict))
+    fresh_ok = any(now - t <= _STALE_AFTER_SECS for t in ok_times)
+    fresh_discovery = isinstance(discovery_at, int) \
+        and not isinstance(discovery_at, bool) \
+        and now - discovery_at <= _STALE_AFTER_SECS
+    if not models and isinstance(discovery_at, int) \
+            and not isinstance(discovery_at, bool) \
+            and now - discovery_at > _STALE_AFTER_SECS and not fresh_ok:
+        return "stale"
+    if status == "stale" and (fresh_discovery or fresh_ok):
+        return "live_probed" if ok_ever else "catalog_listed"
+    if status == "live_probed" and not ok_ever:
+        return "catalog_listed"
+    return status
+
+
 def _provider_health_stamp(provider: dict) -> dict:
     """Provider-level probe freshness, so a consumer need not scan every
     model to learn when this provider last answered a probe — canary
@@ -1554,7 +1596,7 @@ def audit_catalog(out: dict) -> list[str]:
             problems.append(
                 f"{pid}: stale provider still publishes "
                 f"{len(provider_models)} models")
-        if provider_models and isinstance(discovery_at, int) \
+        if isinstance(discovery_at, int) \
                 and catalog_now is not None \
                 and catalog_now - discovery_at > 7 * 86400:
             ok_evidence = [provider.get("last_probe_ok_at")]
@@ -1564,10 +1606,37 @@ def audit_catalog(out: dict) -> list[str]:
             if not any(isinstance(t, int) and not isinstance(t, bool)
                        and catalog_now - t <= 7 * 86400
                        for t in ok_evidence):
+                if provider_models:
+                    problems.append(
+                        f"{pid}: {len(provider_models)} models published "
+                        f"with discovery {catalog_now - discovery_at}s old "
+                        f"and no ok probe in 7d (stale expiry missed)")
+                elif provider.get("verification_status") != "stale":
+                    # Models already cleared but the status went back
+                    # to live_probed/catalog_listed: stale must stick
+                    # until discovery or an ok probe recovers
+                    # (TokenRouter, 2026-12-24 live audit).
+                    problems.append(
+                        f"{pid}: zero models with discovery "
+                        f"{catalog_now - discovery_at}s old and no ok "
+                        f"probe in 7d but verification_status="
+                        f"{provider.get('verification_status')!r}, "
+                        f"not stale")
+        if provider.get("verification_status") == "stale" \
+                and catalog_now is not None:
+            ok_evidence = [provider.get("last_probe_ok_at")]
+            ok_evidence += [m.get("last_verified")
+                            for m in provider_models
+                            if isinstance(m, dict)]
+            fresh = isinstance(discovery_at, int) \
+                and catalog_now - discovery_at <= 7 * 86400
+            fresh = fresh or any(
+                isinstance(t, int) and not isinstance(t, bool)
+                and catalog_now - t <= 7 * 86400 for t in ok_evidence)
+            if fresh:
                 problems.append(
-                    f"{pid}: {len(provider_models)} models published "
-                    f"with discovery {catalog_now - discovery_at}s old "
-                    f"and no ok probe in 7d (stale expiry missed)")
+                    f"{pid}: stale but discovery/ok probe is fresh "
+                    f"(recovery not reflected)")
         # Provider health stamp is contract on every entry; absent is
         # a build bug, null is the honest never-probed state.
         for field in ("last_probe_at", "last_probe_outcome",
@@ -1600,16 +1669,17 @@ def audit_catalog(out: dict) -> list[str]:
                 f"{pid}: provider stamp {p_outcome} at {p_at} is a "
                 f"failure contradicted by ok evidence "
                 f"at {p_ok_at}")
-        # live_probed means models answered real probes; a provider
-        # with published models but zero ok evidence anywhere is a
-        # catalog listing wearing a live badge (Cerebras/Dahl
-        # owner-key wave, 2026-12-23).
+        # live_probed means a model answered a real probe; zero ok
+        # evidence anywhere (provider stamp included, models or none)
+        # is a catalog listing wearing a live badge (Cerebras/Dahl
+        # with models, 2026-12-23; cerebras/novita/bai/dahl/
+        # orcarouter with none, 2026-12-24).
         if provider.get("verification_status") == "live_probed" \
-                and provider.get("models") and not any(
+                and not isinstance(p_ok_at, int) and not any(
                     (m.get("probe_ok") or 0) > 0
                     or m.get("last_probe_outcome") == "ok"
                     or m.get("last_verified")
-                    for m in provider["models"]):
+                    for m in provider_models if isinstance(m, dict)):
             problems.append(
                 f"{pid}: live_probed with no ok probe evidence")
         model_ids: set = set()
@@ -1928,6 +1998,7 @@ def write_catalog(catalog: dict, affiliates: dict) -> None:
                 **_probe_stats(m),
                 **quality_for(canonical_model_id(m["id"])),
             })
+        _stamp = _provider_health_stamp(provider)
         provider_out = {
             "provider_id": provider["provider_id"],
             "name": provider.get("name", provider["provider_id"]),
@@ -1940,25 +2011,20 @@ def write_catalog(catalog: dict, affiliates: dict) -> None:
             "has_affiliate": merged != original,
             "category": provider.get("category", config.CATEGORY_LLM_API),
             "wire_format": provider.get("wire_format", "openai_compat"),
-            # Repair: live_probed with published models but zero ok
-            # probe evidence is a catalog listing (Cerebras/Dahl
-            # owner-key wave, 2026-12-23); audit rejects the shape.
-            "verification_status": (
-                "catalog_listed"
-                if provider.get("verification_status") == "live_probed"
-                and models and not any(
-                    (m.get("probe_ok") or 0) > 0
-                    or m.get("last_probe_outcome") == "ok"
-                    or m.get("last_verified") for m in models)
-                else provider.get("verification_status",
-                                  "catalog_listed")),
+            # Repair to the status the evidence supports (unproven
+            # live_probed -> catalog_listed, quiet zero-model ->
+            # stale; see _verification_status). Audit rejects the
+            # unrepaired shapes.
+            "verification_status": _verification_status(
+                provider, models, _stamp.get("last_probe_ok_at"),
+                generated_at),
             # Must round-trip: run_adapters loads previous entries from the
             # written catalog, so stripping this would re-stamp every sweep
             # and staleness could never trigger.
             "last_discovery_at": provider.get("last_discovery_at"),
             # Provider probe freshness; explicit attempt stamp wins,
             # else derived from the models (see _provider_health_stamp).
-            **_provider_health_stamp(provider),
+            **_stamp,
             "models": sorted(models, key=lambda m: m["id"]),
         }
         # Safe public transition toggle: when "1", the public catalog
