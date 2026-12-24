@@ -207,6 +207,7 @@
     "hn:51041358": 1798141917,
     "hn:51041941": 1798141917,
     "hn:51042068": 1798145158,
+    "hn:51042923": 1798152811,
     "rss:cloudflare:https://blog.cloudflare.com/1111-withdrawal-from-belgium/": 1797646388,
     "rss:cloudflare:https://blog.cloudflare.com/ai-discovery/": 1797649568,
     "rss:cloudflare:https://blog.cloudflare.com/autonomous-waf/": 1797979961,
@@ -392,6 +393,13 @@
     "tg:Runcomputer:6": 1797644960,
     "tg:Runcomputer:7": 1797644960,
     "tg:Runcomputer:8": 1797636798,
+    "tg:apmix_ai:115": 1798152811,
+    "tg:apmix_ai:116": 1798152811,
+    "tg:apmix_ai:117": 1798152811,
+    "tg:apmix_ai:118": 1798152811,
+    "tg:apmix_ai:119": 1798152811,
+    "tg:apmix_ai:120": 1798152811,
+    "tg:apmix_ai:121": 1798152811,
     "tg:apmix_ai:122": 1798145158,
     "tg:apmix_ai:123": 1798145158,
     "tg:apmix_ai:124": 1798145159,
@@ -450,6 +458,11 @@
     "tg:deepseek_ai:97": 1797646388,
     "tg:deepseek_ai:98": 1797646388,
     "tg:deepseek_ai:99": 1797644960,
+    "tg:ineedofc:482": 1798152813,
+    "tg:ineedofc:483": 1798152811,
+    "tg:ineedofc:484": 1798152811,
+    "tg:ineedofc:485": 1798152811,
+    "tg:ineedofc:486": 1798152811,
     "tg:ineedofc:488": 1798145158,
     "tg:ineedofc:489": 1798145158,
     "tg:ineedofc:490": 1798145159,
@@ -463,6 +476,13 @@
     "tg:ineedofc:500": 1798145158,
     "tg:ineedofc:501": 1798145158,
     "tg:ineedofc:502": 1798145158,
+    "tg:kenari_updates:167": 1798152811,
+    "tg:kenari_updates:168": 1798152811,
+    "tg:kenari_updates:169": 1798152811,
+    "tg:kenari_updates:170": 1798152811,
+    "tg:kenari_updates:171": 1798152811,
+    "tg:kenari_updates:172": 1798152811,
+    "tg:kenari_updates:173": 1798152811,
     "tg:kenari_updates:174": 1798145158,
     "tg:kenari_updates:175": 1798145158,
     "tg:kenari_updates:176": 1798145158,
@@ -544,9 +564,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1798145160,
+      "last_promo_at": 1798152814,
       "pending": [],
-      "promo_cursor": 68,
+      "promo_cursor": 72,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -866,10 +886,6 @@
           3,
           1797742610
         ],
-        "qwen/qwen4-35b-a3b": [
-          2,
-          1798141919
-        ],
         "stepfun-ai/step-5-preview": [
           3,
           1797650236
@@ -1025,5 +1041,6 @@
       }
     }
   },
+  "strike_at": {},
   "strikes": {}
 }
