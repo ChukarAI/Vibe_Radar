@@ -49,7 +49,8 @@ class TestTelegramSource(unittest.TestCase):
     def test_config_channels(self):
         self.assertEqual(config.TELEGRAM_CHANNELS,
                          ["AISaaSDealsPulse", "deepseek_ai", "bynara_ai",
-                          "AiwithISRA", "Runcomputer"])
+                          "AiwithISRA", "Runcomputer", "kenari_updates",
+                          "apmix_ai", "ineedofc"])
 
     def test_parse_page(self):
         items = sources._parse_telegram_page(FIXTURE, "AISaaSDealsPulse")
