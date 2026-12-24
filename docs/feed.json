@@ -1,61 +1,6 @@
 {
-  "updated_at": 1798077142,
+  "updated_at": 1798087840,
   "deals": [
-    {
-      "key": "byteplus:credits",
-      "provider": "byteplus",
-      "model_id": "",
-      "category": "llm_api",
-      "deal_type": "credits",
-      "routable": false,
-      "openrouter_id": "",
-      "context_length": 0,
-      "supports_tools": null,
-      "claim_url": "https://ai.byteplus.com/ark",
-      "direct_url": "https://ai.byteplus.com/ark",
-      "has_affiliate": false,
-      "summary": "One-time credit grant, not a recurring free tier: 500,000 grant tokens per model across 17 model(s) (deepseek-v4-1-flash-260910, deepseek-v4-1-flash-261017, deepseek-v4-1-flash-261214, deepseek-v4-1-flash-economy-261017, deepseek-v4-1-flash-economy-261214 and 12 more), catalog-listed, not yet live-probed. one-time free inference quota per model for new users; model service must be activated in the console before calling; no recurring free tier",
-      "social_post": "One-time credits on BytePlus ModelArk: 500,000 grant tokens per model, 17 model(s), not a recurring free tier. https://ai.byteplus.com/ark",
-      "source": "catalog_credit_offer",
-      "status": "active",
-      "added_at": 1798077142,
-      "expired_at": null,
-      "valid_until": null,
-      "billing": {
-        "offer_type": "free_credits",
-        "requires_card": null,
-        "requires_deposit": null,
-        "deposit_amount_usd": null,
-        "discount_percent": null,
-        "promo_code": null
-      },
-      "tiers": [
-        {
-          "condition": "One-time 500K free tokens per model (new users, activation required)",
-          "credits_usd": null,
-          "rpm": null,
-          "rpd": null,
-          "notes": null
-        }
-      ],
-      "limits": {
-        "limit_basis": "tokens",
-        "rpm": null,
-        "rph": null,
-        "rpd": null,
-        "rpw": null,
-        "rpmo": null,
-        "tpm": null,
-        "tpd": null,
-        "tpw": null,
-        "tpmo": null,
-        "concurrency": null,
-        "grant_tokens_total": 500000,
-        "reset_window": null,
-        "limit_source": "docs",
-        "limit_note": "one-time free inference quota per model for new users; model service must be activated in the console before calling; no recurring free tier"
-      }
-    },
     {
       "key": "apmix:hy4-flash-free",
       "provider": "apmix",
@@ -73,7 +18,7 @@
       "social_post": "One-time credits on APMix: 5,000,000 grant tokens, 1 model(s), not a recurring free tier. https://apmix.ai/pricing",
       "source": "catalog_credit_offer",
       "status": "active",
-      "added_at": 1798077142,
+      "added_at": 1798038889,
       "expired_at": null,
       "valid_until": null,
       "billing": {
@@ -206,6 +151,61 @@
       "valid_until": null
     },
     {
+      "key": "byteplus:credits",
+      "provider": "byteplus",
+      "model_id": "",
+      "category": "llm_api",
+      "deal_type": "credits",
+      "routable": false,
+      "openrouter_id": "",
+      "context_length": 0,
+      "supports_tools": null,
+      "claim_url": "https://ai.byteplus.com/ark",
+      "direct_url": "https://ai.byteplus.com/ark",
+      "has_affiliate": false,
+      "summary": "One-time credit grant, not a recurring free tier: 500,000 grant tokens per model across 17 model(s) (deepseek-v4-1-flash-260910, deepseek-v4-1-flash-261017, deepseek-v4-1-flash-261214, deepseek-v4-1-flash-economy-261017, deepseek-v4-1-flash-economy-261214 and 12 more), catalog-listed, not yet live-probed. one-time free inference quota per model for new users; model service must be activated in the console before calling; no recurring free tier",
+      "social_post": "One-time credits on BytePlus ModelArk: 500,000 grant tokens per model, 17 model(s), not a recurring free tier. https://ai.byteplus.com/ark",
+      "source": "catalog_credit_offer",
+      "status": "active",
+      "added_at": 1798007971,
+      "expired_at": null,
+      "valid_until": null,
+      "billing": {
+        "offer_type": "free_credits",
+        "requires_card": null,
+        "requires_deposit": null,
+        "deposit_amount_usd": null,
+        "discount_percent": null,
+        "promo_code": null
+      },
+      "tiers": [
+        {
+          "condition": "One-time 500K free tokens per model (new users, activation required)",
+          "credits_usd": null,
+          "rpm": null,
+          "rpd": null,
+          "notes": null
+        }
+      ],
+      "limits": {
+        "limit_basis": "tokens",
+        "rpm": null,
+        "rph": null,
+        "rpd": null,
+        "rpw": null,
+        "rpmo": null,
+        "tpm": null,
+        "tpd": null,
+        "tpw": null,
+        "tpmo": null,
+        "concurrency": null,
+        "grant_tokens_total": 500000,
+        "reset_window": null,
+        "limit_source": "docs",
+        "limit_note": "one-time free inference quota per model for new users; model service must be activated in the console before calling; no recurring free tier"
+      }
+    },
+    {
       "key": "particle-ai:particle-1",
       "provider": "particle-ai",
       "model_id": "particle-1",
@@ -311,9 +311,9 @@
       "direct_url": "https://openrouter.ai/nvidia/nemotron-3-ultra-550b-a55b:free",
       "has_affiliate": false,
       "summary": "NVIDIA: Nemotron 3 Ultra (free) is now free on OpenRouter (1,000,000 ctx, tools: yes).",
-      "status": "active",
+      "status": "expired",
       "added_at": 1797904345,
-      "expired_at": null,
+      "expired_at": 1798087785,
       "billing": {
         "offer_type": "free_tier",
         "requires_card": false,
@@ -345,7 +345,8 @@
       "supports_tools": true,
       "social_post": "FREE on OpenRouter: nvidia/nemotron-3-ultra-550b-a55b:free - 1,000,000 context, tool calling supported. https://openrouter.ai/nvidia/nemotron-3-ultra-550b-a55b:free",
       "source": "openrouter",
-      "valid_until": null
+      "valid_until": null,
+      "reason": "probe_dead"
     },
     {
       "key": "mistral:mistral-5-0-nano",

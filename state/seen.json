@@ -187,6 +187,7 @@
     "hn:51029465": 1798066469,
     "hn:51030778": 1798074112,
     "hn:51031674": 1798077072,
+    "hn:51032259": 1798087785,
     "rss:cloudflare:https://blog.cloudflare.com/1111-withdrawal-from-belgium/": 1797646388,
     "rss:cloudflare:https://blog.cloudflare.com/ai-discovery/": 1797649568,
     "rss:cloudflare:https://blog.cloudflare.com/autonomous-waf/": 1797979961,
@@ -284,6 +285,7 @@
     "rss:openai:https://openai.com/index/openai-safety-cases-update": 1797969086,
     "rss:openai:https://openai.com/index/opening-an-openai-office-in-canada": 1797958402,
     "rss:openai:https://openai.com/index/preserving-human-understanding": 1797650233,
+    "rss:openai:https://openai.com/index/surprising-agent-behavior-in-eim1": 1798087784,
     "rss:openai:https://openai.com/index/the-judgement-bubble": 1797649568,
     "rss:openai:https://openai.com/index/voyager": 1797862442,
     "rss:together:https://www.together.ai/blog/auto-repair-for-together-gpu-clusters": 1797650233,
@@ -391,6 +393,7 @@
     "tg:bynara_ai:235": 1797793213,
     "tg:bynara_ai:236": 1797828832,
     "tg:bynara_ai:237": 1798012341,
+    "tg:bynara_ai:238": 1798087785,
     "tg:deepseek_ai:100": 1797644960,
     "tg:deepseek_ai:101": 1797644960,
     "tg:deepseek_ai:102": 1797636798,
@@ -478,9 +481,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1798077074,
+      "last_promo_at": 1798087786,
       "pending": [],
-      "promo_cursor": 24,
+      "promo_cursor": 28,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -541,7 +544,7 @@
       "baseline_done": false,
       "canary_cursor": 0,
       "dead": {},
-      "last_canary_at": 1797990920,
+      "last_canary_at": 1798087786,
       "last_promo_at": 0,
       "pending": [],
       "promo_cursor": 0,
@@ -591,9 +594,9 @@
     "gemini": {
       "auth_holds": {},
       "baseline_done": false,
-      "canary_cursor": 4,
+      "canary_cursor": 5,
       "dead": {},
-      "last_canary_at": 1797990920,
+      "last_canary_at": 1798087786,
       "last_promo_at": 0,
       "pending": [],
       "promo_cursor": 0,
@@ -626,8 +629,8 @@
       "snapshot_taken": true,
       "strikes": {
         "glm-4-6v-flash:free": [
-          1,
-          1798074113
+          2,
+          1798087786
         ],
         "nemotron-3-ultra-550b-a55b:free": [
           3,
@@ -912,10 +915,6 @@
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {
-        "glm-4.5-flash": [
-          2,
-          1798074113
-        ],
         "glm-4.6v-flash": [
           3,
           1797926255
@@ -923,5 +922,7 @@
       }
     }
   },
-  "strikes": {}
+  "strikes": {
+    "particle-ai/particle-1:free": 1
+  }
 }
