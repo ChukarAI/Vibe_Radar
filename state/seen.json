@@ -8,6 +8,7 @@
   "credit_offers_announced": [
     "apmix:hy4-flash-free=5000000",
     "apmix:hy4-flash-free=5000000,hy4.1-flash-free=5000000",
+    "apmix:hy4.1-flash-free=5000000",
     "byteplus:deepseek-v4-1-flash-260910=500000,deepseek-v4-1-flash-261017=500000,deepseek-v4-1-flash-261214=500000,deepseek-v4-1-flash-economy-261017=500000,deepseek-v4-1-flash-economy-261214=500000,deepseek-v4-flash-260425=500000,deepseek-v4-flash-ga-260731=500000,deepseek-v4-pro-260425=500000,deepseek-v4-pro-ga-260813=500000,dola-seed-2-1-turbo-260628=500000,glm-5-2-260617=500000,glm-5-3-flash-260828=500000,glm-5-4-261123=500000,seed-2-0-code-preview-260328=500000,seed-2-0-lite-260428=500000,seed-2-0-mini-260428=500000,seed-2-0-pro-260328=500000"
   ],
   "entities": {
@@ -200,6 +201,9 @@
     "hn:51039976": 1798135412,
     "hn:51040177": 1798135411,
     "hn:51040489": 1798135412,
+    "hn:51040808": 1798141917,
+    "hn:51041358": 1798141917,
+    "hn:51041941": 1798141917,
     "rss:cloudflare:https://blog.cloudflare.com/1111-withdrawal-from-belgium/": 1797646388,
     "rss:cloudflare:https://blog.cloudflare.com/ai-discovery/": 1797649568,
     "rss:cloudflare:https://blog.cloudflare.com/autonomous-waf/": 1797979961,
@@ -478,12 +482,7 @@
       "pending": [],
       "promo_cursor": 0,
       "snapshot_taken": true,
-      "strikes": {
-        "hy4-flash-free": [
-          2,
-          1798135414
-        ]
-      }
+      "strikes": {}
     },
     "atria": {
       "auth_holds": {},
@@ -503,9 +502,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1798135414,
+      "last_promo_at": 1798141919,
       "pending": [],
-      "promo_cursor": 56,
+      "promo_cursor": 60,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -724,15 +723,13 @@
         "kling-v4-flash": 1798135414,
         "minimax-h3": 1798111743,
         "minimax-h3-hyper": 1798105078,
+        "seedance-2.0-mini-turbo": 1798141919,
         "seedance-2.5": 1798044638,
         "veo-3.1": 1798050262
       },
       "last_canary_at": 0,
       "last_promo_at": 0,
-      "pending": [
-        "magi-2",
-        "seedance-2.0-mini-turbo"
-      ],
+      "pending": [],
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {
@@ -828,8 +825,8 @@
           1797742610
         ],
         "qwen/qwen4-35b-a3b": [
-          1,
-          1798135414
+          2,
+          1798141919
         ],
         "stepfun-ai/step-5-preview": [
           3,
@@ -986,7 +983,5 @@
       }
     }
   },
-  "strikes": {
-    "google/gemma-4-31b-it:free": 2
-  }
+  "strikes": {}
 }

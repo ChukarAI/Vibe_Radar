@@ -1,5 +1,5 @@
 {
-  "updated_at": 1798135473,
+  "updated_at": 1798141967,
   "deals": [
     {
       "key": "apmix:hy4-flash-free",
@@ -17,9 +17,9 @@
       "summary": "One-time credit grant, not a recurring free tier: 5,000,000 grant tokens across 1 model(s) (hy4-flash-free), live-probed. one-time 5M free weighted tokens per new account, no expiry, no card; this model counts 0.1x per token (~50M tokens); no recurring free tier",
       "social_post": "One-time credits on APMix: 5,000,000 grant tokens, 1 model(s), not a recurring free tier. https://apmix.ai/pricing",
       "source": "catalog_credit_offer",
-      "status": "active",
+      "status": "expired",
       "added_at": 1798038889,
-      "expired_at": null,
+      "expired_at": 1798141967,
       "valid_until": null,
       "billing": {
         "offer_type": "free_credits",
@@ -54,7 +54,8 @@
         "reset_window": null,
         "limit_source": "docs",
         "limit_note": "one-time 5M free weighted tokens per new account, no expiry, no card; this model counts 0.1x per token (~50M tokens); no recurring free tier"
-      }
+      },
+      "reason": "superseded"
     },
     {
       "key": "apmix:credits",
@@ -69,8 +70,8 @@
       "claim_url": "https://apmix.ai/pricing",
       "direct_url": "https://apmix.ai/pricing",
       "has_affiliate": false,
-      "summary": "One-time credit grant, not a recurring free tier: 5,000,000 grant tokens per model across 2 model(s) (hy4-flash-free, hy4.1-flash-free), live-probed. one-time 5M free weighted tokens per new account, no expiry, no card; this model counts 0.1x per token (~50M tokens); no recurring free tier",
-      "social_post": "One-time credits on APMix: 5,000,000 grant tokens per model, 2 model(s), not a recurring free tier. https://apmix.ai/pricing",
+      "summary": "One-time credit grant, not a recurring free tier: 5,000,000 grant tokens per account across 1 model(s) (hy4.1-flash-free), live-probed. one-time 5M free weighted tokens per new account, no expiry, no card; this model counts 0.1x per token (~50M tokens); no recurring free tier",
+      "social_post": "One-time credits on APMix: 5,000,000 grant tokens per account, 1 model(s), not a recurring free tier. https://apmix.ai/pricing",
       "source": "catalog_credit_offer",
       "status": "active",
       "added_at": 1798038889,
@@ -122,9 +123,9 @@
       "direct_url": "https://openrouter.ai/google/gemma-4-31b-it:free",
       "has_affiliate": false,
       "summary": "Google: Gemma 4 31B (free) is now free on OpenRouter (262,144 ctx, tools: yes).",
-      "status": "active",
+      "status": "expired",
       "added_at": 1798033948,
-      "expired_at": null,
+      "expired_at": 1798141918,
       "billing": {
         "offer_type": "free_tier",
         "requires_card": false,
@@ -156,7 +157,8 @@
       "supports_tools": true,
       "social_post": "FREE on OpenRouter: google/gemma-4-31b-it:free - 262,144 context, tool calling supported. https://openrouter.ai/google/gemma-4-31b-it:free",
       "source": "openrouter",
-      "valid_until": null
+      "valid_until": null,
+      "reason": "repeated_failures"
     },
     {
       "key": "google:gemma-4-26b-a4b-it",
