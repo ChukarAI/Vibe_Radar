@@ -330,6 +330,16 @@ def reverify_catalog(catalog: dict, state: dict, api_key, deadline: float | None
     """
     expired = []
     strikes = state["strikes"]
+    # Strike episode timestamps (additive state): a dispatch burst
+    # inside one upstream-saturation episode is not new evidence.
+    # The multi-provider runner has required >=1h between strike
+    # episodes since 2026-12-19; the OpenRouter reverify path did
+    # not, so particle-1 burned 2 of 3 strikes 10 minutes apart
+    # during a 429 upstream saturation and expired while still
+    # listed (2026-12-24).
+    strike_at = state.setdefault("strike_at", {})
+    if not isinstance(strike_at, dict):
+        strike_at = state["strike_at"] = {}
     auth_failed = False
     keys = _normalize_keys(api_key)
     key_idx = 0
@@ -363,9 +373,28 @@ def reverify_catalog(catalog: dict, state: dict, api_key, deadline: float | None
                 )
                 key_idx += 1
                 continue
+            if outcome == "transient" and probe.get("quota") \
+                    and key_idx + 1 < len(keys):
+                # Account daily quota is credential-level, exactly as
+                # verify_new_deals treats it: try the next key before
+                # counting anything against the model.
+                log.warning(
+                    "OpenRouter key #%d hit daily quota on %s; rotating to key #%d",
+                    key_idx + 1, entry["id"], key_idx + 2,
+                )
+                key_idx += 1
+                continue
+            break
+        if outcome == "transient" and probe.get("quota"):
+            # Every key is quota-exhausted: no per-model signal.
+            # Keep everything unscanned, no strike, like auth.
+            entry["last_probe_at"] = int(time.time())
+            entry["last_probe_outcome"] = "transient"
+            kept_models.extend(catalog["provider_models"][index:])
             break
         if outcome == "ok":
             strikes.pop(entry["id"], None)
+            strike_at.pop(entry["id"], None)
             entry["last_verified"] = int(time.time())
             entry["last_probe_at"] = entry["last_verified"]
             entry["last_probe_outcome"] = "ok"
@@ -395,16 +424,27 @@ def reverify_catalog(catalog: dict, state: dict, api_key, deadline: float | None
             break
         elif outcome == "dead":
             strikes.pop(entry["id"], None)
+            strike_at.pop(entry["id"], None)
             expired.append({**entry, "status": "expired", "expired_at": int(time.time()), "reason": "probe_dead"})
         else:
             # Transient: stamp it and count it, same as multi._run_live,
             # so success_rate and health agree across provider kinds.
-            entry["last_probe_at"] = int(time.time())
+            now = int(time.time())
+            entry["last_probe_at"] = now
             entry["last_probe_outcome"] = "transient"
             entry["probe_total"] = int(entry.get("probe_total") or 0) + 1
+            last_strike = strike_at.get(entry["id"])
+            if isinstance(last_strike, (int, float)) \
+                    and now - int(last_strike) < 3600:
+                # Same saturation episode: probe evidence counts,
+                # the strike does not advance.
+                kept_models.append(entry)
+                continue
             strikes[entry["id"]] = strikes.get(entry["id"], 0) + 1
+            strike_at[entry["id"]] = now
             if strikes[entry["id"]] >= config.MAX_STRIKES:
                 strikes.pop(entry["id"], None)
+                strike_at.pop(entry["id"], None)
                 expired.append({**entry, "status": "expired", "expired_at": int(time.time()), "reason": "repeated_failures"})
             else:
                 kept_models.append(entry)

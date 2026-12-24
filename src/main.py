@@ -260,6 +260,10 @@ def main() -> None:
         f"keyless:{e['name']}" for e in catalog["keyless_endpoints"]
     }
     state["strikes"] = {k: v for k, v in state["strikes"].items() if k in valid_strike_keys}
+    if isinstance(state.get("strike_at"), dict):
+        state["strike_at"] = {
+            k: v for k, v in state["strike_at"].items()
+            if k in valid_strike_keys}
 
     # Publishers are best-effort; state (entity cooldowns, baseline flag)
     # is saved in finally so a publisher crash cannot roll back the sweep.

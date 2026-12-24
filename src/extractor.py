@@ -40,7 +40,7 @@ def load_state() -> dict:
         state = {}
     if not isinstance(state, dict):
         state = {}
-    for key in ("posts", "entities", "strikes"):
+    for key in ("posts", "entities", "strikes", "strike_at"):
         raw = state.get(key)
         state[key] = {
             str(k): v for k, v in raw.items()
