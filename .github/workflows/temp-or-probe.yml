@@ -1,0 +1,34 @@
+name: Temp OpenRouter Probe
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Probe three models plus control
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import os, json, urllib.request, urllib.error
+          keys=[k.strip() for k in os.environ["OPENROUTER_API_KEY"].split(",") if k.strip()]
+          print("keys configured:", len(keys))
+          models=["nvidia/nemotron-3-ultra-550b-a55b:free","particle-ai/particle-1:free","google/gemma-4-31b-it:free","google/gemma-4-26b-a4b-it:free"]
+          for i,key in enumerate(keys):
+              for m in models:
+                  req=urllib.request.Request("https://openrouter.ai/api/v1/chat/completions",
+                      data=json.dumps({"model":m,"max_tokens":5,"messages":[{"role":"user","content":"ping"}]}).encode(),
+                      headers={"Authorization":f"Bearer {key}","Content-Type":"application/json","HTTP-Referer":"https://github.com/ChukarAI/Vibe_Radar","X-Title":"Vibe Radar"})
+                  try:
+                      with urllib.request.urlopen(req,timeout=30) as r:
+                          body=r.read().decode(errors="replace")[:300]
+                          print(f"key#{i+1} {m} HTTP {r.status} remaining={r.headers.get('x-ratelimit-remaining-requests')} limit={r.headers.get('x-ratelimit-limit-requests')} body={body!r}")
+                  except urllib.error.HTTPError as e:
+                      body=e.read().decode(errors="replace")[:300]
+                      print(f"key#{i+1} {m} HTTP {e.code} remaining={e.headers.get('x-ratelimit-remaining-requests')} limit={e.headers.get('x-ratelimit-limit-requests')} body={body!r}")
+                  except Exception as e:
+                      print(f"key#{i+1} {m} ERROR {type(e).__name__}")
+          PY
