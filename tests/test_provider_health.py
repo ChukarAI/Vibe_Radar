@@ -388,7 +388,11 @@ class TestFoldIdentityEvidence(unittest.TestCase):
 
         class Adapter:
             def chat_once(self, model_id, prompt, max_tokens=64):
-                return "ok", "carbon 63 paris", 10, "some/model"
+                # Every rotating canary set's answers: the set is picked
+                # by epoch week, so hardcoding one week's answers made
+                # this test fail deterministically when the week rolled
+                # (2026-12-24: set 2 -> set 0, CI red on main).
+                return "ok", "42 mars 56 au 63 carbon", 10, "some/model"
 
         status, _notes, evidence = verifier.identity_phase2(
             Adapter(), "some/model", 0)

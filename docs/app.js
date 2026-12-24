@@ -33,6 +33,17 @@
     return n >= 1000 ? Math.round(n / 1000) + "K CTX" : n + " CTX";
   }
 
+  /* Grant sizes are exact claims, never rounded: Math.round(500000 / 1e6)
+     rendered BytePlus's 500K one-time grant as "1M" (2x the stated grant,
+     contradicting the summary on the same card). Compact only when the
+     value divides exactly; otherwise print the full number. */
+  function fmtGrantTokens(n) {
+    if (n % 1000000 === 0) return (n / 1000000) + "M";
+    if (n >= 1000000) return (n / 1000000).toFixed(6).replace(/\.?0+$/, "") + "M";
+    if (n % 1000 === 0) return (n / 1000) + "K";
+    return n.toLocaleString("en-US");
+  }
+
   function fmtAgo(ts) {
     if (!ts) return "—";
     var mins = Math.max(0, Math.floor(Date.now() / 1000 - ts) / 60);
@@ -119,7 +130,7 @@
       if (typeof l[pair[0]] === "number") out.push(l[pair[0]] + " " + pair[1]);
     });
     if (typeof l.grant_tokens_total === "number") {
-      out.push(Math.round(l.grant_tokens_total / 1000000) + "M ONE-TIME GRANT TOKENS");
+      out.push(fmtGrantTokens(l.grant_tokens_total) + " ONE-TIME GRANT TOKENS");
     }
     return out;
   }
