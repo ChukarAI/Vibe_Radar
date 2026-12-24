@@ -189,6 +189,7 @@
     "hn:51031674": 1798077072,
     "hn:51032259": 1798087785,
     "hn:51033374": 1798088352,
+    "hn:51034656": 1798098881,
     "rss:cloudflare:https://blog.cloudflare.com/1111-withdrawal-from-belgium/": 1797646388,
     "rss:cloudflare:https://blog.cloudflare.com/ai-discovery/": 1797649568,
     "rss:cloudflare:https://blog.cloudflare.com/autonomous-waf/": 1797979961,
@@ -395,6 +396,7 @@
     "tg:bynara_ai:236": 1797828832,
     "tg:bynara_ai:237": 1798012341,
     "tg:bynara_ai:238": 1798087785,
+    "tg:bynara_ai:239": 1798098881,
     "tg:deepseek_ai:100": 1797644960,
     "tg:deepseek_ai:101": 1797644960,
     "tg:deepseek_ai:102": 1797636798,
@@ -482,9 +484,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1798088355,
+      "last_promo_at": 1798098884,
       "pending": [],
-      "promo_cursor": 32,
+      "promo_cursor": 36,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -498,7 +500,20 @@
       "pending": [],
       "promo_cursor": 0,
       "snapshot_taken": false,
-      "strikes": {}
+      "strikes": {
+        "glyph-cluster": [
+          1,
+          1798098884
+        ],
+        "reflection/beam-contributor:free": [
+          1,
+          1798098884
+        ],
+        "stealth/glyph-cluster:free": [
+          1,
+          1798098884
+        ]
+      }
     },
     "byteplus": {
       "auth_holds": {},
@@ -630,8 +645,8 @@
       "snapshot_taken": true,
       "strikes": {
         "glm-4-6v-flash:free": [
-          2,
-          1798087786
+          3,
+          1798098884
         ],
         "nemotron-3-ultra-550b-a55b:free": [
           3,
@@ -923,7 +938,5 @@
       }
     }
   },
-  "strikes": {
-    "particle-ai/particle-1:free": 2
-  }
+  "strikes": {}
 }
