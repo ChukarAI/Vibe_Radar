@@ -39,7 +39,9 @@ CATALOG = {"providers_catalog": [
               [_model("hy4-flash-free", 5000000,
                       "one-time 5M free weighted tokens, no expiry, no card")]),
     _provider("byteplus", "credits_only",
-              [_model(f"m{i}", 500000) for i in range(17)],
+              [_model(f"m{i}", 500000,
+                      "one-time free inference quota per model")
+              for i in range(17)],
               status="catalog_listed"),
     _provider("cline", "credits_only", [_model("x:free")],
               status="catalog_listed"),
@@ -81,7 +83,7 @@ class CreditOfferDealsTest(unittest.TestCase):
     def test_channel_texts_label_one_time_with_grant_and_claim(self):
         deal = publishers.credit_offer_deals(copy.deepcopy(CATALOG))[0]
         record = publishers._deal_record(copy.deepcopy(deal), {})
-        self.assertIn("[ONE-TIME CREDITS] apmix/hy4-flash-free",
+        self.assertIn("[ONE-TIME CREDITS] apmix",
                       publishers._telegram_card(record))
         self.assertIn("5000000 grant tokens (one-time)",
                       publishers._telegram_card(record))
@@ -107,7 +109,7 @@ class CreditOfferDealsTest(unittest.TestCase):
                     [], {})
         keys = [d["key"] for d in feed["deals"]]
         self.assertEqual(sorted(keys),
-                         ["apmix:hy4-flash-free", "byteplus:credits"])
+                         ["apmix:credits", "byteplus:credits"])
         for deal in feed["deals"]:
             self.assertEqual(deal["status"], "active")
             self.assertEqual(deal["deal_type"], "credits")

@@ -48,7 +48,7 @@ def _catalog(added_at):
 
 def _persisted_credit(added_at, **over):
     deal = {
-        "key": "byteplus:m1", "provider": "byteplus", "model_id": "m1",
+        "key": "byteplus:credits", "provider": "byteplus", "model_id": "m1",
         "deal_type": "credits", "routable": False, "openrouter_id": "",
         "claim_url": "https://example.com/claim",
         "direct_url": "https://example.com/claim",
@@ -82,23 +82,23 @@ class TestFeedCreditAddedAt(unittest.TestCase):
         now = int(time.time())
         first_seen = now - 3 * DAY
         out = self._run([_persisted_credit(now)], _catalog(first_seen))
-        self.assertEqual(out["byteplus:m1"]["added_at"], first_seen)
-        self.assertEqual(out["byteplus:m1"]["status"], "active")
+        self.assertEqual(out["byteplus:credits"]["added_at"], first_seen)
+        self.assertEqual(out["byteplus:credits"]["status"], "active")
 
     def test_refresh_never_resets_age(self):
         now = int(time.time())
         first_seen = now - 3 * DAY
         out = self._run([_persisted_credit(first_seen)],
                         _catalog(first_seen))
-        self.assertEqual(out["byteplus:m1"]["added_at"], first_seen)
+        self.assertEqual(out["byteplus:credits"]["added_at"], first_seen)
 
     def test_old_live_credit_deal_never_stale_expires(self):
         now = int(time.time())
         first_seen = now - 90 * DAY
         out = self._run([_persisted_credit(first_seen)],
                         _catalog(first_seen))
-        self.assertEqual(out["byteplus:m1"]["status"], "active")
-        self.assertEqual(out["byteplus:m1"]["added_at"], first_seen)
+        self.assertEqual(out["byteplus:credits"]["status"], "active")
+        self.assertEqual(out["byteplus:credits"]["added_at"], first_seen)
 
     def test_returning_from_expired_is_new(self):
         now = int(time.time())
@@ -107,7 +107,7 @@ class TestFeedCreditAddedAt(unittest.TestCase):
             [_persisted_credit(first_seen, status="expired",
                                expired_at=now - DAY, reason="stale_45d")],
             _catalog(first_seen))
-        deal = out["byteplus:m1"]
+        deal = out["byteplus:credits"]
         self.assertEqual(deal["status"], "active")
         self.assertGreaterEqual(deal["added_at"], now - 60)
 

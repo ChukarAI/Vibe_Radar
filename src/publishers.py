@@ -207,6 +207,22 @@ def audit_feed(deals: list[dict],
     problems: list[str] = []
     now = int(time.time()) if now is None else now
     live = active_routable_ids or set()
+    # One active credit-offer deal per provider: the deal is
+    # provider-level and re-synthesized every sweep, so a second
+    # active record is a superseded key double-claiming one grant
+    # (live 2026-12-24: apmix:hy4-flash-free + apmix:credits).
+    active_credit_providers: dict[str, str] = {}
+    for deal in deals:
+        if (deal.get("source") == "catalog_credit_offer"
+                and deal.get("status") == "active"):
+            provider = (deal.get("provider") or "").lower().strip()
+            if provider in active_credit_providers:
+                problems.append(
+                    f"feed {deal.get('key')}: second active "
+                    f"credit-offer deal for provider {provider!r} "
+                    f"(also {active_credit_providers[provider]})")
+            else:
+                active_credit_providers[provider] = deal.get("key") or ""
     for deal in deals:
         # A stated promo end date that has passed must not publish as
         # active (live 2026-12-22: "99% off until Dec 2, 2026" still
@@ -1993,7 +2009,21 @@ def credit_offer_deals(catalog: dict) -> list[dict]:
         granted.sort(key=lambda m: m["id"])
         grants = sorted({m["limits"]["grant_tokens_total"] for m in granted})
         grant = grants[-1]
-        per_model = " per model" if len(granted) > 1 else ""
+        # Grant scope is a stated fact, never inferred from the model
+        # count: BytePlus grants 500K per model, APMix grants 5M per
+        # new account shared across its models — claiming "per model"
+        # for APMix doubled the offer the day a second granted model
+        # appeared (live 2026-12-24). Only a scope every granted
+        # model's limit_note states may be claimed; else none.
+        notes = [((m.get("limits") or {}).get("limit_note") or "").lower()
+                 for m in granted]
+        if all("per model" in n for n in notes):
+            per_model = " per model"
+        elif all("per account" in n or "per new account" in n
+                 for n in notes):
+            per_model = " per account"
+        else:
+            per_model = ""
         ids = [m["id"] for m in granted]
         shown = ", ".join(ids[:5])
         if len(ids) > 5:
@@ -2024,7 +2054,15 @@ def credit_offer_deals(catalog: dict) -> list[dict]:
         supports_tools = only_tools if isinstance(only_tools, bool) else None
         deals.append({
             "provider": provider["provider_id"],
-            "model_id": ids[0] if len(ids) == 1 else "",
+            # Provider-level deal, so model_id stays empty and the
+            # feed key is always "<provider>:credits": stamping the
+            # sole granted model made the key flip to
+            # "<provider>:credits" when a second granted model
+            # appeared, and the old single-model record stayed
+            # active beside its replacement (live 2026-12-24:
+            # apmix:hy4-flash-free + apmix:credits, two active
+            # cards for one grant). Model ids live in the summary.
+            "model_id": "",
             "category": provider.get("category", config.CATEGORY_LLM_API),
             "deal_type": "credits",
             "routable": False,
@@ -2200,8 +2238,26 @@ def update_feed(new_deals: list[dict], expired_entries: list[dict],
     refreshed_credit_keys = {
         entity_key(d) for d in new_deals
         if d.get("source") == "catalog_credit_offer"}
+    refreshed_credit_providers = {
+        (d.get("provider") or "").lower().strip() for d in new_deals
+        if d.get("source") == "catalog_credit_offer"}
     for deal in deals:
         if deal.get("key") in refreshed_credit_keys:
+            continue
+        # A credit-offer deal is re-synthesized from the current
+        # catalog every sweep, so an active one for a provider whose
+        # refreshed deal carries a different key is a superseded
+        # record of the same grant (live 2026-12-24:
+        # apmix:hy4-flash-free stayed active beside apmix:credits
+        # after a second granted model appeared). Expire it now
+        # instead of letting it double-claim for 45 days.
+        if (deal.get("source") == "catalog_credit_offer"
+                and deal.get("status") == "active"
+                and (deal.get("provider") or "").lower().strip()
+                in refreshed_credit_providers):
+            deal["status"] = "expired"
+            deal["expired_at"] = now
+            deal["reason"] = "superseded"
             continue
         is_live_routable = bool(
             deal.get("routable") and deal.get("openrouter_id")

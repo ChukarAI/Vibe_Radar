@@ -298,7 +298,13 @@ old value; expired deals keep their announcement-time claim.
 A provider-level credits deal claims `context_length` /
 `supports_tools` only when every granted model states the same
 value; mixed or unstated publishes `0` / `null` (unstated tools is
-never coerced to `false`).
+never coerced to `false`). Its feed key is always
+`<provider>:credits` (`model_id` empty, granted ids in the summary)
+whatever the granted-model count, and a superseded record of the
+same grant expires instead of double-claiming beside it. Grant
+scope wording (`per model` vs `per account`) is claimed only when
+every granted model's `limit_note` states it, never inferred from
+the model count.
 
 ### `state/seen.json`
 
