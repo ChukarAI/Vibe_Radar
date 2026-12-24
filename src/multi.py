@@ -336,11 +336,24 @@ def _carry_stated(fresh: dict, old: dict | None) -> None:
 def _run_catalog_only(adapter, entry: dict, discovered: list[dict], now: int) -> None:
     """Offer sync: replace the model list with the fresh public catalog.
 
-    Never probes. A failed/empty fetch keeps the previous list untouched
-    (we cannot distinguish 'endpoint down' from 'offer ended' keylessly).
+    Never probes. A failed fetch keeps the previous list untouched,
+    but a primary fetch that answered 200 with zero free rows is the
+    provider's authoritative empty list, not a failure: the offer
+    ended and the carried models leave (Empero, 2026-12-24 audit:
+    /v1/models answered 200 with 5 rows and no free chat model, yet
+    the catalog kept publishing a truly_free model added 2026-12-21
+    with a fresh discovery stamp every sweep, so stale expiry could
+    never fire either). discovery_fetch_ok is exactly that signal.
     """
     entry["verification_status"] = "catalog_listed"
     if not discovered:
+        if adapter.discovery_fetch_ok and entry.get("models"):
+            log.info(
+                "%s: catalog fetch ok with zero free models; "
+                "clearing %d carried models",
+                adapter.spec.provider_id, len(entry["models"]),
+            )
+            entry["models"] = []
         return
     existing = {m["id"]: m for m in entry.get("models", [])}
     models = []
@@ -362,18 +375,19 @@ def _run_canary(adapter, entry: dict, pstate: dict, discovered: list[dict], now:
     # 24h canary cadence (Cloudflare context/vision stayed 0/None after
     # the stated harvest landed because the canary was not due,
     # 2026-12-18 — same class as the Requesty fix in _run_live).
-    if discovered:
+    if discovered or adapter.discovery_fetch_ok:
         by_id = {m["id"]: m for m in discovered}
         for model_entry in entry.get("models", []):
             if model_entry["id"] in by_id:
                 _refresh_stated_from_discovery(
                     model_entry, by_id[model_entry["id"]])
-        # A non-empty discovery is the provider's authoritative list:
-        # models it no longer lists (delisted, reclassified non-chat,
-        # workers-paid) leave now, not at the next 24h canary rebuild
-        # (Cloudflare kept publishing 38 incl. embedding/STT models
-        # after discovery dropped to 23 chat, 2026-12-19). An empty
-        # discovery means fetch failed and prunes nothing.
+        # Discovery is the provider's authoritative list: models it no
+        # longer lists (delisted, reclassified non-chat, workers-paid)
+        # leave now, not at the next 24h canary rebuild (Cloudflare
+        # kept publishing 38 incl. embedding/STT models after discovery
+        # dropped to 23 chat, 2026-12-19). An empty list prunes too
+        # when the primary fetch answered 200 (authoritative empty,
+        # Empero 2026-12-24); only a failed fetch prunes nothing.
         kept = [m for m in entry.get("models", []) if m["id"] in by_id]
         if len(kept) != len(entry.get("models", [])):
             log.info("%s: pruned %d models no longer discovered",
@@ -698,9 +712,14 @@ def _run_live(adapter, entry: dict, pstate: dict, discovered: list[dict],
                 existing.pop(mid)
                 log.info("%s: model %s expired after repeated transient failures", pid, mid)
 
-    # 2) Delisting strikes for published models missing from a non-empty
-    #    discovery list (an empty list means 'fetch failed', never delisting).
-    if discovered:
+    # 2) Delisting strikes for published models missing from the
+    #    discovery list. An empty list strikes too when the primary
+    #    fetch answered 200 (authoritative empty: every free model
+    #    delisted at once, Empero 2026-12-24); only a failed fetch
+    #    (discovery_fetch_ok False) means 'unknown', never delisting.
+    #    Live models still get MAX_STRIKES spaced episodes, so one
+    #    glitchy empty response cannot clear a probed provider.
+    if discovered or adapter.discovery_fetch_ok:
         for mid in sorted(list(existing)):
             if mid not in discovered_by_id:
                 if _strike(pstate, mid, now) >= config.MAX_STRIKES:

@@ -34,6 +34,10 @@ class _StubAdapter:
         self.spec = spec
         self._outcomes = outcomes
         self.probe_calls = []
+        # Empty discovery in these tests means the fetch failed;
+        # authoritative-empty (200, zero free) is pinned in
+        # test_empty_discovery_authoritative.py.
+        self.discovery_fetch_ok = False
 
     def probe(self, model_id):
         self.probe_calls.append(model_id)

@@ -117,12 +117,16 @@ class TestRunAdaptersFreshness(unittest.TestCase):
             multi.run_adapters({}, catalog)
         return catalog["providers_catalog"][0], old
 
-    def test_healthy_empty_stamps_fresh_and_keeps_models(self):
+    def test_healthy_empty_stamps_fresh_and_clears_carried_models(self):
+        # Freshness stamp as before; model retention reversed
+        # 2026-12-24 (Empero): a 200 catalog with zero free rows is
+        # the authoritative empty list, so carried catalog-only
+        # models are cleared, not kept forever under a fresh stamp.
         adapter = _EmptyHealthyAdapter(
             _spec(probe_mode="catalog_only"))
         entry, old = self._run(adapter)
         self.assertGreater(entry["last_discovery_at"], old)
-        self.assertEqual(len(entry["models"]), 1)
+        self.assertEqual(entry["models"], [])
         self.assertNotEqual(entry["verification_status"], "stale")
 
     def test_dead_key_still_stales(self):
