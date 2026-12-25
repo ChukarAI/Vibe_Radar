@@ -574,9 +574,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1798185246,
+      "last_promo_at": 1798185738,
       "pending": [],
-      "promo_cursor": 11,
+      "promo_cursor": 15,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -611,7 +611,7 @@
     },
     "cerebras": {
       "auth_holds": {
-        "gpt-oss-120b": 1
+        "gpt-oss-120b": 2
       },
       "baseline_done": true,
       "canary_cursor": 0,
@@ -654,7 +654,7 @@
     },
     "dahl": {
       "auth_holds": {
-        "MiniMaxAI/MiniMax-M2.7": 1
+        "MiniMaxAI/MiniMax-M2.7": 2
       },
       "baseline_done": true,
       "canary_cursor": 0,
