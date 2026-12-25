@@ -50,6 +50,8 @@ def _persisted(**over):
                        "with credits until Dec 2, 2026. "
                        "See https://router.bynara.id/pricing",
         "status": "active", "added_at": now - 3 * DAY, "expired_at": None,
+        "category": "llm_api", "context_length": 0,
+        "supports_tools": None, "source": "llm",
         "billing": {}, "tiers": [], "limits": {},
     }
     deal.update(over)

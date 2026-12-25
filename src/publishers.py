@@ -198,6 +198,46 @@ def _repair_feed_stated(deals: list[dict],
         refresh_openrouter_text(deal)
 
 
+_OR_SUMMARY_CLAIM_RE = re.compile(
+    r" is now free on OpenRouter \(([\d,]+) ctx, tools: (yes|no)\)\.$")
+
+
+def _repair_feed_fields(deals: list[dict]) -> None:
+    """Heal persisted feed records missing the fields _deal_record
+    always writes.
+
+    The expired-entry record builder in update_feed omitted
+    category/context_length/supports_tools/source/social_post, so a
+    model that expired before ever being announced as a deal
+    published a thinner record than every other deal (live
+    2026-12-25: 2 of 15 deals, z-ai/glm-5.3 and the Pollinations
+    keyless tombstone; the portal renders ctx/tools only from the
+    fields, so glm-5.3 showed neither although its own summary
+    states both). Missing keys only, never overwrite: the exact
+    generated OpenRouter summary shape restores its stated
+    ctx/tools, anything else gets the honest unstated defaults
+    (0 / null / ""), and source is claimed only for a routable
+    OpenRouter id, which is where such a record came from.
+    """
+    for deal in deals:
+        if "category" not in deal:
+            deal["category"] = config.CATEGORY_LLM_API
+        if "context_length" not in deal or "supports_tools" not in deal:
+            match = _OR_SUMMARY_CLAIM_RE.search(deal.get("summary") or "")
+            if "context_length" not in deal:
+                deal["context_length"] = (
+                    int(match.group(1).replace(",", "")) if match else 0)
+            if "supports_tools" not in deal:
+                deal["supports_tools"] = (
+                    match.group(2) == "yes" if match else None)
+        if "source" not in deal:
+            deal["source"] = ("openrouter"
+                              if deal.get("routable")
+                              and deal.get("openrouter_id") else "")
+        if "social_post" not in deal:
+            deal["social_post"] = ""
+
+
 def audit_feed(deals: list[dict],
                active_routable_ids: set | None = None,
                now: int | None = None,
@@ -224,6 +264,14 @@ def audit_feed(deals: list[dict],
             else:
                 active_credit_providers[provider] = deal.get("key") or ""
     for deal in deals:
+        # Every published record carries the full _deal_record field
+        # set; a thinner legacy record (expired-entry builder,
+        # pre-2026-12-25) must be repaired, never published as-is.
+        for field in ("category", "context_length", "supports_tools",
+                      "source", "social_post"):
+            if field not in deal:
+                problems.append(
+                    f"feed {deal.get('key')}: missing {field}")
         # A stated promo end date that has passed must not publish as
         # active (live 2026-12-22: "99% off until Dec 2, 2026" still
         # active on Dec 22 at full price). A routable model still live
@@ -2238,13 +2286,27 @@ def update_feed(new_deals: list[dict], expired_entries: list[dict],
                 "key": key,
                 "provider": "keyless" if is_keyless else entry.get("provider", ""),
                 "model_id": entry.get("model_id", entry.get("name", "")),
+                "category": entry.get("category", config.CATEGORY_LLM_API),
                 "deal_type": entry.get("deal_type", "free_tier"),
                 "routable": bool(entry.get("id")),
                 "openrouter_id": entry.get("id", ""),
+                "context_length": (
+                    entry["context_length"]
+                    if isinstance(entry.get("context_length"), int)
+                    and not isinstance(entry.get("context_length"), bool)
+                    and entry["context_length"] > 0 else 0),
+                "supports_tools": (
+                    entry["supports_tools"]
+                    if isinstance(entry.get("supports_tools"), bool)
+                    else None),
                 "claim_url": entry.get("claim_url", entry.get("base_url", "")),
                 "direct_url": entry.get("direct_url", entry.get("claim_url", entry.get("base_url", ""))),
                 "has_affiliate": bool(entry.get("has_affiliate", False)),
                 "summary": entry.get("summary", entry.get("notes", "")),
+                "social_post": entry.get("social_post", ""),
+                "source": entry.get(
+                    "source",
+                    "openrouter" if entry.get("id") else ""),
                 "status": "expired",
                 "added_at": entry.get("added_at", now),
                 "expired_at": entry.get("expired_at", now),
@@ -2364,6 +2426,7 @@ def update_feed(new_deals: list[dict], expired_entries: list[dict],
             deal["expired_at"] = now
             deal["reason"] = "stale_45d"
 
+    _repair_feed_fields(deals)
     _repair_feed_limits(deals)
     _repair_feed_billing(deals)
     _repair_feed_stated(deals, active_routable_models)

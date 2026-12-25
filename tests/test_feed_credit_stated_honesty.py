@@ -83,6 +83,8 @@ class TestCreditDealStatedHonesty(unittest.TestCase):
             copy.deepcopy(BYTEPLUS_LIKE))[0]
         persisted = {
             "key": "byteplus:credits", "status": "active",
+            "category": "llm_api", "source": "catalog_credit_offer",
+            "social_post": "s",
             "routable": False, "openrouter_id": "",
             "supports_tools": False, "context_length": 1048576,
             "limits": {"limit_basis": "tokens",
@@ -100,6 +102,8 @@ class TestCreditDealStatedHonesty(unittest.TestCase):
 
     def test_audit_rejects_non_bool_tools_and_bad_context(self):
         deal = {"key": "x:y", "status": "active", "routable": False,
+                "category": "llm_api", "source": "llm",
+                "social_post": "s",
                 "openrouter_id": "", "supports_tools": "yes",
                 "context_length": -1, "limits": {}}
         self.assertEqual(len(publishers.audit_feed([deal])), 2)

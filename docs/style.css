@@ -286,12 +286,14 @@ main {
 .badge.status-live { border-color: var(--green); color: var(--green); }
 .badge.status-catalog { border-color: var(--yellow-dim); color: var(--yellow); }
 .section-tabs { margin: 4px 0 16px; }
-.provider-card .model-row {
+.provider-card .model-row,
+.keyless-card .model-row {
   border-top: 1px solid var(--line);
   padding: 8px 0 4px;
   margin-top: 8px;
 }
-.provider-card .model-row .model-id-row { margin: 0 0 6px; }
+.provider-card .model-row .model-id-row,
+.keyless-card .model-row .model-id-row { margin: 0 0 6px; }
 
 .section-title {
   font-size: 16px;

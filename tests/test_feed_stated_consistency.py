@@ -29,6 +29,7 @@ ACTIVE = {MODEL_ID: {"id": MODEL_ID, "supports_tools": True,
 def _persisted(**over):
     deal = {
         "key": "nvidia:nemotron-3-ultra-550b-a55b", "status": "active",
+        "category": "llm_api", "source": "openrouter",
         "routable": True, "openrouter_id": MODEL_ID,
         "supports_tools": False, "context_length": 1000000,
         "summary": ("NVIDIA: Nemotron 3 Ultra (free) is now free on "

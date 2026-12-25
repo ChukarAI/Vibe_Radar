@@ -308,7 +308,15 @@ whatever the granted-model count, and a superseded record of the
 same grant expires instead of double-claiming beside it. Grant
 scope wording (`per model` vs `per account`) is claimed only when
 every granted model's `limit_note` states it, never inferred from
-the model count.
+the model count. Every feed record, including one created by an
+expiry before the deal was ever announced, carries the full field
+set (`category` / `context_length` / `supports_tools` / `source` /
+`social_post`, honest `0` / `null` / `""` when unstated); the sweep
+repairs thinner legacy records and its audit rejects a missing
+field. On the portal, a keyless endpoint card shows each model's
+own identity badge and a suspect count in its header, so a live
+endpoint whose models are mostly identity-suspect never renders as
+plainly verified.
 
 ### `state/seen.json`
 

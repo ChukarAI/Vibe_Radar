@@ -258,12 +258,26 @@
     var down = endpoint.status === "down"
       || (endpoint.status !== "live"
           && !(Array.isArray(endpoint.models) && endpoint.models.length));
-    var card = el("article", "card" + (down ? " expired" : ""));
+    var card = el("article", "card keyless-card" + (down ? " expired" : ""));
     var head = el("div", "card-head");
     head.appendChild(el("div", "card-title", endpoint.name || "Endpoint"));
     var badges = el("div", "badges");
     badges.appendChild(el("span", "badge " + (down ? "status-expired" : "status-live"),
       down ? "KEYLESS · DOWN" : "KEYLESS · LIVE"));
+    /* Identity verdicts are per model (live 2026-12-25: Kilo 6 of 7
+       keyless models suspect, 1 verified); a bare name list under a
+       KEYLESS · LIVE badge hid that entirely. The header carries the
+       suspect count and every model row its own identity badge. */
+    var models = (Array.isArray(endpoint.models) ? endpoint.models : [])
+      .map(function (m) { return typeof m === "string" ? { id: m } : m; })
+      .filter(function (m) { return m && m.id; });
+    var suspect = models.filter(function (m) {
+      return m.identity === "suspect";
+    }).length;
+    if (suspect) {
+      badges.appendChild(el("span", "badge identity-suspect",
+        suspect + "/" + models.length + " IDENTITY SUSPECT"));
+    }
     head.appendChild(badges);
     card.appendChild(head);
     if (down) {
@@ -279,12 +293,7 @@
     btn.addEventListener("click", function () { copyText(endpoint.base_url || ""); });
     row.appendChild(btn);
     card.appendChild(row);
-    if (Array.isArray(endpoint.models) && endpoint.models.length) {
-      var names = endpoint.models.map(function (m) {
-        return typeof m === "string" ? m : (m && m.id) || "";
-      }).filter(Boolean);
-      card.appendChild(el("div", "card-meta", "MODELS: " + names.join(", ")));
-    }
+    models.forEach(function (m) { card.appendChild(modelRow(m)); });
     return card;
   }
 
