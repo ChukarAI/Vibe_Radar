@@ -52,9 +52,9 @@ class Wave3bSupplement(unittest.TestCase):
 
     def test_coding_and_webdev_raw_ratings(self):
         q = quality_for("glm-5.3")
-        self.assertEqual(q["coding_rating"], 1522.4)
+        self.assertEqual(q["coding_rating"], 1522.3)
         self.assertEqual(q["webdev_rating"], 1620.0)
-        self.assertIn("2026-12-23", q["coding_source"])
+        self.assertIn("2026-12-24", q["coding_source"])
         self.assertIn("2026-12-23", q["webdev_source"])
 
     def test_webdev_only_stays_tierless(self):
@@ -81,7 +81,12 @@ class BenchmarkRefresh20261218(unittest.TestCase):
     excluded). Refreshed again 2026-12-24 to the 2026-12-23 publishes
     (both tables): every key's arena row validated against the prior
     snapshot value, ambiguous equal ratings resolved by exact model
-    name, max delta 4.5 rating points, no coverage change."""
+    name, max delta 4.5 rating points, no coverage change. Refreshed
+    again 2026-12-25 to the 2026-12-24 text_style_control publish
+    (webdev still 2026-12-23): every key validated against the prior
+    snapshot, max delta 1.2, no coverage change; the duplicate
+    Qwen3.8-27B overall rows resolved to the established 40,955-vote
+    entry, MiMo-V2-Flash to its Non-Thinking row."""
 
     def test_alias_canonicals_scored(self):
         for cid, sibling in (("gemma4-31b", "gemma-4-31b-it"),
@@ -96,7 +101,7 @@ class BenchmarkRefresh20261218(unittest.TestCase):
 
     def test_source_dates_are_new_publish(self):
         q = quality_for("glm-5.3")
-        self.assertIn("2026-12-23", q["quality_source"])
+        self.assertIn("2026-12-24", q["quality_source"])
 
 
 class FoldedBenchmarkKeys(unittest.TestCase):
