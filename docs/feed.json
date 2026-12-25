@@ -1,5 +1,5 @@
 {
-  "updated_at": 1798191712,
+  "updated_at": 1798196014,
   "deals": [
     {
       "key": "apmix:hy4.1-flash",
@@ -47,7 +47,8 @@
         "limit_source": "reported",
         "limit_note": "50M free tokens when you sign up"
       },
-      "reason": "superseded"
+      "reason": "superseded",
+      "supports_vision": null
     },
     {
       "key": "apmix:hy4-flash",
@@ -95,7 +96,8 @@
         "limit_source": "reported",
         "limit_note": "50M free tokens when you sign up"
       },
-      "reason": "superseded"
+      "reason": "superseded",
+      "supports_vision": null
     },
     {
       "key": "apmix:hy4-flash-free",
@@ -151,7 +153,8 @@
         "limit_source": "docs",
         "limit_note": "one-time 5M free weighted tokens per new account, no expiry, no card; this model counts 0.1x per token (~50M tokens); no recurring free tier"
       },
-      "reason": "superseded"
+      "reason": "superseded",
+      "supports_vision": null
     },
     {
       "key": "apmix:credits",
@@ -206,7 +209,8 @@
         "reset_window": null,
         "limit_source": "docs",
         "limit_note": "one-time 5M free weighted tokens per new account, no expiry, no card; this model counts 0.1x per token (~50M tokens); no recurring free tier"
-      }
+      },
+      "supports_vision": null
     },
     {
       "key": "google:gemma-4-31b-it",
@@ -254,7 +258,8 @@
       "social_post": "FREE on OpenRouter: google/gemma-4-31b-it:free - 262,144 context, tool calling supported. https://openrouter.ai/google/gemma-4-31b-it:free",
       "source": "openrouter",
       "valid_until": null,
-      "reason": "repeated_failures"
+      "reason": "repeated_failures",
+      "supports_vision": null
     },
     {
       "key": "google:gemma-4-26b-a4b-it",
@@ -301,7 +306,8 @@
       "supports_tools": true,
       "social_post": "FREE on OpenRouter: google/gemma-4-26b-a4b-it:free - 262,144 context, tool calling supported. https://openrouter.ai/google/gemma-4-26b-a4b-it:free",
       "source": "openrouter",
-      "valid_until": null
+      "valid_until": null,
+      "supports_vision": true
     },
     {
       "key": "byteplus:credits",
@@ -356,7 +362,8 @@
         "reset_window": null,
         "limit_source": "docs",
         "limit_note": "one-time free inference quota per model for new users; model service must be activated in the console before calling; no recurring free tier"
-      }
+      },
+      "supports_vision": null
     },
     {
       "key": "particle-ai:particle-1",
@@ -404,7 +411,8 @@
         "limit_source": "docs",
         "limit_note": null
       },
-      "reason": "repeated_failures"
+      "reason": "repeated_failures",
+      "supports_vision": null
     },
     {
       "key": "~z-ai:glm-latest",
@@ -452,7 +460,8 @@
       "social_post": "FREE on OpenRouter: ~z-ai/glm-latest:free - 1,048,576 context, tool calling supported. https://openrouter.ai/~z-ai/glm-latest:free",
       "source": "openrouter",
       "valid_until": null,
-      "reason": "repeated_failures"
+      "reason": "repeated_failures",
+      "supports_vision": null
     },
     {
       "key": "nvidia:nemotron-3-ultra-550b-a55b",
@@ -500,7 +509,8 @@
       "social_post": "FREE on OpenRouter: nvidia/nemotron-3-ultra-550b-a55b:free - 1,000,000 context, tool calling supported. https://openrouter.ai/nvidia/nemotron-3-ultra-550b-a55b:free",
       "source": "openrouter",
       "valid_until": null,
-      "reason": "probe_dead"
+      "reason": "probe_dead",
+      "supports_vision": null
     },
     {
       "key": "mistral:mistral-5-0-nano",
@@ -547,7 +557,8 @@
         "limit_source": "reported",
         "limit_note": "Maximum usage 150M tokens per user, limited to first 1,000 users"
       },
-      "valid_until": null
+      "valid_until": null,
+      "supports_vision": null
     },
     {
       "key": "z-ai:glm-5.3",
@@ -595,7 +606,8 @@
       "context_length": 1048576,
       "supports_tools": true,
       "source": "openrouter",
-      "social_post": ""
+      "social_post": "",
+      "supports_vision": null
     },
     {
       "key": "prime-intellect:intellect-4",
@@ -643,7 +655,8 @@
         "limit_note": null
       },
       "reason": "repeated_failures",
-      "valid_until": null
+      "valid_until": null,
+      "supports_vision": null
     },
     {
       "key": "deepseek:deepseek-v4.1-flash-eco",
@@ -688,7 +701,8 @@
         "limit_source": null
       },
       "valid_until": 1796255999,
-      "reason": "promo_ended"
+      "reason": "promo_ended",
+      "supports_vision": null
     },
     {
       "key": "keyless:Pollinations Text",
@@ -733,7 +747,8 @@
       "context_length": 0,
       "supports_tools": null,
       "source": "",
-      "social_post": ""
+      "social_post": "",
+      "supports_vision": null
     }
   ],
   "sponsored": []
