@@ -157,6 +157,26 @@
       if (obj.quality_source) q.title = obj.quality_source;
       out.push(q);
     }
+    /* Coding/WebDev ratings are separate LMArena scales stored raw
+       (live 2026-12-26: coding on 87 of 191 models, webdev on 75)
+       yet rendered nowhere, so a coding user saw only the overall
+       tier. Each badges as itself with its source in the title;
+       the scales are never blended into the tier or each other,
+       and an uncovered model renders nothing. */
+    if (typeof obj.coding_rating === "number" && obj.coding_rating > 0) {
+      var cr = el("span", "badge fact",
+        "CODING " + Math.round(obj.coding_rating));
+      cr.title = (obj.coding_source || "coding rating")
+        + " — compare coding-to-coding only";
+      out.push(cr);
+    }
+    if (typeof obj.webdev_rating === "number" && obj.webdev_rating > 0) {
+      var wr = el("span", "badge fact",
+        "WEBDEV " + Math.round(obj.webdev_rating));
+      wr.title = (obj.webdev_source || "webdev rating")
+        + " — separate pool/scale";
+      out.push(wr);
+    }
     if (typeof obj.latency_p50_ms === "number" && obj.latency_p50_ms > 0) {
       var l = el("span", "badge fact",
         "P50 " + Math.round(obj.latency_p50_ms) + "MS");
@@ -717,6 +737,8 @@
         supports_tools: m.supports_tools, supports_vision: m.supports_vision,
         tier: m.tier, quality_score: m.quality_score,
         quality_source: m.quality_source,
+        coding_rating: m.coding_rating, coding_source: m.coding_source,
+        webdev_rating: m.webdev_rating, webdev_source: m.webdev_source,
         latency_p50_ms: m.latency_p50_ms,
         success_rate: m.success_rate,
         last_probe_outcome: m.last_probe_outcome,
@@ -745,6 +767,12 @@
         d.quality_score = (typeof m.quality_score === "number")
           ? m.quality_score : null;
         d.quality_source = m.quality_source || null;
+        d.coding_rating = (typeof m.coding_rating === "number")
+          ? m.coding_rating : null;
+        d.coding_source = m.coding_source || null;
+        d.webdev_rating = (typeof m.webdev_rating === "number")
+          ? m.webdev_rating : null;
+        d.webdev_source = m.webdev_source || null;
         d.latency_p50_ms = (typeof m.latency_p50_ms === "number")
           ? m.latency_p50_ms : null;
         d.success_rate = (typeof m.success_rate === "number")
