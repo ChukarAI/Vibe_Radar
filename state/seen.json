@@ -16,10 +16,10 @@
     "apmix:hy4.1-flash": 1798145188,
     "deepseek:deepseek-v4.1-flash-eco": 1797656134,
     "google:gemma-4-26b-a4b-it": 1798022979,
-    "google:gemma-4-31b-it": 1798033949,
+    "google:gemma-4-31b-it": 1798206499,
     "mistral:mistral-5-0-nano": 1797793234,
     "nvidia:nemotron-3-ultra-550b-a55b": 1797904346,
-    "particle-ai:particle-1": 1797990957,
+    "particle-ai:particle-1": 1798206499,
     "prime-intellect:intellect-4": 1797656134,
     "~z-ai:glm-latest": 1797932517
   },
@@ -214,6 +214,9 @@
     "hn:51047009": 1798185243,
     "hn:51047293": 1798191658,
     "hn:51047992": 1798195971,
+    "hn:51048403": 1798206419,
+    "hn:51048820": 1798206424,
+    "hn:51049377": 1798206424,
     "rss:cloudflare:https://blog.cloudflare.com/1111-withdrawal-from-belgium/": 1797646388,
     "rss:cloudflare:https://blog.cloudflare.com/ai-discovery/": 1797649568,
     "rss:cloudflare:https://blog.cloudflare.com/autonomous-waf/": 1797979961,
@@ -450,6 +453,7 @@
     "tg:bynara_ai:238": 1798087785,
     "tg:bynara_ai:239": 1798098881,
     "tg:bynara_ai:240": 1798185243,
+    "tg:bynara_ai:241": 1798206419,
     "tg:deepseek_ai:100": 1797644960,
     "tg:deepseek_ai:101": 1797644960,
     "tg:deepseek_ai:102": 1797636798,
@@ -580,9 +584,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1798195972,
+      "last_promo_at": 1798206426,
       "pending": [],
-      "promo_cursor": 23,
+      "promo_cursor": 27,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -611,20 +615,17 @@
       "strikes": {}
     },
     "cerebras": {
-      "auth_holds": {
-        "inkling-2-small": 2
-      },
+      "auth_holds": {},
       "baseline_done": true,
       "canary_cursor": 0,
       "dead": {
         "gpt-oss-120b": 1798191659,
+        "inkling-2-small": 1798206426,
         "qwen-3.8-27b": 1798033909
       },
       "last_canary_at": 0,
       "last_promo_at": 0,
-      "pending": [
-        "inkling-2-small"
-      ],
+      "pending": [],
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {}
@@ -654,20 +655,17 @@
       "strikes": {}
     },
     "dahl": {
-      "auth_holds": {
-        "deepseek-ai/DeepSeek-V4-Flash-0731": 2
-      },
+      "auth_holds": {},
       "baseline_done": true,
       "canary_cursor": 0,
       "dead": {
         "MiniMaxAI/MiniMax-M2.7": 1798191659,
+        "deepseek-ai/DeepSeek-V4-Flash-0731": 1798206426,
         "zai-org/GLM-5.3-Flash": 1798033909
       },
       "last_canary_at": 0,
       "last_promo_at": 0,
-      "pending": [
-        "deepseek-ai/DeepSeek-V4-Flash-0731"
-      ],
+      "pending": [],
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {}
@@ -734,10 +732,6 @@
         "glm-4-6v-flash:free": [
           3,
           1798098884
-        ],
-        "laguna-xs-2-1:free": [
-          2,
-          1798111743
         ],
         "nemotron-3-ultra-550b-a55b:free": [
           3,
