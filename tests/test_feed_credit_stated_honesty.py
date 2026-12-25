@@ -86,7 +86,7 @@ class TestCreditDealStatedHonesty(unittest.TestCase):
             "category": "llm_api", "source": "catalog_credit_offer",
             "social_post": "s",
             "routable": False, "openrouter_id": "",
-            "supports_tools": False, "context_length": 1048576,
+            "supports_tools": False, "supports_vision": None, "context_length": 1048576,
             "limits": {"limit_basis": "tokens",
                        "grant_tokens_total": 500000,
                        "limit_source": "docs"},
@@ -104,7 +104,7 @@ class TestCreditDealStatedHonesty(unittest.TestCase):
         deal = {"key": "x:y", "status": "active", "routable": False,
                 "category": "llm_api", "source": "llm",
                 "social_post": "s",
-                "openrouter_id": "", "supports_tools": "yes",
+                "openrouter_id": "", "supports_tools": "yes", "supports_vision": None,
                 "context_length": -1, "limits": {}}
         self.assertEqual(len(publishers.audit_feed([deal])), 2)
 

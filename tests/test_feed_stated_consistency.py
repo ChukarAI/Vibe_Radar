@@ -31,7 +31,7 @@ def _persisted(**over):
         "key": "nvidia:nemotron-3-ultra-550b-a55b", "status": "active",
         "category": "llm_api", "source": "openrouter",
         "routable": True, "openrouter_id": MODEL_ID,
-        "supports_tools": False, "context_length": 1000000,
+        "supports_tools": False, "supports_vision": None, "context_length": 1000000,
         "summary": ("NVIDIA: Nemotron 3 Ultra (free) is now free on "
                     "OpenRouter (1,000,000 ctx, tools: no)."),
         "social_post": (f"FREE on OpenRouter: {MODEL_ID} - 1,000,000 "

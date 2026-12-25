@@ -556,6 +556,7 @@ def openrouter_deals(models: list[dict], catalog: dict, state: dict) -> list[dic
             "claim_url": f"https://openrouter.ai/{m['id']}",
             "context_length": m["context_length"],
             "supports_tools": m["supports_tools"],
+            "supports_vision": m.get("supports_vision"),
             "summary": (
                 f"{m['name']} is now free on OpenRouter "
                 f"({m['context_length']:,} ctx, tools: {'yes' if m['supports_tools'] else 'no'})."

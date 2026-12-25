@@ -39,7 +39,7 @@ def _deal(**over):
         "claim_url": "https://openrouter.ai/google/gemma-4-31b-it:free",
         "summary": "s", "social_post": "s", "source": "openrouter",
         "context_length": 262144, "supports_tools": True,
-        "billing": dict(NULL_BILLING),
+        "supports_vision": None, "billing": dict(NULL_BILLING),
     }
     deal.update(over)
     return deal
@@ -87,7 +87,7 @@ class TestFeedRepairAndAudit(unittest.TestCase):
     def _persisted(self, **over):
         deal = {
             "key": "google:gemma-4-31b-it", "status": "active",
-            "category": "llm_api", "context_length": 262144, "supports_tools": True, "source": "openrouter", "social_post": "s", 
+            "category": "llm_api", "context_length": 262144, "supports_tools": True, "supports_vision": None, "source": "openrouter", "social_post": "s", 
             "routable": True,
             "openrouter_id": "google/gemma-4-31b-it:free",
             "billing": dict(NULL_BILLING),
@@ -111,7 +111,7 @@ class TestFeedRepairAndAudit(unittest.TestCase):
     def test_non_routable_untouched_and_unflagged(self):
         promo = {"key": "mistral:mistral-5-0-nano", "status": "active",
                  "category": "llm_api", "context_length": 0,
-                 "supports_tools": None, "source": "llm",
+                 "supports_tools": None, "supports_vision": None, "source": "llm",
                  "social_post": "s",
                  "routable": False, "openrouter_id": "",
                  "billing": dict(NULL_BILLING),

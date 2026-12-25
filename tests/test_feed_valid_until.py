@@ -51,7 +51,7 @@ def _persisted(**over):
                        "See https://router.bynara.id/pricing",
         "status": "active", "added_at": now - 3 * DAY, "expired_at": None,
         "category": "llm_api", "context_length": 0,
-        "supports_tools": None, "source": "llm",
+        "supports_tools": None, "supports_vision": None, "source": "llm",
         "billing": {}, "tiers": [], "limits": {},
     }
     deal.update(over)

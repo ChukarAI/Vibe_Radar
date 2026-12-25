@@ -191,6 +191,13 @@ def _repair_feed_stated(deals: list[dict],
         tools = model.get("supports_tools")
         if isinstance(tools, bool):
             deal["supports_tools"] = tools
+        # Vision mirrors the catalog entry exactly, unstated
+        # included: feed records carried no supports_vision at all
+        # (live 2026-12-25: the active gemma-4-26b deal's model
+        # states vision True in provider_models, invisible in the
+        # feed and on its portal card).
+        vision = model.get("supports_vision")
+        deal["supports_vision"] = vision if isinstance(vision, bool) else None
         context = model.get("context_length")
         if isinstance(context, int) and not isinstance(context, bool) \
                 and context > 0:
@@ -230,6 +237,12 @@ def _repair_feed_fields(deals: list[dict]) -> None:
             if "supports_tools" not in deal:
                 deal["supports_tools"] = (
                     match.group(2) == "yes" if match else None)
+        if "supports_vision" not in deal:
+            # The generated summary never states vision, so a legacy
+            # record gets the honest unstated null; an active
+            # routable deal is then healed to the catalog value by
+            # _repair_feed_stated.
+            deal["supports_vision"] = None
         if "source" not in deal:
             deal["source"] = ("openrouter"
                               if deal.get("routable")
@@ -325,7 +338,7 @@ def audit_feed(deals: list[dict],
         # set; a thinner legacy record (expired-entry builder,
         # pre-2026-12-25) must be repaired, never published as-is.
         for field in ("category", "context_length", "supports_tools",
-                      "source", "social_post"):
+                      "supports_vision", "source", "social_post"):
             if field not in deal:
                 problems.append(
                     f"feed {deal.get('key')}: missing {field}")
@@ -383,6 +396,11 @@ def audit_feed(deals: list[dict],
             problems.append(
                 f"feed {deal.get('key')}: supports_tools "
                 f"{tools_value!r} is not a bool or null")
+        vision_value = deal.get("supports_vision")
+        if vision_value is not None and not isinstance(vision_value, bool):
+            problems.append(
+                f"feed {deal.get('key')}: supports_vision "
+                f"{vision_value!r} is not a bool or null")
         context_value = deal.get("context_length")
         if context_value is not None and (
                 isinstance(context_value, bool)
@@ -408,6 +426,12 @@ def audit_feed(deals: list[dict],
                     f"feed {deal.get('key')}: active credits deal "
                     f"context_length={deal.get('context_length')!r} "
                     f"!= uniform granted {credit.get('context_length')!r}")
+            if deal.get("supports_vision") is not credit.get(
+                    "supports_vision"):
+                problems.append(
+                    f"feed {deal.get('key')}: active credits deal "
+                    f"supports_vision={deal.get('supports_vision')!r} "
+                    f"!= uniform granted {credit.get('supports_vision')!r}")
         if not (deal.get("routable") and deal.get("openrouter_id")):
             continue
         if (active_routable_ids is not None
@@ -446,6 +470,13 @@ def audit_feed(deals: list[dict],
                     f"feed {deal.get('key')}: active routable deal "
                     f"supports_tools={deal.get('supports_tools')!r} "
                     f"!= catalog {tools!r}")
+            vision = model.get("supports_vision")
+            vision = vision if isinstance(vision, bool) else None
+            if deal.get("supports_vision") is not vision:
+                problems.append(
+                    f"feed {deal.get('key')}: active routable deal "
+                    f"supports_vision={deal.get('supports_vision')!r} "
+                    f"!= catalog {vision!r}")
             context = model.get("context_length")
             if isinstance(context, int) \
                     and not isinstance(context, bool) and context > 0 \
@@ -491,6 +522,9 @@ def _deal_record(deal: dict, affiliates: dict) -> dict:
         "supports_tools": (deal.get("supports_tools")
                            if isinstance(deal.get("supports_tools"), bool)
                            else None),
+        "supports_vision": (deal.get("supports_vision")
+                            if isinstance(deal.get("supports_vision"), bool)
+                            else None),
         "claim_url": url,
         "direct_url": direct_url,
         "has_affiliate": url != direct_url,
@@ -2246,6 +2280,11 @@ def credit_offer_deals(catalog: dict) -> list[dict]:
         tools_values = {m.get("supports_tools") for m in granted}
         only_tools = tools_values.pop() if len(tools_values) == 1 else None
         supports_tools = only_tools if isinstance(only_tools, bool) else None
+        vision_values = {m.get("supports_vision") for m in granted}
+        only_vision = (vision_values.pop()
+                       if len(vision_values) == 1 else None)
+        supports_vision = (only_vision
+                           if isinstance(only_vision, bool) else None)
         deals.append({
             "provider": provider["provider_id"],
             # Provider-level deal, so model_id stays empty and the
@@ -2263,6 +2302,7 @@ def credit_offer_deals(catalog: dict) -> list[dict]:
             "openrouter_id": "",
             "context_length": context_length,
             "supports_tools": supports_tools,
+            "supports_vision": supports_vision,
             "claim_url": claim,
             "summary": summary,
             "social_post": (
@@ -2355,6 +2395,10 @@ def update_feed(new_deals: list[dict], expired_entries: list[dict],
                 "supports_tools": (
                     entry["supports_tools"]
                     if isinstance(entry.get("supports_tools"), bool)
+                    else None),
+                "supports_vision": (
+                    entry["supports_vision"]
+                    if isinstance(entry.get("supports_vision"), bool)
                     else None),
                 "claim_url": entry.get("claim_url", entry.get("base_url", "")),
                 "direct_url": entry.get("direct_url", entry.get("claim_url", entry.get("base_url", ""))),
@@ -2530,6 +2574,9 @@ def _telegram_card(deal: dict) -> str:
         if isinstance(deal.get("supports_tools"), bool):
             meta.append("tools: yes" if deal["supports_tools"]
                         else "tools: no")
+        if isinstance(deal.get("supports_vision"), bool):
+            meta.append("vision: yes" if deal["supports_vision"]
+                        else "vision: no")
         lines.append(f"<code>{html.escape(deal['openrouter_id'])}</code> ({', '.join(meta)})")
     facts = billing_highlights(deal.get("billing"), deal.get("tiers")) + limits_highlights(deal.get("limits"))
     if facts:

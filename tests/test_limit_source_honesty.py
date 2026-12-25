@@ -132,7 +132,7 @@ class TestAuditRejects(unittest.TestCase):
     def test_repair_feed_limits_heals_persisted_deal(self):
         deal = {"key": "k", "routable": False, "openrouter_id": "",
                 "category": "llm_api", "context_length": 0,
-                "supports_tools": None, "source": "",
+                "supports_tools": None, "supports_vision": None, "source": "",
                 "social_post": "",
                 "status": "expired",
                 "limits": {"limit_basis": "unknown",

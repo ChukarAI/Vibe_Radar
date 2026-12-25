@@ -295,12 +295,12 @@ A routable OpenRouter deal's `limits` are the same docs-verified :free
 limits its catalog entry carries (never all-null), and its `billing`
 states the same no-card/no-deposit terms; non-routable deals keep
 their own reported limits and billing. An active routable deal's
-`supports_tools` / `context_length` (and the generated summary/social
+`supports_tools` / `supports_vision` / `context_length` (and the generated summary/social
 clause) mirror its live `provider_models` entry, so a probe flipping
 tool support after announcement never leaves the feed claiming the
 old value; expired deals keep their announcement-time claim.
 A provider-level credits deal claims `context_length` /
-`supports_tools` only when every granted model states the same
+`supports_tools` / `supports_vision` only when every granted model states the same
 value; mixed or unstated publishes `0` / `null` (unstated tools is
 never coerced to `false`). Its feed key is always
 `<provider>:credits` (`model_id` empty, granted ids in the summary)
@@ -315,8 +315,8 @@ scope wording (`per model` vs `per account`) is claimed only when
 every granted model's `limit_note` states it, never inferred from
 the model count. Every feed record, including one created by an
 expiry before the deal was ever announced, carries the full field
-set (`category` / `context_length` / `supports_tools` / `source` /
-`social_post`, honest `0` / `null` / `""` when unstated); the sweep
+set (`category` / `context_length` / `supports_tools` /
+`supports_vision` / `source` / `social_post`, honest `0` / `null` / `""` when unstated); the sweep
 repairs thinner legacy records and its audit rejects a missing
 field. On the portal, a keyless endpoint card shows each model's
 own identity badge and a suspect count in its header, so a live

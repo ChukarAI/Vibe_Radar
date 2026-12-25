@@ -86,6 +86,7 @@
       case "free_credits": return b.offer_type === "free_credits" || deal.deal_type === "credits";
       case "discounts": return b.offer_type === "discount" || typeof b.discount_percent === "number";
       case "tools": return deal.supports_tools === true;
+      case "vision": return deal.supports_vision === true;
       default: return true;
     }
   }
@@ -123,6 +124,10 @@
     else if (b.requires_deposit === true) out.push("DEPOSIT REQUIRED");
     if (typeof b.discount_percent === "number") out.push(b.discount_percent + "% OFF");
     if (b.promo_code) out.push("CODE: " + b.promo_code);
+    /* Stated vision only: 55 of 188 live models state it true and
+       the portal showed none of them (2026-12-25 audit); unstated
+       or false renders nothing, never a guessed claim. */
+    if (deal.supports_vision === true) out.push("VISION");
     var l = deal.limits || {};
     [["rpm", "RPM"], ["rph", "RPH"], ["rpd", "RPD"], ["rpw", "RPW"], ["rpmo", "RP/MO"],
      ["tpm", "TPM"], ["tpd", "TPD"], ["tpw", "TPW"], ["tpmo", "TP/MO"],
@@ -348,6 +353,7 @@
       case "free_credits": return b.offer_type === "free_credits";
       case "discounts": return b.offer_type === "discount" || typeof b.discount_percent === "number";
       case "tools": return model.supports_tools === true;
+      case "vision": return model.supports_vision === true;
       default: return true;
     }
   }
