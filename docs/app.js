@@ -87,6 +87,7 @@
       case "discounts": return b.offer_type === "discount" || typeof b.discount_percent === "number";
       case "tools": return deal.supports_tools === true;
       case "vision": return deal.supports_vision === true;
+      case "strong": return deal.tier === "strong";
       default: return true;
     }
   }
@@ -140,6 +141,34 @@
     return out;
   }
 
+  /* Benchmark tier + measured probe latency are headline catalog
+     signals (live 2026-12-25: tier on 97 of 190 models, latency_p50
+     on 65) yet rendered nowhere, while ctx/tools/vision/limits all
+     show. Tier renders only when the benchmark tables actually
+     cover the model (source in the title, never a guessed grade);
+     P50 only when a probe measured it, with the ok/total probe
+     count behind it in the title. */
+  function qualityBadges(obj) {
+    var out = [];
+    if (obj.tier === "strong" || obj.tier === "standard"
+        || obj.tier === "weak") {
+      var q = el("span", "badge quality-" + obj.tier,
+        "QUALITY " + obj.tier.toUpperCase());
+      if (obj.quality_source) q.title = obj.quality_source;
+      out.push(q);
+    }
+    if (typeof obj.latency_p50_ms === "number" && obj.latency_p50_ms > 0) {
+      var l = el("span", "badge fact",
+        "P50 " + Math.round(obj.latency_p50_ms) + "MS");
+      if (typeof obj.probe_ok === "number"
+          && typeof obj.probe_total === "number" && obj.probe_total > 0) {
+        l.title = "probe " + obj.probe_ok + "/" + obj.probe_total + " ok";
+      }
+      out.push(l);
+    }
+    return out;
+  }
+
   function tierLines(deal) {
     if (!Array.isArray(deal.tiers)) return [];
     return deal.tiers.filter(function (t) { return t && t.condition; }).map(function (t) {
@@ -171,9 +200,11 @@
     if (deal.summary) card.appendChild(el("p", "card-summary", deal.summary));
 
     var facts = factBadges(deal);
-    if (facts.length) {
+    var quality = qualityBadges(deal);
+    if (facts.length || quality.length) {
       var factRow = el("div", "badges fact-badges");
       facts.forEach(function (f) { factRow.appendChild(el("span", "badge fact", f)); });
+      quality.forEach(function (b) { factRow.appendChild(b); });
       card.appendChild(factRow);
     }
     var tiers = tierLines(deal);
@@ -354,6 +385,7 @@
       case "discounts": return b.offer_type === "discount" || typeof b.discount_percent === "number";
       case "tools": return model.supports_tools === true;
       case "vision": return model.supports_vision === true;
+      case "strong": return model.tier === "strong";
       default: return true;
     }
   }
@@ -392,6 +424,7 @@
       }
       badges.appendChild(delisted);
     }
+    qualityBadges(model).forEach(function (b) { badges.appendChild(b); });
     var ctx = fmtCtx(model.context_length);
     if (ctx) badges.appendChild(el("span", "badge fact", ctx));
     if (model.supports_tools === true) badges.appendChild(el("span", "badge fact", "TOOLS"));
@@ -651,6 +684,10 @@
         provider: m.provider, model_id: m.model_id, deal_type: m.deal_type || "free_tier",
         routable: true, openrouter_id: m.id, context_length: m.context_length,
         supports_tools: m.supports_tools, supports_vision: m.supports_vision,
+        tier: m.tier, quality_score: m.quality_score,
+        quality_source: m.quality_source,
+        latency_p50_ms: m.latency_p50_ms,
+        probe_ok: m.probe_ok, probe_total: m.probe_total,
         claim_url: m.claim_url, summary: m.summary,
         direct_url: m.direct_url, has_affiliate: m.has_affiliate,
         billing: m.billing, tiers: m.tiers, limits: m.limits,
@@ -668,6 +705,17 @@
             && typeof m.supports_vision === "boolean") {
           d.supports_vision = m.supports_vision;
         }
+        /* Tier/latency live only in the catalog (feed deals carry
+           neither); the catalog copy is also the fresher one, so an
+           active deal always shows the live values, null included. */
+        d.tier = m.tier || null;
+        d.quality_score = (typeof m.quality_score === "number")
+          ? m.quality_score : null;
+        d.quality_source = m.quality_source || null;
+        d.latency_p50_ms = (typeof m.latency_p50_ms === "number")
+          ? m.latency_p50_ms : null;
+        d.probe_ok = m.probe_ok;
+        d.probe_total = m.probe_total;
         if (d.billing === undefined) d.billing = m.billing;
         if (d.tiers === undefined) d.tiers = m.tiers;
         if (d.limits === undefined) d.limits = m.limits;

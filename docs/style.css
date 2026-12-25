@@ -283,6 +283,9 @@ main {
 .badge.identity-verified { border-color: var(--green); color: var(--green); }
 .badge.identity-suspect { border-color: var(--red); color: var(--red); }
 .badge.identity-unknown { border-color: var(--line); color: var(--muted); }
+.badge.quality-strong { border-color: var(--green); color: var(--green); }
+.badge.quality-standard { border-color: #3D6BFF; color: #7D9BFF; }
+.badge.quality-weak { border-color: #FF8A3D; color: #FF8A3D; }
 .badge.status-live { border-color: var(--green); color: var(--green); }
 .badge.status-catalog { border-color: var(--yellow-dim); color: var(--yellow); }
 .section-tabs { margin: 4px 0 16px; }
