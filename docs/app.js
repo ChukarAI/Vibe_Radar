@@ -169,6 +169,36 @@
     return out;
   }
 
+  /* Probe reliability is measured on 66 of 190 live models
+     (2026-12-25 audit: 26 below 100%, 7 below 50%, 1 at 0%) yet
+     rendered nowhere -- a model answering 1 of 3 probes looked
+     exactly like one answering 12 of 12, and the 4 models whose
+     last probe failed (transient/auth) showed no trace of it.
+     The badge renders only with the ok/total counters behind the
+     rate (title), never from a bare rate; a failed last probe
+     badges as itself. Unprobed models render nothing. */
+  function reliabilityBadges(obj) {
+    var out = [];
+    if (typeof obj.success_rate === "number"
+        && obj.success_rate >= 0 && obj.success_rate <= 1
+        && typeof obj.probe_ok === "number"
+        && typeof obj.probe_total === "number"
+        && obj.probe_total > 0) {
+      var cls = obj.success_rate >= 0.9 ? "identity-verified"
+        : obj.success_rate < 0.5 ? "identity-suspect" : "fact";
+      var r = el("span", "badge " + cls,
+        "PROBE " + Math.round(obj.success_rate * 100) + "% OK");
+      r.title = "probe " + obj.probe_ok + "/" + obj.probe_total + " ok";
+      out.push(r);
+    }
+    if (obj.last_probe_outcome && obj.last_probe_outcome !== "ok") {
+      out.push(el("span", "badge identity-suspect",
+        "LAST PROBE: " + String(obj.last_probe_outcome)
+          .replace(/_/g, " ").toUpperCase()));
+    }
+    return out;
+  }
+
   function tierLines(deal) {
     if (!Array.isArray(deal.tiers)) return [];
     return deal.tiers.filter(function (t) { return t && t.condition; }).map(function (t) {
@@ -200,7 +230,7 @@
     if (deal.summary) card.appendChild(el("p", "card-summary", deal.summary));
 
     var facts = factBadges(deal);
-    var quality = qualityBadges(deal);
+    var quality = qualityBadges(deal).concat(reliabilityBadges(deal));
     if (facts.length || quality.length) {
       var factRow = el("div", "badges fact-badges");
       facts.forEach(function (f) { factRow.appendChild(el("span", "badge fact", f)); });
@@ -425,6 +455,7 @@
       badges.appendChild(delisted);
     }
     qualityBadges(model).forEach(function (b) { badges.appendChild(b); });
+    reliabilityBadges(model).forEach(function (b) { badges.appendChild(b); });
     var ctx = fmtCtx(model.context_length);
     if (ctx) badges.appendChild(el("span", "badge fact", ctx));
     if (model.supports_tools === true) badges.appendChild(el("span", "badge fact", "TOOLS"));
@@ -687,6 +718,8 @@
         tier: m.tier, quality_score: m.quality_score,
         quality_source: m.quality_source,
         latency_p50_ms: m.latency_p50_ms,
+        success_rate: m.success_rate,
+        last_probe_outcome: m.last_probe_outcome,
         probe_ok: m.probe_ok, probe_total: m.probe_total,
         claim_url: m.claim_url, summary: m.summary,
         direct_url: m.direct_url, has_affiliate: m.has_affiliate,
@@ -714,6 +747,9 @@
         d.quality_source = m.quality_source || null;
         d.latency_p50_ms = (typeof m.latency_p50_ms === "number")
           ? m.latency_p50_ms : null;
+        d.success_rate = (typeof m.success_rate === "number")
+          ? m.success_rate : null;
+        d.last_probe_outcome = m.last_probe_outcome || null;
         d.probe_ok = m.probe_ok;
         d.probe_total = m.probe_total;
         if (d.billing === undefined) d.billing = m.billing;
