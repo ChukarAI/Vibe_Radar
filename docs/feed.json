@@ -1,5 +1,5 @@
 {
-  "updated_at": 1798163588,
+  "updated_at": 1798185313,
   "deals": [
     {
       "key": "apmix:hy4.1-flash",
@@ -17,9 +17,9 @@
       "summary": "Apmix offers Hy4.1 Flash for free with 50M free tokens upon signup and no card needed.",
       "social_post": "Hy4.1 Flash is free on apmix with 50M free tokens on signup, no credit card required. https://apmix.ai/models/hy4.1-flash-free",
       "source": "llm",
-      "status": "active",
+      "status": "expired",
       "added_at": 1798145188,
-      "expired_at": null,
+      "expired_at": 1798185313,
       "valid_until": null,
       "billing": {
         "offer_type": "free_tier",
@@ -46,7 +46,8 @@
         "reset_window": null,
         "limit_source": "reported",
         "limit_note": "50M free tokens when you sign up"
-      }
+      },
+      "reason": "superseded"
     },
     {
       "key": "apmix:hy4-flash",
@@ -64,9 +65,9 @@
       "summary": "Apmix offers Hy4 Flash for free with 50M free tokens upon signup and no card needed.",
       "social_post": "Hy4 Flash is free on apmix with 50M free tokens upon signup, no card needed. https://apmix.ai/models/hy4-flash-free",
       "source": "llm",
-      "status": "active",
+      "status": "expired",
       "added_at": 1798145188,
-      "expired_at": null,
+      "expired_at": 1798185313,
       "valid_until": null,
       "billing": {
         "offer_type": "free_tier",
@@ -93,7 +94,8 @@
         "reset_window": null,
         "limit_source": "reported",
         "limit_note": "50M free tokens when you sign up"
-      }
+      },
+      "reason": "superseded"
     },
     {
       "key": "apmix:hy4-flash-free",
