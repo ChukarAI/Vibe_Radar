@@ -212,6 +212,7 @@
     "hn:51045916": 1798185243,
     "hn:51045919": 1798185245,
     "hn:51047009": 1798185243,
+    "hn:51047293": 1798191658,
     "rss:cloudflare:https://blog.cloudflare.com/1111-withdrawal-from-belgium/": 1797646388,
     "rss:cloudflare:https://blog.cloudflare.com/ai-discovery/": 1797649568,
     "rss:cloudflare:https://blog.cloudflare.com/autonomous-waf/": 1797979961,
@@ -505,7 +506,8 @@
     "tg:kenari_updates:185": 1798145158,
     "tg:kenari_updates:186": 1798145158,
     "tg:kenari_updates:187": 1798160242,
-    "tg:kenari_updates:188": 1798185243
+    "tg:kenari_updates:188": 1798185243,
+    "tg:kenari_updates:189": 1798191657
   },
   "providers_state": {
     "aihubmix": {
@@ -574,9 +576,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1798185738,
+      "last_promo_at": 1798191659,
       "pending": [],
-      "promo_cursor": 15,
+      "promo_cursor": 19,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -590,12 +592,7 @@
       "pending": [],
       "promo_cursor": 0,
       "snapshot_taken": true,
-      "strikes": {
-        "stealth/glyph-cluster:free": [
-          2,
-          1798105078
-        ]
-      }
+      "strikes": {}
     },
     "byteplus": {
       "auth_holds": {},
@@ -611,18 +608,18 @@
     },
     "cerebras": {
       "auth_holds": {
-        "gpt-oss-120b": 2
+        "inkling-2-small": 1
       },
       "baseline_done": true,
       "canary_cursor": 0,
       "dead": {
-        "inkling-2-small": 1798017675,
+        "gpt-oss-120b": 1798191659,
         "qwen-3.8-27b": 1798033909
       },
       "last_canary_at": 0,
       "last_promo_at": 0,
       "pending": [
-        "gpt-oss-120b"
+        "inkling-2-small"
       ],
       "promo_cursor": 0,
       "snapshot_taken": true,
@@ -654,18 +651,18 @@
     },
     "dahl": {
       "auth_holds": {
-        "MiniMaxAI/MiniMax-M2.7": 2
+        "deepseek-ai/DeepSeek-V4-Flash-0731": 1
       },
       "baseline_done": true,
       "canary_cursor": 0,
       "dead": {
-        "deepseek-ai/DeepSeek-V4-Flash-0731": 1798017675,
+        "MiniMaxAI/MiniMax-M2.7": 1798191659,
         "zai-org/GLM-5.3-Flash": 1798033909
       },
       "last_canary_at": 0,
       "last_promo_at": 0,
       "pending": [
-        "MiniMaxAI/MiniMax-M2.7"
+        "deepseek-ai/DeepSeek-V4-Flash-0731"
       ],
       "promo_cursor": 0,
       "snapshot_taken": true,
@@ -787,12 +784,7 @@
       "pending": [],
       "promo_cursor": 0,
       "snapshot_taken": true,
-      "strikes": {
-        "mistral-Nemo-Instruct-2407": [
-          1,
-          1798185246
-        ]
-      }
+      "strikes": {}
     },
     "nararouter": {
       "auth_holds": {},
