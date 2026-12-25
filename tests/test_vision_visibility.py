@@ -161,6 +161,41 @@ console.log(JSON.stringify(factBadges({})));
         for line in out[1:]:
             self.assertNotIn("VISION", json.loads(line))
 
+    def test_build_deals_carries_catalog_vision(self):
+        # 2026-12-25 follow-up audit: 2 of the 3 vision-true
+        # provider_models (nemotron-3-nano-omni, nemotron-3.5-super-vl)
+        # were never announced in the feed, and buildDeals synthesized
+        # their portal cards without supports_vision -- no VISION
+        # badge and the vision quick filter showed 1 of 3.
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("node not available to run the portal JS")
+        match = re.search(r"  function buildDeals\(.*?\n  \}\n",
+                          APP_JS, re.S)
+        self.assertTrue(match)
+        script = match.group(0) + """
+var catalog = {provider_models: [
+  {id: "nvidia/omni:free", provider: "nvidia", model_id: "omni",
+   supports_tools: false, supports_vision: true},
+  {id: "google/gemma:free", provider: "google", model_id: "gemma",
+   supports_tools: true, supports_vision: true},
+  {id: "liquid/lfm:free", provider: "liquid", model_id: "lfm",
+   supports_tools: false, supports_vision: false}]};
+var feed = {deals: [
+  {key: "google:gemma", status: "active", routable: true,
+   openrouter_id: "google/gemma:free", supports_vision: null},
+  {key: "liquid:lfm", status: "active", routable: true,
+   openrouter_id: "liquid/lfm:free", supports_vision: false}]};
+console.log(JSON.stringify(buildDeals(feed, catalog).map(
+  function (d) { return [d.openrouter_id, d.supports_vision]; })));
+"""
+        out = subprocess.run([node, "-e", script], capture_output=True,
+                             text=True, check=True).stdout
+        self.assertEqual(json.loads(out), [
+            ["google/gemma:free", True],
+            ["liquid/lfm:free", False],
+            ["nvidia/omni:free", True]])
+
 
 if __name__ == "__main__":
     unittest.main()

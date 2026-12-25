@@ -650,7 +650,8 @@
       deals.push({
         provider: m.provider, model_id: m.model_id, deal_type: m.deal_type || "free_tier",
         routable: true, openrouter_id: m.id, context_length: m.context_length,
-        supports_tools: m.supports_tools, claim_url: m.claim_url, summary: m.summary,
+        supports_tools: m.supports_tools, supports_vision: m.supports_vision,
+        claim_url: m.claim_url, summary: m.summary,
         direct_url: m.direct_url, has_affiliate: m.has_affiliate,
         billing: m.billing, tiers: m.tiers, limits: m.limits,
         status: "active", added_at: m.added_at
@@ -661,6 +662,12 @@
       if (m && (d.status || "active") === "active") {
         d.context_length = d.context_length || m.context_length;
         if (d.supports_tools === undefined) d.supports_tools = m.supports_tools;
+        /* Vision stated on the live catalog model fills an unstated
+           feed value; a stated false is a real claim and stays. */
+        if ((d.supports_vision === undefined || d.supports_vision === null)
+            && typeof m.supports_vision === "boolean") {
+          d.supports_vision = m.supports_vision;
+        }
         if (d.billing === undefined) d.billing = m.billing;
         if (d.tiers === undefined) d.tiers = m.tiers;
         if (d.limits === undefined) d.limits = m.limits;
