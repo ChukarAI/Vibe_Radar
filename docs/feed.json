@@ -1,5 +1,5 @@
 {
-  "updated_at": 1798160296,
+  "updated_at": 1798163588,
   "deals": [
     {
       "key": "apmix:hy4.1-flash",
@@ -588,7 +588,12 @@
         "limit_source": "docs",
         "limit_note": null
       },
-      "valid_until": null
+      "valid_until": null,
+      "category": "llm_api",
+      "context_length": 1048576,
+      "supports_tools": true,
+      "source": "openrouter",
+      "social_post": ""
     },
     {
       "key": "prime-intellect:intellect-4",
@@ -721,7 +726,12 @@
         "reset_window": null,
         "limit_source": null
       },
-      "valid_until": null
+      "valid_until": null,
+      "category": "llm_api",
+      "context_length": 0,
+      "supports_tools": null,
+      "source": "",
+      "social_post": ""
     }
   ],
   "sponsored": []
