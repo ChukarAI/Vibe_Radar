@@ -238,6 +238,44 @@ def _repair_feed_fields(deals: list[dict]) -> None:
             deal["social_post"] = ""
 
 
+def _claims_grant(deal: dict) -> bool:
+    grant = (deal.get("limits") or {}).get("grant_tokens_total")
+    return (isinstance(grant, int) and not isinstance(grant, bool)
+            and grant > 0)
+
+
+def drop_credit_grant_duplicates(deals: list[dict],
+                                 credit_deals: list[dict]) -> list[dict]:
+    """Drop extractor deals re-claiming a catalog credit grant.
+
+    The provider-level credits deal synthesized from the catalog is
+    the one record of a credits_only provider's stated one-time
+    grant. An extractor deal for the same provider claiming grant
+    tokens is the same signup grant seen from a post, usually
+    mislabelled: live 2026-12-25 two APMix extractor deals
+    (hy4-flash / hy4.1-flash, deal_type free_tier, grant 50M) sat
+    active beside apmix:credits (one-time 5M weighted tokens,
+    ~50M effective at the model's 0.1x rate) — three cards for one
+    grant, two of them implying a recurring free tier and a 10x
+    grant. Dropping here also keeps them out of the announcement
+    channels; update_feed expires any already-persisted copies.
+    A deal claiming no grant (a separate promo) and routable deals
+    are untouched.
+    """
+    providers = {
+        (d.get("provider") or "").lower().strip()
+        for d in credit_deals
+        if d.get("source") == "catalog_credit_offer"}
+    if not providers:
+        return deals
+    return [
+        d for d in deals
+        if d.get("source") == "catalog_credit_offer"
+        or d.get("routable")
+        or (d.get("provider") or "").lower().strip() not in providers
+        or not _claims_grant(d)]
+
+
 def audit_feed(deals: list[dict],
                active_routable_ids: set | None = None,
                now: int | None = None,
@@ -263,6 +301,25 @@ def audit_feed(deals: list[dict],
                     f"(also {active_credit_providers[provider]})")
             else:
                 active_credit_providers[provider] = deal.get("key") or ""
+    # The same grant must not also publish as an extractor deal:
+    # live 2026-12-25 apmix:hy4-flash + apmix:hy4.1-flash (free_tier,
+    # grant 50M) were active beside apmix:credits (one-time 5M
+    # weighted), three cards for one signup grant. Any other active
+    # non-routable deal claiming grant tokens for a provider with an
+    # active credit-offer deal is that duplicate (see
+    # drop_credit_grant_duplicates; update_feed expires persisted
+    # copies as superseded).
+    for deal in deals:
+        if (deal.get("status") == "active"
+                and deal.get("source") != "catalog_credit_offer"
+                and not deal.get("routable")
+                and _claims_grant(deal)
+                and (deal.get("provider") or "").lower().strip()
+                in active_credit_providers):
+            problems.append(
+                f"feed {deal.get('key')}: active grant deal duplicates "
+                f"the provider credit-offer deal "
+                f"{active_credit_providers[(deal.get('provider') or '').lower().strip()]}")
     for deal in deals:
         # Every published record carries the full _deal_record field
         # set; a thinner legacy record (expired-entry builder,
@@ -2400,12 +2457,18 @@ def update_feed(new_deals: list[dict], expired_entries: list[dict],
         # refreshed deal carries a different key is a superseded
         # record of the same grant (live 2026-12-24:
         # apmix:hy4-flash-free stayed active beside apmix:credits
-        # after a second granted model appeared). Expire it now
-        # instead of letting it double-claim for 45 days.
-        if (deal.get("source") == "catalog_credit_offer"
-                and deal.get("status") == "active"
+        # after a second granted model appeared). The same holds for
+        # a persisted extractor deal claiming that provider's grant
+        # tokens (live 2026-12-25: apmix:hy4-flash + hy4.1-flash,
+        # free_tier/50M beside the one-time 5M-weighted credits
+        # deal). Expire both shapes now instead of letting them
+        # double-claim for 45 days.
+        if (deal.get("status") == "active"
                 and (deal.get("provider") or "").lower().strip()
-                in refreshed_credit_providers):
+                in refreshed_credit_providers
+                and (deal.get("source") == "catalog_credit_offer"
+                     or (not deal.get("routable")
+                         and _claims_grant(deal)))):
             deal["status"] = "expired"
             deal["expired_at"] = now
             deal["reason"] = "superseded"

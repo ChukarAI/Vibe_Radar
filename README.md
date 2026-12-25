@@ -305,7 +305,12 @@ value; mixed or unstated publishes `0` / `null` (unstated tools is
 never coerced to `false`). Its feed key is always
 `<provider>:credits` (`model_id` empty, granted ids in the summary)
 whatever the granted-model count, and a superseded record of the
-same grant expires instead of double-claiming beside it. Grant
+same grant expires instead of double-claiming beside it. An
+extractor deal claiming grant tokens for a provider that already
+has that credits deal is the same signup grant seen from a post:
+it is dropped before the feed and announcement channels, any
+persisted copy expires as `superseded`, and the feed audit rejects
+the shape (a separate promo claiming no grant is untouched). Grant
 scope wording (`per model` vs `per account`) is claimed only when
 every granted model's `limit_note` states it, never inferred from
 the model count. Every feed record, including one created by an

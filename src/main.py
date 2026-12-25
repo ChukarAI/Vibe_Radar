@@ -22,6 +22,7 @@ from .publishers import (
     audit_router_feed,
     build_router_feed,
     credit_offer_deals,
+    drop_credit_grant_duplicates,
     new_credit_offer_deals,
     load_affiliates,
     publish_baseline_summary,
@@ -274,6 +275,16 @@ def main() -> None:
         # via state so repeat sweeps never re-announce.
         credit_deals = credit_offer_deals(catalog)
         fresh_credit_deals = new_credit_offer_deals(catalog, state)
+        # An extractor deal claiming a credits_only provider's
+        # signup grant duplicates the synthesized credits deal
+        # (live 2026-12-25: two APMix free_tier/50M cards beside
+        # the one-time 5M-weighted apmix:credits): never feed or
+        # announce it; update_feed expires persisted copies.
+        kept = drop_credit_grant_duplicates(verified, credit_deals)
+        if len(kept) != len(verified):
+            log.info("Dropped %d extractor deal(s) duplicating a "
+                     "catalog credit grant", len(verified) - len(kept))
+            verified = kept
         update_feed(
             verified + credit_deals, expired, affiliates,
             active_routable_ids={
