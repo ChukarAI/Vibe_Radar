@@ -496,7 +496,8 @@
     "tg:kenari_updates:183": 1798145158,
     "tg:kenari_updates:184": 1798145158,
     "tg:kenari_updates:185": 1798145158,
-    "tg:kenari_updates:186": 1798145158
+    "tg:kenari_updates:186": 1798145158,
+    "tg:kenari_updates:187": 1798160242
   },
   "providers_state": {
     "aihubmix": {
@@ -565,9 +566,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1798153173,
+      "last_promo_at": 1798160244,
       "pending": [],
-      "promo_cursor": 76,
+      "promo_cursor": 3,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -780,7 +781,7 @@
       "canary_cursor": 0,
       "dead": {
         "gemini-omni-flash-1.2": 1798120152,
-        "gpt-6-luna-free": 1797987183,
+        "gpt-6-luna-free": 1798160244,
         "grok-imagine-video": 1798038889,
         "kling-v4": 1798131165,
         "kling-v4-flash": 1798135414,
@@ -851,10 +852,10 @@
       "baseline_done": true,
       "canary_cursor": 0,
       "dead": {
-        "bigcode/starcoder2-15b": 1797987183,
-        "google/gemma-3-12b-it": 1797987183,
-        "google/gemma-3-4b-it": 1797987183,
-        "nvidia/cosmos-reason2-8b": 1797987183,
+        "bigcode/starcoder2-15b": 1798160244,
+        "google/gemma-3-12b-it": 1798160244,
+        "google/gemma-3-4b-it": 1798160244,
+        "nvidia/cosmos-reason2-8b": 1798160244,
         "nvidia/nemotron-3-ultra-550b-a55b": 1798066487
       },
       "last_canary_at": 0,
