@@ -1,5 +1,5 @@
 {
-  "updated_at": 1798304974,
+  "updated_at": 1798314638,
   "deals": [
     {
       "key": "prime-intellect:intellect-4",
@@ -60,9 +60,9 @@
       "direct_url": "https://openrouter.ai/google/gemma-4-31b-it:free",
       "has_affiliate": false,
       "summary": "Google: Gemma 4 31B (free) is now free on OpenRouter (262,144 ctx, tools: yes).",
-      "status": "active",
+      "status": "expired",
       "added_at": 1798206498,
-      "expired_at": null,
+      "expired_at": 1798314599,
       "billing": {
         "offer_type": "free_tier",
         "requires_card": false,
@@ -95,7 +95,8 @@
       "social_post": "FREE on OpenRouter: google/gemma-4-31b-it:free - 262,144 context, tool calling supported. https://openrouter.ai/google/gemma-4-31b-it:free",
       "source": "openrouter",
       "valid_until": null,
-      "supports_vision": true
+      "supports_vision": true,
+      "reason": "repeated_failures"
     },
     {
       "key": "particle-ai:particle-1",
@@ -367,9 +368,9 @@
       "direct_url": "https://openrouter.ai/google/gemma-4-26b-a4b-it:free",
       "has_affiliate": false,
       "summary": "Google: Gemma 4 26B A4B  (free) is now free on OpenRouter (262,144 ctx, tools: yes).",
-      "status": "active",
+      "status": "expired",
       "added_at": 1798022978,
-      "expired_at": null,
+      "expired_at": 1798314598,
       "billing": {
         "offer_type": "free_tier",
         "requires_card": false,
@@ -402,7 +403,8 @@
       "social_post": "FREE on OpenRouter: google/gemma-4-26b-a4b-it:free - 262,144 context, tool calling supported. https://openrouter.ai/google/gemma-4-26b-a4b-it:free",
       "source": "openrouter",
       "valid_until": null,
-      "supports_vision": true
+      "supports_vision": true,
+      "reason": "repeated_failures"
     },
     {
       "key": "byteplus:credits",
