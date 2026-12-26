@@ -229,6 +229,9 @@
     "hn:51059630": 1798282324,
     "hn:51060159": 1798293055,
     "hn:51060203": 1798293055,
+    "hn:51061758": 1798303728,
+    "hn:51062092": 1798303728,
+    "hn:51062251": 1798303728,
     "rss:cloudflare:https://blog.cloudflare.com/1111-withdrawal-from-belgium/": 1797646388,
     "rss:cloudflare:https://blog.cloudflare.com/ai-discovery/": 1797649568,
     "rss:cloudflare:https://blog.cloudflare.com/autonomous-waf/": 1797979961,
@@ -602,9 +605,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1798293058,
+      "last_promo_at": 1798303730,
       "pending": [],
-      "promo_cursor": 71,
+      "promo_cursor": 75,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -757,8 +760,8 @@
           1798098884
         ],
         "laguna-xs-2-1:free": [
-          1,
-          1798293058
+          2,
+          1798303730
         ],
         "nemotron-3-ultra-550b-a55b:free": [
           3,
@@ -821,6 +824,7 @@
         "grok-imagine-video": 1798217787,
         "kling-v4": 1798131165,
         "kling-v4-flash": 1798135414,
+        "minimax-h3": 1798303730,
         "minimax-h3-hyper": 1798282325,
         "seedance-2.0-mini-turbo": 1798141919,
         "seedance-2.5": 1798221818,
@@ -828,9 +832,7 @@
       },
       "last_canary_at": 0,
       "last_promo_at": 0,
-      "pending": [
-        "minimax-h3"
-      ],
+      "pending": [],
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {
@@ -933,6 +935,10 @@
         "stepfun-ai/step-5-preview": [
           4,
           1798260593
+        ],
+        "thinkingmachines/inkling-2-small": [
+          1,
+          1798303730
         ],
         "z-ai/glm-5.3-flash": [
           3,
@@ -1086,13 +1092,13 @@
     }
   },
   "strike_at": {
-    "google/gemma-4-26b-a4b-it:free": 1798293056,
-    "google/gemma-4-31b-it:free": 1798293057,
-    "particle-ai/particle-1:free": 1798293057
+    "google/gemma-4-26b-a4b-it:free": 1798303729,
+    "google/gemma-4-31b-it:free": 1798303729,
+    "particle-ai/particle-1:free": 1798303729
   },
   "strikes": {
-    "google/gemma-4-26b-a4b-it:free": 1,
-    "google/gemma-4-31b-it:free": 1,
-    "particle-ai/particle-1:free": 1
+    "google/gemma-4-26b-a4b-it:free": 2,
+    "google/gemma-4-31b-it:free": 2,
+    "particle-ai/particle-1:free": 2
   }
 }
