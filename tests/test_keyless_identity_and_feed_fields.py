@@ -55,6 +55,7 @@ global.document = { createElement: function (tag) {
            addEventListener: function () {} };
 } };
 function copyText() {}
+var state = { canonicalProviders: {} };
 """ + "".join(extract(n) for n in (
             "el", "fmtCtx", "fmtGrantTokens", "factBadges",
             "aliasBadges", "roleBadges", "qualityBadges",
@@ -62,6 +63,7 @@ function copyText() {}
             "identityBadge",
             "limitLines", "appendLimitLines",
             "siblingLines", "appendSiblingLines",
+            "alsoOnNames", "alsoOnLines", "appendAlsoOnLines",
             "modelRow",
             "keylessCard")) + """
 function text(node) {

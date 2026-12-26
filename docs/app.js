@@ -2,7 +2,7 @@
 (function () {
   "use strict";
 
-  var state = { query: "", filter: "all", quick: "all", section: "all", deals: [], providers: [], catalog: null, sponsored: [] };
+  var state = { query: "", filter: "all", quick: "all", section: "all", deals: [], providers: [], catalog: null, sponsored: [], canonicalProviders: {} };
 
   var els = {
     search: document.getElementById("search"),
@@ -312,6 +312,64 @@
     parent.appendChild(box);
   }
 
+  /* canonical_id groups the same model across providers (live
+     2026-12-26: 25 canonical models on 2+ providers, 77 of 191
+     catalog models; nemotron-3-nano-omni alone on 6). A reader who
+     found the model under one provider had no way to see the other
+     free routes to it, which is the fallback that matters when one
+     quota runs out. The other provider names render as a fact line;
+     a model on one provider only renders nothing. */
+  function canonicalProviders(catalog) {
+    var map = {};
+    var providers = catalog && Array.isArray(catalog.providers_catalog)
+      ? catalog.providers_catalog : [];
+    providers.forEach(function (p) {
+      if (!p || typeof p.provider_id !== "string") return;
+      var models = Array.isArray(p.models) ? p.models : [];
+      models.forEach(function (m) {
+        if (!m || typeof m.canonical_id !== "string"
+            || !m.canonical_id) return;
+        var list = map[m.canonical_id] || (map[m.canonical_id] = []);
+        var seen = list.some(function (x) { return x.id === p.provider_id; });
+        if (!seen) {
+          list.push({ id: p.provider_id,
+            name: (typeof p.name === "string" && p.name) || p.provider_id });
+        }
+      });
+    });
+    return map;
+  }
+
+  function alsoOnNames(map, canonicalId, ownProviderId) {
+    if (!map || typeof canonicalId !== "string") return [];
+    var list = map[canonicalId];
+    if (!Array.isArray(list)) return [];
+    return list.filter(function (x) {
+      return x && x.id !== ownProviderId
+        && typeof x.name === "string" && x.name.trim();
+    }).map(function (x) { return x.name.trim(); });
+  }
+
+  function alsoOnLines(obj) {
+    var names = obj && obj.also_on;
+    if (!Array.isArray(names)) return [];
+    var clean = names.filter(function (x) {
+      return typeof x === "string" && x.trim();
+    }).map(function (x) { return x.trim(); });
+    if (!clean.length) return [];
+    return ["Same model also on: " + clean.join(", ")];
+  }
+
+  function appendAlsoOnLines(parent, obj) {
+    var lines = alsoOnLines(obj);
+    if (!lines.length) return;
+    var box = el("div", "deal-facts");
+    lines.forEach(function (line) {
+      box.appendChild(el("div", "fact-line", "\u25b8 " + line));
+    });
+    parent.appendChild(box);
+  }
+
   function tierLines(deal) {
     if (!Array.isArray(deal.tiers)) return [];
     return deal.tiers.filter(function (t) { return t && t.condition; }).map(function (t) {
@@ -360,6 +418,7 @@
     }
     appendLimitLines(card, deal);
     appendSiblingLines(card, deal);
+    appendAlsoOnLines(card, deal);
 
     var meta = el("div", "card-meta");
     var ctx = fmtCtx(deal.context_length);
@@ -476,7 +535,9 @@
     btn.addEventListener("click", function () { copyText(endpoint.base_url || ""); });
     row.appendChild(btn);
     card.appendChild(row);
-    models.forEach(function (m) { card.appendChild(modelRow(m)); });
+    models.forEach(function (m) {
+      card.appendChild(modelRow(m, endpoint.provider_id));
+    });
     return card;
   }
 
@@ -548,7 +609,7 @@
     return el("span", "badge identity-unknown", "UNCHECKED");
   }
 
-  function modelRow(model) {
+  function modelRow(model, providerId) {
     var row = el("div", "model-row");
     var idCell = el("div", "model-id-row");
     idCell.appendChild(el("code", null, model.id));
@@ -583,6 +644,8 @@
     row.appendChild(badges);
     appendLimitLines(row, model);
     appendSiblingLines(row, model);
+    appendAlsoOnLines(row, { also_on: alsoOnNames(
+      state.canonicalProviders, model.canonical_id, providerId) });
     return row;
   }
 
@@ -654,7 +717,9 @@
               : "No free models discovered right now; re-checked every sweep.")));
     }
 
-    sortModels(models).forEach(function (m) { card.appendChild(modelRow(m)); });
+    sortModels(models).forEach(function (m) {
+      card.appendChild(modelRow(m, provider.provider_id));
+    });
 
     var actions = el("div", "card-actions");
     var url = safeUrl(provider.claim_url);
@@ -817,6 +882,24 @@
       : [];
     var byId = {};
     catalogModels.forEach(function (m) { byId[m.id] = m; });
+    /* Cross-provider routes to the same canonical model, for the
+       "Same model also on" line. provider_models is OpenRouter-only,
+       so a deal joined to a catalog model excludes openrouter; a
+       non-OpenRouter feed deal resolves its canonical model through
+       its own provider entry. Expired deals stay historical. */
+    var canonMap = canonicalProviders(catalog);
+    var canonByRoute = {};
+    var rawProviders = catalog && Array.isArray(catalog.providers_catalog)
+      ? catalog.providers_catalog : [];
+    rawProviders.forEach(function (p) {
+      if (!p || typeof p.provider_id !== "string") return;
+      (Array.isArray(p.models) ? p.models : []).forEach(function (m) {
+        if (m && typeof m.id === "string"
+            && typeof m.canonical_id === "string") {
+          canonByRoute[p.provider_id + "|" + m.id] = m.canonical_id;
+        }
+      });
+    });
 
     var rawDeals = feed && feed.deals;
     var deals = Array.isArray(rawDeals)
@@ -839,6 +922,7 @@
         supports_tools: m.supports_tools, supports_vision: m.supports_vision,
         role_hint: m.role_hint, is_alias: m.is_alias,
         canonical_siblings: m.canonical_siblings,
+        also_on: alsoOnNames(canonMap, m.canonical_id, "openrouter"),
         tier: m.tier, quality_score: m.quality_score,
         quality_source: m.quality_source,
         coding_rating: m.coding_rating, coding_source: m.coding_source,
@@ -871,6 +955,7 @@
         d.is_alias = m.is_alias === true;
         d.canonical_siblings = Array.isArray(m.canonical_siblings)
           ? m.canonical_siblings : [];
+        d.also_on = alsoOnNames(canonMap, m.canonical_id, "openrouter");
         d.tier = m.tier || null;
         d.quality_score = (typeof m.quality_score === "number")
           ? m.quality_score : null;
@@ -893,6 +978,11 @@
         if (d.limits === undefined) d.limits = m.limits;
         if (d.direct_url === undefined) d.direct_url = m.direct_url;
         if (d.has_affiliate === undefined) d.has_affiliate = m.has_affiliate;
+      } else if ((d.status || "active") === "active"
+          && typeof d.provider === "string"
+          && typeof d.model_id === "string" && d.model_id) {
+        d.also_on = alsoOnNames(canonMap,
+          canonByRoute[d.provider + "|" + d.model_id], d.provider);
       }
       return d;
     });
@@ -940,6 +1030,7 @@
       state.sponsored = feed && Array.isArray(feed.sponsored)
         ? feed.sponsored.filter(function (slot) { return slot && typeof slot === "object"; })
         : [];
+      state.canonicalProviders = canonicalProviders(catalog);
       state.deals = buildDeals(feed, catalog);
       var rawProviders = catalog && catalog.providers_catalog;
       state.providers = Array.isArray(rawProviders)

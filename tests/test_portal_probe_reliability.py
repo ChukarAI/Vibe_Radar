@@ -86,7 +86,11 @@ console.log(JSON.stringify(show({})));
         match = re.search(r"  function buildDeals\(.*?\n  \}\n",
                           APP_JS, re.S)
         self.assertTrue(match)
-        script = match.group(0) + """
+        helpers = "".join(
+            re.search(r"  function " + n + r"\(.*?" + r"\n  \}\n",
+                      APP_JS, re.S).group(0)
+            for n in ("canonicalProviders", "alsoOnNames"))
+        script = helpers + match.group(0) + """
 var catalog = {provider_models: [
   {id: "google/gemma:free", provider: "google", model_id: "gemma",
    success_rate: 0.5, last_probe_outcome: "transient",
