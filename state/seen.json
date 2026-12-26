@@ -597,9 +597,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1798271281,
+      "last_promo_at": 1798276477,
       "pending": [],
-      "promo_cursor": 59,
+      "promo_cursor": 63,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -613,7 +613,20 @@
       "pending": [],
       "promo_cursor": 0,
       "snapshot_taken": true,
-      "strikes": {}
+      "strikes": {
+        "deepseek/deepseek-flash-free:free": [
+          1,
+          1798276477
+        ],
+        "nemotron-3.5-lightning-free": [
+          1,
+          1798276477
+        ],
+        "reflection/beam-contributor:free": [
+          1,
+          1798276477
+        ]
+      }
     },
     "byteplus": {
       "auth_holds": {},
@@ -660,7 +673,7 @@
       "baseline_done": false,
       "canary_cursor": 0,
       "dead": {},
-      "last_canary_at": 1798185246,
+      "last_canary_at": 1798276477,
       "last_promo_at": 0,
       "pending": [],
       "promo_cursor": 0,
@@ -710,9 +723,9 @@
     "gemini": {
       "auth_holds": {},
       "baseline_done": false,
-      "canary_cursor": 1,
+      "canary_cursor": 2,
       "dead": {},
-      "last_canary_at": 1798185246,
+      "last_canary_at": 1798276477,
       "last_promo_at": 0,
       "pending": [],
       "promo_cursor": 0,
@@ -795,7 +808,12 @@
       "pending": [],
       "promo_cursor": 0,
       "snapshot_taken": true,
-      "strikes": {}
+      "strikes": {
+        "gpt-oss:20b": [
+          1,
+          1798276477
+        ]
+      }
     },
     "nararouter": {
       "auth_holds": {},
