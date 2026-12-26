@@ -88,6 +88,7 @@
       case "tools": return deal.supports_tools === true;
       case "vision": return deal.supports_vision === true;
       case "strong": return deal.tier === "strong";
+      case "code": return deal.role_hint === "code";
       default: return true;
     }
   }
@@ -189,6 +190,24 @@
     return out;
   }
 
+  /* role_hint is stated on every catalog model (live 2026-12-26:
+     175 chat / 12 vision / 4 code of 191) yet rendered nowhere and
+     no quick filter could find the code models -- CODING rating
+     covers only 1 of the 4. Non-chat roles badge as themselves
+     (chat is the default and stays silent); ROLE: VISION is the
+     model's primary role, distinct from the VISION capability
+     badge, and covers vision-role routes whose supports_vision
+     is unstated. Unknown/absent role renders nothing. */
+  function roleBadges(obj) {
+    if (obj.role_hint === "code" || obj.role_hint === "vision") {
+      var r = el("span", "badge fact",
+        "ROLE: " + obj.role_hint.toUpperCase());
+      r.title = "primary role derived from the model id";
+      return [r];
+    }
+    return [];
+  }
+
   /* Probe reliability is measured on 66 of 190 live models
      (2026-12-25 audit: 26 below 100%, 7 below 50%, 1 at 0%) yet
      rendered nowhere -- a model answering 1 of 3 probes looked
@@ -250,7 +269,8 @@
     if (deal.summary) card.appendChild(el("p", "card-summary", deal.summary));
 
     var facts = factBadges(deal);
-    var quality = qualityBadges(deal).concat(reliabilityBadges(deal));
+    var quality = roleBadges(deal).concat(qualityBadges(deal))
+      .concat(reliabilityBadges(deal));
     if (facts.length || quality.length) {
       var factRow = el("div", "badges fact-badges");
       facts.forEach(function (f) { factRow.appendChild(el("span", "badge fact", f)); });
@@ -436,6 +456,7 @@
       case "tools": return model.supports_tools === true;
       case "vision": return model.supports_vision === true;
       case "strong": return model.tier === "strong";
+      case "code": return model.role_hint === "code";
       default: return true;
     }
   }
@@ -474,6 +495,7 @@
       }
       badges.appendChild(delisted);
     }
+    roleBadges(model).forEach(function (b) { badges.appendChild(b); });
     qualityBadges(model).forEach(function (b) { badges.appendChild(b); });
     reliabilityBadges(model).forEach(function (b) { badges.appendChild(b); });
     var ctx = fmtCtx(model.context_length);
@@ -735,6 +757,7 @@
         provider: m.provider, model_id: m.model_id, deal_type: m.deal_type || "free_tier",
         routable: true, openrouter_id: m.id, context_length: m.context_length,
         supports_tools: m.supports_tools, supports_vision: m.supports_vision,
+        role_hint: m.role_hint,
         tier: m.tier, quality_score: m.quality_score,
         quality_source: m.quality_source,
         coding_rating: m.coding_rating, coding_source: m.coding_source,
@@ -763,6 +786,7 @@
         /* Tier/latency live only in the catalog (feed deals carry
            neither); the catalog copy is also the fresher one, so an
            active deal always shows the live values, null included. */
+        d.role_hint = m.role_hint || null;
         d.tier = m.tier || null;
         d.quality_score = (typeof m.quality_score === "number")
           ? m.quality_score : null;
