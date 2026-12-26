@@ -222,6 +222,8 @@
     "hn:51051134": 1798217786,
     "hn:51051252": 1798217785,
     "hn:51051509": 1798221817,
+    "hn:51055143": 1798245887,
+    "hn:51055389": 1798245887,
     "rss:cloudflare:https://blog.cloudflare.com/1111-withdrawal-from-belgium/": 1797646388,
     "rss:cloudflare:https://blog.cloudflare.com/ai-discovery/": 1797649568,
     "rss:cloudflare:https://blog.cloudflare.com/autonomous-waf/": 1797979961,
@@ -593,9 +595,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1798238822,
+      "last_promo_at": 1798245899,
       "pending": [],
-      "promo_cursor": 43,
+      "promo_cursor": 47,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -874,7 +876,7 @@
         "google/gemma-3-12b-it": 1798160244,
         "google/gemma-3-4b-it": 1798160244,
         "nvidia/cosmos-reason2-8b": 1798160244,
-        "nvidia/nemotron-3-ultra-550b-a55b": 1798066487
+        "nvidia/nemotron-3-ultra-550b-a55b": 1798245899
       },
       "last_canary_at": 0,
       "last_promo_at": 0,
