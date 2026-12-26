@@ -61,6 +61,7 @@ function copyText() {}
             "reliabilityBadges",
             "identityBadge",
             "limitLines", "appendLimitLines",
+            "siblingLines", "appendSiblingLines",
             "modelRow",
             "keylessCard")) + """
 function text(node) {

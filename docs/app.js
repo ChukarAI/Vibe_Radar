@@ -284,6 +284,34 @@
     parent.appendChild(box);
   }
 
+  /* canonical_siblings names the other same-provider routes to the
+     same canonical model (live 2026-12-26: 6 of 191 catalog models,
+     3 BazaarLink pairs -- bare zero-priced id + vendor :free route).
+     Both routes are real and stay published, but they rendered as
+     unrelated models, so a reader could not tell the pair is one
+     model (possibly different quota pools). The sibling ids render
+     verbatim as a fact line, only when stated as non-empty strings;
+     empty/absent renders nothing. */
+  function siblingLines(obj) {
+    var sibs = obj && obj.canonical_siblings;
+    if (!Array.isArray(sibs)) return [];
+    var ids = sibs.filter(function (x) {
+      return typeof x === "string" && x.trim();
+    }).map(function (x) { return x.trim(); });
+    if (!ids.length) return [];
+    return ["Same model also listed as: " + ids.join(", ")];
+  }
+
+  function appendSiblingLines(parent, obj) {
+    var lines = siblingLines(obj);
+    if (!lines.length) return;
+    var box = el("div", "deal-facts");
+    lines.forEach(function (line) {
+      box.appendChild(el("div", "fact-line", "\u25b8 " + line));
+    });
+    parent.appendChild(box);
+  }
+
   function tierLines(deal) {
     if (!Array.isArray(deal.tiers)) return [];
     return deal.tiers.filter(function (t) { return t && t.condition; }).map(function (t) {
@@ -331,6 +359,7 @@
       card.appendChild(tierBox);
     }
     appendLimitLines(card, deal);
+    appendSiblingLines(card, deal);
 
     var meta = el("div", "card-meta");
     var ctx = fmtCtx(deal.context_length);
@@ -553,6 +582,7 @@
     factBadges(model).forEach(function (f) { badges.appendChild(el("span", "badge fact", f)); });
     row.appendChild(badges);
     appendLimitLines(row, model);
+    appendSiblingLines(row, model);
     return row;
   }
 
@@ -808,6 +838,7 @@
         routable: true, openrouter_id: m.id, context_length: m.context_length,
         supports_tools: m.supports_tools, supports_vision: m.supports_vision,
         role_hint: m.role_hint, is_alias: m.is_alias,
+        canonical_siblings: m.canonical_siblings,
         tier: m.tier, quality_score: m.quality_score,
         quality_source: m.quality_source,
         coding_rating: m.coding_rating, coding_source: m.coding_source,
@@ -838,6 +869,8 @@
            active deal always shows the live values, null included. */
         d.role_hint = m.role_hint || null;
         d.is_alias = m.is_alias === true;
+        d.canonical_siblings = Array.isArray(m.canonical_siblings)
+          ? m.canonical_siblings : [];
         d.tier = m.tier || null;
         d.quality_score = (typeof m.quality_score === "number")
           ? m.quality_score : null;

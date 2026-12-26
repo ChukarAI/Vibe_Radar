@@ -199,7 +199,7 @@ main {
   flex-direction: column;
   gap: 4px;
 }
-.fact-line { color: var(--text); font-size: 11px; letter-spacing: .3px; }
+.fact-line { color: var(--text); font-size: 11px; letter-spacing: .3px; overflow-wrap: anywhere; }
 
 .direct-link {
   color: var(--muted);
