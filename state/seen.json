@@ -225,6 +225,8 @@
     "hn:51055389": 1798245887,
     "hn:51058513": 1798271280,
     "hn:51058528": 1798271279,
+    "hn:51059427": 1798282323,
+    "hn:51059630": 1798282324,
     "rss:cloudflare:https://blog.cloudflare.com/1111-withdrawal-from-belgium/": 1797646388,
     "rss:cloudflare:https://blog.cloudflare.com/ai-discovery/": 1797649568,
     "rss:cloudflare:https://blog.cloudflare.com/autonomous-waf/": 1797979961,
@@ -597,9 +599,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1798276477,
+      "last_promo_at": 1798282325,
       "pending": [],
-      "promo_cursor": 63,
+      "promo_cursor": 67,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -614,15 +616,7 @@
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {
-        "deepseek/deepseek-flash-free:free": [
-          1,
-          1798276477
-        ],
         "nemotron-3.5-lightning-free": [
-          1,
-          1798276477
-        ],
-        "reflection/beam-contributor:free": [
           1,
           1798276477
         ]
@@ -809,9 +803,9 @@
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {
-        "gpt-oss:20b": [
+        "mistral-Nemo-Instruct-2407": [
           1,
-          1798276477
+          1798282325
         ]
       }
     },
@@ -826,7 +820,7 @@
         "kling-v4": 1798131165,
         "kling-v4-flash": 1798135414,
         "minimax-h3": 1798111743,
-        "minimax-h3-hyper": 1798105078,
+        "minimax-h3-hyper": 1798282325,
         "seedance-2.0-mini-turbo": 1798141919,
         "seedance-2.5": 1798221818,
         "veo-3.1": 1798228259
