@@ -57,9 +57,10 @@ global.document = { createElement: function (tag) {
 function copyText() {}
 var state = { canonicalProviders: {} };
 """ + "".join(extract(n) for n in (
-            "el", "fmtCtx", "fmtGrantTokens", "factBadges",
+            "el", "fmtCtx", "fmtGrantTokens", "fmtAgo", "factBadges",
             "aliasBadges", "roleBadges", "qualityBadges",
-            "reliabilityBadges",
+            "reliabilityBadges", "freshnessBadges",
+            "keylessFreshnessLines", "appendFreshnessLines",
             "identityBadge",
             "limitLines", "appendLimitLines",
             "siblingLines", "appendSiblingLines",

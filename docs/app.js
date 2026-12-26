@@ -255,6 +255,66 @@
     return out;
   }
 
+  /* Freshness is stated but rendered nowhere (2026-12-26 audit:
+     last_verified on 66 of 191 catalog models, ages 0h to 108h with
+     11 over 24h; last_discovery_at on all 34 providers, tokenrouter
+     236h old and stale, atria 66h). A model last probed ok 4 days
+     ago rendered exactly like one verified this sweep, and a stale
+     provider card gave no age for its STALE badge. The model badge
+     shows the last successful probe age (exact date in the title,
+     suspect class past the 7-day stale horizon); provider and
+     keyless cards carry a freshness fact line. Unstated or
+     non-numeric timestamps render nothing, never a guessed age. */
+  function freshnessBadges(obj) {
+    var ts = obj && obj.last_verified;
+    if (typeof ts !== "number" || !(ts > 0)) return [];
+    var stale = Date.now() / 1000 - ts > 7 * 86400;
+    var b = el("span", "badge " + (stale ? "identity-suspect" : "fact"),
+      "VERIFIED " + fmtAgo(ts));
+    b.title = "last successful probe "
+      + new Date(ts * 1000).toISOString().slice(0, 10);
+    return [b];
+  }
+
+  function providerFreshnessLines(provider) {
+    var parts = [];
+    if (provider && typeof provider.last_discovery_at === "number"
+        && provider.last_discovery_at > 0) {
+      parts.push("Catalog checked " + fmtAgo(provider.last_discovery_at));
+    }
+    if (provider && typeof provider.last_probe_ok_at === "number"
+        && provider.last_probe_ok_at > 0) {
+      parts.push("last ok probe " + fmtAgo(provider.last_probe_ok_at));
+    }
+    return parts.length ? [parts.join(" \u00b7 ")] : [];
+  }
+
+  function keylessFreshnessLines(endpoint) {
+    var parts = [];
+    if (endpoint && typeof endpoint.last_verified === "number"
+        && endpoint.last_verified > 0) {
+      parts.push("Verified " + fmtAgo(endpoint.last_verified));
+    }
+    if (endpoint && typeof endpoint.last_probe_at === "number"
+        && endpoint.last_probe_at > 0
+        && endpoint.last_probe_outcome
+        && endpoint.last_probe_outcome !== "ok") {
+      parts.push("last probe " + fmtAgo(endpoint.last_probe_at)
+        + " (" + String(endpoint.last_probe_outcome)
+          .replace(/_/g, " ") + ")");
+    }
+    return parts.length ? [parts.join(" \u00b7 ")] : [];
+  }
+
+  function appendFreshnessLines(parent, lines) {
+    if (!lines.length) return;
+    var box = el("div", "deal-facts");
+    lines.forEach(function (line) {
+      box.appendChild(el("div", "fact-line", "\u25b8 " + line));
+    });
+    parent.appendChild(box);
+  }
+
   /* limit_note / reset_window are stated on 33 / 115 of 191 live
      models (2026-12-26 audit) yet rendered nowhere: the numeric
      limit badges alone hid that a grant is one-time with console
@@ -403,7 +463,8 @@
     var facts = factBadges(deal);
     var quality = aliasBadges(deal).concat(roleBadges(deal))
       .concat(qualityBadges(deal))
-      .concat(reliabilityBadges(deal));
+      .concat(reliabilityBadges(deal))
+      .concat(freshnessBadges(deal));
     if (facts.length || quality.length) {
       var factRow = el("div", "badges fact-badges");
       facts.forEach(function (f) { factRow.appendChild(el("span", "badge fact", f)); });
@@ -535,6 +596,7 @@
     btn.addEventListener("click", function () { copyText(endpoint.base_url || ""); });
     row.appendChild(btn);
     card.appendChild(row);
+    appendFreshnessLines(card, keylessFreshnessLines(endpoint));
     models.forEach(function (m) {
       card.appendChild(modelRow(m, endpoint.provider_id));
     });
@@ -637,6 +699,7 @@
     roleBadges(model).forEach(function (b) { badges.appendChild(b); });
     qualityBadges(model).forEach(function (b) { badges.appendChild(b); });
     reliabilityBadges(model).forEach(function (b) { badges.appendChild(b); });
+    freshnessBadges(model).forEach(function (b) { badges.appendChild(b); });
     var ctx = fmtCtx(model.context_length);
     if (ctx) badges.appendChild(el("span", "badge fact", ctx));
     if (model.supports_tools === true) badges.appendChild(el("span", "badge fact", "TOOLS"));
@@ -696,6 +759,7 @@
     baseBtn.addEventListener("click", function () { copyText(provider.base_url || ""); });
     baseRow.appendChild(baseBtn);
     card.appendChild(baseRow);
+    appendFreshnessLines(card, providerFreshnessLines(provider));
 
     if (!hasModels) {
       /* Say why the card is empty instead of hiding the provider: the
@@ -929,6 +993,7 @@
         webdev_rating: m.webdev_rating, webdev_source: m.webdev_source,
         latency_p50_ms: m.latency_p50_ms,
         success_rate: m.success_rate,
+        last_verified: m.last_verified,
         last_probe_outcome: m.last_probe_outcome,
         probe_ok: m.probe_ok, probe_total: m.probe_total,
         claim_url: m.claim_url, summary: m.summary,
@@ -970,6 +1035,8 @@
           ? m.latency_p50_ms : null;
         d.success_rate = (typeof m.success_rate === "number")
           ? m.success_rate : null;
+        d.last_verified = (typeof m.last_verified === "number")
+          ? m.last_verified : null;
         d.last_probe_outcome = m.last_probe_outcome || null;
         d.probe_ok = m.probe_ok;
         d.probe_total = m.probe_total;
