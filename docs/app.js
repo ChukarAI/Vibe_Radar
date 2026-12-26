@@ -461,7 +461,8 @@
     if (deal.summary) card.appendChild(el("p", "card-summary", deal.summary));
 
     var facts = factBadges(deal);
-    var quality = aliasBadges(deal).concat(roleBadges(deal))
+    var quality = (deal.identity ? [identityBadge(deal)] : [])
+      .concat(aliasBadges(deal)).concat(roleBadges(deal))
       .concat(qualityBadges(deal))
       .concat(reliabilityBadges(deal))
       .concat(freshnessBadges(deal));
@@ -661,12 +662,39 @@
     }
   }
 
+  /* Identity depth is stated but rendered nowhere (2026-12-26
+     audit: 47 of 191 catalog models identity verified, but only
+     17 carry identity_phase2_at -- a conclusive Phase 2
+     canary/needle check; the other 30 are verified on the Phase 1
+     echo alone, which a substituting gateway can fake by echoing
+     the requested name, and all 10 provider_models are echo-only.
+     Deal cards rendered no identity at all. The badge now states
+     the depth it actually proved; suspect carries its Phase 2
+     date beside the notes. Unstated phase2 never upgrades. */
   function identityBadge(model) {
-    if (model.identity === "verified") return el("span", "badge identity-verified", "IDENTITY VERIFIED");
-    if (model.identity === "suspect") {
-      var badge = el("span", "badge identity-suspect", "SUSPECT");
-      if (model.identity_notes) badge.title = model.identity_notes;
+    var phase2 = typeof model.identity_phase2_at === "number"
+      && model.identity_phase2_at > 0
+      ? new Date(model.identity_phase2_at * 1000)
+          .toISOString().slice(0, 10)
+      : null;
+    if (model.identity === "verified") {
+      var badge = el("span", "badge identity-verified",
+        phase2 ? "IDENTITY VERIFIED \u00b7 DEEP"
+               : "IDENTITY VERIFIED \u00b7 ECHO");
+      badge.title = phase2
+        ? "Phase 2 canary/needle identity check passed " + phase2
+        : "model name echoed back on probe; no conclusive Phase 2 "
+          + "canary check recorded (a substituting gateway can echo "
+          + "the requested name)";
       return badge;
+    }
+    if (model.identity === "suspect") {
+      var suspect = el("span", "badge identity-suspect", "SUSPECT");
+      var parts = [];
+      if (model.identity_notes) parts.push(model.identity_notes);
+      if (phase2) parts.push("Phase 2 check " + phase2);
+      if (parts.length) suspect.title = parts.join(" \u00b7 ");
+      return suspect;
     }
     return el("span", "badge identity-unknown", "UNCHECKED");
   }
@@ -953,6 +981,7 @@
        its own provider entry. Expired deals stay historical. */
     var canonMap = canonicalProviders(catalog);
     var canonByRoute = {};
+    var identityByRoute = {};
     var rawProviders = catalog && Array.isArray(catalog.providers_catalog)
       ? catalog.providers_catalog : [];
     rawProviders.forEach(function (p) {
@@ -961,6 +990,10 @@
         if (m && typeof m.id === "string"
             && typeof m.canonical_id === "string") {
           canonByRoute[p.provider_id + "|" + m.id] = m.canonical_id;
+        }
+        if (m && typeof m.id === "string"
+            && typeof m.identity === "string" && m.identity) {
+          identityByRoute[p.provider_id + "|" + m.id] = m;
         }
       });
     });
@@ -985,6 +1018,9 @@
         routable: true, openrouter_id: m.id, context_length: m.context_length,
         supports_tools: m.supports_tools, supports_vision: m.supports_vision,
         role_hint: m.role_hint, is_alias: m.is_alias,
+        identity: m.identity,
+        identity_phase2_at: m.identity_phase2_at,
+        identity_notes: m.identity_notes,
         canonical_siblings: m.canonical_siblings,
         also_on: alsoOnNames(canonMap, m.canonical_id, "openrouter"),
         tier: m.tier, quality_score: m.quality_score,
@@ -1018,6 +1054,12 @@
            active deal always shows the live values, null included. */
         d.role_hint = m.role_hint || null;
         d.is_alias = m.is_alias === true;
+        /* Identity lives only in the catalog (feed deals carry
+           none); the live verdict + depth always win. */
+        d.identity = m.identity || null;
+        d.identity_phase2_at = (typeof m.identity_phase2_at
+          === "number") ? m.identity_phase2_at : null;
+        d.identity_notes = m.identity_notes || null;
         d.canonical_siblings = Array.isArray(m.canonical_siblings)
           ? m.canonical_siblings : [];
         d.also_on = alsoOnNames(canonMap, m.canonical_id, "openrouter");
@@ -1050,6 +1092,13 @@
           && typeof d.model_id === "string" && d.model_id) {
         d.also_on = alsoOnNames(canonMap,
           canonByRoute[d.provider + "|" + d.model_id], d.provider);
+        var own = identityByRoute[d.provider + "|" + d.model_id];
+        if (own) {
+          d.identity = own.identity;
+          d.identity_phase2_at = (typeof own.identity_phase2_at
+            === "number") ? own.identity_phase2_at : null;
+          d.identity_notes = own.identity_notes || null;
+        }
       }
       return d;
     });
