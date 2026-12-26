@@ -59,6 +59,7 @@ function copyText() {}
             "el", "fmtCtx", "fmtGrantTokens", "factBadges",
             "roleBadges", "qualityBadges", "reliabilityBadges",
             "identityBadge",
+            "limitLines", "appendLimitLines",
             "modelRow",
             "keylessCard")) + """
 function text(node) {

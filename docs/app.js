@@ -238,6 +238,35 @@
     return out;
   }
 
+  /* limit_note / reset_window are stated on 33 / 115 of 191 live
+     models (2026-12-26 audit) yet rendered nowhere: the numeric
+     limit badges alone hid that a grant is one-time with console
+     activation required, that a cap is per-IP anonymous with the
+     signed-in number unpublished, or when a daily quota resets.
+     Both render verbatim as fact lines, only when stated as a
+     non-empty string; unstated renders nothing. */
+  function limitLines(obj) {
+    var l = (obj && obj.limits) || {};
+    var out = [];
+    if (typeof l.reset_window === "string" && l.reset_window.trim()) {
+      out.push("Reset window: " + l.reset_window.trim());
+    }
+    if (typeof l.limit_note === "string" && l.limit_note.trim()) {
+      out.push("Limit note: " + l.limit_note.trim());
+    }
+    return out;
+  }
+
+  function appendLimitLines(parent, obj) {
+    var lines = limitLines(obj);
+    if (!lines.length) return;
+    var box = el("div", "deal-facts");
+    lines.forEach(function (line) {
+      box.appendChild(el("div", "fact-line", "▸ " + line));
+    });
+    parent.appendChild(box);
+  }
+
   function tierLines(deal) {
     if (!Array.isArray(deal.tiers)) return [];
     return deal.tiers.filter(function (t) { return t && t.condition; }).map(function (t) {
@@ -283,6 +312,7 @@
       tiers.forEach(function (t) { tierBox.appendChild(el("div", "fact-line", "▸ " + t)); });
       card.appendChild(tierBox);
     }
+    appendLimitLines(card, deal);
 
     var meta = el("div", "card-meta");
     var ctx = fmtCtx(deal.context_length);
@@ -503,6 +533,7 @@
     if (model.supports_tools === true) badges.appendChild(el("span", "badge fact", "TOOLS"));
     factBadges(model).forEach(function (f) { badges.appendChild(el("span", "badge fact", f)); });
     row.appendChild(badges);
+    appendLimitLines(row, model);
     return row;
   }
 
