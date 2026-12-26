@@ -208,6 +208,23 @@
     return [];
   }
 
+  /* is_alias marks a rolling ~vendor/model-latest route (live
+     2026-12-26: 3 of 191 catalog models, 1 of 10 provider_models,
+     1 of 11 keyless) that resolves to whatever build is newest
+     upstream, not a pinned model, and carries no benchmark tier.
+     It rendered exactly like a concrete model, so a reader could
+     pin a route whose underlying model changes under them.
+     Only a stated true badges; false/absent stays silent. */
+  function aliasBadges(obj) {
+    if (obj.is_alias === true) {
+      var a = el("span", "badge fact", "ROLLING ALIAS");
+      a.title = "rolling alias: resolves to the newest upstream build, "
+        + "not a pinned model";
+      return [a];
+    }
+    return [];
+  }
+
   /* Probe reliability is measured on 66 of 190 live models
      (2026-12-25 audit: 26 below 100%, 7 below 50%, 1 at 0%) yet
      rendered nowhere -- a model answering 1 of 3 probes looked
@@ -298,7 +315,8 @@
     if (deal.summary) card.appendChild(el("p", "card-summary", deal.summary));
 
     var facts = factBadges(deal);
-    var quality = roleBadges(deal).concat(qualityBadges(deal))
+    var quality = aliasBadges(deal).concat(roleBadges(deal))
+      .concat(qualityBadges(deal))
       .concat(reliabilityBadges(deal));
     if (facts.length || quality.length) {
       var factRow = el("div", "badges fact-badges");
@@ -525,6 +543,7 @@
       }
       badges.appendChild(delisted);
     }
+    aliasBadges(model).forEach(function (b) { badges.appendChild(b); });
     roleBadges(model).forEach(function (b) { badges.appendChild(b); });
     qualityBadges(model).forEach(function (b) { badges.appendChild(b); });
     reliabilityBadges(model).forEach(function (b) { badges.appendChild(b); });
@@ -788,7 +807,7 @@
         provider: m.provider, model_id: m.model_id, deal_type: m.deal_type || "free_tier",
         routable: true, openrouter_id: m.id, context_length: m.context_length,
         supports_tools: m.supports_tools, supports_vision: m.supports_vision,
-        role_hint: m.role_hint,
+        role_hint: m.role_hint, is_alias: m.is_alias,
         tier: m.tier, quality_score: m.quality_score,
         quality_source: m.quality_source,
         coding_rating: m.coding_rating, coding_source: m.coding_source,
@@ -818,6 +837,7 @@
            neither); the catalog copy is also the fresher one, so an
            active deal always shows the live values, null included. */
         d.role_hint = m.role_hint || null;
+        d.is_alias = m.is_alias === true;
         d.tier = m.tier || null;
         d.quality_score = (typeof m.quality_score === "number")
           ? m.quality_score : null;

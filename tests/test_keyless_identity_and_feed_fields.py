@@ -57,7 +57,8 @@ global.document = { createElement: function (tag) {
 function copyText() {}
 """ + "".join(extract(n) for n in (
             "el", "fmtCtx", "fmtGrantTokens", "factBadges",
-            "roleBadges", "qualityBadges", "reliabilityBadges",
+            "aliasBadges", "roleBadges", "qualityBadges",
+            "reliabilityBadges",
             "identityBadge",
             "limitLines", "appendLimitLines",
             "modelRow",
