@@ -595,9 +595,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1798245899,
+      "last_promo_at": 1798249984,
       "pending": [],
-      "promo_cursor": 47,
+      "promo_cursor": 51,
       "snapshot_taken": false,
       "strikes": {}
     },
