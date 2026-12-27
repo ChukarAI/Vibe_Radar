@@ -247,6 +247,10 @@
     "hn:51072218": 1798369163,
     "hn:51072317": 1798369164,
     "hn:51072731": 1798373990,
+    "hn:51074572": 1798390520,
+    "hn:51074862": 1798390520,
+    "hn:51075166": 1798390520,
+    "hn:51075714": 1798390521,
     "rss:cloudflare:https://blog.cloudflare.com/1111-withdrawal-from-belgium/": 1797646388,
     "rss:cloudflare:https://blog.cloudflare.com/ai-discovery/": 1797649568,
     "rss:cloudflare:https://blog.cloudflare.com/autonomous-waf/": 1797979961,
@@ -629,9 +633,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1798379539,
+      "last_promo_at": 1798390522,
       "pending": [],
-      "promo_cursor": 40,
+      "promo_cursor": 44,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -670,7 +674,7 @@
     },
     "cerebras": {
       "auth_holds": {
-        "inkling-2-small": 1
+        "inkling-2-small": 2
       },
       "baseline_done": true,
       "canary_cursor": 0,
@@ -713,7 +717,7 @@
     },
     "dahl": {
       "auth_holds": {
-        "deepseek-ai/DeepSeek-V4-Flash-0731": 1
+        "deepseek-ai/DeepSeek-V4-Flash-0731": 2
       },
       "baseline_done": true,
       "canary_cursor": 0,
@@ -848,12 +852,7 @@
       "pending": [],
       "promo_cursor": 0,
       "snapshot_taken": true,
-      "strikes": {
-        "mistral-Nemo-Instruct-2407": [
-          1,
-          1798379539
-        ]
-      }
+      "strikes": {}
     },
     "nararouter": {
       "auth_holds": {},
@@ -1121,19 +1120,13 @@
       "dead": {},
       "last_canary_at": 0,
       "last_promo_at": 0,
-      "pending": [
-        "glm-4.7-flash"
-      ],
+      "pending": [],
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {
         "glm-4.6v-flash": [
           3,
           1797926255
-        ],
-        "glm-4.7-flash": [
-          1,
-          1798379539
         ]
       }
     }
