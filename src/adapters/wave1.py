@@ -141,7 +141,8 @@ class TokenRouterAdapter(OpenAICompatAdapter):
         zero_names = self._zero_priced_names(payload)
         out = []
         marked = []
-        for raw in self.fetch_models_payload():
+        rows = self.fetch_models_payload()
+        for raw in rows:
             mid = raw.get("id")
             if not isinstance(mid, str):
                 continue
@@ -156,8 +157,9 @@ class TokenRouterAdapter(OpenAICompatAdapter):
                 model = self.normalize_model(raw)
                 if model:
                     out.append(model)
-        log.info("tokenrouter: %d free models discovered", len(out))
-        self._log_payload_shape(marked)
+        log.info("tokenrouter: %d free models discovered of %d rows",
+                 len(out), len(rows))
+        self._log_payload_shape(marked or rows)
         return out
 
 

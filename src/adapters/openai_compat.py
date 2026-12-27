@@ -294,7 +294,8 @@ class OpenAICompatAdapter(BaseAdapter):
         out = []
         marked = []
         dropped_non_chat = 0
-        for raw in self.fetch_models_payload():
+        rows = self.fetch_models_payload()
+        for raw in rows:
             if not self._marker(raw):
                 continue
             # A free marker is not chat-ness: guard/music families and
@@ -307,9 +308,17 @@ class OpenAICompatAdapter(BaseAdapter):
             model = self.normalize_model(raw)
             if model:
                 out.append(model)
-        log.info("%s: %d free models discovered (dropped %d non-chat)",
-                 self.spec.provider_id, len(out), dropped_non_chat)
-        self._log_payload_shape(marked)
+        # Row count + shape of ALL rows when the marker matched none:
+        # Empero dropped 3 -> 0 free chat models (2026-12-27) and the
+        # sweep log could not tell marker drift from a genuinely
+        # empty free list or a failed fetch (shape logged marked rows
+        # only, and there were none). discover_fixed already falls
+        # back to all rows the same way.
+        log.info("%s: %d free models discovered of %d rows "
+                 "(dropped %d non-chat)",
+                 self.spec.provider_id, len(out), len(rows),
+                 dropped_non_chat)
+        self._log_payload_shape(marked or rows)
         return out
 
     def discover_fixed(self, fixed: list[dict]) -> list[dict]:
