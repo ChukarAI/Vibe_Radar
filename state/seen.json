@@ -16,7 +16,6 @@
     "apmix:hy4.1-flash": 1798145188,
     "google:gemma-4-26b-a4b-it": 1798374045,
     "google:gemma-4-31b-it": 1798206499,
-    "mistral:mistral-5-0-nano": 1797793234,
     "nvidia:nemotron-3-ultra-550b-a55b": 1797904346,
     "particle-ai:particle-1": 1798206499,
     "prime-intellect:intellect-4": 1798347606,
@@ -251,6 +250,10 @@
     "hn:51074862": 1798390520,
     "hn:51075166": 1798390520,
     "hn:51075714": 1798390521,
+    "hn:51075877": 1798399128,
+    "hn:51076049": 1798399126,
+    "hn:51076271": 1798399128,
+    "hn:51076818": 1798399126,
     "rss:cloudflare:https://blog.cloudflare.com/1111-withdrawal-from-belgium/": 1797646388,
     "rss:cloudflare:https://blog.cloudflare.com/ai-discovery/": 1797649568,
     "rss:cloudflare:https://blog.cloudflare.com/autonomous-waf/": 1797979961,
@@ -466,6 +469,7 @@
     "tg:apmix_ai:136": 1798195970,
     "tg:apmix_ai:137": 1798271279,
     "tg:apmix_ai:138": 1798369163,
+    "tg:apmix_ai:139": 1798399128,
     "tg:bynara_ai:214": 1797656102,
     "tg:bynara_ai:215": 1797656104,
     "tg:bynara_ai:216": 1797656102,
@@ -633,9 +637,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1798390522,
+      "last_promo_at": 1798399130,
       "pending": [],
-      "promo_cursor": 44,
+      "promo_cursor": 48,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -650,6 +654,10 @@
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {
+        "glyph-cluster": [
+          1,
+          1798399130
+        ],
         "nemotron-3.5-lightning-free": [
           2,
           1798369165
@@ -673,20 +681,17 @@
       "strikes": {}
     },
     "cerebras": {
-      "auth_holds": {
-        "inkling-2-small": 2
-      },
+      "auth_holds": {},
       "baseline_done": true,
       "canary_cursor": 0,
       "dead": {
         "gpt-oss-120b": 1798379539,
+        "inkling-2-small": 1798399130,
         "qwen-3.8-27b": 1798228259
       },
       "last_canary_at": 0,
       "last_promo_at": 0,
-      "pending": [
-        "inkling-2-small"
-      ],
+      "pending": [],
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {}
@@ -716,20 +721,17 @@
       "strikes": {}
     },
     "dahl": {
-      "auth_holds": {
-        "deepseek-ai/DeepSeek-V4-Flash-0731": 2
-      },
+      "auth_holds": {},
       "baseline_done": true,
       "canary_cursor": 0,
       "dead": {
         "MiniMaxAI/MiniMax-M2.7": 1798379539,
+        "deepseek-ai/DeepSeek-V4-Flash-0731": 1798399130,
         "zai-org/GLM-5.3-Flash": 1798228259
       },
       "last_canary_at": 0,
       "last_promo_at": 0,
-      "pending": [
-        "deepseek-ai/DeepSeek-V4-Flash-0731"
-      ],
+      "pending": [],
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {}
@@ -798,8 +800,8 @@
           1798098884
         ],
         "glm-4-7-flash:free": [
-          1,
-          1798304839
+          2,
+          1798399130
         ],
         "nemotron-3-ultra-550b-a55b:free": [
           3,
@@ -861,18 +863,19 @@
       "dead": {
         "gemini-omni-flash-1.2": 1798293058,
         "gpt-6-luna-free": 1798336547,
-        "grok-imagine-video": 1798217787,
+        "grok-imagine-video": 1798399130,
         "kling-v4": 1798304839,
         "kling-v4-flash": 1798314599,
         "minimax-h3": 1798303730,
         "minimax-h3-hyper": 1798282325,
         "seedance-2.0-mini-turbo": 1798319580,
-        "seedance-2.5": 1798221818,
         "veo-3.1": 1798228259
       },
       "last_canary_at": 0,
       "last_promo_at": 0,
-      "pending": [],
+      "pending": [
+        "seedance-2.5"
+      ],
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {
@@ -901,8 +904,8 @@
           1798135414
         ],
         "seedance-2.5": [
-          2,
-          1798217787
+          3,
+          1798399130
         ],
         "seedance-2.6": [
           3,
