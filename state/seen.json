@@ -240,6 +240,8 @@
     "hn:51067716": 1798331225,
     "hn:51067972": 1798331225,
     "hn:51068497": 1798331225,
+    "hn:51069519": 1798341619,
+    "hn:51069724": 1798341619,
     "rss:cloudflare:https://blog.cloudflare.com/1111-withdrawal-from-belgium/": 1797646388,
     "rss:cloudflare:https://blog.cloudflare.com/ai-discovery/": 1797649568,
     "rss:cloudflare:https://blog.cloudflare.com/autonomous-waf/": 1797979961,
@@ -613,9 +615,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1798336547,
+      "last_promo_at": 1798341622,
       "pending": [],
-      "promo_cursor": 16,
+      "promo_cursor": 20,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -912,9 +914,7 @@
       },
       "last_canary_at": 0,
       "last_promo_at": 0,
-      "pending": [
-        "thinkingmachines/inkling-2-small"
-      ],
+      "pending": [],
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {
