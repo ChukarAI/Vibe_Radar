@@ -112,6 +112,44 @@
       model.is_alias === true ? "alias" : ""].join(" ");
   }
 
+  /* wire_format is stated on every provider (live 2026-12-27: 33
+     openai_compat, 1 cloudflare_workers_ai carrying 22 models) yet
+     rendered and searched nowhere, so the one account-templated
+     Workers AI route sat beside plain OpenAI-compatible base_urls
+     with a COPY button and no sign its wire differs. The badge
+     mirrors the stated value only; unstated renders nothing. */
+  function wireLabel(wireFormat) {
+    if (typeof wireFormat !== "string" || !wireFormat) return null;
+    if (wireFormat === "openai_compat") return "OPENAI-COMPATIBLE";
+    return wireFormat.replace(/_/g, " ").toUpperCase();
+  }
+
+  function wireBadge(provider) {
+    var label = provider ? wireLabel(provider.wire_format) : null;
+    if (!label) return null;
+    var badge = el("span", "badge fact", "WIRE: " + label);
+    badge.title = "wire format stated in the catalog: "
+      + provider.wire_format;
+    return badge;
+  }
+
+  function providerKeywords(provider) {
+    return [(provider && provider.name) || "",
+      (provider && provider.provider_id) || "",
+      (provider && provider.access_section) || "",
+      (provider && provider.wire_format) || "",
+      (provider && wireLabel(provider.wire_format)) || "",
+      provider && provider.requires_key ? "" : "keyless"].join(" ");
+  }
+
+  function ownProvider(providerId) {
+    var found = null;
+    (state.providers || []).forEach(function (provider) {
+      if (provider && provider.provider_id === providerId) found = provider;
+    });
+    return found;
+  }
+
   function dealHaystack(deal) {
     return [deal.provider, deal.model_id, deal.openrouter_id,
       deal.summary, deal.deal_type, deal.status,
@@ -620,6 +658,10 @@
       badges.appendChild(el("span", "badge identity-suspect",
         suspect + "/" + models.length + " IDENTITY SUSPECT"));
     }
+    /* The endpoint's wire is its own provider's stated wire_format,
+       never borrowed from another provider serving the same model. */
+    var wire = wireBadge(ownProvider(endpoint.provider_id));
+    if (wire) badges.appendChild(wire);
     head.appendChild(badges);
     card.appendChild(head);
     if (down) {
@@ -815,6 +857,8 @@
       badges.appendChild(el("span", "badge fact", SECTION_LABELS[provider.access_section]));
     }
     badges.appendChild(el("span", "badge fact", provider.requires_key ? "KEY REQUIRED" : "KEYLESS"));
+    var wire = wireBadge(provider);
+    if (wire) badges.appendChild(wire);
     head.appendChild(badges);
     card.appendChild(head);
 
@@ -884,20 +928,14 @@
            card, ...) has no model to match, so they only show under
            "all" and when the search names the provider. */
         if (state.quick !== "all") return;
-        if (!queryMatches((provider.name || "") + " "
-            + (provider.provider_id || "") + " "
-            + (provider.access_section || "") + " "
-            + (provider.requires_key ? "" : "keyless"))) return;
+        if (!queryMatches(providerKeywords(provider))) return;
         els.providers.appendChild(providerCard(provider, []));
         shown++;
         return;
       }
       var models = (provider.models || []).filter(function (m) {
         if (!modelMatchesQuick(m)) return false;
-        return queryMatches((provider.name || "") + " "
-          + (provider.provider_id || "") + " "
-          + (provider.access_section || "") + " "
-          + (provider.requires_key ? "" : "keyless") + " "
+        return queryMatches(providerKeywords(provider) + " "
           + modelKeywords(m));
       });
       if (!models.length) return;
@@ -939,6 +977,7 @@
       return da - db;
     }).forEach(function (ep) {
       var hay = [ep.provider_id, ep.name, ep.status, "keyless",
+        providerKeywords(ownProvider(ep.provider_id)),
         (Array.isArray(ep.models) ? ep.models : [])
           .map(modelKeywords).join(" ")].join(" ");
       if (!queryMatches(hay)) return;

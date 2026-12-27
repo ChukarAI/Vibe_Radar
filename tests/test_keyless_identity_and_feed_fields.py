@@ -65,6 +65,7 @@ var state = { canonicalProviders: {} };
             "limitLines", "appendLimitLines",
             "siblingLines", "appendSiblingLines",
             "alsoOnNames", "alsoOnLines", "appendAlsoOnLines",
+            "wireLabel", "wireBadge", "ownProvider",
             "modelRow",
             "keylessCard")) + """
 function text(node) {

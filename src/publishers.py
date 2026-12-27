@@ -1704,6 +1704,20 @@ def audit_catalog(out: dict) -> list[str]:
             problems.append(f"providers_catalog: duplicate provider {pid}")
         provider_ids.add(pid)
         check_base_url(f"{pid}", provider.get("base_url"))
+        # The wire at base_url is contract: stated on every live
+        # provider (2026-12-27: 33 openai_compat, 1
+        # cloudflare_workers_ai) but documented and rendered
+        # nowhere, so a consumer could assume every base_url speaks
+        # OpenAI-compatible. Present-but-blank must fail the sweep
+        # instead of silently reverting to that assumption; absent
+        # is the PUBLIC_STRIP_ROUTER_FEED shape (routing internals
+        # omitted on purpose, like base_url above), and
+        # write_catalog always stamps it otherwise.
+        if "wire_format" in provider:
+            wire_format = provider.get("wire_format")
+            if not isinstance(wire_format, str) or not wire_format:
+                problems.append(
+                    f"{pid}: bad wire_format={wire_format!r}")
         # Present-but-bad is a failure; write_catalog always stamps
         # the section on the object actually published.
         if provider.get("access_section") not in (

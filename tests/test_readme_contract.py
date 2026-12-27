@@ -31,8 +31,9 @@ INFRA_FIELDS = [
 ]
 
 PROVIDER_FIELDS = [
-    "provider_id", "trust_tier", "access_section", "verification_status",
-    "live_probed", "catalog_listed", "last_discovery_at",
+    "provider_id", "wire_format", "trust_tier", "access_section",
+    "verification_status", "live_probed", "catalog_listed",
+    "last_discovery_at",
     "last_probe_at", "last_probe_outcome", "last_probe_ok_at",
     "account_gated", "not_free",
 ]

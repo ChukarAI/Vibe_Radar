@@ -140,7 +140,11 @@ Top level: `generated_at`, `updated_at`, `provider_models[]`,
   `base_url` (a template for the consumer's own account: a `{account}`
   segment, e.g. Cloudflare Workers AI, is replaced with the consumer's
   own account id — Radar never publishes its own), `claim_url`,
-  `requires_key`, `trust_tier` (`A`/`B`/`C`),
+  `wire_format` (the API wire at `base_url`: `openai_compat` for a
+  plain OpenAI-compatible chat API, `cloudflare_workers_ai` for
+  Cloudflare Workers AI with its account-templated base URL and
+  `@cf/` model ids — a consumer must not assume every `base_url`
+  speaks the same wire), `requires_key`, `trust_tier` (`A`/`B`/`C`),
   `access_section` (`truly_free` / `card_or_deposit` / `credits_only`),
   `verification_status` (`live_probed` = a model has answered a real
   probe, provider `last_probe_ok_at` or per-model evidence behind it;
