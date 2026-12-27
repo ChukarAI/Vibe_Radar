@@ -637,9 +637,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1798399130,
+      "last_promo_at": 1798401013,
       "pending": [],
-      "promo_cursor": 48,
+      "promo_cursor": 52,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -873,9 +873,7 @@
       },
       "last_canary_at": 0,
       "last_promo_at": 0,
-      "pending": [
-        "seedance-2.5"
-      ],
+      "pending": [],
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {
