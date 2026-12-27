@@ -252,8 +252,16 @@ Model entries (in `provider_models`, `providers_catalog[].models`, and
   `tiers[]`.
 - Health, from real probes: `last_verified`, `last_probe_at`,
   `last_probe_outcome` (`ok` / `transient` / `auth` / `dead`),
-  `probe_ok`, `probe_total`, `success_rate`, `latency_ms`, `latency_p50_ms`,
-  `samples`. Models that were never probed keep these `null`/`0`.
+  `probe_ok`, `probe_total`, `success_rate`, `latency_ms` (the most
+  recent measured probe latency), `latency_measured_at` (when that
+  measurement was taken), `latency_samples` (the rolling window of
+  last 20 probe latencies, oldest first), `latency_p50_ms` (median of
+  that window), and `samples` (the window size the p50 rests on —
+  equal to `len(latency_samples)`, or one more when the window is
+  empty and the p50 falls back to the single `latency_ms`; it is
+  never the all-time `probe_total`, so a one-sample p50 never reads
+  as a well-measured one). Models that were never probed keep these
+  `null`/`0`/`[]`.
   Identity canary chat calls count as probes here too: a conclusive
   identity run stamps `ok` health at `identity_checked_at`, and an
   all-failed run stamps its failure outcome — health never silently

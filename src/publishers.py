@@ -1542,7 +1542,13 @@ def audit_catalog(out: dict) -> list[str]:
         # len(latency_samples) by that one, never fall below it.
         samples = m.get("latency_samples")
         if isinstance(samples, list) and isinstance(m.get("samples"), int) \
-                and m["samples"] < len(samples):
+                and not isinstance(m.get("samples"), bool) \
+                and not len(samples) <= m["samples"] <= len(samples) + 1:
+            # Upper bound too (2026-12-27): _probe_stats derives
+            # samples from the window (or the one latency_ms
+            # fallback), so a larger count claims p50 evidence the
+            # published window does not contain -- the portal now
+            # badges the count, it must never overstate it.
             problems.append(f"{where}: samples={m['samples']} but "
                             f"{len(samples)} latency_samples")
         if (m.get("latency_p50_ms") is None) != (m.get("samples") in (0, None)) \

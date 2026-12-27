@@ -207,7 +207,9 @@
       typeof model.webdev_rating === "number"
         && model.webdev_rating > 0 ? "webdev" : "",
       typeof model.latency_p50_ms === "number"
-        && model.latency_p50_ms > 0 ? "latency p50" : "",
+        && model.latency_p50_ms > 0
+        ? "latency p50" + (typeof model.samples === "number"
+            && model.samples > 0 ? " samples" : "") : "",
       (typeof model.probe_total === "number" && model.probe_total > 0)
         || model.last_probe_outcome
         ? "probe " + (model.last_probe_outcome || "") : "",
@@ -370,12 +372,29 @@
       out.push(wr);
     }
     if (typeof obj.latency_p50_ms === "number" && obj.latency_p50_ms > 0) {
+      /* Sample-count honesty (live audit 2026-12-27): p50 is
+         measured on 63 models, but 8 of them rest on 1-2 latency
+         samples and 35 publish samples != probe_ok (the rolling
+         window, capped, is not the all-time probe counter the
+         title quoted) -- a one-probe p50 badged exactly like a
+         20-sample one. The badge now carries the stated window
+         size; absent/invalid samples render the bare p50, never
+         an invented count. */
+      var n = (typeof obj.samples === "number"
+        && isFinite(obj.samples) && obj.samples > 0
+        && Math.floor(obj.samples) === obj.samples)
+        ? obj.samples : null;
       var l = el("span", "badge fact",
-        "P50 " + Math.round(obj.latency_p50_ms) + "MS");
+        "P50 " + Math.round(obj.latency_p50_ms) + "MS"
+        + (n ? " · " + n + (n === 1 ? " SAMPLE" : " SAMPLES") : ""));
+      var title = [];
+      if (n) title.push("p50 over " + n + " latency sample"
+        + (n === 1 ? "" : "s"));
       if (typeof obj.probe_ok === "number"
           && typeof obj.probe_total === "number" && obj.probe_total > 0) {
-        l.title = "probe " + obj.probe_ok + "/" + obj.probe_total + " ok";
+        title.push("probe " + obj.probe_ok + "/" + obj.probe_total + " ok");
       }
+      if (title.length) l.title = title.join("; ");
       out.push(l);
     }
     return out;
@@ -1255,7 +1274,7 @@
         quality_source: m.quality_source,
         coding_rating: m.coding_rating, coding_source: m.coding_source,
         webdev_rating: m.webdev_rating, webdev_source: m.webdev_source,
-        latency_p50_ms: m.latency_p50_ms,
+        latency_p50_ms: m.latency_p50_ms, samples: m.samples,
         success_rate: m.success_rate,
         last_verified: m.last_verified,
         last_probe_outcome: m.last_probe_outcome,
@@ -1303,6 +1322,7 @@
         d.webdev_source = m.webdev_source || null;
         d.latency_p50_ms = (typeof m.latency_p50_ms === "number")
           ? m.latency_p50_ms : null;
+        d.samples = (typeof m.samples === "number") ? m.samples : null;
         d.success_rate = (typeof m.success_rate === "number")
           ? m.success_rate : null;
         d.last_verified = (typeof m.last_verified === "number")
