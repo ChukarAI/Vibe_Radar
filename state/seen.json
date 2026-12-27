@@ -491,6 +491,7 @@
     "tg:bynara_ai:240": 1798185243,
     "tg:bynara_ai:241": 1798206419,
     "tg:bynara_ai:242": 1798358043,
+    "tg:bynara_ai:243": 1798379537,
     "tg:deepseek_ai:100": 1797644960,
     "tg:deepseek_ai:101": 1797644960,
     "tg:deepseek_ai:102": 1797636798,
@@ -628,9 +629,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1798373993,
+      "last_promo_at": 1798379539,
       "pending": [],
-      "promo_cursor": 36,
+      "promo_cursor": 40,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -669,18 +670,18 @@
     },
     "cerebras": {
       "auth_holds": {
-        "gpt-oss-120b": 2
+        "inkling-2-small": 1
       },
       "baseline_done": true,
       "canary_cursor": 0,
       "dead": {
-        "inkling-2-small": 1798206426,
+        "gpt-oss-120b": 1798379539,
         "qwen-3.8-27b": 1798228259
       },
       "last_canary_at": 0,
       "last_promo_at": 0,
       "pending": [
-        "gpt-oss-120b"
+        "inkling-2-small"
       ],
       "promo_cursor": 0,
       "snapshot_taken": true,
@@ -712,18 +713,18 @@
     },
     "dahl": {
       "auth_holds": {
-        "MiniMaxAI/MiniMax-M2.7": 2
+        "deepseek-ai/DeepSeek-V4-Flash-0731": 1
       },
       "baseline_done": true,
       "canary_cursor": 0,
       "dead": {
-        "deepseek-ai/DeepSeek-V4-Flash-0731": 1798206426,
+        "MiniMaxAI/MiniMax-M2.7": 1798379539,
         "zai-org/GLM-5.3-Flash": 1798228259
       },
       "last_canary_at": 0,
       "last_promo_at": 0,
       "pending": [
-        "MiniMaxAI/MiniMax-M2.7"
+        "deepseek-ai/DeepSeek-V4-Flash-0731"
       ],
       "promo_cursor": 0,
       "snapshot_taken": true,
@@ -848,9 +849,9 @@
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {
-        "gpt-oss:20b": [
-          2,
-          1798373993
+        "mistral-Nemo-Instruct-2407": [
+          1,
+          1798379539
         ]
       }
     },
@@ -1120,7 +1121,9 @@
       "dead": {},
       "last_canary_at": 0,
       "last_promo_at": 0,
-      "pending": [],
+      "pending": [
+        "glm-4.7-flash"
+      ],
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {
@@ -1129,8 +1132,8 @@
           1797926255
         ],
         "glm-4.7-flash": [
-          2,
-          1798373993
+          1,
+          1798379539
         ]
       }
     }
