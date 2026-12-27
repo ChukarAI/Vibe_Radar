@@ -76,6 +76,7 @@ class PortalBadgeSearch(unittest.TestCase):
             + _extract("normSearch")
             + _extract("queryMatches")
             + _extract("limitSource")
+            + _extract("limitBasis")
             + _extract("modelKeywords")
             + """
 var rich = {id: "x/m1", canonical_id: "m1", role_hint: "chat",

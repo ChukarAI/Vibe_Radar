@@ -136,6 +136,45 @@
     return [b];
   }
 
+  /* limits.limit_basis says what the quota is counted in (live
+     2026-12-27: stated non-unknown on 177 of 189 catalog models --
+     both 65, credits 56, requests 37, tokens 19) yet rendered and
+     searched nowhere, and README never named the field. The numeric
+     badges alone hide it exactly where it matters: 9 BazaarLink
+     models badge only RPM/RPD while basis=both states a token cap
+     with unpublished numbers, 5 Gemini models state basis=both with
+     no numeric cap at all, and 26 credit-basis models badge an RPM
+     that reads like a request quota. A stated basis badges as
+     itself on model rows and deal cards; unknown, absent, or
+     invalid renders nothing, never a guessed quota shape. */
+  function limitBasis(obj) {
+    var basis = ((obj && obj.limits) || {}).limit_basis;
+    if (basis === "requests" || basis === "tokens"
+        || basis === "both" || basis === "credits") return basis;
+    return null;
+  }
+
+  function limitBasisBadges(obj) {
+    var basis = limitBasis(obj);
+    if (!basis) return [];
+    var labels = {
+      requests: "LIMIT BASIS: REQUESTS",
+      tokens: "LIMIT BASIS: TOKENS",
+      both: "LIMIT BASIS: REQUESTS + TOKENS",
+      credits: "LIMIT BASIS: CREDITS"
+    };
+    var titles = {
+      requests: "quota is counted in requests",
+      tokens: "quota is counted in tokens",
+      both: "quota is counted in both requests and tokens; "
+        + "a missing numeric cap is unpublished, not unlimited",
+      credits: "quota is counted in credits, not requests or tokens"
+    };
+    var b = el("span", "badge fact", labels[basis]);
+    b.title = titles[basis];
+    return [b];
+  }
+
   /* Badge search coverage (live audit 2026-12-27): the portal
      badges stated facts search could not find -- "webdev" matched
      0 of 72 models carrying a webdev_rating, "p50"/"latency" 0 of
@@ -149,6 +188,7 @@
   function modelKeywords(model) {
     if (!model || typeof model !== "object") return String(model || "");
     var source = limitSource(model);
+    var basis = limitBasis(model);
     var billing = model.billing || {};
     var limits = model.limits || {};
     return [model.id, model.canonical_id, model.role_hint, model.tier,
@@ -174,7 +214,9 @@
       model.upstream_listed === false ? "not listed upstream" : "",
       typeof limits.grant_tokens_total === "number"
         ? "grant one time" : "",
-      source ? "limits " + source : ""].join(" ");
+      source ? "limits " + source : "",
+      basis ? "limit basis " + (basis === "both"
+        ? "both requests tokens" : basis) : ""].join(" ");
   }
 
   /* wire_format is stated on every provider (live 2026-12-27: 33
@@ -614,6 +656,7 @@
       .concat(aliasBadges(deal)).concat(roleBadges(deal))
       .concat(qualityBadges(deal))
       .concat(reliabilityBadges(deal))
+      .concat(limitBasisBadges(deal))
       .concat(limitSourceBadges(deal))
       .concat(freshnessBadges(deal));
     if (facts.length || quality.length) {
@@ -881,6 +924,7 @@
     roleBadges(model).forEach(function (b) { badges.appendChild(b); });
     qualityBadges(model).forEach(function (b) { badges.appendChild(b); });
     reliabilityBadges(model).forEach(function (b) { badges.appendChild(b); });
+    limitBasisBadges(model).forEach(function (b) { badges.appendChild(b); });
     limitSourceBadges(model).forEach(function (b) { badges.appendChild(b); });
     freshnessBadges(model).forEach(function (b) { badges.appendChild(b); });
     var ctx = fmtCtx(model.context_length);

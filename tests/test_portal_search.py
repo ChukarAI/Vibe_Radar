@@ -57,6 +57,7 @@ class PortalSearch(unittest.TestCase):
             + _extract("normSearch")
             + _extract("queryMatches")
             + _extract("limitSource")
+            + _extract("limitBasis")
             + _extract("modelKeywords")
             + _extract("dealHaystack")
             + """

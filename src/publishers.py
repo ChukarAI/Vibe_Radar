@@ -364,6 +364,23 @@ def audit_feed(deals: list[dict],
         # "measured" without a numeric, or any source over an empty
         # limits record, must not publish.
         deal_limits = deal.get("limits") or {}
+        # limit_basis / limit_source are closed enums (extractor
+        # _LIMIT_BASES / _LIMIT_SOURCES); a value outside them is a
+        # build bug the portal silently renders as nothing, so the
+        # audit rejects it instead of publishing an unreadable quota
+        # shape. Absent basis/source stays the honest unstated shape.
+        if deal_limits.get("limit_basis") is not None \
+                and deal_limits.get("limit_basis") not in (
+                    "requests", "tokens", "both", "credits", "unknown"):
+            problems.append(
+                f"feed {deal.get('key')}: bad limits.limit_basis="
+                f"{deal_limits.get('limit_basis')!r}")
+        if deal_limits.get("limit_source") is not None \
+                and deal_limits.get("limit_source") not in (
+                    "docs", "reported", "measured"):
+            problems.append(
+                f"feed {deal.get('key')}: bad limits.limit_source="
+                f"{deal_limits.get('limit_source')!r}")
         deal_source = deal_limits.get("limit_source")
         if deal_source is not None:
             has_numeric = any(
@@ -1429,6 +1446,22 @@ def audit_catalog(out: dict) -> list[str]:
                 note = limits.get("limit_note")
                 if note is not None and not isinstance(note, str):
                     problems.append(f"{where}: bad limits.limit_note")
+                # Closed enums, same as audit_feed: an out-of-enum
+                # basis/source renders as nothing on the portal, so
+                # it must fail here rather than publish unreadable.
+                if limits.get("limit_basis") is not None \
+                        and limits.get("limit_basis") not in (
+                            "requests", "tokens", "both", "credits",
+                            "unknown"):
+                    problems.append(
+                        f"{where}: bad limits.limit_basis="
+                        f"{limits.get('limit_basis')!r}")
+                if limits.get("limit_source") is not None \
+                        and limits.get("limit_source") not in (
+                            "docs", "reported", "measured"):
+                    problems.append(
+                        f"{where}: bad limits.limit_source="
+                        f"{limits.get('limit_source')!r}")
                 # A limit_source must source something: "measured"
                 # with every numeric null claims probe headers gave
                 # numbers that are not there (live 2026-12-23: zai,

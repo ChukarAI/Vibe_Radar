@@ -60,6 +60,7 @@ var state = { canonicalProviders: {} };
             "el", "fmtCtx", "fmtGrantTokens", "fmtAgo", "factBadges",
             "aliasBadges", "roleBadges", "qualityBadges",
             "reliabilityBadges", "limitSource", "limitSourceBadges",
+            "limitBasis", "limitBasisBadges",
             "freshnessBadges",
             "keylessFreshnessLines", "appendFreshnessLines",
             "identityBadge",

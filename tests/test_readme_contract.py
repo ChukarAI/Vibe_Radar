@@ -18,7 +18,9 @@ MODEL_FIELDS = [
     "canonical_id", "is_alias", "canonical_siblings", "identity",
     "identity_phase2_at", "upstream_listed",
     "context_length", "supports_tools", "supports_vision",
-    "free", "price_micros", "billing", "limits", "tiers",
+    "free", "price_micros", "billing", "limits", "limit_basis",
+    "limit_source", "limit_note", "reset_window",
+    "grant_tokens_total", "tiers",
     "last_verified", "last_probe_at", "last_probe_outcome",
     "probe_ok", "probe_total", "success_rate",
     "latency_p50_ms", "tier", "quality_score", "quality_source",
@@ -77,8 +79,12 @@ class TestReadmeContract(unittest.TestCase):
         for provider in self.catalog["providers_catalog"]:
             for model in provider["models"]:
                 model_keys |= set(model)
+        limit_keys = set()
+        for provider in self.catalog["providers_catalog"]:
+            for model in provider["models"]:
+                limit_keys |= set(model.get("limits") or {})
         for field in MODEL_FIELDS:
-            self.assertIn(field, model_keys,
+            self.assertIn(field, model_keys | limit_keys,
                           f"documented field {field!r} absent from catalog")
 
 

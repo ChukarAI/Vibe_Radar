@@ -71,6 +71,7 @@ class PortalLimitSource(unittest.TestCase):
             + _extract("normSearch")
             + _extract("queryMatches")
             + _extract("limitSource")
+            + _extract("limitBasis")
             + _extract("limitSourceBadges")
             + _extract("modelKeywords")
             + """

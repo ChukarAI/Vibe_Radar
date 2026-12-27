@@ -236,7 +236,12 @@ Model entries (in `provider_models`, `providers_catalog[].models`, and
   state `requires_card: false` / `requires_deposit: false`, the
   docs-verified Free-plan terms — buying credits is optional and
   only raises the daily cap), `limits`
-  (`rpm`/`rph`/`rpd`/`rpw`/`rpmo`/`tpm`/`tpd`/`tpw`/`tpmo`/`concurrency`,
+  (`limit_basis` — what the quota is counted in: `requests` /
+  `tokens` / `both` / `credits`, or `unknown` when unstated; a
+  `both` basis beside only request numbers states a token cap whose
+  numeric value is unpublished, never unlimited, and a `credits`
+  basis means an `rpm` beside it is not a request quota —
+  `rpm`/`rph`/`rpd`/`rpw`/`rpmo`/`tpm`/`tpd`/`tpw`/`tpmo`/`concurrency`,
   `grant_tokens_total` for a one-time token grant, `reset_window`,
   `limit_source` (`docs` / `reported` / `measured`; a source always
   sources something present — `measured` only beside a numeric limit
