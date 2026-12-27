@@ -244,6 +244,8 @@
     "hn:51069724": 1798341619,
     "hn:51070240": 1798347561,
     "hn:51071418": 1798358043,
+    "hn:51072218": 1798369163,
+    "hn:51072317": 1798369164,
     "rss:cloudflare:https://blog.cloudflare.com/1111-withdrawal-from-belgium/": 1797646388,
     "rss:cloudflare:https://blog.cloudflare.com/ai-discovery/": 1797649568,
     "rss:cloudflare:https://blog.cloudflare.com/autonomous-waf/": 1797979961,
@@ -457,6 +459,7 @@
     "tg:apmix_ai:135": 1798145159,
     "tg:apmix_ai:136": 1798195970,
     "tg:apmix_ai:137": 1798271279,
+    "tg:apmix_ai:138": 1798369163,
     "tg:bynara_ai:214": 1797656102,
     "tg:bynara_ai:215": 1797656104,
     "tg:bynara_ai:216": 1797656102,
@@ -551,7 +554,10 @@
     "tg:kenari_updates:189": 1798191657,
     "tg:kenari_updates:190": 1798195970,
     "tg:kenari_updates:191": 1798217785,
-    "tg:kenari_updates:192": 1798217785
+    "tg:kenari_updates:192": 1798217785,
+    "tg:kenari_updates:193": 1798369163,
+    "tg:kenari_updates:194": 1798369163,
+    "tg:kenari_updates:195": 1798369163
   },
   "providers_state": {
     "aihubmix": {
@@ -620,9 +626,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1798358046,
+      "last_promo_at": 1798369165,
       "pending": [],
-      "promo_cursor": 28,
+      "promo_cursor": 32,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -637,9 +643,21 @@
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {
-        "nemotron-3.5-lightning-free": [
+        "deepseek/deepseek-flash-free:free": [
           1,
-          1798276477
+          1798369165
+        ],
+        "nemotron-3.5-lightning-free": [
+          2,
+          1798369165
+        ],
+        "nvidia/nemotron-3.5-lightning-free:free": [
+          1,
+          1798369165
+        ],
+        "reflection/beam-contributor:free": [
+          1,
+          1798369165
         ]
       }
     },
@@ -656,17 +674,20 @@
       "strikes": {}
     },
     "cerebras": {
-      "auth_holds": {},
+      "auth_holds": {
+        "gpt-oss-120b": 1
+      },
       "baseline_done": true,
       "canary_cursor": 0,
       "dead": {
-        "gpt-oss-120b": 1798191659,
         "inkling-2-small": 1798206426,
         "qwen-3.8-27b": 1798228259
       },
       "last_canary_at": 0,
       "last_promo_at": 0,
-      "pending": [],
+      "pending": [
+        "gpt-oss-120b"
+      ],
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {}
@@ -688,7 +709,7 @@
       "baseline_done": false,
       "canary_cursor": 0,
       "dead": {},
-      "last_canary_at": 1798276477,
+      "last_canary_at": 1798369165,
       "last_promo_at": 0,
       "pending": [],
       "promo_cursor": 0,
@@ -696,17 +717,20 @@
       "strikes": {}
     },
     "dahl": {
-      "auth_holds": {},
+      "auth_holds": {
+        "MiniMaxAI/MiniMax-M2.7": 1
+      },
       "baseline_done": true,
       "canary_cursor": 0,
       "dead": {
-        "MiniMaxAI/MiniMax-M2.7": 1798191659,
         "deepseek-ai/DeepSeek-V4-Flash-0731": 1798206426,
         "zai-org/GLM-5.3-Flash": 1798228259
       },
       "last_canary_at": 0,
       "last_promo_at": 0,
-      "pending": [],
+      "pending": [
+        "MiniMaxAI/MiniMax-M2.7"
+      ],
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {}
@@ -738,9 +762,9 @@
     "gemini": {
       "auth_holds": {},
       "baseline_done": false,
-      "canary_cursor": 2,
+      "canary_cursor": 3,
       "dead": {},
-      "last_canary_at": 1798276477,
+      "last_canary_at": 1798369165,
       "last_promo_at": 0,
       "pending": [],
       "promo_cursor": 0,
@@ -827,7 +851,16 @@
       "pending": [],
       "promo_cursor": 0,
       "snapshot_taken": true,
-      "strikes": {}
+      "strikes": {
+        "gemma4:31b": [
+          1,
+          1798369165
+        ],
+        "gpt-oss:20b": [
+          1,
+          1798369165
+        ]
+      }
     },
     "nararouter": {
       "auth_holds": {},
@@ -919,13 +952,15 @@
       },
       "last_canary_at": 0,
       "last_promo_at": 0,
-      "pending": [],
+      "pending": [
+        "minimaxai/minimax-m3.1-flash"
+      ],
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {
         "minimaxai/minimax-m3.1-flash": [
-          3,
-          1797756716
+          4,
+          1798369165
         ],
         "moonshotai/kimi-k3.1-pro": [
           4,
@@ -1004,9 +1039,7 @@
       "dead": {},
       "last_canary_at": 0,
       "last_promo_at": 0,
-      "pending": [
-        "nvidia/nemotron-3-ultra-550b-a55b"
-      ],
+      "pending": [],
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {
@@ -1104,6 +1137,10 @@
         "glm-4.6v-flash": [
           3,
           1797926255
+        ],
+        "glm-4.7-flash": [
+          1,
+          1798369165
         ]
       }
     }
