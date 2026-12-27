@@ -324,10 +324,21 @@
     else if (b.requires_deposit === true) out.push("DEPOSIT REQUIRED");
     if (typeof b.discount_percent === "number") out.push(b.discount_percent + "% OFF");
     if (b.promo_code) out.push("CODE: " + b.promo_code);
-    /* Stated vision only: 55 of 188 live models state it true and
-       the portal showed none of them (2026-12-25 audit); unstated
-       or false renders nothing, never a guessed claim. */
+    /* Stated capability, both ways (live audit 2026-12-28):
+       supports_tools is stated false on 31 of 189 catalog models
+       and supports_vision false on 66 (81 models either way), yet
+       only the true side badged -- a stated "no tools / no vision"
+       route rendered exactly like the 79/67 models where the
+       provider states nothing, so absence could not be read.
+       Stated false now badges as itself; unstated or non-boolean
+       still renders nothing, never a guessed claim. Search
+       keywords stay true-only: the substring matcher cannot
+       express negation, and a "no tools" keyword would make a
+       plain "tools" search return the no-tools models. */
+    if (deal.supports_tools === true) out.push("TOOLS");
+    if (deal.supports_tools === false) out.push("NO TOOLS");
     if (deal.supports_vision === true) out.push("VISION");
+    if (deal.supports_vision === false) out.push("NO VISION");
     var l = deal.limits || {};
     [["rpm", "RPM"], ["rph", "RPH"], ["rpd", "RPD"], ["rpw", "RPW"], ["rpmo", "RP/MO"],
      ["tpm", "TPM"], ["tpd", "TPD"], ["tpw", "TPW"], ["tpmo", "TP/MO"],
@@ -723,10 +734,6 @@
     var meta = el("div", "card-meta");
     var ctx = fmtCtx(deal.context_length);
     if (ctx) meta.appendChild(el("span", null, ctx));
-    if (deal.routable && typeof deal.supports_tools === "boolean") {
-      meta.appendChild(el("span", deal.supports_tools ? "yes" : "no",
-        "TOOLS: " + (deal.supports_tools ? "YES" : "NO")));
-    }
     if (meta.childNodes.length) card.appendChild(meta);
 
     var copyId = deal.openrouter_id || deal.model_id;
@@ -974,7 +981,6 @@
     freshnessBadges(model).forEach(function (b) { badges.appendChild(b); });
     var ctx = fmtCtx(model.context_length);
     if (ctx) badges.appendChild(el("span", "badge fact", ctx));
-    if (model.supports_tools === true) badges.appendChild(el("span", "badge fact", "TOOLS"));
     factBadges(model).forEach(function (f) { badges.appendChild(el("span", "badge fact", f)); });
     row.appendChild(badges);
     appendLimitLines(row, model);

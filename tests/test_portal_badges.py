@@ -55,7 +55,10 @@ class PortalBadgeHonesty(unittest.TestCase):
                          "numeric limit fields the portal never renders")
 
     def test_unstated_tools_not_rendered_as_no(self):
-        self.assertIn('typeof deal.supports_tools === "boolean"', APP_JS)
+        # Rendering moved to factBadges (2026-12-28 capability-false
+        # wave): NO TOOLS only on a stated false, never on unstated.
+        self.assertIn('deal.supports_tools === false', APP_JS)
+        self.assertNotIn("TOOLS: ", APP_JS)
 
 
 if __name__ == "__main__":
