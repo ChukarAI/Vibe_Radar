@@ -78,6 +78,47 @@
     }
   }
 
+  /* Search covered only provider name/id + model id (deals: provider,
+     ids, summary), so stated facts the portal itself badges were
+     unsearchable: "vision" matched 1 of 188 live models although 55
+     state supports_vision, "strong" matched 0 of 39 strong-tier
+     models, "tools" 0, and a spaced query ("gemma 4") matched
+     nothing because ids use dashes. Keyless and infra cards ignored
+     the query entirely. Haystacks now carry only stated fields
+     (capability keywords only when stated true, never guessed),
+     separators normalize to spaces on both sides, and every query
+     token must match. */
+  function normSearch(s) {
+    return String(s === undefined || s === null ? "" : s)
+      .toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  }
+
+  function queryMatches(hay) {
+    var q = normSearch(state.query);
+    if (!q) return true;
+    var h = normSearch(hay);
+    return q.split(" ").every(function (token) {
+      return h.indexOf(token) !== -1;
+    });
+  }
+
+  function modelKeywords(model) {
+    if (!model || typeof model !== "object") return String(model || "");
+    return [model.id, model.canonical_id, model.role_hint, model.tier,
+      model.identity,
+      model.supports_vision === true ? "vision" : "",
+      model.supports_tools === true ? "tools" : "",
+      model.free === true ? "free" : "",
+      model.is_alias === true ? "alias" : ""].join(" ");
+  }
+
+  function dealHaystack(deal) {
+    return [deal.provider, deal.model_id, deal.openrouter_id,
+      deal.summary, deal.deal_type, deal.status,
+      deal.routable ? "routable" : "",
+      modelKeywords(deal)].join(" ");
+  }
+
   function matchesQuick(deal) {
     var b = deal.billing || {};
     switch (state.quick) {
@@ -103,10 +144,7 @@
       case "expired": if (status !== "expired") return false; break;
     }
     if (!matchesQuick(deal)) return false;
-    if (!state.query) return true;
-    var hay = [deal.provider, deal.model_id, deal.openrouter_id, deal.summary, deal.deal_type]
-      .join(" ").toLowerCase();
-    return hay.indexOf(state.query) !== -1;
+    return queryMatches(dealHaystack(deal));
   }
 
   function typeBadge(type) {
@@ -846,20 +884,21 @@
            card, ...) has no model to match, so they only show under
            "all" and when the search names the provider. */
         if (state.quick !== "all") return;
-        if (state.query) {
-          var providerHay = ((provider.name || "") + " "
-            + (provider.provider_id || "")).toLowerCase();
-          if (providerHay.indexOf(state.query) === -1) return;
-        }
+        if (!queryMatches((provider.name || "") + " "
+            + (provider.provider_id || "") + " "
+            + (provider.access_section || "") + " "
+            + (provider.requires_key ? "" : "keyless"))) return;
         els.providers.appendChild(providerCard(provider, []));
         shown++;
         return;
       }
       var models = (provider.models || []).filter(function (m) {
         if (!modelMatchesQuick(m)) return false;
-        if (!state.query) return true;
-        var hay = ((provider.name || "") + " " + (provider.provider_id || "") + " " + m.id).toLowerCase();
-        return hay.indexOf(state.query) !== -1;
+        return queryMatches((provider.name || "") + " "
+          + (provider.provider_id || "") + " "
+          + (provider.access_section || "") + " "
+          + (provider.requires_key ? "" : "keyless") + " "
+          + modelKeywords(m));
       });
       if (!models.length) return;
       els.providers.appendChild(providerCard(provider, models));
@@ -876,6 +915,7 @@
     els.empty.hidden = visible.length > 0;
     renderProviders();
 
+    renderStatic();
     var active = state.deals.filter(function (d) { return (d.status || "active") === "active"; }).length;
     var expired = state.deals.length - active;
     els.counts.textContent = active + " ACTIVE // " + expired + " EXPIRED";
@@ -892,24 +932,40 @@
       ? rawKeyless.filter(function (ep) { return ep && typeof ep === "object"; })
       : [];
     els.keyless.textContent = "";
-    if (keyless.length) {
-      keyless.slice().sort(function (a, b) {
-        var da = a.status === "down" ? 1 : 0;
-        var db = b.status === "down" ? 1 : 0;
-        return da - db;
-      }).forEach(function (ep) { els.keyless.appendChild(keylessCard(ep)); });
-      els.keylessSection.hidden = false;
-    }
+    var keylessShown = 0;
+    keyless.slice().sort(function (a, b) {
+      var da = a.status === "down" ? 1 : 0;
+      var db = b.status === "down" ? 1 : 0;
+      return da - db;
+    }).forEach(function (ep) {
+      var hay = [ep.provider_id, ep.name, ep.status, "keyless",
+        (Array.isArray(ep.models) ? ep.models : [])
+          .map(modelKeywords).join(" ")].join(" ");
+      if (!queryMatches(hay)) return;
+      els.keyless.appendChild(keylessCard(ep));
+      keylessShown++;
+    });
+    els.keylessSection.hidden = keylessShown === 0;
     var rawInfra = state.catalog && state.catalog.infra_catalog;
     var infra = Array.isArray(rawInfra)
       ? rawInfra.filter(function (e) { return e && typeof e === "object"; })
           .slice().sort(function (a, b) { return (a.rank || 999) - (b.rank || 999); })
       : [];
     els.infra.textContent = "";
-    if (infra.length) {
-      infra.forEach(function (e) { els.infra.appendChild(infraCard(e)); });
-      els.infraSection.hidden = false;
-    }
+    var infraShown = 0;
+    infra.forEach(function (e) {
+      var hay = [e.name, e.id, e.category,
+        e.viable === true ? "viable" : "conditional",
+        e.card === false ? "no card" : "",
+        e.kyc === false ? "no kyc" : "",
+        e.phone === false ? "no phone" : "",
+        e.wake_mechanism, e.quota_kind, e.monthly_limit,
+        e.notes].join(" ");
+      if (!queryMatches(hay)) return;
+      els.infra.appendChild(infraCard(e));
+      infraShown++;
+    });
+    els.infraSection.hidden = infraShown === 0;
   }
 
   function infraCard(entry) {
