@@ -56,6 +56,7 @@ class PortalSearch(unittest.TestCase):
             "var state = {query: ''};\n"
             + _extract("normSearch")
             + _extract("queryMatches")
+            + _extract("limitSource")
             + _extract("modelKeywords")
             + _extract("dealHaystack")
             + """

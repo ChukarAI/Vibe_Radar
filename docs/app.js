@@ -102,14 +102,50 @@
     });
   }
 
+  /* limits.limit_source says where the numeric caps came from
+     (live 2026-12-27: docs on 126 of 187 catalog models, reported
+     on 50, of which 44 carry numeric limits) yet rendered nowhere:
+     a reported cap (AiHubMix 39, SambaNova 4, Atria's grant) sat
+     beside docs-stated caps as an identical RPM/RPD badge, so a
+     reader could not tell verified numbers from reported ones.
+     The source badges only beside an actual numeric limit or
+     grant -- a source over an all-null record claims no number --
+     and unstated or unknown sources render nothing. */
+  function limitSource(obj) {
+    var l = (obj && obj.limits) || {};
+    var numeric = ["rpm", "rph", "rpd", "rpw", "rpmo", "tpm", "tpd",
+      "tpw", "tpmo", "concurrency", "grant_tokens_total"]
+      .some(function (k) { return typeof l[k] === "number"; });
+    if (!numeric) return null;
+    if (l.limit_source === "docs" || l.limit_source === "reported"
+        || l.limit_source === "measured") return l.limit_source;
+    return null;
+  }
+
+  function limitSourceBadges(obj) {
+    var source = limitSource(obj);
+    if (!source) return [];
+    var titles = {
+      docs: "numeric limits stated in the provider docs",
+      reported: "numeric limits reported, not docs-verified",
+      measured: "numeric limits measured from probe response headers"
+    };
+    var b = el("span", "badge fact",
+      "LIMIT SOURCE: " + source.toUpperCase());
+    b.title = titles[source];
+    return [b];
+  }
+
   function modelKeywords(model) {
     if (!model || typeof model !== "object") return String(model || "");
+    var source = limitSource(model);
     return [model.id, model.canonical_id, model.role_hint, model.tier,
       model.identity,
       model.supports_vision === true ? "vision" : "",
       model.supports_tools === true ? "tools" : "",
       model.free === true ? "free" : "",
-      model.is_alias === true ? "alias" : ""].join(" ");
+      model.is_alias === true ? "alias" : "",
+      source ? "limits " + source : ""].join(" ");
   }
 
   /* wire_format is stated on every provider (live 2026-12-27: 33
@@ -541,6 +577,7 @@
       .concat(aliasBadges(deal)).concat(roleBadges(deal))
       .concat(qualityBadges(deal))
       .concat(reliabilityBadges(deal))
+      .concat(limitSourceBadges(deal))
       .concat(freshnessBadges(deal));
     if (facts.length || quality.length) {
       var factRow = el("div", "badges fact-badges");
@@ -807,6 +844,7 @@
     roleBadges(model).forEach(function (b) { badges.appendChild(b); });
     qualityBadges(model).forEach(function (b) { badges.appendChild(b); });
     reliabilityBadges(model).forEach(function (b) { badges.appendChild(b); });
+    limitSourceBadges(model).forEach(function (b) { badges.appendChild(b); });
     freshnessBadges(model).forEach(function (b) { badges.appendChild(b); });
     var ctx = fmtCtx(model.context_length);
     if (ctx) badges.appendChild(el("span", "badge fact", ctx));

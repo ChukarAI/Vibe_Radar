@@ -59,7 +59,8 @@ var state = { canonicalProviders: {} };
 """ + "".join(extract(n) for n in (
             "el", "fmtCtx", "fmtGrantTokens", "fmtAgo", "factBadges",
             "aliasBadges", "roleBadges", "qualityBadges",
-            "reliabilityBadges", "freshnessBadges",
+            "reliabilityBadges", "limitSource", "limitSourceBadges",
+            "freshnessBadges",
             "keylessFreshnessLines", "appendFreshnessLines",
             "identityBadge",
             "limitLines", "appendLimitLines",
