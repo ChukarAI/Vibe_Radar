@@ -1326,8 +1326,27 @@ def audit_catalog(out: dict) -> list[str]:
                                ("webdev_rating", "webdev_source")):
             if m.get(rating) is not None and not m.get(source):
                 problems.append(f"{where}: {rating} without {source}")
-        if m.get("quality_score") is not None and not m.get("tier"):
+        # quality_score is an Elo expected score in (0, 1) and tier
+        # is its band; the portal now renders the number on the tier
+        # badge, so an out-of-range score or a tier claiming a band
+        # with no score/source behind it must never publish.
+        score = m.get("quality_score")
+        if score is not None and (not isinstance(score, (int, float))
+                                  or isinstance(score, bool)
+                                  or not 0 < score < 1):
+            problems.append(f"{where}: bad quality_score={score!r}")
+        if m.get("tier") not in ("strong", "standard", "weak", None):
+            problems.append(f"{where}: bad tier={m.get('tier')!r}")
+        elif m.get("tier") and score is None:
+            problems.append(f"{where}: tier without quality_score")
+        if score is not None and not m.get("tier"):
             problems.append(f"{where}: quality_score without tier")
+        for rating in ("coding_rating", "webdev_rating"):
+            value = m.get(rating)
+            if value is not None and (
+                    not isinstance(value, (int, float))
+                    or isinstance(value, bool) or value <= 0):
+                problems.append(f"{where}: bad {rating}={value!r}")
         probe_at, outcome = m.get("last_probe_at"), m.get("last_probe_outcome")
         if outcome not in _PROBE_OUTCOMES + (None,):
             problems.append(f"{where}: bad last_probe_outcome={outcome!r}")

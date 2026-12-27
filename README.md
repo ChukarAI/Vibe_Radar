@@ -276,6 +276,10 @@ Model entries (in `provider_models`, `providers_catalog[].models`, and
   stamps it.
 - Benchmarks, each with its source: `tier`, `quality_score` + `quality_source`,
   `coding_rating` + `coding_source`, `webdev_rating` + `webdev_source`.
+  `quality_score` is an Elo expected score in (0, 1) against a fixed 1400
+  anchor (LMArena overall, or Epoch ECI calibrated onto that scale when
+  `quality_source` names Epoch); `tier` is its band (strong / standard /
+  weak) and never publishes without the score and source behind it.
   Coding/webdev ratings are separate raw scales, not blended into quality.
 
 ### `docs/feed.json`

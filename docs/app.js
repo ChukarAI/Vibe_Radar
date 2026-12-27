@@ -202,6 +202,11 @@
       model.is_alias === true ? "alias" : "",
       billing.offer_type === "free_credits"
         || billing.offer_type === "free_tier" ? billing.offer_type : "",
+      (model.tier === "strong" || model.tier === "standard"
+        || model.tier === "weak")
+        && typeof model.quality_score === "number"
+        && model.quality_score > 0 && model.quality_score < 1
+        ? "quality" : "",
       typeof model.coding_rating === "number"
         && model.coding_rating > 0 ? "coding" : "",
       typeof model.webdev_rating === "number"
@@ -346,9 +351,30 @@
     var out = [];
     if (obj.tier === "strong" || obj.tier === "standard"
         || obj.tier === "weak") {
+      /* quality_score is stated on 95 of 189 live models
+         (2026-12-27 audit, 0.322-0.637, 44 distinct values at
+         3 decimals) and deal cards already join it, yet only the
+         coarse tier rendered -- two strong models at 0.637 and
+         0.572 badged identically while coding/webdev show their
+         raw numbers. The stated score rides on the tier badge;
+         absent/invalid renders the bare tier, never a guess. */
+      var score = (typeof obj.quality_score === "number"
+        && isFinite(obj.quality_score)
+        && obj.quality_score > 0 && obj.quality_score < 1)
+        ? obj.quality_score : null;
       var q = el("span", "badge quality-" + obj.tier,
-        "QUALITY " + obj.tier.toUpperCase());
-      if (obj.quality_source) q.title = obj.quality_source;
+        "QUALITY " + obj.tier.toUpperCase()
+        + (score ? " · " + score.toFixed(3) : ""));
+      var qtitle = [];
+      if (obj.quality_source) qtitle.push(obj.quality_source);
+      if (score) {
+        qtitle.push("quality_score " + score.toFixed(4)
+          + " (Elo expected score vs a 1400 anchor"
+          + (String(obj.quality_source || "").indexOf("epoch:") === 0
+            ? ", calibrated from Epoch ECI" : "")
+          + "; compare overall-to-overall only)");
+      }
+      if (qtitle.length) q.title = qtitle.join(" — ");
       out.push(q);
     }
     /* Coding/WebDev ratings are separate LMArena scales stored raw
