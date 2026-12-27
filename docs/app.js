@@ -136,15 +136,44 @@
     return [b];
   }
 
+  /* Badge search coverage (live audit 2026-12-27): the portal
+     badges stated facts search could not find -- "webdev" matched
+     0 of 72 models carrying a webdev_rating, "p50"/"latency" 0 of
+     63 measured, "probe" 0 of 65 health-stamped, "not listed
+     upstream" 0 of 4 delisted fixed ids, "grant" 0 of 19 one-time
+     grants, and a provider's TIER/STALE/PROBE badges were equally
+     unsearchable ("stale" 0 of 1, "tier a" 0 of 14, "key required"
+     0 of 31). Haystacks now carry the badge words for stated
+     values only; unstated or invalid values add nothing, never a
+     guessed keyword. */
   function modelKeywords(model) {
     if (!model || typeof model !== "object") return String(model || "");
     var source = limitSource(model);
+    var billing = model.billing || {};
+    var limits = model.limits || {};
     return [model.id, model.canonical_id, model.role_hint, model.tier,
       model.identity,
+      model.identity === "verified"
+        ? (typeof model.identity_phase2_at === "number"
+            && model.identity_phase2_at > 0 ? "deep" : "echo") : "",
       model.supports_vision === true ? "vision" : "",
       model.supports_tools === true ? "tools" : "",
       model.free === true ? "free" : "",
       model.is_alias === true ? "alias" : "",
+      billing.offer_type === "free_credits"
+        || billing.offer_type === "free_tier" ? billing.offer_type : "",
+      typeof model.coding_rating === "number"
+        && model.coding_rating > 0 ? "coding" : "",
+      typeof model.webdev_rating === "number"
+        && model.webdev_rating > 0 ? "webdev" : "",
+      typeof model.latency_p50_ms === "number"
+        && model.latency_p50_ms > 0 ? "latency p50" : "",
+      (typeof model.probe_total === "number" && model.probe_total > 0)
+        || model.last_probe_outcome
+        ? "probe " + (model.last_probe_outcome || "") : "",
+      model.upstream_listed === false ? "not listed upstream" : "",
+      typeof limits.grant_tokens_total === "number"
+        ? "grant one time" : "",
       source ? "limits " + source : ""].join(" ");
   }
 
@@ -170,12 +199,20 @@
   }
 
   function providerKeywords(provider) {
-    return [(provider && provider.name) || "",
-      (provider && provider.provider_id) || "",
-      (provider && provider.access_section) || "",
-      (provider && provider.wire_format) || "",
-      (provider && wireLabel(provider.wire_format)) || "",
-      provider && provider.requires_key ? "" : "keyless"].join(" ");
+    if (!provider || typeof provider !== "object") return "";
+    return [provider.name || "",
+      provider.provider_id || "",
+      provider.access_section || "",
+      provider.wire_format || "",
+      wireLabel(provider.wire_format) || "",
+      provider.trust_tier === "A" || provider.trust_tier === "B"
+        || provider.trust_tier === "C"
+        ? "tier " + provider.trust_tier : "",
+      provider.verification_status || "",
+      provider.last_probe_outcome
+        ? "probe " + provider.last_probe_outcome : "",
+      provider.requires_key === true ? "key required"
+        : provider.requires_key === false ? "keyless" : ""].join(" ");
   }
 
   function ownProvider(providerId) {
@@ -863,8 +900,15 @@
     var head = el("div", "card-head");
     head.appendChild(el("div", "card-title", provider.name || provider.provider_id));
     var badges = el("div", "badges");
-    badges.appendChild(el("span", "badge tier-" + (provider.trust_tier || "B").toLowerCase(),
-      "TIER " + (provider.trust_tier || "B")));
+    /* Trust is a stated verdict (A/B/C), never a default: an
+       unstated or invalid tier badges nothing instead of the
+       invented "TIER B" this used to render. */
+    if (provider.trust_tier === "A" || provider.trust_tier === "B"
+        || provider.trust_tier === "C") {
+      badges.appendChild(el("span",
+        "badge tier-" + provider.trust_tier.toLowerCase(),
+        "TIER " + provider.trust_tier));
+    }
     /* Verification badge states only what the last probe proved: a
        live_probed provider whose latest outcome is auth/dead/gated is
        not "live verified", a live_probed provider with no published
@@ -894,7 +938,10 @@
     if (SECTION_LABELS[provider.access_section]) {
       badges.appendChild(el("span", "badge fact", SECTION_LABELS[provider.access_section]));
     }
-    badges.appendChild(el("span", "badge fact", provider.requires_key ? "KEY REQUIRED" : "KEYLESS"));
+    if (provider.requires_key === true || provider.requires_key === false) {
+      badges.appendChild(el("span", "badge fact",
+        provider.requires_key ? "KEY REQUIRED" : "KEYLESS"));
+    }
     var wire = wireBadge(provider);
     if (wire) badges.appendChild(wire);
     head.appendChild(badges);
@@ -1031,11 +1078,15 @@
     els.infra.textContent = "";
     var infraShown = 0;
     infra.forEach(function (e) {
-      var hay = [e.name, e.id, e.category,
+      var hay = [e.name, e.id, e.category, e.verification,
         e.viable === true ? "viable" : "conditional",
         e.card === false ? "no card" : "",
         e.kyc === false ? "no kyc" : "",
         e.phone === false ? "no phone" : "",
+        e.commercial === true ? "commercial ok"
+          : e.commercial === false ? "non commercial" : "",
+        e.sanctions_clause === true
+          ? "country eligibility clause" : "",
         e.wake_mechanism, e.quota_kind, e.monthly_limit,
         e.notes].join(" ");
       if (!queryMatches(hay)) return;

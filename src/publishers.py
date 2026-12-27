@@ -1718,6 +1718,23 @@ def audit_catalog(out: dict) -> list[str]:
             if not isinstance(wire_format, str) or not wire_format:
                 problems.append(
                     f"{pid}: bad wire_format={wire_format!r}")
+        # Trust tier and key requirement are stated verdicts the
+        # portal badges and sorts by (live 2026-12-27: A 14 / B 19 /
+        # C 1, key required 31 / keyless 3); a present-but-invalid
+        # value would badge/sort as a guess (the portal once
+        # defaulted an unstated tier to "TIER B"). Present-but-bad
+        # fails; absent stays the strip/fixture shape, and
+        # write_catalog always stamps both on the published object.
+        if "trust_tier" in provider and provider.get(
+                "trust_tier") not in ("A", "B", "C"):
+            problems.append(
+                f"{pid}: bad trust_tier="
+                f"{provider.get('trust_tier')!r}")
+        if "requires_key" in provider and not isinstance(
+                provider.get("requires_key"), bool):
+            problems.append(
+                f"{pid}: bad requires_key="
+                f"{provider.get('requires_key')!r}")
         # Present-but-bad is a failure; write_catalog always stamps
         # the section on the object actually published.
         if provider.get("access_section") not in (
