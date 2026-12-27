@@ -254,6 +254,7 @@
     "hn:51076049": 1798399126,
     "hn:51076271": 1798399128,
     "hn:51076818": 1798399126,
+    "hn:51077773": 1798411707,
     "rss:cloudflare:https://blog.cloudflare.com/1111-withdrawal-from-belgium/": 1797646388,
     "rss:cloudflare:https://blog.cloudflare.com/ai-discovery/": 1797649568,
     "rss:cloudflare:https://blog.cloudflare.com/autonomous-waf/": 1797979961,
@@ -637,9 +638,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1798401013,
+      "last_promo_at": 1798411709,
       "pending": [],
-      "promo_cursor": 52,
+      "promo_cursor": 56,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -681,17 +682,20 @@
       "strikes": {}
     },
     "cerebras": {
-      "auth_holds": {},
+      "auth_holds": {
+        "qwen-3.8-27b": 1
+      },
       "baseline_done": true,
       "canary_cursor": 0,
       "dead": {
         "gpt-oss-120b": 1798379539,
-        "inkling-2-small": 1798399130,
-        "qwen-3.8-27b": 1798228259
+        "inkling-2-small": 1798399130
       },
       "last_canary_at": 0,
       "last_promo_at": 0,
-      "pending": [],
+      "pending": [
+        "qwen-3.8-27b"
+      ],
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {}
@@ -721,17 +725,20 @@
       "strikes": {}
     },
     "dahl": {
-      "auth_holds": {},
+      "auth_holds": {
+        "zai-org/GLM-5.3-Flash": 1
+      },
       "baseline_done": true,
       "canary_cursor": 0,
       "dead": {
         "MiniMaxAI/MiniMax-M2.7": 1798379539,
-        "deepseek-ai/DeepSeek-V4-Flash-0731": 1798399130,
-        "zai-org/GLM-5.3-Flash": 1798228259
+        "deepseek-ai/DeepSeek-V4-Flash-0731": 1798399130
       },
       "last_canary_at": 0,
       "last_promo_at": 0,
-      "pending": [],
+      "pending": [
+        "zai-org/GLM-5.3-Flash"
+      ],
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {}
@@ -791,7 +798,9 @@
       "dead": {},
       "last_canary_at": 0,
       "last_promo_at": 0,
-      "pending": [],
+      "pending": [
+        "glm-4-7-flash:free"
+      ],
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {
@@ -800,8 +809,8 @@
           1798098884
         ],
         "glm-4-7-flash:free": [
-          2,
-          1798399130
+          1,
+          1798411709
         ],
         "nemotron-3-ultra-550b-a55b:free": [
           3,
@@ -869,7 +878,7 @@
         "minimax-h3": 1798303730,
         "minimax-h3-hyper": 1798282325,
         "seedance-2.0-mini-turbo": 1798319580,
-        "veo-3.1": 1798228259
+        "veo-3.1": 1798411709
       },
       "last_canary_at": 0,
       "last_promo_at": 0,
