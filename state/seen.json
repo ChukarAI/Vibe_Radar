@@ -613,9 +613,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1798331226,
+      "last_promo_at": 1798336547,
       "pending": [],
-      "promo_cursor": 12,
+      "promo_cursor": 16,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -828,7 +828,7 @@
       "canary_cursor": 0,
       "dead": {
         "gemini-omni-flash-1.2": 1798293058,
-        "gpt-6-luna-free": 1798160244,
+        "gpt-6-luna-free": 1798336547,
         "grok-imagine-video": 1798217787,
         "kling-v4": 1798304839,
         "kling-v4-flash": 1798314599,
@@ -903,11 +903,11 @@
       "baseline_done": true,
       "canary_cursor": 0,
       "dead": {
-        "bigcode/starcoder2-15b": 1798160244,
-        "google/gemma-3-12b-it": 1798160244,
-        "google/gemma-3-4b-it": 1798160244,
+        "bigcode/starcoder2-15b": 1798336547,
+        "google/gemma-3-12b-it": 1798336547,
+        "google/gemma-3-4b-it": 1798336547,
         "nvidia/ai-synthetic-video-detector": 1798260593,
-        "nvidia/cosmos-reason2-8b": 1798160244,
+        "nvidia/cosmos-reason2-8b": 1798336547,
         "nvidia/nemotron-3-ultra-550b-a55b": 1798245899
       },
       "last_canary_at": 0,
@@ -947,8 +947,8 @@
           1798260593
         ],
         "thinkingmachines/inkling-2-small": [
-          2,
-          1798331226
+          3,
+          1798336547
         ],
         "z-ai/glm-5.3-flash": [
           3,
@@ -1101,10 +1101,6 @@
       }
     }
   },
-  "strike_at": {
-    "prime-intellect/intellect-4:free": 1798331225
-  },
-  "strikes": {
-    "prime-intellect/intellect-4:free": 2
-  }
+  "strike_at": {},
+  "strikes": {}
 }
