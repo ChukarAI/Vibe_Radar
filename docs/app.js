@@ -896,6 +896,29 @@
     return r === undefined ? 1 : r;
   }
 
+  /* Deal board order (live audit 2026-12-28): buildDeals appends
+     the never-announced catalog models (6 of the 12 active deals
+     that day) after the whole feed, so under ALL the board ran
+     active, expired, active... with 6 live routable deals below
+     every expired card, the oldest a November tombstone. Active
+     deals now sort first, newest added first; expired deals
+     follow, most recently expired first. Missing or invalid
+     timestamps sort as oldest within their group, never guessed. */
+  function sortDeals(deals) {
+    function stamp(deal) {
+      var ts = deal.status === "expired"
+        ? (deal.expired_at || deal.added_at) : deal.added_at;
+      return (typeof ts === "number" && isFinite(ts) && ts > 0)
+        ? ts : 0;
+    }
+    return deals.slice().sort(function (a, b) {
+      var d = (a.status === "expired" ? 1 : 0)
+        - (b.status === "expired" ? 1 : 0);
+      if (d) return d;
+      return stamp(b) - stamp(a);
+    });
+  }
+
   function sortModels(models) {
     return models.slice().sort(function (a, b) {
       var d = identityRank(a) - identityRank(b);
@@ -1156,7 +1179,7 @@
 
   function render() {
     els.deals.textContent = "";
-    var visible = state.deals.filter(matches);
+    var visible = sortDeals(state.deals.filter(matches));
     visible.forEach(function (deal) { els.deals.appendChild(dealCard(deal)); });
     els.empty.hidden = visible.length > 0;
     renderProviders();
