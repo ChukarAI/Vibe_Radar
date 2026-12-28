@@ -265,6 +265,8 @@
     "hn:51089748": 1798476716,
     "hn:51089830": 1798476716,
     "hn:51089959": 1798476715,
+    "hn:51091702": 1798487473,
+    "hn:51092466": 1798487473,
     "rss:cloudflare:https://blog.cloudflare.com/1111-withdrawal-from-belgium/": 1797646388,
     "rss:cloudflare:https://blog.cloudflare.com/ai-discovery/": 1797649568,
     "rss:cloudflare:https://blog.cloudflare.com/autonomous-waf/": 1797979961,
@@ -483,6 +485,7 @@
     "tg:apmix_ai:138": 1798369163,
     "tg:apmix_ai:139": 1798399128,
     "tg:apmix_ai:140": 1798454180,
+    "tg:apmix_ai:141": 1798487473,
     "tg:bynara_ai:214": 1797656102,
     "tg:bynara_ai:215": 1797656104,
     "tg:bynara_ai:216": 1797656102,
@@ -653,9 +656,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1798476718,
+      "last_promo_at": 1798487476,
       "pending": [],
-      "promo_cursor": 5,
+      "promo_cursor": 9,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -669,12 +672,7 @@
       "pending": [],
       "promo_cursor": 0,
       "snapshot_taken": true,
-      "strikes": {
-        "glyph-cluster": [
-          1,
-          1798399130
-        ]
-      }
+      "strikes": {}
     },
     "byteplus": {
       "auth_holds": {},
@@ -811,9 +809,21 @@
           3,
           1798433421
         ],
+        "laguna-xs-2-1:free": [
+          1,
+          1798487476
+        ],
+        "nemotron-3-nano-omni-30b-a3b-reasoning:free": [
+          1,
+          1798487476
+        ],
         "nemotron-3-ultra-550b-a55b:free": [
           3,
           1797786683
+        ],
+        "solar-mini-4-5:free": [
+          1,
+          1798487476
         ]
       }
     },
@@ -861,9 +871,9 @@
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {
-        "gpt-oss:20b": [
+        "mistral-Nemo-Instruct-2407": [
           1,
-          1798476718
+          1798487476
         ]
       }
     },
@@ -875,8 +885,7 @@
         "gemini-omni-flash-1.2": 1798465931,
         "gpt-6-luna-free": 1798336547,
         "grok-imagine-video": 1798399130,
-        "kling-v4": 1798304839,
-        "kling-v4-flash": 1798314599,
+        "kling-v4": 1798487476,
         "minimax-h3": 1798476718,
         "minimax-h3-hyper": 1798455141,
         "seedance-2.0-mini-turbo": 1798319580,
@@ -884,7 +893,9 @@
       },
       "last_canary_at": 0,
       "last_promo_at": 0,
-      "pending": [],
+      "pending": [
+        "kling-v4-flash"
+      ],
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {
@@ -893,8 +904,8 @@
           1798038889
         ],
         "kling-v4-flash": [
-          1,
-          1798131165
+          2,
+          1798487476
         ],
         "magi-2": [
           3,
@@ -1136,10 +1147,6 @@
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {
-        "glm-4.5-flash": [
-          2,
-          1798476718
-        ],
         "glm-4.6v-flash": [
           3,
           1797926255
@@ -1148,9 +1155,9 @@
     }
   },
   "strike_at": {
-    "google/gemma-4-26b-a4b-it:free": 1798476717
+    "particle-ai/particle-1:free": 1798487475
   },
   "strikes": {
-    "google/gemma-4-26b-a4b-it:free": 2
+    "particle-ai/particle-1:free": 1
   }
 }
