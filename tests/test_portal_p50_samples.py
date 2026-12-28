@@ -112,7 +112,7 @@ console.log(JSON.stringify([
 
     def test_build_deals_joins_samples(self):
         helpers = "".join(_extract(n) for n in
-                          ("canonicalProviders", "alsoOnNames",
+                          ("chainPositions", "canonicalProviders", "alsoOnNames",
                            "buildDeals"))
         script = helpers + """
 var catalog = {provider_models: [

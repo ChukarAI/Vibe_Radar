@@ -58,7 +58,7 @@ function copyText() {}
 var state = { canonicalProviders: {} };
 """ + "".join(extract(n) for n in (
             "el", "fmtCtx", "fmtGrantTokens", "fmtAgo", "factBadges",
-            "aliasBadges", "roleBadges", "qualityBadges",
+            "chainBadges", "aliasBadges", "roleBadges", "qualityBadges",
             "reliabilityBadges", "limitSource", "limitSourceBadges",
             "limitBasis", "limitBasisBadges",
             "freshnessBadges",

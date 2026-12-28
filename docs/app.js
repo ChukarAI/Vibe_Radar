@@ -200,6 +200,10 @@
       model.supports_tools === true ? "tools" : "",
       model.free === true ? "free" : "",
       model.is_alias === true ? "alias" : "",
+      typeof model.chain_position === "number"
+        && model.chain_position > 0
+        && Math.floor(model.chain_position) === model.chain_position
+        ? "daily chain fallback" : "",
       billing.offer_type === "free_credits"
         || billing.offer_type === "free_tier" ? billing.offer_type : "",
       (model.tier === "strong" || model.tier === "standard"
@@ -462,6 +466,38 @@
      It rendered exactly like a concrete model, so a reader could
      pin a route whose underlying model changes under them.
      Only a stated true badges; false/absent stays silent. */
+  /* daily_free_chain is the ordered fallback walk Router tries
+     (live 2026-12-28: 8 of the 9 provider_models, quality-ranked),
+     yet the portal rendered and searched it nowhere: the deal
+     board sorts by added_at and provider rows by identity, so a
+     reader could not tell which models are in the chain or in
+     what order they would be tried. Position badges only from
+     the catalog's own chain list; a model outside it, and an
+     expired deal (historical), render nothing. */
+  function chainPositions(catalog) {
+    var map = {};
+    var chain = catalog && Array.isArray(catalog.daily_free_chain)
+      ? catalog.daily_free_chain : [];
+    chain.forEach(function (entry, idx) {
+      if (typeof entry !== "string") return;
+      var slash = entry.indexOf("/");
+      if (slash <= 0 || slash === entry.length - 1) return;
+      var key = entry.slice(0, slash) + "|" + entry.slice(slash + 1);
+      if (map[key] === undefined) map[key] = idx + 1;
+    });
+    return map;
+  }
+
+  function chainBadges(obj) {
+    var pos = obj && obj.chain_position;
+    if (typeof pos !== "number" || pos <= 0
+        || Math.floor(pos) !== pos) return [];
+    var b = el("span", "badge fact", "DAILY CHAIN #" + pos);
+    b.title = "position " + pos + " in daily_free_chain, the "
+      + "ordered free fallback walk";
+    return [b];
+  }
+
   function aliasBadges(obj) {
     if (obj.is_alias === true) {
       var a = el("span", "badge fact", "ROLLING ALIAS");
@@ -734,7 +770,8 @@
     if (deal.summary) card.appendChild(el("p", "card-summary", deal.summary));
 
     var facts = factBadges(deal);
-    var quality = (deal.identity ? [identityBadge(deal)] : [])
+    var quality = chainBadges(deal)
+      .concat(deal.identity ? [identityBadge(deal)] : [])
       .concat(aliasBadges(deal)).concat(roleBadges(deal))
       .concat(qualityBadges(deal))
       .concat(reliabilityBadges(deal))
@@ -1022,6 +1059,7 @@
       }
       badges.appendChild(delisted);
     }
+    chainBadges(model).forEach(function (b) { badges.appendChild(b); });
     aliasBadges(model).forEach(function (b) { badges.appendChild(b); });
     roleBadges(model).forEach(function (b) { badges.appendChild(b); });
     qualityBadges(model).forEach(function (b) { badges.appendChild(b); });
@@ -1325,6 +1363,7 @@
        non-OpenRouter feed deal resolves its canonical model through
        its own provider entry. Expired deals stay historical. */
     var canonMap = canonicalProviders(catalog);
+    var chainPos = chainPositions(catalog);
     var canonByRoute = {};
     var identityByRoute = {};
     var rawProviders = catalog && Array.isArray(catalog.providers_catalog)
@@ -1363,6 +1402,7 @@
         routable: true, openrouter_id: m.id, context_length: m.context_length,
         supports_tools: m.supports_tools, supports_vision: m.supports_vision,
         role_hint: m.role_hint, is_alias: m.is_alias,
+        chain_position: chainPos["openrouter|" + m.id] || null,
         identity: m.identity,
         identity_phase2_at: m.identity_phase2_at,
         identity_notes: m.identity_notes,
@@ -1399,6 +1439,7 @@
            active deal always shows the live values, null included. */
         d.role_hint = m.role_hint || null;
         d.is_alias = m.is_alias === true;
+        d.chain_position = chainPos["openrouter|" + m.id] || null;
         /* Identity lives only in the catalog (feed deals carry
            none); the live verdict + depth always win. */
         d.identity = m.identity || null;
@@ -1438,6 +1479,7 @@
           && typeof d.model_id === "string" && d.model_id) {
         d.also_on = alsoOnNames(canonMap,
           canonByRoute[d.provider + "|" + d.model_id], d.provider);
+        d.chain_position = chainPos[d.provider + "|" + d.model_id] || null;
         var own = identityByRoute[d.provider + "|" + d.model_id];
         if (own) {
           d.identity = own.identity;
@@ -1445,6 +1487,8 @@
             === "number") ? own.identity_phase2_at : null;
           d.identity_notes = own.identity_notes || null;
         }
+      } else {
+        d.chain_position = null;
       }
       return d;
     });
@@ -1493,6 +1537,27 @@
         ? feed.sponsored.filter(function (slot) { return slot && typeof slot === "object"; })
         : [];
       state.canonicalProviders = canonicalProviders(catalog);
+      var chainPos = chainPositions(catalog);
+      (catalog && Array.isArray(catalog.providers_catalog)
+        ? catalog.providers_catalog : []).forEach(function (p) {
+        (p && Array.isArray(p.models) ? p.models : []).forEach(
+          function (m) {
+            if (m && typeof m === "object") {
+              m.chain_position = chainPos[p.provider_id + "|" + m.id]
+                || null;
+            }
+          });
+      });
+      (catalog && Array.isArray(catalog.keyless_endpoints)
+        ? catalog.keyless_endpoints : []).forEach(function (ep) {
+        (ep && Array.isArray(ep.models) ? ep.models : []).forEach(
+          function (m) {
+            if (m && typeof m === "object") {
+              m.chain_position = chainPos[ep.provider_id + "|" + m.id]
+                || null;
+            }
+          });
+      });
       state.deals = buildDeals(feed, catalog);
       var rawProviders = catalog && catalog.providers_catalog;
       state.providers = Array.isArray(rawProviders)

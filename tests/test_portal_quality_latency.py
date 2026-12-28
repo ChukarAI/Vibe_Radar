@@ -83,7 +83,7 @@ console.log(JSON.stringify(show({
         helpers = "".join(
             re.search(r"  function " + n + r"\(.*?" + r"\n  \}\n",
                       APP_JS, re.S).group(0)
-            for n in ("canonicalProviders", "alsoOnNames"))
+            for n in ("chainPositions", "canonicalProviders", "alsoOnNames"))
         script = helpers + match.group(0) + """
 var catalog = {provider_models: [
   {id: "google/gemma:free", provider: "google", model_id: "gemma",

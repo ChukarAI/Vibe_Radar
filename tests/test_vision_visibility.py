@@ -176,7 +176,7 @@ console.log(JSON.stringify(factBadges({})));
         helpers = "".join(
             re.search(r"  function " + n + r"\(.*?" + r"\n  \}\n",
                       APP_JS, re.S).group(0)
-            for n in ("canonicalProviders", "alsoOnNames"))
+            for n in ("chainPositions", "canonicalProviders", "alsoOnNames"))
         script = helpers + match.group(0) + """
 var catalog = {provider_models: [
   {id: "nvidia/omni:free", provider: "nvidia", model_id: "omni",
