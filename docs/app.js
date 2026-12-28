@@ -864,7 +864,7 @@
     return card;
   }
 
-  function keylessCard(endpoint) {
+  function keylessCard(endpoint, visibleModels) {
     /* A down tombstone (0 working models, latest probe dead) must not
        render like a live endpoint: status is explicit in the catalog,
        models.length is the fallback for older catalogs. */
@@ -881,7 +881,8 @@
        keyless models suspect, 1 verified); a bare name list under a
        KEYLESS · LIVE badge hid that entirely. The header carries the
        suspect count and every model row its own identity badge. */
-    var models = (Array.isArray(endpoint.models) ? endpoint.models : [])
+    var models = (Array.isArray(visibleModels) ? visibleModels
+      : (Array.isArray(endpoint.models) ? endpoint.models : []))
       .map(function (m) { return typeof m === "string" ? { id: m } : m; })
       .filter(function (m) { return m && m.id; });
     var suspect = models.filter(function (m) {
@@ -996,6 +997,37 @@
       case "code": return model.role_hint === "code";
       default: return true;
     }
+  }
+
+  /* Quick filters narrowed deals and provider models but not the
+     keyless/infra sections (live audit 2026-12-28): keyless models
+     carry the same billing/tools/vision/tier/role fields, yet all
+     11 rendered under every quick filter -- TOOLS showed the 8
+     stated-no-tools models, STRONG the 10 non-strong, and
+     FREE CREDITS / DISCOUNTS / CODE all 11 although none match --
+     and a search matching one keyless model showed its whole
+     endpoint, unlike provider cards. Keyless rows now filter like
+     provider rows (quick + endpoint-or-model search match); a
+     zero-model/down endpoint shows only under "all", mirroring
+     zero-model providers. Infra entries state card but no
+     deposit/tools/vision/tier/role/offer field, so only NO CARD
+     can match them (stated card === false); every other quick
+     filter hides them rather than guessing a field they do not
+     carry. */
+  function keylessVisibleModels(models, endpointHay) {
+    return (Array.isArray(models) ? models : []).filter(function (m) {
+      if (!m || typeof m !== "object" || !m.id) return false;
+      if (!modelMatchesQuick(m)) return false;
+      return queryMatches(endpointHay + " " + modelKeywords(m));
+    });
+  }
+
+  function infraMatchesQuick(entry) {
+    if (state.quick === "all") return true;
+    if (state.quick === "no_card") {
+      return !!entry && entry.card === false;
+    }
+    return false;
   }
 
   /* Identity depth is stated but rendered nowhere (2026-12-26
@@ -1259,12 +1291,24 @@
       var db = b.status === "down" ? 1 : 0;
       return da - db;
     }).forEach(function (ep) {
-      var hay = [ep.provider_id, ep.name, ep.status, "keyless",
-        providerKeywords(ownProvider(ep.provider_id)),
-        (Array.isArray(ep.models) ? ep.models : [])
-          .map(modelKeywords).join(" ")].join(" ");
-      if (!queryMatches(hay)) return;
-      els.keyless.appendChild(keylessCard(ep));
+      var endpointHay = [ep.provider_id, ep.name, ep.status, "keyless",
+        providerKeywords(ownProvider(ep.provider_id))].join(" ");
+      var allModels = (Array.isArray(ep.models) ? ep.models : [])
+        .map(function (m) { return typeof m === "string" ? { id: m } : m; })
+        .filter(function (m) { return m && m.id; });
+      if (!allModels.length) {
+        /* Down/zero-model tombstone: no model for a quick filter
+           to match, so it shows only under "all" when the search
+           names the endpoint, like zero-model providers. */
+        if (state.quick !== "all") return;
+        if (!queryMatches(endpointHay)) return;
+        els.keyless.appendChild(keylessCard(ep, []));
+        keylessShown++;
+        return;
+      }
+      var visible = keylessVisibleModels(allModels, endpointHay);
+      if (!visible.length) return;
+      els.keyless.appendChild(keylessCard(ep, visible));
       keylessShown++;
     });
     els.keylessSection.hidden = keylessShown === 0;
@@ -1287,6 +1331,7 @@
           ? "country eligibility clause" : "",
         e.wake_mechanism, e.quota_kind, e.monthly_limit,
         e.notes].join(" ");
+      if (!infraMatchesQuick(e)) return;
       if (!queryMatches(hay)) return;
       els.infra.appendChild(infraCard(e));
       infraShown++;
