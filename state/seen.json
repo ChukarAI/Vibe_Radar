@@ -259,6 +259,12 @@
     "hn:51082589": 1798444421,
     "hn:51085231": 1798455139,
     "hn:51086617": 1798465930,
+    "hn:51088349": 1798476715,
+    "hn:51089309": 1798476715,
+    "hn:51089699": 1798476716,
+    "hn:51089748": 1798476716,
+    "hn:51089830": 1798476716,
+    "hn:51089959": 1798476715,
     "rss:cloudflare:https://blog.cloudflare.com/1111-withdrawal-from-belgium/": 1797646388,
     "rss:cloudflare:https://blog.cloudflare.com/ai-discovery/": 1797649568,
     "rss:cloudflare:https://blog.cloudflare.com/autonomous-waf/": 1797979961,
@@ -577,7 +583,8 @@
     "tg:kenari_updates:192": 1798217785,
     "tg:kenari_updates:193": 1798369163,
     "tg:kenari_updates:194": 1798369163,
-    "tg:kenari_updates:195": 1798369163
+    "tg:kenari_updates:195": 1798369163,
+    "tg:kenari_updates:196": 1798476715
   },
   "providers_state": {
     "aihubmix": {
@@ -646,9 +653,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1798465931,
+      "last_promo_at": 1798476718,
       "pending": [],
-      "promo_cursor": 1,
+      "promo_cursor": 5,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -853,7 +860,12 @@
       "pending": [],
       "promo_cursor": 0,
       "snapshot_taken": true,
-      "strikes": {}
+      "strikes": {
+        "gpt-oss:20b": [
+          1,
+          1798476718
+        ]
+      }
     },
     "nararouter": {
       "auth_holds": {},
@@ -865,7 +877,7 @@
         "grok-imagine-video": 1798399130,
         "kling-v4": 1798304839,
         "kling-v4-flash": 1798314599,
-        "minimax-h3": 1798303730,
+        "minimax-h3": 1798476718,
         "minimax-h3-hyper": 1798455141,
         "seedance-2.0-mini-turbo": 1798319580,
         "veo-3.1": 1798411709
@@ -1125,8 +1137,8 @@
       "snapshot_taken": true,
       "strikes": {
         "glm-4.5-flash": [
-          1,
-          1798465931
+          2,
+          1798476718
         ],
         "glm-4.6v-flash": [
           3,
@@ -1136,9 +1148,9 @@
     }
   },
   "strike_at": {
-    "google/gemma-4-26b-a4b-it:free": 1798465930
+    "google/gemma-4-26b-a4b-it:free": 1798476717
   },
   "strikes": {
-    "google/gemma-4-26b-a4b-it:free": 1
+    "google/gemma-4-26b-a4b-it:free": 2
   }
 }
