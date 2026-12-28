@@ -638,9 +638,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1798411709,
+      "last_promo_at": 1798417494,
       "pending": [],
-      "promo_cursor": 56,
+      "promo_cursor": 60,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -683,7 +683,7 @@
     },
     "cerebras": {
       "auth_holds": {
-        "qwen-3.8-27b": 1
+        "qwen-3.8-27b": 2
       },
       "baseline_done": true,
       "canary_cursor": 0,
@@ -726,7 +726,7 @@
     },
     "dahl": {
       "auth_holds": {
-        "zai-org/GLM-5.3-Flash": 1
+        "zai-org/GLM-5.3-Flash": 2
       },
       "baseline_done": true,
       "canary_cursor": 0,
@@ -809,8 +809,8 @@
           1798098884
         ],
         "glm-4-7-flash:free": [
-          1,
-          1798411709
+          2,
+          1798417494
         ],
         "nemotron-3-ultra-550b-a55b:free": [
           3,
