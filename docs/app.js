@@ -200,12 +200,46 @@
      badge conditions exactly; unstated or invalid adds nothing.
      Negated badges (NO CARD / NO TOOLS) stay unkeyworded: the
      substring matcher cannot express negation. */
+  /* Fact-line search (live audit 2026-12-29, 34 providers / 186
+     models): the fact lines rendered under a model row were not in
+     the haystack, so the words a reader can see could not be
+     searched -- "activation" / "console" / "new users" matched 0
+     of the 17 BytePlus models whose limit_note and tier condition
+     state console activation for new users, "pacific" 0 of the
+     reset windows stating it, "weighted" 0 of the apmix grant
+     note, identity-note words 0 of 15 noted models, sibling ids
+     0 of 6. The stated fact text itself now joins the haystack
+     (verbatim, string values only); unstated adds nothing. The
+     tier condition also renders on model rows now, not only on
+     deal cards (18 catalog models carry tiers, none of them a
+     provider_model, so the condition was invisible where the
+     model actually lists). */
   function modelKeywords(model) {
     if (!model || typeof model !== "object") return String(model || "");
     var source = limitSource(model);
     var basis = limitBasis(model);
     var billing = model.billing || {};
     var limits = model.limits || {};
+    var factText = [
+      typeof limits.limit_note === "string" ? limits.limit_note : "",
+      typeof limits.reset_window === "string" ? limits.reset_window : "",
+      typeof model.identity_notes === "string"
+        ? model.identity_notes : "",
+      Array.isArray(model.canonical_siblings)
+        ? model.canonical_siblings.filter(function (x) {
+            return typeof x === "string";
+          }).join(" ") : "",
+      Array.isArray(model.also_on)
+        ? model.also_on.filter(function (x) {
+            return typeof x === "string";
+          }).join(" ") : "",
+      Array.isArray(model.tiers)
+        ? model.tiers.map(function (t) {
+            if (!t || typeof t !== "object") return "";
+            return [typeof t.condition === "string" ? t.condition : "",
+              typeof t.notes === "string" ? t.notes : ""].join(" ");
+          }).join(" ") : ""
+    ].join(" ");
     var limitUnits = ["rpm", "rph", "rpd", "rpw", "rpmo", "tpm",
       "tpd", "tpw", "tpmo", "concurrency"].filter(function (k) {
         return typeof limits[k] === "number";
@@ -260,7 +294,8 @@
       billing.requires_card === true ? "card required" : "",
       billing.requires_deposit === true
         || typeof billing.deposit_amount_usd === "number"
-        ? "deposit required" : ""].join(" ");
+        ? "deposit required" : "",
+      factText].join(" ");
   }
 
   /* wire_format is stated on every provider (live 2026-12-27: 33
@@ -794,6 +829,16 @@
     });
   }
 
+  function appendTierLines(parent, obj) {
+    var lines = tierLines(obj);
+    if (!lines.length) return;
+    var box = el("div", "deal-facts");
+    lines.forEach(function (line) {
+      box.appendChild(el("div", "fact-line", "▸ " + line));
+    });
+    parent.appendChild(box);
+  }
+
   function dealCard(deal) {
     var expired = deal.status === "expired";
     var card = el("article", "card" + (expired ? " expired" : ""));
@@ -827,12 +872,7 @@
       quality.forEach(function (b) { factRow.appendChild(b); });
       card.appendChild(factRow);
     }
-    var tiers = tierLines(deal);
-    if (tiers.length) {
-      var tierBox = el("div", "deal-facts");
-      tiers.forEach(function (t) { tierBox.appendChild(el("div", "fact-line", "▸ " + t)); });
-      card.appendChild(tierBox);
-    }
+    appendTierLines(card, deal);
     appendLimitLines(card, deal);
     appendIdentityNoteLines(card, deal);
     appendSiblingLines(card, deal);
@@ -1146,6 +1186,7 @@
     if (ctx) badges.appendChild(el("span", "badge fact", ctx));
     factBadges(model).forEach(function (f) { badges.appendChild(el("span", "badge fact", f)); });
     row.appendChild(badges);
+    appendTierLines(row, model);
     appendLimitLines(row, model);
     appendIdentityNoteLines(row, model);
     appendSiblingLines(row, model);
@@ -1335,6 +1376,7 @@
       return da - db;
     }).forEach(function (ep) {
       var endpointHay = [ep.provider_id, ep.name, ep.status, "keyless",
+        typeof ep.notes === "string" ? ep.notes : "",
         providerKeywords(ownProvider(ep.provider_id))].join(" ");
       var allModels = (Array.isArray(ep.models) ? ep.models : [])
         .map(function (m) { return typeof m === "string" ? { id: m } : m; })
@@ -1373,6 +1415,17 @@
         e.sanctions_clause === true
           ? "country eligibility clause" : "",
         e.wake_mechanism, e.quota_kind, e.monthly_limit,
+        /* Rendered fact text is searchable text (2026-12-29 audit):
+           sleep/wake lines and the spec line rendered on 15/2/11
+           of 19 infra cards but were absent from the haystack. */
+        typeof e.sleep === "string" ? "sleep " + e.sleep : "",
+        typeof e.wake === "string" ? "wake " + e.wake : "",
+        typeof e.vcpu === "number" ? e.vcpu + " vcpu" : "",
+        typeof e.ram_mb === "number"
+          ? (e.ram_mb >= 1024 ? (e.ram_mb / 1024) + " gb ram"
+            : e.ram_mb + " mb ram") : "",
+        typeof e.storage_gb === "number"
+          ? e.storage_gb + " gb storage" : "",
         e.notes].join(" ");
       if (!infraMatchesQuick(e)) return;
       if (!queryMatches(hay)) return;

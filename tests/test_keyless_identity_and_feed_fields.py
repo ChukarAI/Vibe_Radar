@@ -64,6 +64,7 @@ var state = { canonicalProviders: {} };
             "freshnessBadges",
             "keylessFreshnessLines", "appendFreshnessLines",
             "identityBadge",
+            "tierLines", "appendTierLines",
             "limitLines", "appendLimitLines",
             "identityNoteLines", "appendIdentityNoteLines",
             "siblingLines", "appendSiblingLines",
