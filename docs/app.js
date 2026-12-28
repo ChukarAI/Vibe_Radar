@@ -185,21 +185,43 @@
      0 of 31). Haystacks now carry the badge words for stated
      values only; unstated or invalid values add nothing, never a
      guessed keyword. */
+  /* Badge search round 2 (live audit 2026-12-28, 34 providers /
+     187 models): the first round covered the quality/probe badges,
+     but the plain fact badges were still unsearchable -- "unchecked"
+     matched 0 of 125 identity-unknown models (the keyword was the
+     raw enum "unknown", the badge says UNCHECKED), "ctx"/"context"
+     0 of 142 models with a stated context, "rpm" 0 of 113 and
+     "rpd" 0 of 74 numeric caps, "reset" 0 of 112 reset windows,
+     "success" 0 of 64 success rates, "rolling" 0 of 3 rolling
+     aliases; on providers "live verified" matched 0 of 15
+     LIVE VERIFIED cards and "quota" 0 of 5 credits_only
+     (CREDITS / QUOTA badge, raw enum credits_only). Haystacks now
+     carry those badge words for stated values only, mirroring the
+     badge conditions exactly; unstated or invalid adds nothing.
+     Negated badges (NO CARD / NO TOOLS) stay unkeyworded: the
+     substring matcher cannot express negation. */
   function modelKeywords(model) {
     if (!model || typeof model !== "object") return String(model || "");
     var source = limitSource(model);
     var basis = limitBasis(model);
     var billing = model.billing || {};
     var limits = model.limits || {};
+    var limitUnits = ["rpm", "rph", "rpd", "rpw", "rpmo", "tpm",
+      "tpd", "tpw", "tpmo", "concurrency"].filter(function (k) {
+        return typeof limits[k] === "number";
+      }).join(" ");
     return [model.id, model.canonical_id, model.role_hint, model.tier,
       model.identity,
+      model.identity === "unknown" ? "unchecked" : "",
+      typeof model.context_length === "number"
+        && model.context_length > 0 ? "ctx context" : "",
       model.identity === "verified"
         ? (typeof model.identity_phase2_at === "number"
             && model.identity_phase2_at > 0 ? "deep" : "echo") : "",
       model.supports_vision === true ? "vision" : "",
       model.supports_tools === true ? "tools" : "",
       model.free === true ? "free" : "",
-      model.is_alias === true ? "alias" : "",
+      model.is_alias === true ? "rolling alias" : "",
       typeof model.chain_position === "number"
         && model.chain_position > 0
         && Math.floor(model.chain_position) === model.chain_position
@@ -227,7 +249,18 @@
         ? "grant one time" : "",
       source ? "limits " + source : "",
       basis ? "limit basis " + (basis === "both"
-        ? "both requests tokens" : basis) : ""].join(" ");
+        ? "both requests tokens" : basis) : "",
+      limitUnits,
+      typeof limits.reset_window === "string"
+        && limits.reset_window.trim() ? "reset window" : "",
+      typeof model.success_rate === "number"
+        && model.success_rate >= 0 && model.success_rate <= 1
+        && typeof model.probe_total === "number"
+        && model.probe_total > 0 ? "success rate" : "",
+      billing.requires_card === true ? "card required" : "",
+      billing.requires_deposit === true
+        || typeof billing.deposit_amount_usd === "number"
+        ? "deposit required" : ""].join(" ");
   }
 
   /* wire_format is stated on every provider (live 2026-12-27: 33
@@ -262,6 +295,16 @@
         || provider.trust_tier === "C"
         ? "tier " + provider.trust_tier : "",
       provider.verification_status || "",
+      /* Mirror the providerCard badge condition exactly: only a
+         live_probed provider whose last outcome is ok (or unstated
+         with models published) badges LIVE VERIFIED. */
+      provider.verification_status === "live_probed"
+        && (provider.last_probe_outcome === "ok"
+            || (!provider.last_probe_outcome
+                && Array.isArray(provider.models)
+                && provider.models.length > 0))
+        ? "live verified" : "",
+      provider.access_section === "credits_only" ? "quota" : "",
       provider.last_probe_outcome
         ? "probe " + provider.last_probe_outcome : "",
       provider.requires_key === true ? "key required"
