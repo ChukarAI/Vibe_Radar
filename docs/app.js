@@ -1147,8 +1147,21 @@
     return card;
   }
 
+  /* The empty banner keyed only on the deal board (live audit
+     2026-12-28): searching a provider with no feed deal --
+     ollama (30 models), aihubmix (38), cloudflare (22), kilo
+     (7, also keyless), gemini (5), groq (4) -- showed
+     "NO SIGNALS MATCH. ADJUST SEARCH OR FILTERS." directly
+     above the matching provider/keyless cards. The banner now
+     shows only when deals, providers, keyless, and infra all
+     came up empty; sponsored slots are not a search match and
+     never suppress it. */
+  function nothingMatches(deals, providers, staticShown) {
+    return !(deals > 0) && !(providers > 0) && !(staticShown > 0);
+  }
+
   function renderProviders() {
-    if (!els.providersSection) return;
+    if (!els.providersSection) return 0;
     els.providers.textContent = "";
     var shown = 0;
     sortProviders(state.providers).forEach(function (provider) {
@@ -1175,16 +1188,17 @@
     });
     els.providersSection.hidden = state.providers.length === 0;
     els.providersEmpty.hidden = shown > 0;
+    return shown;
   }
 
   function render() {
     els.deals.textContent = "";
     var visible = sortDeals(state.deals.filter(matches));
     visible.forEach(function (deal) { els.deals.appendChild(dealCard(deal)); });
-    els.empty.hidden = visible.length > 0;
-    renderProviders();
-
-    renderStatic();
+    var providersShown = renderProviders();
+    var staticShown = renderStatic();
+    els.empty.hidden = !nothingMatches(
+      visible.length, providersShown, staticShown);
     var active = state.deals.filter(function (d) { return (d.status || "active") === "active"; }).length;
     var expired = state.deals.length - active;
     els.counts.textContent = active + " ACTIVE // " + expired + " EXPIRED";
@@ -1240,6 +1254,7 @@
       infraShown++;
     });
     els.infraSection.hidden = infraShown === 0;
+    return keylessShown + infraShown;
   }
 
   function infraCard(entry) {
