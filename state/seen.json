@@ -473,6 +473,7 @@
     "tg:apmix_ai:137": 1798271279,
     "tg:apmix_ai:138": 1798369163,
     "tg:apmix_ai:139": 1798399128,
+    "tg:apmix_ai:140": 1798454180,
     "tg:bynara_ai:214": 1797656102,
     "tg:bynara_ai:215": 1797656104,
     "tg:bynara_ai:216": 1797656102,
@@ -503,6 +504,7 @@
     "tg:bynara_ai:241": 1798206419,
     "tg:bynara_ai:242": 1798358043,
     "tg:bynara_ai:243": 1798379537,
+    "tg:bynara_ai:245": 1798454181,
     "tg:deepseek_ai:100": 1797644960,
     "tg:deepseek_ai:101": 1797644960,
     "tg:deepseek_ai:102": 1797636798,
@@ -640,9 +642,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1798444424,
+      "last_promo_at": 1798454183,
       "pending": [],
-      "promo_cursor": 68,
+      "promo_cursor": 72,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -1136,9 +1138,9 @@
     }
   },
   "strike_at": {
-    "prime-intellect/intellect-4:free": 1798444423
+    "prime-intellect/intellect-4:free": 1798454181
   },
   "strikes": {
-    "prime-intellect/intellect-4:free": 1
+    "prime-intellect/intellect-4:free": 2
   }
 }
