@@ -270,6 +270,9 @@
     "hn:51093337": 1798494617,
     "hn:51093869": 1798494616,
     "hn:51094020": 1798494616,
+    "hn:51095093": 1798498515,
+    "hn:51095488": 1798498515,
+    "hn:51095813": 1798498515,
     "rss:cloudflare:https://blog.cloudflare.com/1111-withdrawal-from-belgium/": 1797646388,
     "rss:cloudflare:https://blog.cloudflare.com/ai-discovery/": 1797649568,
     "rss:cloudflare:https://blog.cloudflare.com/autonomous-waf/": 1797979961,
@@ -659,9 +662,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1798494621,
+      "last_promo_at": 1798498517,
       "pending": [],
-      "promo_cursor": 13,
+      "promo_cursor": 17,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -879,9 +882,7 @@
       },
       "last_canary_at": 0,
       "last_promo_at": 0,
-      "pending": [
-        "seedance-2.0-mini-turbo"
-      ],
+      "pending": [],
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {
