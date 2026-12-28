@@ -267,6 +267,9 @@
     "hn:51089959": 1798476715,
     "hn:51091702": 1798487473,
     "hn:51092466": 1798487473,
+    "hn:51093337": 1798494617,
+    "hn:51093869": 1798494616,
+    "hn:51094020": 1798494616,
     "rss:cloudflare:https://blog.cloudflare.com/1111-withdrawal-from-belgium/": 1797646388,
     "rss:cloudflare:https://blog.cloudflare.com/ai-discovery/": 1797649568,
     "rss:cloudflare:https://blog.cloudflare.com/autonomous-waf/": 1797979961,
@@ -656,9 +659,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1798487476,
+      "last_promo_at": 1798494621,
       "pending": [],
-      "promo_cursor": 9,
+      "promo_cursor": 13,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -809,21 +812,9 @@
           3,
           1798433421
         ],
-        "laguna-xs-2-1:free": [
-          1,
-          1798487476
-        ],
-        "nemotron-3-nano-omni-30b-a3b-reasoning:free": [
-          1,
-          1798487476
-        ],
         "nemotron-3-ultra-550b-a55b:free": [
           3,
           1797786683
-        ],
-        "solar-mini-4-5:free": [
-          1,
-          1798487476
         ]
       }
     },
@@ -870,12 +861,7 @@
       "pending": [],
       "promo_cursor": 0,
       "snapshot_taken": true,
-      "strikes": {
-        "mistral-Nemo-Instruct-2407": [
-          1,
-          1798487476
-        ]
-      }
+      "strikes": {}
     },
     "nararouter": {
       "auth_holds": {},
@@ -886,15 +872,15 @@
         "gpt-6-luna-free": 1798336547,
         "grok-imagine-video": 1798399130,
         "kling-v4": 1798487476,
+        "kling-v4-flash": 1798494621,
         "minimax-h3": 1798476718,
         "minimax-h3-hyper": 1798455141,
-        "seedance-2.0-mini-turbo": 1798319580,
         "veo-3.1": 1798411709
       },
       "last_canary_at": 0,
       "last_promo_at": 0,
       "pending": [
-        "kling-v4-flash"
+        "seedance-2.0-mini-turbo"
       ],
       "promo_cursor": 0,
       "snapshot_taken": true,
@@ -920,8 +906,8 @@
           1798131165
         ],
         "seedance-2.0-mini-turbo": [
-          2,
-          1798135414
+          3,
+          1798494621
         ],
         "seedance-2.5": [
           3,
@@ -1154,10 +1140,6 @@
       }
     }
   },
-  "strike_at": {
-    "particle-ai/particle-1:free": 1798487475
-  },
-  "strikes": {
-    "particle-ai/particle-1:free": 1
-  }
+  "strike_at": {},
+  "strikes": {}
 }
