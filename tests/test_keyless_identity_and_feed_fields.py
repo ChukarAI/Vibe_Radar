@@ -65,6 +65,7 @@ var state = { canonicalProviders: {} };
             "keylessFreshnessLines", "appendFreshnessLines",
             "identityBadge",
             "limitLines", "appendLimitLines",
+            "identityNoteLines", "appendIdentityNoteLines",
             "siblingLines", "appendSiblingLines",
             "alsoOnNames", "alsoOnLines", "appendAlsoOnLines",
             "wireLabel", "wireBadge", "ownProvider",
@@ -92,6 +93,7 @@ console.log(text(keylessCard(clean)));
         self.assertIn("2/3 IDENTITY SUSPECT", out[0])
         self.assertEqual(out[0].count("SUSPECT"), 3)  # header + 2 rows
         self.assertIn("IDENTITY VERIFIED", out[0])
+        self.assertIn("Identity note: echo mismatch", out[0])
         self.assertNotIn("IDENTITY SUSPECT", out[1])
         self.assertIn("IDENTITY VERIFIED", out[1])
 

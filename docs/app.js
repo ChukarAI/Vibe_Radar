@@ -591,6 +591,32 @@
     parent.appendChild(box);
   }
 
+  /* identity_notes states why a model is suspect (live audit
+     2026-12-28: notes on 16 of 188 catalog models, every one of
+     them identity=suspect, 5 of them also on the keyless Kilo
+     card) yet the only rendering was the SUSPECT badge title --
+     hover text a phone reader never sees, so the badge warned
+     without ever saying whether the route echoed the wrong model
+     name, failed the canary, or failed the context needle. The
+     note renders verbatim as a fact line on model rows and deal
+     cards, only when stated as a non-empty string; absent or
+     unstated renders nothing. */
+  function identityNoteLines(obj) {
+    var note = obj && obj.identity_notes;
+    if (typeof note !== "string" || !note.trim()) return [];
+    return ["Identity note: " + note.trim()];
+  }
+
+  function appendIdentityNoteLines(parent, obj) {
+    var lines = identityNoteLines(obj);
+    if (!lines.length) return;
+    var box = el("div", "deal-facts");
+    lines.forEach(function (line) {
+      box.appendChild(el("div", "fact-line", "▸ " + line));
+    });
+    parent.appendChild(box);
+  }
+
   /* canonical_siblings names the other same-provider routes to the
      same canonical model (live 2026-12-26: 6 of 191 catalog models,
      3 BazaarLink pairs -- bare zero-priced id + vendor :free route).
@@ -728,6 +754,7 @@
       card.appendChild(tierBox);
     }
     appendLimitLines(card, deal);
+    appendIdentityNoteLines(card, deal);
     appendSiblingLines(card, deal);
     appendAlsoOnLines(card, deal);
 
@@ -984,6 +1011,7 @@
     factBadges(model).forEach(function (f) { badges.appendChild(el("span", "badge fact", f)); });
     row.appendChild(badges);
     appendLimitLines(row, model);
+    appendIdentityNoteLines(row, model);
     appendSiblingLines(row, model);
     appendAlsoOnLines(row, { also_on: alsoOnNames(
       state.canonicalProviders, model.canonical_id, providerId) });
