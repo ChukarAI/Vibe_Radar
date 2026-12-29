@@ -52,16 +52,16 @@ class Wave3bSupplement(unittest.TestCase):
 
     def test_coding_and_webdev_raw_ratings(self):
         q = quality_for("glm-5.3")
-        self.assertEqual(q["coding_rating"], 1522.3)
-        self.assertEqual(q["webdev_rating"], 1620.0)
-        self.assertIn("2026-12-24", q["coding_source"])
-        self.assertIn("2026-12-23", q["webdev_source"])
+        self.assertEqual(q["coding_rating"], 1521.7)
+        self.assertEqual(q["webdev_rating"], 1620.2)
+        self.assertIn("2026-12-28", q["coding_source"])
+        self.assertIn("2026-12-28", q["webdev_source"])
 
     def test_webdev_only_stays_tierless(self):
         q = quality_for("ergo")  # webdev only: no tier invention
         self.assertIsNone(q["tier"])
         self.assertIsNone(q["quality_score"])
-        self.assertEqual(q["webdev_rating"], 1614.1)
+        self.assertEqual(q["webdev_rating"], 1612.3)
 
     def test_suspect_excluded_everywhere(self):
         from src.benchmarks import (EPOCH_ECI, LMARENA_CODING_RATINGS,
@@ -86,7 +86,13 @@ class BenchmarkRefresh20261218(unittest.TestCase):
     (webdev still 2026-12-23): every key validated against the prior
     snapshot, max delta 1.2, no coverage change; the duplicate
     Qwen3.8-27B overall rows resolved to the established 40,955-vote
-    entry, MiMo-V2-Flash to its Non-Thinking row."""
+    entry, MiMo-V2-Flash to its Non-Thinking row. Refreshed again
+    2026-12-29 to the 2026-12-28 publishes (all three tables): every
+    key validated against the prior snapshot (overall max delta 3.9,
+    coding 4.1, webdev 6.3), no coverage change; duplicate
+    Qwen3.8-27B overall rows resolved to the established
+    40,913-vote entry, dated DeepSeek-V4-Pro (High, 20260813) kept
+    distinct from the bare row."""
 
     def test_alias_canonicals_scored(self):
         for cid, sibling in (("gemma4-31b", "gemma-4-31b-it"),
@@ -101,7 +107,7 @@ class BenchmarkRefresh20261218(unittest.TestCase):
 
     def test_source_dates_are_new_publish(self):
         q = quality_for("glm-5.3")
-        self.assertIn("2026-12-24", q["quality_source"])
+        self.assertIn("2026-12-28", q["quality_source"])
 
 
 class FoldedBenchmarkKeys(unittest.TestCase):
