@@ -28,9 +28,31 @@
     return node;
   }
 
+  /* Context sizes are exact stated claims, never rounded (live
+     audit 2026-12-29, 34 providers / 186 models): Math.round(n /
+     1000) rendered 1,048,576 as "1049K CTX" on 40 models, 262,144
+     as "262K" on 26, 1,000,000 as "1000K" on 15, 131,072 as "131K"
+     on 10 -- 107 of the 141 stated contexts carried a label that
+     was not the size the provider stated, and a 262,144 route
+     badged larger than a 256,000 one by 6K instead of the real
+     6,144 tokens. Compact only on an exact division (decimal
+     first, so a stated 256,000 stays "256K"; binary next, so
+     262,144 is also "256K" as providers name it), otherwise print
+     the full number; the badge title carries the exact token
+     count either way. Unstated or invalid renders nothing. */
   function fmtCtx(n) {
-    if (!n) return null;
-    return n >= 1000 ? Math.round(n / 1000) + "K CTX" : n + " CTX";
+    if (typeof n !== "number" || !isFinite(n) || n <= 0) return null;
+    if (n % 1000000 === 0) return (n / 1000000) + "M CTX";
+    if (n % 1048576 === 0) return (n / 1048576) + "M CTX";
+    if (n % 1000 === 0) return (n / 1000) + "K CTX";
+    if (n % 1024 === 0) return (n / 1024) + "K CTX";
+    return n.toLocaleString("en-US") + " CTX";
+  }
+
+  function ctxTitle(n) {
+    return typeof n === "number" && isFinite(n) && n > 0
+      ? n.toLocaleString("en-US") + " tokens context (stated)"
+      : null;
   }
 
   /* Grant sizes are exact claims, never rounded: Math.round(500000 / 1e6)
@@ -248,7 +270,8 @@
       model.identity,
       model.identity === "unknown" ? "unchecked" : "",
       typeof model.context_length === "number"
-        && model.context_length > 0 ? "ctx context" : "",
+        && model.context_length > 0
+        ? "ctx context " + (fmtCtx(model.context_length) || "") : "",
       model.identity === "verified"
         ? (typeof model.identity_phase2_at === "number"
             && model.identity_phase2_at > 0 ? "deep" : "echo") : "",
@@ -880,7 +903,11 @@
 
     var meta = el("div", "card-meta");
     var ctx = fmtCtx(deal.context_length);
-    if (ctx) meta.appendChild(el("span", null, ctx));
+    if (ctx) {
+      var ctxSpan = el("span", null, ctx);
+      ctxSpan.title = ctxTitle(deal.context_length);
+      meta.appendChild(ctxSpan);
+    }
     if (meta.childNodes.length) card.appendChild(meta);
 
     var copyId = deal.openrouter_id || deal.model_id;
@@ -1183,7 +1210,11 @@
     limitSourceBadges(model).forEach(function (b) { badges.appendChild(b); });
     freshnessBadges(model).forEach(function (b) { badges.appendChild(b); });
     var ctx = fmtCtx(model.context_length);
-    if (ctx) badges.appendChild(el("span", "badge fact", ctx));
+    if (ctx) {
+      var ctxBadge = el("span", "badge fact", ctx);
+      ctxBadge.title = ctxTitle(model.context_length);
+      badges.appendChild(ctxBadge);
+    }
     factBadges(model).forEach(function (f) { badges.appendChild(el("span", "badge fact", f)); });
     row.appendChild(badges);
     appendTierLines(row, model);

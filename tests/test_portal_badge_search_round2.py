@@ -69,6 +69,7 @@ class PortalBadgeSearchRound2(unittest.TestCase):
             + _extract("queryMatches")
             + _extract("limitSource")
             + _extract("limitBasis")
+            + _extract("fmtCtx")
             + _extract("modelKeywords")
             + """
 var rich = {id: "x/m1", identity: "unknown", context_length: 262144,
