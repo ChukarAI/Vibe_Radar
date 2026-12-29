@@ -16,7 +16,6 @@
     "apmix:hy4.1-flash": 1798145188,
     "google:gemma-4-26b-a4b-it": 1798374045,
     "google:gemma-4-31b-it": 1798206499,
-    "nvidia:nemotron-3-ultra-550b-a55b": 1797904346,
     "particle-ai:particle-1": 1798206499,
     "prime-intellect:intellect-4": 1798347606,
     "~z-ai:glm-latest": 1797932517
@@ -274,6 +273,8 @@
     "hn:51095488": 1798498515,
     "hn:51095813": 1798498515,
     "hn:51096438": 1798509052,
+    "hn:51098368": 1798521330,
+    "hn:51098769": 1798521329,
     "rss:cloudflare:https://blog.cloudflare.com/1111-withdrawal-from-belgium/": 1797646388,
     "rss:cloudflare:https://blog.cloudflare.com/ai-discovery/": 1797649568,
     "rss:cloudflare:https://blog.cloudflare.com/autonomous-waf/": 1797979961,
@@ -664,9 +665,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1798509056,
+      "last_promo_at": 1798521345,
       "pending": [],
-      "promo_cursor": 21,
+      "promo_cursor": 25,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -874,7 +875,7 @@
       "canary_cursor": 0,
       "dead": {
         "gemini-omni-flash-1.2": 1798465931,
-        "gpt-6-luna-free": 1798336547,
+        "gpt-6-luna-free": 1798521345,
         "grok-imagine-video": 1798399130,
         "kling-v4": 1798487476,
         "kling-v4-flash": 1798494621,
@@ -947,11 +948,11 @@
       "baseline_done": true,
       "canary_cursor": 0,
       "dead": {
-        "bigcode/starcoder2-15b": 1798336547,
-        "google/gemma-3-12b-it": 1798336547,
-        "google/gemma-3-4b-it": 1798336547,
+        "bigcode/starcoder2-15b": 1798521345,
+        "google/gemma-3-12b-it": 1798521345,
+        "google/gemma-3-4b-it": 1798521345,
         "nvidia/ai-synthetic-video-detector": 1798433421,
-        "nvidia/cosmos-reason2-8b": 1798336547,
+        "nvidia/cosmos-reason2-8b": 1798521345,
         "nvidia/nemotron-3-ultra-550b-a55b": 1798433421
       },
       "last_canary_at": 0,
@@ -987,6 +988,10 @@
         "stepfun-ai/step-5-preview": [
           4,
           1798260593
+        ],
+        "thinkingmachines/inkling-2-mini": [
+          1,
+          1798521345
         ],
         "thinkingmachines/inkling-2-small": [
           3,
