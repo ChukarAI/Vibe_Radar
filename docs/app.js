@@ -140,11 +140,34 @@
        suspect models on live-verified providers, 61 vs 46 live;
        "tier a" hit tier-B models whose notes contain the word
        "a", 112 vs 108). Haystacks emit the joined form beside
-       the spaced words, so single-word searches still work. */
-    ["same model also on", "identity verified", "identity suspect",
-     "role vision", "role code", "limit source",
-     "tier a", "tier b", "tier c"].forEach(function (phrase) {
-      q = q.split(phrase).join(phrase.replace(/ /g, ""));
+       the spaced words, so single-word searches still work.
+       Negated phrases (live audit 2026-12-29, 186 models) were
+       worse than unsearchable, they inverted: "no card" matched
+       45 models of which 44 state card required or say nothing
+       (1 of the 89 stated no-card), "no deposit" 44 vs 0 of 89,
+       "no tools" 52 vs 0 of 29, "no vision" 46 vs 0 of 64 --
+       the loose "no" substring plus the positive keyword, which
+       only the true side emits. "card required" matched 45 vs
+       6 stated, "free tier" all 186 vs 132, "free credits" 80
+       vs 54. Negated phrases collapse to a digit-broken token
+       (noc4rd, not00ls, ...) so the joined form never contains
+       the positive word: a plain "tools" search stays true-only
+       instead of substring-matching the no-tools token. */
+    [["same model also on", "samemodelalsoon"],
+     ["identity verified", "identityverified"],
+     ["identity suspect", "identitysuspect"],
+     ["role vision", "rolevision"], ["role code", "rolecode"],
+     ["limit source", "limitsource"],
+     ["tier a", "tiera"], ["tier b", "tierb"], ["tier c", "tierc"],
+     ["no card", "noc4rd"], ["no deposit", "nod3posit"],
+     ["no tools", "not00ls"], ["no vision", "nov1sion"],
+     ["no kyc", "nokyc"], ["no phone", "nophone"],
+     ["card required", "cardrequired"],
+     ["deposit required", "depositrequired"],
+     ["free tier", "freetier"], ["free credits", "freecredits"],
+     ["non commercial", "noncommercial"],
+     ["commercial ok", "commercialok"]].forEach(function (pair) {
+      q = q.split(pair[0]).join(pair[1]);
     });
     var h = normSearch(hay);
     var words = null;
@@ -253,8 +276,9 @@
      (CREDITS / QUOTA badge, raw enum credits_only). Haystacks now
      carry those badge words for stated values only, mirroring the
      badge conditions exactly; unstated or invalid adds nothing.
-     Negated badges (NO CARD / NO TOOLS) stay unkeyworded: the
-     substring matcher cannot express negation. */
+     Negated badges (NO CARD / NO TOOLS) were left unkeyworded
+     then; the 2026-12-29 negated-phrase audit below keyworded
+     them as collapsed tokens instead. */
   /* Fact-line search (live audit 2026-12-29, 34 providers / 186
      models): the fact lines rendered under a model row were not in
      the haystack, so the words a reader can see could not be
@@ -317,7 +341,9 @@
         && Math.floor(model.chain_position) === model.chain_position
         ? "daily chain fallback" : "",
       billing.offer_type === "free_credits"
-        || billing.offer_type === "free_tier" ? billing.offer_type : "",
+        ? "free_credits freecredits"
+        : billing.offer_type === "free_tier"
+          ? "free_tier freetier" : "",
       (model.tier === "strong" || model.tier === "standard"
         || model.tier === "weak")
         && typeof model.quality_score === "number"
@@ -356,10 +382,18 @@
         && model.success_rate >= 0 && model.success_rate <= 1
         && typeof model.probe_total === "number"
         && model.probe_total > 0 ? "success rate" : "",
-      billing.requires_card === true ? "card required" : "",
+      /* Stated-false badges search by their collapsed token only
+         (see queryMatches): the spaced words would make a plain
+         "tools"/"vision" search return the no-tools/no-vision
+         models, and unstated states neither side. */
+      billing.requires_card === true ? "card required cardrequired"
+        : billing.requires_card === false ? "noc4rd" : "",
+      billing.requires_deposit === false ? "nod3posit" : "",
       billing.requires_deposit === true
         || typeof billing.deposit_amount_usd === "number"
-        ? "deposit required" : "",
+        ? "deposit required depositrequired" : "",
+      model.supports_tools === false ? "not00ls" : "",
+      model.supports_vision === false ? "nov1sion" : "",
       factText].join(" ");
   }
 
@@ -481,9 +515,10 @@
        provider states nothing, so absence could not be read.
        Stated false now badges as itself; unstated or non-boolean
        still renders nothing, never a guessed claim. Search
-       keywords stay true-only: the substring matcher cannot
-       express negation, and a "no tools" keyword would make a
-       plain "tools" search return the no-tools models. */
+       keywords mirror both sides since the 2026-12-29 negated-
+       phrase audit: the false side emits only a digit-broken
+       collapsed token, so a plain "tools" search stays true-only
+       while "no tools" finds exactly the stated-false models. */
     if (deal.supports_tools === true) out.push("TOOLS");
     if (deal.supports_tools === false) out.push("NO TOOLS");
     if (deal.supports_vision === true) out.push("VISION");
@@ -1512,13 +1547,30 @@
     els.infra.textContent = "";
     var infraShown = 0;
     infra.forEach(function (e) {
-      var hay = [e.name, e.id, e.category, e.verification,
+      var hay = infraKeywords(e);
+      if (!infraMatchesQuick(e)) return;
+      if (!queryMatches(hay)) return;
+      els.infra.appendChild(infraCard(e));
+      infraShown++;
+    });
+    els.infraSection.hidden = infraShown === 0;
+    return keylessShown + infraShown;
+  }
+
+  /* Infra haystack, stated values only. Negated badges carry the
+     collapsed token queryMatches maps the phrase to (2026-12-29
+     audit) beside the spaced words, so plain "kyc"/"phone" --
+     which have no stated-true side in the infra catalog -- still
+     find the NO KYC / NO PHONE entries. */
+  function infraKeywords(e) {
+    return [e.name, e.id, e.category, e.verification,
         e.viable === true ? "viable" : "conditional",
-        e.card === false ? "no card" : "",
-        e.kyc === false ? "no kyc" : "",
-        e.phone === false ? "no phone" : "",
-        e.commercial === true ? "commercial ok"
-          : e.commercial === false ? "non commercial" : "",
+        e.card === false ? "no card noc4rd" : "",
+        e.kyc === false ? "no kyc nokyc" : "",
+        e.phone === false ? "no phone nophone" : "",
+        e.commercial === true ? "commercial ok commercialok"
+          : e.commercial === false
+            ? "non commercial noncommercial" : "",
         e.sanctions_clause === true
           ? "country eligibility clause" : "",
         e.wake_mechanism, e.quota_kind, e.monthly_limit,
@@ -1534,13 +1586,6 @@
         typeof e.storage_gb === "number"
           ? e.storage_gb + " gb storage" : "",
         e.notes].join(" ");
-      if (!infraMatchesQuick(e)) return;
-      if (!queryMatches(hay)) return;
-      els.infra.appendChild(infraCard(e));
-      infraShown++;
-    });
-    els.infraSection.hidden = infraShown === 0;
-    return keylessShown + infraShown;
   }
 
   function infraCard(entry) {
