@@ -788,7 +788,14 @@
      found the model under one provider had no way to see the other
      free routes to it, which is the fallback that matters when one
      quota runs out. The other provider names render as a fact line;
-     a model on one provider only renders nothing. */
+     a model on one provider only renders nothing.
+     Live audit 2026-12-29: the bare names presented gated routes as
+     equal fallbacks -- 72 models carry the line, 52 of them name a
+     non-truly_free route, 18 name only gated catalog_listed routes,
+     and AiHubMix (card_or_deposit, catalog_listed, never probed)
+     headed all 8 OpenRouter deal cards. Each name now carries its
+     stated access/probe qualifier unless it is a truly_free
+     live-probed route, and those proven free routes sort first. */
   function canonicalProviders(catalog) {
     var map = {};
     var providers = catalog && Array.isArray(catalog.providers_catalog)
@@ -803,7 +810,9 @@
         var seen = list.some(function (x) { return x.id === p.provider_id; });
         if (!seen) {
           list.push({ id: p.provider_id,
-            name: (typeof p.name === "string" && p.name) || p.provider_id });
+            name: (typeof p.name === "string" && p.name) || p.provider_id,
+            access_section: p.access_section,
+            verification_status: p.verification_status });
         }
       });
     });
@@ -814,10 +823,33 @@
     if (!map || typeof canonicalId !== "string") return [];
     var list = map[canonicalId];
     if (!Array.isArray(list)) return [];
+    function rank(x) {
+      if (x.access_section === "truly_free"
+          && x.verification_status === "live_probed") return 0;
+      if (x.access_section === "truly_free") return 1;
+      if (x.access_section === "credits_only") return 2;
+      if (x.access_section === "card_or_deposit") return 3;
+      return 4;
+    }
     return list.filter(function (x) {
       return x && x.id !== ownProviderId
         && typeof x.name === "string" && x.name.trim();
-    }).map(function (x) { return x.name.trim(); });
+    }).slice().sort(function (a, b) { return rank(a) - rank(b); })
+      .map(function (x) {
+        var parts = [];
+        if (x.access_section === "card_or_deposit") {
+          parts.push("card/deposit");
+        } else if (x.access_section === "credits_only") {
+          parts.push("credits/quota");
+        }
+        if (x.verification_status === "catalog_listed") {
+          parts.push("catalog-listed, not live-probed");
+        } else if (x.verification_status === "stale") {
+          parts.push("stale");
+        }
+        var name = x.name.trim();
+        return parts.length ? name + " (" + parts.join(", ") + ")" : name;
+      });
   }
 
   function alsoOnLines(obj) {
