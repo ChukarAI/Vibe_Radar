@@ -16,6 +16,7 @@
     "apmix:hy4.1-flash": 1798145188,
     "google:gemma-4-26b-a4b-it": 1798553661,
     "google:gemma-4-31b-it": 1798206499,
+    "nvidia:nemotron-3-ultra-550b-a55b": 1798574173,
     "particle-ai:particle-1": 1798206499,
     "prime-intellect:intellect-4": 1798347606
   },
@@ -289,6 +290,12 @@
     "hn:51105481": 1798562856,
     "hn:51105807": 1798562855,
     "hn:51106096": 1798562855,
+    "hn:51106691": 1798574046,
+    "hn:51107192": 1798574043,
+    "hn:51107279": 1798574046,
+    "hn:51107295": 1798574043,
+    "hn:51107476": 1798574043,
+    "hn:51108269": 1798574043,
     "rss:cloudflare:https://blog.cloudflare.com/1111-withdrawal-from-belgium/": 1797646388,
     "rss:cloudflare:https://blog.cloudflare.com/ai-discovery/": 1797649568,
     "rss:cloudflare:https://blog.cloudflare.com/autonomous-waf/": 1797979961,
@@ -509,6 +516,7 @@
     "tg:apmix_ai:140": 1798454180,
     "tg:apmix_ai:141": 1798487473,
     "tg:apmix_ai:142": 1798542039,
+    "tg:apmix_ai:143": 1798574043,
     "tg:bynara_ai:214": 1797656102,
     "tg:bynara_ai:215": 1797656104,
     "tg:bynara_ai:216": 1797656102,
@@ -611,7 +619,8 @@
     "tg:kenari_updates:194": 1798369163,
     "tg:kenari_updates:195": 1798369163,
     "tg:kenari_updates:196": 1798476715,
-    "tg:kenari_updates:197": 1798509052
+    "tg:kenari_updates:197": 1798509052,
+    "tg:kenari_updates:198": 1798574043
   },
   "providers_state": {
     "aihubmix": {
@@ -680,9 +689,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1798562857,
+      "last_promo_at": 1798574047,
       "pending": [],
-      "promo_cursor": 45,
+      "promo_cursor": 49,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -696,7 +705,12 @@
       "pending": [],
       "promo_cursor": 0,
       "snapshot_taken": true,
-      "strikes": {}
+      "strikes": {
+        "stealth/glyph-cluster:free": [
+          1,
+          1798574047
+        ]
+      }
     },
     "byteplus": {
       "auth_holds": {},
@@ -712,18 +726,18 @@
     },
     "cerebras": {
       "auth_holds": {
-        "gpt-oss-120b": 2
+        "inkling-2-small": 1
       },
       "baseline_done": true,
       "canary_cursor": 0,
       "dead": {
-        "inkling-2-small": 1798399130,
+        "gpt-oss-120b": 1798574047,
         "qwen-3.8-27b": 1798433421
       },
       "last_canary_at": 0,
       "last_promo_at": 0,
       "pending": [
-        "gpt-oss-120b"
+        "inkling-2-small"
       ],
       "promo_cursor": 0,
       "snapshot_taken": true,
@@ -755,18 +769,18 @@
     },
     "dahl": {
       "auth_holds": {
-        "MiniMaxAI/MiniMax-M2.7": 2
+        "deepseek-ai/DeepSeek-V4-Flash-0731": 1
       },
       "baseline_done": true,
       "canary_cursor": 0,
       "dead": {
-        "deepseek-ai/DeepSeek-V4-Flash-0731": 1798399130,
+        "MiniMaxAI/MiniMax-M2.7": 1798574047,
         "zai-org/GLM-5.3-Flash": 1798433421
       },
       "last_canary_at": 0,
       "last_promo_at": 0,
       "pending": [
-        "MiniMaxAI/MiniMax-M2.7"
+        "deepseek-ai/DeepSeek-V4-Flash-0731"
       ],
       "promo_cursor": 0,
       "snapshot_taken": true,
@@ -860,10 +874,6 @@
           3,
           1797764697
         ],
-        "particle-ai/particle-1:free": [
-          3,
-          1797964206
-        ],
         "prime-intellect/intellect-4:free": [
           4,
           1798542042
@@ -897,7 +907,7 @@
       "dead": {
         "gemini-omni-flash-1.2": 1798465931,
         "gpt-6-luna-free": 1798521345,
-        "grok-imagine-video": 1798399130,
+        "grok-imagine-video": 1798574047,
         "kling-v4": 1798487476,
         "kling-v4-flash": 1798494621,
         "minimax-h3": 1798476718,
@@ -1100,12 +1110,12 @@
       "strikes": {}
     },
     "tokenharbor": {
-      "auth_holds": {
-        "mimo-v2.6-flash:free": 2
-      },
+      "auth_holds": {},
       "baseline_done": true,
       "canary_cursor": 0,
-      "dead": {},
+      "dead": {
+        "mimo-v2.6-flash:free": 1798574047
+      },
       "last_canary_at": 0,
       "last_promo_at": 0,
       "pending": [],
@@ -1163,6 +1173,10 @@
         "glm-4.6v-flash": [
           4,
           1798542042
+        ],
+        "glm-4.7-flash": [
+          1,
+          1798574047
         ]
       }
     }
