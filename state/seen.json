@@ -273,6 +273,7 @@
     "hn:51095093": 1798498515,
     "hn:51095488": 1798498515,
     "hn:51095813": 1798498515,
+    "hn:51096438": 1798509052,
     "rss:cloudflare:https://blog.cloudflare.com/1111-withdrawal-from-belgium/": 1797646388,
     "rss:cloudflare:https://blog.cloudflare.com/ai-discovery/": 1797649568,
     "rss:cloudflare:https://blog.cloudflare.com/autonomous-waf/": 1797979961,
@@ -593,7 +594,8 @@
     "tg:kenari_updates:193": 1798369163,
     "tg:kenari_updates:194": 1798369163,
     "tg:kenari_updates:195": 1798369163,
-    "tg:kenari_updates:196": 1798476715
+    "tg:kenari_updates:196": 1798476715,
+    "tg:kenari_updates:197": 1798509052
   },
   "providers_state": {
     "aihubmix": {
@@ -662,9 +664,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1798498517,
+      "last_promo_at": 1798509056,
       "pending": [],
-      "promo_cursor": 17,
+      "promo_cursor": 21,
       "snapshot_taken": false,
       "strikes": {}
     },
