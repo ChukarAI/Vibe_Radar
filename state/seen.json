@@ -282,6 +282,13 @@
     "hn:51102621": 1798552101,
     "hn:51102737": 1798552099,
     "hn:51103057": 1798552101,
+    "hn:51104269": 1798562855,
+    "hn:51104753": 1798562856,
+    "hn:51105359": 1798562855,
+    "hn:51105467": 1798562855,
+    "hn:51105481": 1798562856,
+    "hn:51105807": 1798562855,
+    "hn:51106096": 1798562855,
     "rss:cloudflare:https://blog.cloudflare.com/1111-withdrawal-from-belgium/": 1797646388,
     "rss:cloudflare:https://blog.cloudflare.com/ai-discovery/": 1797649568,
     "rss:cloudflare:https://blog.cloudflare.com/autonomous-waf/": 1797979961,
@@ -673,9 +680,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1798553547,
+      "last_promo_at": 1798562857,
       "pending": [],
-      "promo_cursor": 41,
+      "promo_cursor": 45,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -705,7 +712,7 @@
     },
     "cerebras": {
       "auth_holds": {
-        "gpt-oss-120b": 1
+        "gpt-oss-120b": 2
       },
       "baseline_done": true,
       "canary_cursor": 0,
@@ -748,7 +755,7 @@
     },
     "dahl": {
       "auth_holds": {
-        "MiniMaxAI/MiniMax-M2.7": 1
+        "MiniMaxAI/MiniMax-M2.7": 2
       },
       "baseline_done": true,
       "canary_cursor": 0,
@@ -1094,7 +1101,7 @@
     },
     "tokenharbor": {
       "auth_holds": {
-        "mimo-v2.6-flash:free": 1
+        "mimo-v2.6-flash:free": 2
       },
       "baseline_done": true,
       "canary_cursor": 0,
@@ -1160,10 +1167,6 @@
       }
     }
   },
-  "strike_at": {
-    "prime-intellect/intellect-4:free": 1798552101
-  },
-  "strikes": {
-    "prime-intellect/intellect-4:free": 2
-  }
+  "strike_at": {},
+  "strikes": {}
 }

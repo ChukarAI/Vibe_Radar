@@ -1,5 +1,5 @@
 {
-  "updated_at": 1798553660,
+  "updated_at": 1798562905,
   "deals": [
     {
       "key": "google:gemma-4-26b-a4b-it",
@@ -65,9 +65,9 @@
       "summary": "Prime Intellect: INTELLECT-4 (free) is now free on OpenRouter (1,048,576 ctx, tools: yes).",
       "social_post": "FREE on OpenRouter: prime-intellect/intellect-4:free - 1,048,576 context, tool calling supported. https://openrouter.ai/prime-intellect/intellect-4:free",
       "source": "openrouter",
-      "status": "active",
+      "status": "expired",
       "added_at": 1798347605,
-      "expired_at": null,
+      "expired_at": 1798562856,
       "billing": {
         "offer_type": "free_tier",
         "requires_card": false,
@@ -95,7 +95,8 @@
         "limit_note": null
       },
       "valid_until": null,
-      "supports_vision": false
+      "supports_vision": false,
+      "reason": "repeated_failures"
     },
     {
       "key": "google:gemma-4-31b-it",
