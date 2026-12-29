@@ -279,6 +279,9 @@
     "hn:51099805": 1798542040,
     "hn:51100721": 1798542039,
     "hn:51101819": 1798542040,
+    "hn:51102621": 1798552101,
+    "hn:51102737": 1798552099,
+    "hn:51103057": 1798552101,
     "rss:cloudflare:https://blog.cloudflare.com/1111-withdrawal-from-belgium/": 1797646388,
     "rss:cloudflare:https://blog.cloudflare.com/ai-discovery/": 1797649568,
     "rss:cloudflare:https://blog.cloudflare.com/autonomous-waf/": 1797979961,
@@ -670,9 +673,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1798542042,
+      "last_promo_at": 1798552102,
       "pending": [],
-      "promo_cursor": 33,
+      "promo_cursor": 37,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -836,9 +839,7 @@
       "dead": {},
       "last_canary_at": 0,
       "last_promo_at": 0,
-      "pending": [
-        "prime-intellect/intellect-4:free"
-      ],
+      "pending": [],
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {
@@ -964,9 +965,7 @@
       },
       "last_canary_at": 0,
       "last_promo_at": 0,
-      "pending": [
-        "nvidia/ising-calibration-1.5-31b"
-      ],
+      "pending": [],
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {
@@ -1142,9 +1141,7 @@
       "dead": {},
       "last_canary_at": 0,
       "last_promo_at": 0,
-      "pending": [
-        "glm-4.6v-flash"
-      ],
+      "pending": [],
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {
@@ -1156,9 +1153,9 @@
     }
   },
   "strike_at": {
-    "prime-intellect/intellect-4:free": 1798542041
+    "prime-intellect/intellect-4:free": 1798552101
   },
   "strikes": {
-    "prime-intellect/intellect-4:free": 1
+    "prime-intellect/intellect-4:free": 2
   }
 }
