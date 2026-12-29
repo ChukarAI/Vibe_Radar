@@ -297,6 +297,9 @@
     "hn:51107476": 1798574043,
     "hn:51108269": 1798574043,
     "hn:51109643": 1798580384,
+    "hn:51110617": 1798584900,
+    "hn:51110779": 1798584900,
+    "hn:51111307": 1798584901,
     "rss:cloudflare:https://blog.cloudflare.com/1111-withdrawal-from-belgium/": 1797646388,
     "rss:cloudflare:https://blog.cloudflare.com/ai-discovery/": 1797649568,
     "rss:cloudflare:https://blog.cloudflare.com/autonomous-waf/": 1797979961,
@@ -690,9 +693,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1798580387,
+      "last_promo_at": 1798584906,
       "pending": [],
-      "promo_cursor": 53,
+      "promo_cursor": 57,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -721,20 +724,17 @@
       "strikes": {}
     },
     "cerebras": {
-      "auth_holds": {
-        "inkling-2-small": 2
-      },
+      "auth_holds": {},
       "baseline_done": true,
       "canary_cursor": 0,
       "dead": {
         "gpt-oss-120b": 1798574047,
+        "inkling-2-small": 1798584906,
         "qwen-3.8-27b": 1798433421
       },
       "last_canary_at": 0,
       "last_promo_at": 0,
-      "pending": [
-        "inkling-2-small"
-      ],
+      "pending": [],
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {}
@@ -764,20 +764,17 @@
       "strikes": {}
     },
     "dahl": {
-      "auth_holds": {
-        "deepseek-ai/DeepSeek-V4-Flash-0731": 2
-      },
+      "auth_holds": {},
       "baseline_done": true,
       "canary_cursor": 0,
       "dead": {
         "MiniMaxAI/MiniMax-M2.7": 1798574047,
+        "deepseek-ai/DeepSeek-V4-Flash-0731": 1798584906,
         "zai-org/GLM-5.3-Flash": 1798433421
       },
       "last_canary_at": 0,
       "last_promo_at": 0,
-      "pending": [
-        "deepseek-ai/DeepSeek-V4-Flash-0731"
-      ],
+      "pending": [],
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {}
@@ -908,7 +905,7 @@
         "kling-v4-flash": 1798494621,
         "minimax-h3": 1798476718,
         "minimax-h3-hyper": 1798455141,
-        "veo-3.1": 1798411709
+        "veo-3.1": 1798584906
       },
       "last_canary_at": 0,
       "last_promo_at": 0,

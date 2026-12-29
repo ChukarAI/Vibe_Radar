@@ -1,5 +1,5 @@
 {
-  "updated_at": 1798580470,
+  "updated_at": 1798584982,
   "deals": [
     {
       "key": "nvidia:nemotron-3-ultra-550b-a55b",
@@ -407,7 +407,7 @@
       "routable": false,
       "openrouter_id": "",
       "context_length": 1024000,
-      "supports_tools": false,
+      "supports_tools": true,
       "claim_url": "https://apmix.ai/pricing",
       "direct_url": "https://apmix.ai/pricing",
       "has_affiliate": false,
