@@ -115,11 +115,44 @@
       .toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
   }
 
+  /* Trust-tier search (live audit 2026-12-29, 34 providers / 186
+     models): "tier a", "tier b" and "tier c" each matched 186 of
+     186 models -- the substring matcher read the single letter as
+     "appears anywhere", and every haystack contains a, b and c
+     somewhere, while the stated split is 108 tier-A models, 78
+     tier-B, 0 tier-C (its one provider publishes no model). A
+     single alphabetic token now matches as a whole word only; a
+     single digit keeps substring matching so a spaced version
+     query ("llama 3" against llama3 ids) still works. The same
+     audit found the badge label words themselves unsearchable --
+     "wire" 0 of 186 wire-stated models, "role vision" 0 of 12,
+     "role code" 0 of 4, "identity verified" 0 of 46 (deep 0 of
+     19), "limit source" 0, "same model also on" 0 of 72 -- so
+     the label words join the haystacks below, stated values only.
+     also_on is stamped onto provider/keyless models at load
+     (like chain_position) so the provider section searches the
+     same names its rows render, not only deal cards. */
   function queryMatches(hay) {
     var q = normSearch(state.query);
     if (!q) return true;
+    /* Label phrases collapse to one token on both sides: AND of
+       loose tokens cross-matches fields ("identity verified" hit
+       suspect models on live-verified providers, 61 vs 46 live;
+       "tier a" hit tier-B models whose notes contain the word
+       "a", 112 vs 108). Haystacks emit the joined form beside
+       the spaced words, so single-word searches still work. */
+    ["same model also on", "identity verified", "identity suspect",
+     "role vision", "role code", "limit source",
+     "tier a", "tier b", "tier c"].forEach(function (phrase) {
+      q = q.split(phrase).join(phrase.replace(/ /g, ""));
+    });
     var h = normSearch(hay);
+    var words = null;
     return q.split(" ").every(function (token) {
+      if (token.length === 1 && token >= "a" && token <= "z") {
+        if (!words) words = h.split(" ");
+        return words.indexOf(token) !== -1;
+      }
       return h.indexOf(token) !== -1;
     });
   }
@@ -304,7 +337,16 @@
       model.upstream_listed === false ? "not listed upstream" : "",
       typeof limits.grant_tokens_total === "number"
         ? "grant one time" : "",
-      source ? "limits " + source : "",
+      source ? "limit limits source limitsource " + source : "",
+      model.identity === "verified"
+        ? "identity verified identityverified"
+        : model.identity === "suspect"
+          ? "identity suspect identitysuspect" : "",
+      model.role_hint === "code" || model.role_hint === "vision"
+        ? "role " + model.role_hint + " role" + model.role_hint : "",
+      Array.isArray(model.also_on) && model.also_on.some(
+        function (x) { return typeof x === "string" && x.trim(); })
+        ? "same model also on samemodelalsoon" : "",
       basis ? "limit basis " + (basis === "both"
         ? "both requests tokens" : basis) : "",
       limitUnits,
@@ -348,10 +390,12 @@
       provider.provider_id || "",
       provider.access_section || "",
       provider.wire_format || "",
-      wireLabel(provider.wire_format) || "",
+      wireLabel(provider.wire_format)
+        ? "wire " + wireLabel(provider.wire_format) : "",
       provider.trust_tier === "A" || provider.trust_tier === "B"
         || provider.trust_tier === "C"
-        ? "tier " + provider.trust_tier : "",
+        ? "trust tier " + provider.trust_tier
+          + " tier" + provider.trust_tier.toLowerCase() : "",
       provider.verification_status || "",
       /* Mirror the providerCard badge condition exactly: only a
          live_probed provider whose last outcome is ok (or unstated
@@ -1749,6 +1793,8 @@
             if (m && typeof m === "object") {
               m.chain_position = chainPos[p.provider_id + "|" + m.id]
                 || null;
+              m.also_on = alsoOnNames(state.canonicalProviders,
+                m.canonical_id, p.provider_id);
             }
           });
       });
@@ -1759,6 +1805,8 @@
             if (m && typeof m === "object") {
               m.chain_position = chainPos[ep.provider_id + "|" + m.id]
                 || null;
+              m.also_on = alsoOnNames(state.canonicalProviders,
+                m.canonical_id, ep.provider_id);
             }
           });
       });
