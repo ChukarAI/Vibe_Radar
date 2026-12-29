@@ -14,7 +14,7 @@
   "entities": {
     "apmix:hy4-flash": 1798145188,
     "apmix:hy4.1-flash": 1798145188,
-    "google:gemma-4-26b-a4b-it": 1798374045,
+    "google:gemma-4-26b-a4b-it": 1798553661,
     "google:gemma-4-31b-it": 1798206499,
     "particle-ai:particle-1": 1798206499,
     "prime-intellect:intellect-4": 1798347606
@@ -673,9 +673,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1798552102,
+      "last_promo_at": 1798553547,
       "pending": [],
-      "promo_cursor": 37,
+      "promo_cursor": 41,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -704,17 +704,20 @@
       "strikes": {}
     },
     "cerebras": {
-      "auth_holds": {},
+      "auth_holds": {
+        "gpt-oss-120b": 1
+      },
       "baseline_done": true,
       "canary_cursor": 0,
       "dead": {
-        "gpt-oss-120b": 1798379539,
         "inkling-2-small": 1798399130,
         "qwen-3.8-27b": 1798433421
       },
       "last_canary_at": 0,
       "last_promo_at": 0,
-      "pending": [],
+      "pending": [
+        "gpt-oss-120b"
+      ],
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {}
@@ -736,7 +739,7 @@
       "baseline_done": false,
       "canary_cursor": 0,
       "dead": {},
-      "last_canary_at": 1798465931,
+      "last_canary_at": 1798553547,
       "last_promo_at": 0,
       "pending": [],
       "promo_cursor": 0,
@@ -744,17 +747,20 @@
       "strikes": {}
     },
     "dahl": {
-      "auth_holds": {},
+      "auth_holds": {
+        "MiniMaxAI/MiniMax-M2.7": 1
+      },
       "baseline_done": true,
       "canary_cursor": 0,
       "dead": {
-        "MiniMaxAI/MiniMax-M2.7": 1798379539,
         "deepseek-ai/DeepSeek-V4-Flash-0731": 1798399130,
         "zai-org/GLM-5.3-Flash": 1798433421
       },
       "last_canary_at": 0,
       "last_promo_at": 0,
-      "pending": [],
+      "pending": [
+        "MiniMaxAI/MiniMax-M2.7"
+      ],
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {}
@@ -786,9 +792,9 @@
     "gemini": {
       "auth_holds": {},
       "baseline_done": false,
-      "canary_cursor": 4,
+      "canary_cursor": 5,
       "dead": {},
-      "last_canary_at": 1798465931,
+      "last_canary_at": 1798553547,
       "last_promo_at": 0,
       "pending": [],
       "promo_cursor": 0,
@@ -1087,7 +1093,9 @@
       "strikes": {}
     },
     "tokenharbor": {
-      "auth_holds": {},
+      "auth_holds": {
+        "mimo-v2.6-flash:free": 1
+      },
       "baseline_done": true,
       "canary_cursor": 0,
       "dead": {},
