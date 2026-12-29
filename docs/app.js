@@ -166,7 +166,24 @@
      ["deposit required", "depositrequired"],
      ["free tier", "freetier"], ["free credits", "freecredits"],
      ["non commercial", "noncommercial"],
-     ["commercial ok", "commercialok"]].forEach(function (pair) {
+     ["commercial ok", "commercialok"],
+     /* Negation round 2 (live audit 2026-12-30, 187 models /
+        19 infra): plain "checked" matched all 125 identity-
+        unknown models (substring of the UNCHECKED badge token,
+        0 of them identity-checked) and plain "verified" matched
+        all 19 infra entries, every one RESEARCHED · UNVERIFIED.
+        The negated badge words collapse to digit-broken tokens
+        like the no-* phrases, so the badge word itself still
+        finds exactly its side and the positive word does not
+        substring-match it. "delisted" matched 0 of the 4
+        NOT LISTED UPSTREAM models and "not listed" 6 (2 extra
+        from notes), so that badge phrase collapses too; the
+        infra section title "free infra" matched 0 of 19. */
+     ["unchecked", "unch3cked"], ["unverified", "unv3rified"],
+     ["not listed upstream", "notlistedupstream"],
+     ["not listed", "notlisted"],
+     ["free infra", "freeinfra"], ["wakes by", "wakesby"]
+    ].forEach(function (pair) {
       q = q.split(pair[0]).join(pair[1]);
     });
     var h = normSearch(hay);
@@ -325,7 +342,7 @@
       }).join(" ");
     return [model.id, model.canonical_id, model.role_hint, model.tier,
       model.identity,
-      model.identity === "unknown" ? "unchecked" : "",
+      model.identity === "unknown" ? "unch3cked" : "",
       typeof model.context_length === "number"
         && model.context_length > 0
         ? "ctx context " + (fmtCtx(model.context_length) || "") : "",
@@ -360,7 +377,8 @@
       (typeof model.probe_total === "number" && model.probe_total > 0)
         || model.last_probe_outcome
         ? "probe " + (model.last_probe_outcome || "") : "",
-      model.upstream_listed === false ? "not listed upstream" : "",
+      model.upstream_listed === false
+        ? "delisted notlistedupstream notlisted" : "",
       typeof limits.grant_tokens_total === "number"
         ? "grant one time" : "",
       source ? "limit limits source limitsource " + source : "",
@@ -1563,7 +1581,14 @@
      which have no stated-true side in the infra catalog -- still
      find the NO KYC / NO PHONE entries. */
   function infraKeywords(e) {
-    return [e.name, e.id, e.category, e.verification,
+    return [e.name, e.id, e.category,
+        /* Digit-broken like the badge token (2026-12-30 audit):
+           raw "researched_unverified" made plain "verified"
+           match all 19 unverified entries. A future verified
+           value keeps the plain word and stays findable. */
+        typeof e.verification === "string"
+          ? e.verification.replace(/unverified/gi, "unv3rified") : "",
+        "free infra freeinfra",
         e.viable === true ? "viable" : "conditional",
         e.card === false ? "no card noc4rd" : "",
         e.kyc === false ? "no kyc nokyc" : "",
@@ -1572,8 +1597,23 @@
           : e.commercial === false
             ? "non commercial noncommercial" : "",
         e.sanctions_clause === true
-          ? "country eligibility clause" : "",
+          ? "country eligibility clause check your own country" : "",
         e.wake_mechanism, e.quota_kind, e.monthly_limit,
+        /* Rendered runtime lines are searchable text (2026-12-30
+           audit): "wakes by" matched 0 of the 9 cards rendering
+           it, "recurring allowance" 0 of 17, "max session" 1 of
+           2, and the CHECKED date line 1 of 19 ("checked" via a
+           notes word) with the date itself 0 of 19. Mirror the
+           infraCard conditions exactly; unstated adds nothing. */
+        typeof e.wake_mechanism === "string" && e.wake_mechanism
+          ? "wakesby " + e.wake_mechanism.replace(/_/g, " ") : "",
+        e.quota_kind === "one_time" ? "one-time credit not monthly"
+          : e.quota_kind === "recurring" ? "recurring allowance" : "",
+        typeof e.max_session_minutes === "number"
+          && e.max_session_minutes > 0
+          ? "max session " + e.max_session_minutes + " min" : "",
+        typeof e.checked_at === "string" && e.checked_at
+          ? "checked " + e.checked_at : "",
         /* Rendered fact text is searchable text (2026-12-29 audit):
            sleep/wake lines and the spec line rendered on 15/2/11
            of 19 infra cards but were absent from the haystack. */
