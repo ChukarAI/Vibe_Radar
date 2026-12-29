@@ -1981,10 +1981,13 @@ def audit_catalog(out: dict) -> list[str]:
             problems.append(
                 f"infra {iid}: bad sanctions_clause "
                 f"{entry.get('sanctions_clause')!r}")
-        if entry.get("viable") is True and (entry.get("card") is True
-                                            or entry.get("kyc") is True):
+        # Viable means genuinely usable with no card and no KYC, so
+        # both must be stated False; unknown (None) is conditional,
+        # never viable (CodeSandbox shipped viable with card unstated).
+        if entry.get("viable") is True and (entry.get("card") is not False
+                                            or entry.get("kyc") is not False):
             problems.append(
-                f"infra {iid}: viable but card/kyc required")
+                f"infra {iid}: viable but card/kyc not stated false")
         if not entry.get("checked_at") or not entry.get("verification"):
             problems.append(f"infra {iid}: missing checked_at/verification")
     return problems

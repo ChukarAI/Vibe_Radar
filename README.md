@@ -170,7 +170,10 @@ Top level: `generated_at`, `updated_at`, `provider_models[]`,
   aged out; all `null` for never-probed catalog-only offers, whose
   freshness is `last_discovery_at`), `models[]`.
 - **`infra_catalog[]`** — researched free server/container options:
-  `id`, `name`, `rank`, `viable`, `vcpu`, `ram_mb`, `storage_gb`, `sleep`,
+  `id`, `name`, `rank`, `viable` (`true` = researched usable with no
+  card and no KYC, so `card` and `kyc` are both stated `false`;
+  `null` = conditional, e.g. an unstated card rule), `vcpu`, `ram_mb`,
+  `storage_gb`, `sleep`,
   `wake`, `monthly_limit`, `card`, `kyc`, `phone`, `commercial`, `claim_url`,
   `checked_at`, `verification` (currently `researched_unverified` — no
   real-deploy probe has run yet), plus the runtime shape an on/off

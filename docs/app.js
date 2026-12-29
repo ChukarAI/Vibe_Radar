@@ -1553,7 +1553,7 @@
     /* The viable verdict is the point of the catalog: viable=true is
        researched usable with no card/KYC, viable=null is conditional
        (unconfirmed card rule, eligibility clause, cannot run
-       services...). Rendering both identically hid that 6 of 19
+       services...). Rendering both identically hid that 7 of 19
        entries are conditional, Altare at rank 2 included. */
     badges.appendChild(el("span", "badge " + (entry.viable === true ? "status-live" : "identity-suspect"),
       entry.viable === true ? "VIABLE" : "CONDITIONAL"));

@@ -20,8 +20,10 @@ class InfraCatalog(unittest.TestCase):
             self.assertEqual(e["checked_at"], "2026-12-18")
             self.assertIn(e["viable"], (True, None))
             if e["viable"] is True:
-                self.assertIsNot(e["card"], True, e["id"])
-                self.assertIsNot(e["kyc"], True, e["id"])
+                # Viable = usable with no card and no KYC: both must
+                # be stated False, unknown is conditional.
+                self.assertIs(e["card"], False, e["id"])
+                self.assertIs(e["kyc"], False, e["id"])
 
     def test_known_bars_absent(self):
         ids = {e["id"] for e in infra_catalog()}
@@ -63,10 +65,17 @@ class InfraCatalog(unittest.TestCase):
         bad["infra_catalog"][0]["wake_mechanism"] = "browser_only"
         bad["infra_catalog"][1]["sanctions_clause"] = False
         bad["infra_catalog"][2]["rank"] = bad["infra_catalog"][0]["rank"]
+        # Viable with an unstated card rule is the CodeSandbox shape:
+        # unknown must publish conditional, never viable.
+        codesandbox = next(e for e in bad["infra_catalog"]
+                           if e["id"] == "codesandbox")
+        codesandbox["viable"] = True
         problems = audit_catalog(bad)
         self.assertTrue(any("wake_mechanism" in p for p in problems))
         self.assertTrue(any("sanctions_clause" in p for p in problems))
         self.assertTrue(any("rank" in p for p in problems))
+        self.assertTrue(any("viable but card/kyc not stated false" in p
+                            for p in problems))
 
 
 if __name__ == "__main__":

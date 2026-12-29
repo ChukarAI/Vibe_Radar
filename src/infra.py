@@ -74,11 +74,14 @@ INFRA_CATALOG = [
      "claim_url": "https://github.com/features/codespaces",
      "notes": "Broadly licensed internationally. Slice executor."},
     {"id": "codesandbox", "name": "CodeSandbox", "category": "slice", "rank": 8,
-     "viable": True, "vcpu": 2, "ram_mb": 1024, "storage_gb": None,
+     "viable": None, "vcpu": 2, "ram_mb": 1024, "storage_gb": None,
      "sleep": "hibernate/resume", "wake": "~0.5-2s",
      "monthly_limit": "400 credits/mo (~80 h Pico)",
      "card": None, "kyc": False, "phone": False, "commercial": None,
-     "claim_url": "https://codesandbox.io", "notes": "Card rule unstated on pricing page."},
+     "claim_url": "https://codesandbox.io",
+     "notes": "Conditional: card rule unstated on pricing page "
+              "(rechecked 2026-12-29, still unstated), so no-card use "
+              "is unconfirmed; viable requires stated no card + no KYC."},
     {"id": "leapcell", "name": "Leapcell", "category": "actor", "rank": 9,
      "viable": True, "vcpu": 3, "ram_mb": 4096, "storage_gb": None,
      "sleep": "serverless, no persistent process", "wake": None,
