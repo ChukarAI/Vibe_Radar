@@ -1,9 +1,7 @@
 {
   "baseline_announced": false,
-  "baseline_complete": false,
-  "baseline_pending": [
-    "scaledown/toolcall:free"
-  ],
+  "baseline_complete": true,
+  "baseline_pending": [],
   "baseline_snapshot_taken": true,
   "credit_offers_announced": [
     "apmix:hy4-flash-free=5000000",
@@ -31,13 +29,12 @@
       "model_health": {
         "openai-fast": {
           "http_status": 200,
-          "last_ok_at": 1798664323,
-          "last_probe_at": 1798664323,
+          "last_ok_at": 1798670789,
+          "last_probe_at": 1798670789,
           "last_probe_outcome": "ok",
-          "latency_measured_at": 1798664323,
-          "latency_ms": 266,
+          "latency_measured_at": 1798670789,
+          "latency_ms": 275,
           "latency_samples": [
-            211,
             231,
             235,
             240,
@@ -56,10 +53,11 @@
             201,
             298,
             246,
-            266
+            266,
+            275
           ],
-          "probe_ok": 87,
-          "probe_total": 87
+          "probe_ok": 88,
+          "probe_total": 88
         }
       },
       "model_metadata": {
@@ -359,6 +357,11 @@
     "hn:51122825": 1798660759,
     "hn:51123226": 1798660760,
     "hn:51124007": 1798664304,
+    "hn:51124342": 1798670787,
+    "hn:51124473": 1798670787,
+    "hn:51124486": 1798670788,
+    "hn:51124778": 1798670787,
+    "hn:51125541": 1798670787,
     "rss:cloudflare:https://blog.cloudflare.com/1111-withdrawal-from-belgium/": 1797646388,
     "rss:cloudflare:https://blog.cloudflare.com/ai-discovery/": 1797649568,
     "rss:cloudflare:https://blog.cloudflare.com/autonomous-waf/": 1797979961,
@@ -759,9 +762,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1798664323,
+      "last_promo_at": 1798670789,
       "pending": [],
-      "promo_cursor": 17,
+      "promo_cursor": 21,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -922,7 +925,9 @@
       "auth_holds": {},
       "baseline_done": true,
       "canary_cursor": 0,
-      "dead": {},
+      "dead": {
+        "nvidia/nemotron-3.5-super-vl:free": 1798670789
+      },
       "last_canary_at": 0,
       "last_promo_at": 0,
       "pending": [],
@@ -968,7 +973,7 @@
         "gpt-6-luna-free": 1798521345,
         "grok-imagine-video": 1798574047,
         "kling-v4": 1798660762,
-        "kling-v4-flash": 1798494621,
+        "kling-v4-flash": 1798670789,
         "minimax-h3": 1798664323,
         "minimax-h3-hyper": 1798628142,
         "veo-3.1": 1798584906
@@ -1231,12 +1236,14 @@
         "glm-4.6v-flash": [
           4,
           1798542042
+        ],
+        "glm-4.7-flash": [
+          1,
+          1798670789
         ]
       }
     }
   },
   "strike_at": {},
-  "strikes": {
-    "scaledown/toolcall:free": 2
-  }
+  "strikes": {}
 }
