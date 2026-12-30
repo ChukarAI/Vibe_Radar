@@ -30,13 +30,12 @@
       "model_health": {
         "openai-fast": {
           "http_status": 200,
-          "last_ok_at": 1798649476,
-          "last_probe_at": 1798649476,
+          "last_ok_at": 1798660762,
+          "last_probe_at": 1798660762,
           "last_probe_outcome": "ok",
-          "latency_measured_at": 1798649476,
-          "latency_ms": 298,
+          "latency_measured_at": 1798660762,
+          "latency_ms": 246,
           "latency_samples": [
-            265,
             185,
             211,
             231,
@@ -55,10 +54,11 @@
             222,
             202,
             201,
-            298
+            298,
+            246
           ],
-          "probe_ok": 85,
-          "probe_total": 85
+          "probe_ok": 86,
+          "probe_total": 86
         }
       },
       "model_metadata": {
@@ -351,6 +351,12 @@
     "hn:51116836": 1798628141,
     "hn:51118694": 1798638343,
     "hn:51119452": 1798649473,
+    "hn:51121084": 1798660760,
+    "hn:51121330": 1798660759,
+    "hn:51121456": 1798660759,
+    "hn:51122289": 1798660759,
+    "hn:51122825": 1798660759,
+    "hn:51123226": 1798660760,
     "rss:cloudflare:https://blog.cloudflare.com/1111-withdrawal-from-belgium/": 1797646388,
     "rss:cloudflare:https://blog.cloudflare.com/ai-discovery/": 1797649568,
     "rss:cloudflare:https://blog.cloudflare.com/autonomous-waf/": 1797979961,
@@ -573,6 +579,7 @@
     "tg:apmix_ai:142": 1798542039,
     "tg:apmix_ai:143": 1798574043,
     "tg:apmix_ai:144": 1798628140,
+    "tg:apmix_ai:145": 1798660759,
     "tg:bynara_ai:214": 1797656102,
     "tg:bynara_ai:215": 1797656104,
     "tg:bynara_ai:216": 1797656102,
@@ -750,9 +757,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1798649476,
+      "last_promo_at": 1798660762,
       "pending": [],
-      "promo_cursor": 9,
+      "promo_cursor": 13,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -958,15 +965,16 @@
         "gemini-omni-flash-1.2": 1798649476,
         "gpt-6-luna-free": 1798521345,
         "grok-imagine-video": 1798574047,
-        "kling-v4": 1798487476,
+        "kling-v4": 1798660762,
         "kling-v4-flash": 1798494621,
-        "minimax-h3": 1798476718,
         "minimax-h3-hyper": 1798628142,
         "veo-3.1": 1798584906
       },
       "last_canary_at": 0,
       "last_promo_at": 0,
-      "pending": [],
+      "pending": [
+        "minimax-h3"
+      ],
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {
@@ -983,8 +991,8 @@
           1798135414
         ],
         "minimax-h3": [
-          1,
-          1798293058
+          2,
+          1798660762
         ],
         "muse-video-2": [
           3,
@@ -1219,6 +1227,10 @@
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {
+        "glm-4.5-flash": [
+          1,
+          1798660762
+        ],
         "glm-4.6v-flash": [
           4,
           1798542042
@@ -1227,5 +1239,7 @@
     }
   },
   "strike_at": {},
-  "strikes": {}
+  "strikes": {
+    "scaledown/toolcall:free": 1
+  }
 }
