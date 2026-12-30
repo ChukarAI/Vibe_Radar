@@ -159,6 +159,46 @@ def _apply_baseline_outcomes(
         log.info("Baseline complete")
 
 
+def _prune_strike_state(state: dict, catalog: dict) -> None:
+    """Drop strike counters for entries no longer tracked.
+
+    Tracked is wider than provider_models: a baseline-pending model
+    is not in provider_models until it verifies, and a keyless model
+    strikes under keyless:<endpoint>:<model>, not the endpoint key.
+    Pruning to provider_models + endpoint keys wiped both counters
+    every sweep, so scaledown/toolcall:free (transient HTTP 400 on
+    every probe) struck 1, was pruned, and struck 1 again forever —
+    baseline_pending never drained and baseline_complete stayed
+    False for weeks (live audit 2026-12-30), and the keyless
+    per-model removal after MAX_STRIKES was unreachable.
+    """
+    valid = {
+        m["id"] for m in catalog.get("provider_models", [])
+        if isinstance(m, dict) and isinstance(m.get("id"), str)
+    }
+    valid.update(
+        mid for mid in state.get("baseline_pending", [])
+        if isinstance(mid, str))
+    for endpoint in catalog.get("keyless_endpoints", []):
+        if not isinstance(endpoint, dict):
+            continue
+        name = endpoint.get("name")
+        if not isinstance(name, str):
+            continue
+        valid.add(f"keyless:{name}")
+        for model in endpoint.get("models", []):
+            mid = model if isinstance(model, str) else (
+                model.get("id") if isinstance(model, dict) else None)
+            if isinstance(mid, str):
+                valid.add(f"keyless:{name}:{mid}")
+    if isinstance(state.get("strikes"), dict):
+        state["strikes"] = {
+            k: v for k, v in state["strikes"].items() if k in valid}
+    if isinstance(state.get("strike_at"), dict):
+        state["strike_at"] = {
+            k: v for k, v in state["strike_at"].items() if k in valid}
+
+
 def _seed_keyless(catalog: dict, state: dict) -> None:
     # Config endpoints are curated: if one is missing from the catalog
     # (expired before the tombstone fix, 2026-12-19 Pollinations), it is
@@ -317,15 +357,10 @@ def main() -> None:
     # instead of rolling back the whole sweep (2026-12-16 audit).
     save_state(state)
 
-    # Drop strike counters for entries no longer tracked.
-    valid_strike_keys = existing_ids | {
-        f"keyless:{e['name']}" for e in catalog["keyless_endpoints"]
-    }
-    state["strikes"] = {k: v for k, v in state["strikes"].items() if k in valid_strike_keys}
-    if isinstance(state.get("strike_at"), dict):
-        state["strike_at"] = {
-            k: v for k, v in state["strike_at"].items()
-            if k in valid_strike_keys}
+    # Drop strike counters for entries no longer tracked (baseline
+    # pending and keyless per-model keys are tracked too — see
+    # _prune_strike_state).
+    _prune_strike_state(state, catalog)
 
     # Publishers are best-effort; state (entity cooldowns, baseline flag)
     # is saved in finally so a publisher crash cannot roll back the sweep.
