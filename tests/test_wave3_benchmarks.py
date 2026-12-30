@@ -53,15 +53,15 @@ class Wave3bSupplement(unittest.TestCase):
     def test_coding_and_webdev_raw_ratings(self):
         q = quality_for("glm-5.3")
         self.assertEqual(q["coding_rating"], 1521.7)
-        self.assertEqual(q["webdev_rating"], 1620.2)
+        self.assertEqual(q["webdev_rating"], 1619.9)
         self.assertIn("2026-12-28", q["coding_source"])
-        self.assertIn("2026-12-28", q["webdev_source"])
+        self.assertIn("2026-12-29", q["webdev_source"])
 
     def test_webdev_only_stays_tierless(self):
         q = quality_for("ergo")  # webdev only: no tier invention
         self.assertIsNone(q["tier"])
         self.assertIsNone(q["quality_score"])
-        self.assertEqual(q["webdev_rating"], 1612.3)
+        self.assertEqual(q["webdev_rating"], 1613.0)
 
     def test_suspect_excluded_everywhere(self):
         from src.benchmarks import (EPOCH_ECI, LMARENA_CODING_RATINGS,
@@ -92,7 +92,13 @@ class BenchmarkRefresh20261218(unittest.TestCase):
     coding 4.1, webdev 6.3), no coverage change; duplicate
     Qwen3.8-27B overall rows resolved to the established
     40,913-vote entry, dated DeepSeek-V4-Pro (High, 20260813) kept
-    distinct from the bare row."""
+    distinct from the bare row. Refreshed again 2026-12-30 to the
+    2026-12-29 webdev publish only (text_style_control still
+    2026-12-28): every webdev key validated against the prior
+    snapshot, 46/63 keys changed, max delta 1.8, no coverage
+    change; MiMo-V2-Flash stays on its Non-Thinking row and the
+    dated DeepSeek-V4-Pro row stays distinct from MiniMax-M3.1-Flash
+    despite their equal prior ratings."""
 
     def test_alias_canonicals_scored(self):
         for cid, sibling in (("gemma4-31b", "gemma-4-31b-it"),

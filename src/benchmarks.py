@@ -1,4 +1,4 @@
-"""Benchmark strength signal (wave 3 + 3b, refreshed 2026-12-29).
+"""Benchmark strength signal (wave 3 + 3b, refreshed 2026-12-30).
 
 Primary source: LMArena leaderboard dataset (HF lmarena-ai/leaderboard-dataset,
 text_style_control overall, publish 2026-12-28, CC BY 4.0 — derived scores
@@ -25,7 +25,7 @@ Wave 3b supplements (additive, scales never blended silently):
   (publish 2026-12-28), raw. Coding ratings run ~51 points above overall
   for the same model — compare coding-to-coding only.
 - webdev_rating: LMArena WebDev (Code Arena) overall rating
-  (publish 2026-12-28), raw, different pool/scale — stored separately,
+  (publish 2026-12-29), raw, different pool/scale — stored separately,
   never converted into tier/quality.
 models.dev coding cells were deliberately not used: heterogeneous
 benchmarks aggregated per cell cannot be normalized honestly.
@@ -36,7 +36,7 @@ from .model_identity import CANONICAL_ALIASES
 
 QUALITY_SOURCE = "lmarena:text_style_control/overall@2026-12-28"
 CODING_SOURCE = "lmarena:text_style_control/coding@2026-12-28"
-WEBDEV_SOURCE = "lmarena:webdev/overall@2026-12-28"
+WEBDEV_SOURCE = "lmarena:webdev/overall@2026-12-29"
 EPOCH_SOURCE = "epoch:eci@2026-12-18"
 
 LMARENA_RATINGS = {
@@ -179,69 +179,69 @@ LMARENA_CODING_RATINGS = {
 }
 
 LMARENA_WEBDEV_RATINGS = {
-    "deepseek-v4.1-flash": 1694.5,
-    "deepseek-v4.1-flash-1214": 1694.5,
-    "deepseek-v4.1-flash:1214": 1694.5,
-    "gemini-4-hydrogen": 1697.2,
-    "coding-glm-5.4": 1694.1,
-    "glm-5.4": 1694.1,
-    "kimi-k3.1-pro": 1682.7,
-    "kimi-k3": 1658.5,
-    "deepseek-v4.1-flash-1017": 1657.3,
-    "deepseek-v4.1-flash:1017": 1657.3,
+    "deepseek-v4.1-flash": 1695.5,
+    "deepseek-v4.1-flash-1214": 1695.5,
+    "deepseek-v4.1-flash:1214": 1695.5,
+    "gemini-4-hydrogen": 1698.0,
+    "coding-glm-5.4": 1693.3,
+    "glm-5.4": 1693.3,
+    "kimi-k3.1-pro": 1681.8,
+    "kimi-k3": 1658.7,
+    "deepseek-v4.1-flash-1017": 1657.0,
+    "deepseek-v4.1-flash:1017": 1657.0,
     "hy4": 1651.3,
     "inkling-2-small": 1639.5,
-    "mimo-v2.6-flash": 1635.7,
-    "xiaomi-mimo-v2.6-flash": 1635.7,
-    "mimo-v2.6-pro": 1626.6,
-    "xiaomi-mimo-v2.6-pro": 1626.6,
-    "coding-glm-5.3": 1620.2,
-    "glm-5.3": 1620.2,
-    "ernie-5.5-flash-preview": 1617.6,
-    "ergo": 1612.3,
-    "coding-glm-5.3-flash": 1612.2,
-    "glm-5.3-flash": 1612.2,
-    "coding-glm-5.2": 1608.2,
-    "glm-5.2": 1608.2,
-    "qwen-3.8-27b": 1590.8,
-    "qwen3.8-27b": 1590.8,
-    "gemini-3.8-flash": 1585.1,
+    "mimo-v2.6-flash": 1635.5,
+    "xiaomi-mimo-v2.6-flash": 1635.5,
+    "mimo-v2.6-pro": 1626.9,
+    "xiaomi-mimo-v2.6-pro": 1626.9,
+    "coding-glm-5.3": 1619.9,
+    "glm-5.3": 1619.9,
+    "ernie-5.5-flash-preview": 1618.0,
+    "ergo": 1613.0,
+    "coding-glm-5.3-flash": 1612.1,
+    "glm-5.3-flash": 1612.1,
+    "coding-glm-5.2": 1608.1,
+    "glm-5.2": 1608.1,
+    "qwen-3.8-27b": 1590.7,
+    "qwen3.8-27b": 1590.7,
+    "gemini-3.8-flash": 1585.2,
     "deepseek-v4-flash": 1581.9,
     "deepseek-v4-flash-0731": 1581.9,
     "deepseek-v4-flash-0731free": 1581.9,
-    "deepseek-v4-pro:0813": 1581.8,
-    "deepseek-v4-pro-0813": 1581.8,
+    "deepseek-v4-pro:0813": 1581.9,
+    "deepseek-v4-pro-0813": 1581.9,
     "minimax-m3.1-flash": 1581.8,
-    "mistral-large-4": 1574.7,
-    "qwen4-35b-a3b": 1564.3,
-    "inkling-2-mini": 1560.8,
-    "gemini-3.6-flash": 1537.8,
-    "muse-spark-open": 1521.9,
+    "mistral-large-4": 1574.5,
+    "qwen4-35b-a3b": 1563.6,
+    "inkling-2-mini": 1561.3,
+    "gemini-3.6-flash": 1537.9,
+    "muse-spark-open": 1520.1,
     "kimi-k2.6": 1508.7,
-    "coding-glm-5.1": 1509.0,
+    "coding-glm-5.1": 1508.9,
     "coding-minimax-m3": 1484.4,
     "minimax-m3": 1484.4,
-    "kimi-k2.7-code": 1474.8,
-    "qwen3.6-plus-preview": 1462.5,
-    "mimo-v2.5": 1438.4,
+    "kimi-k2.7-code": 1474.6,
+    "qwen3.6-plus-preview": 1462.3,
+    "mimo-v2.5": 1438.3,
     "coding-glm-4.7": 1435.9,
     "gemini-3.5-flash-lite": 1435.3,
     "coding-glm-5": 1435.0,
-    "nemotron-3.5-super-vl": 1408.9,
-    "nemotron-3.5-super-vl-120b-a12b": 1408.9,
-    "nemotron-3-5-super-vl": 1408.9,
-    "coding-minimax-m2.7": 1398.6,
-    "minimax-m2.7": 1398.6,
-    "coding-minimax-m2.5": 1386.2,
-    "coding-minimax-m2.1": 1384.0,
+    "nemotron-3.5-super-vl": 1408.6,
+    "nemotron-3.5-super-vl-120b-a12b": 1408.6,
+    "nemotron-3-5-super-vl": 1408.6,
+    "coding-minimax-m2.7": 1398.7,
+    "minimax-m2.7": 1398.7,
+    "coding-minimax-m2.5": 1386.3,
+    "coding-minimax-m2.1": 1384.1,
     "gemma-4-31b-it": 1370.8,
     "gemma4:31b": 1370.8,
     "gemma4-31b": 1370.8,
     "gemma-4-26b-a4b-it": 1356.9,
     "coding-glm-4.6": 1341.8,
-    "mimo-v2-flash": 1332.5,
-    "coding-minimax-m2": 1298.8,
-    "gemini-3.1-flash-lite": 1256.0,
+    "mimo-v2-flash": 1332.6,
+    "coding-minimax-m2": 1298.9,
+    "gemini-3.1-flash-lite": 1256.2,
 }
 
 EPOCH_ECI = {
