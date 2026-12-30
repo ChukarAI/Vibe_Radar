@@ -116,9 +116,23 @@ jobs:
         run: |
           title="Radar sweep failing"
           body="Sweep run ${{ github.run_id }} failed at $(date -u +%Y-%m-%dT%H:%MZ). Logs: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
-          existing=$(gh issue list --state open --search "$title in:title" --json number --jq '.[0].number // empty')
+          existing=$(gh issue list --state open --search "$title in:title" --json number,title --jq '[.[] | select(.title == "Radar sweep failing")][0].number // empty')
           if [ -n "$existing" ]; then
             gh issue comment "$existing" --body "$body"
           else
             gh issue create --title "$title" --body "$body"
           fi
+      # The failure alert must not outlive the failure: issue #1 stayed
+      # open from 2026-12-21 through nine days of successful sweeps,
+      # publishing a stale "sweep failing" claim and burying the next
+      # real failure as a comment on an ancient thread. A successful
+      # sweep closes every open alert issue with the exact title.
+      - name: Close sweep failure alert on recovery
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="Radar sweep failing"
+          for n in $(gh issue list --state open --search "$title in:title" --json number,title --jq '.[] | select(.title == "Radar sweep failing") | .number'); do
+            gh issue close "$n" --comment "Sweep run ${{ github.run_id }} succeeded at $(date -u +%Y-%m-%dT%H:%MZ). Closing the failure alert."
+          done
