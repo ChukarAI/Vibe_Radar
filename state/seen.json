@@ -18,7 +18,8 @@
     "google:gemma-4-31b-it": 1798628186,
     "nvidia:nemotron-3-ultra-550b-a55b": 1798574173,
     "particle-ai:particle-1": 1798206499,
-    "prime-intellect:intellect-4": 1798347606
+    "prime-intellect:intellect-4": 1798347606,
+    "z-ai:glm-5.3": 1798664383
   },
   "keyless_seeded": [
     "Kilo Gateway",
@@ -30,13 +31,12 @@
       "model_health": {
         "openai-fast": {
           "http_status": 200,
-          "last_ok_at": 1798660762,
-          "last_probe_at": 1798660762,
+          "last_ok_at": 1798664323,
+          "last_probe_at": 1798664323,
           "last_probe_outcome": "ok",
-          "latency_measured_at": 1798660762,
-          "latency_ms": 246,
+          "latency_measured_at": 1798664323,
+          "latency_ms": 266,
           "latency_samples": [
-            185,
             211,
             231,
             235,
@@ -55,10 +55,11 @@
             202,
             201,
             298,
-            246
+            246,
+            266
           ],
-          "probe_ok": 86,
-          "probe_total": 86
+          "probe_ok": 87,
+          "probe_total": 87
         }
       },
       "model_metadata": {
@@ -357,6 +358,7 @@
     "hn:51122289": 1798660759,
     "hn:51122825": 1798660759,
     "hn:51123226": 1798660760,
+    "hn:51124007": 1798664304,
     "rss:cloudflare:https://blog.cloudflare.com/1111-withdrawal-from-belgium/": 1797646388,
     "rss:cloudflare:https://blog.cloudflare.com/ai-discovery/": 1797649568,
     "rss:cloudflare:https://blog.cloudflare.com/autonomous-waf/": 1797979961,
@@ -757,9 +759,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1798660762,
+      "last_promo_at": 1798664323,
       "pending": [],
-      "promo_cursor": 13,
+      "promo_cursor": 17,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -967,14 +969,13 @@
         "grok-imagine-video": 1798574047,
         "kling-v4": 1798660762,
         "kling-v4-flash": 1798494621,
+        "minimax-h3": 1798664323,
         "minimax-h3-hyper": 1798628142,
         "veo-3.1": 1798584906
       },
       "last_canary_at": 0,
       "last_promo_at": 0,
-      "pending": [
-        "minimax-h3"
-      ],
+      "pending": [],
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {
@@ -1227,10 +1228,6 @@
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {
-        "glm-4.5-flash": [
-          1,
-          1798660762
-        ],
         "glm-4.6v-flash": [
           4,
           1798542042
@@ -1240,6 +1237,6 @@
   },
   "strike_at": {},
   "strikes": {
-    "scaledown/toolcall:free": 1
+    "scaledown/toolcall:free": 2
   }
 }
