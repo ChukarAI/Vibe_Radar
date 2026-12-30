@@ -28,7 +28,7 @@ ACTIVE = {MODEL_ID: {"id": MODEL_ID, "supports_tools": True,
 
 def _persisted(**over):
     deal = {
-        "key": "nvidia:nemotron-3-ultra-550b-a55b", "status": "active",
+        "key": "nvidia:nemotron-3-ultra-550b-a55b", "status": "active", "reason": None,
         "category": "llm_api", "source": "openrouter",
         "routable": True, "openrouter_id": MODEL_ID,
         "supports_tools": False, "supports_vision": None, "context_length": 1000000,

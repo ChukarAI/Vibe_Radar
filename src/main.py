@@ -1,4 +1,5 @@
 """Vibe Radar pipeline entrypoint: python -m src.main"""
+import copy
 import json
 import logging
 import time
@@ -175,6 +176,61 @@ def _seed_keyless(catalog: dict, state: dict) -> None:
     state["keyless_seeded"] = sorted(seeded)
 
 
+# Internal per-endpoint probe state. model_health carries the probe
+# counters/latency window verifier accumulates and model_metadata the
+# provider-stated tools/vision/context multi reads; both used to
+# round-trip through the published catalog, so Pollinations published
+# two undocumented internal maps (live audit 2026-12-30) and simply
+# stripping them at publish would reset the counters every sweep.
+# They live in state/seen.json (keyless_state) instead: hydrated onto
+# the endpoint before probing, harvested back before the checkpoint
+# save, and stripped from every published copy by publishers.
+_KEYLESS_STATE_FIELDS = ("model_health", "model_metadata")
+
+
+def _hydrate_keyless_state(catalog: dict, state: dict) -> None:
+    stored = state.get("keyless_state")
+    if not isinstance(stored, dict):
+        return
+    for endpoint in catalog.get("keyless_endpoints", []):
+        saved = stored.get(endpoint.get("name"))
+        if not isinstance(saved, dict):
+            continue
+        for field in _KEYLESS_STATE_FIELDS:
+            # A legacy published catalog still carrying the maps is
+            # the migration source and wins over state; the harvest
+            # after probing then moves it into state for good.
+            if field not in endpoint and isinstance(
+                    saved.get(field), dict):
+                endpoint[field] = copy.deepcopy(saved[field])
+
+
+def _harvest_keyless_state(catalog: dict, state: dict,
+                           expired: list[dict] | None = None) -> None:
+    stored = state.get("keyless_state")
+    if not isinstance(stored, dict):
+        stored = {}
+        state["keyless_state"] = stored
+    # Expired keyless endpoints too: an endpoint dropped after strikes
+    # is re-seeded next sweep, and its accumulated counters must
+    # survive the tombstone gap, not reset on recovery.
+    endpoints = list(catalog.get("keyless_endpoints", []))
+    endpoints += [e for e in (expired or [])
+                  if isinstance(e, dict) and e.get("base_url")
+                  and not e.get("id")]
+    for endpoint in endpoints:
+        name = endpoint.get("name")
+        if not isinstance(name, str):
+            continue
+        fields = {field: copy.deepcopy(endpoint[field])
+                  for field in _KEYLESS_STATE_FIELDS
+                  if isinstance(endpoint.get(field), dict)}
+        if fields:
+            saved = stored.get(name)
+            stored[name] = {**(saved if isinstance(saved, dict)
+                               else {}), **fields}
+
+
 def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
     started = time.time()
@@ -185,6 +241,7 @@ def main() -> None:
 
     models = fetch_openrouter_free_models()
     _seed_keyless(catalog, state)
+    _hydrate_keyless_state(catalog, state)
     _snapshot_baseline(state, models)
 
     baseline_deals = []
@@ -251,6 +308,10 @@ def main() -> None:
             "Adapter %s: %d published models (%s)",
             pid, info["published"], info["verification_status"],
         )
+    # Internal keyless probe state back into state/seen.json before
+    # the checkpoint, so publish can strip it from the catalog
+    # without resetting the counters (2026-12-30).
+    _harvest_keyless_state(catalog, state, expired)
     # Checkpoint: adapter state (pending/strikes/dead-memory), post dedup
     # and cooldowns must survive a late publisher crash or job timeout
     # instead of rolling back the whole sweep (2026-12-16 audit).

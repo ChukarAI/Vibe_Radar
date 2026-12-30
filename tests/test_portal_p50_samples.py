@@ -27,6 +27,12 @@ ROOT = Path(__file__).resolve().parent.parent
 APP_JS = (ROOT / "docs" / "app.js").read_text()
 README = (ROOT / "README.md").read_text()
 CATALOG = json.loads((ROOT / "docs" / "catalog.json").read_text())
+# Legacy published catalog may still carry internal keyless maps
+# (stripped at publish since 2026-12-30); audit baseline is the
+# public shape.
+for _ep in CATALOG.get("keyless_endpoints", []):
+    _ep.pop("model_health", None)
+    _ep.pop("model_metadata", None)
 
 
 def _node(script):

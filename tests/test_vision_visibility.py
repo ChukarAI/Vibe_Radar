@@ -28,7 +28,7 @@ FEED = json.loads((ROOT / "docs" / "feed.json").read_text())
 
 def _deal(**over):
     deal = {
-        "key": "google:gemma-4-26b-a4b-it", "status": "active",
+        "key": "google:gemma-4-26b-a4b-it", "status": "active", "reason": None,
         "category": "llm_api", "context_length": 262144,
         "supports_tools": True, "supports_vision": None,
         "source": "openrouter", "social_post": "s",

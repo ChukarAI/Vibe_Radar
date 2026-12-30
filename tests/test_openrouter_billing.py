@@ -86,7 +86,7 @@ class TestStatedBilling(unittest.TestCase):
 class TestFeedRepairAndAudit(unittest.TestCase):
     def _persisted(self, **over):
         deal = {
-            "key": "google:gemma-4-31b-it", "status": "active",
+            "key": "google:gemma-4-31b-it", "status": "active", "reason": None,
             "category": "llm_api", "context_length": 262144, "supports_tools": True, "supports_vision": None, "source": "openrouter", "social_post": "s", 
             "routable": True,
             "openrouter_id": "google/gemma-4-31b-it:free",
@@ -109,7 +109,7 @@ class TestFeedRepairAndAudit(unittest.TestCase):
         self.assertIs(deals[0]["billing"]["requires_card"], False)
 
     def test_non_routable_untouched_and_unflagged(self):
-        promo = {"key": "mistral:mistral-5-0-nano", "status": "active",
+        promo = {"key": "mistral:mistral-5-0-nano", "status": "active", "reason": None,
                  "category": "llm_api", "context_length": 0,
                  "supports_tools": None, "supports_vision": None, "source": "llm",
                  "social_post": "s",

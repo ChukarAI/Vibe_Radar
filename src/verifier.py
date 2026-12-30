@@ -528,7 +528,8 @@ def reverify_catalog(catalog: dict, state: dict, api_key, deadline: float | None
                     status, body = 0, ""
                 health = endpoint.setdefault("model_health", {})
                 # Probe evidence accumulates in model_health (it
-                # round-trips through the published catalog): the
+                # round-trips through state/seen.json keyless_state,
+                # hydrated/harvested by main, never published): the
                 # chat probe recorded outcome only, so Pollinations
                 # openai-fast published last_probe_outcome=ok with
                 # probe counters 0/0, success_rate/latency null

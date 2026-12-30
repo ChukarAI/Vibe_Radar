@@ -122,7 +122,7 @@ class TestStatedRefreshSelfHeal(unittest.TestCase):
 class TestAuditRejects(unittest.TestCase):
     def test_audit_feed_rejects_measured_without_numeric(self):
         deal = {"key": "k", "routable": False, "openrouter_id": "",
-                "status": "active",
+                "status": "active", "reason": None,
                 "limits": {"limit_basis": "unknown",
                            "limit_source": "measured"}}
         problems = publishers.audit_feed([deal])
@@ -134,7 +134,7 @@ class TestAuditRejects(unittest.TestCase):
                 "category": "llm_api", "context_length": 0,
                 "supports_tools": None, "supports_vision": None, "source": "",
                 "social_post": "",
-                "status": "expired",
+                "status": "expired", "reason": "expired",
                 "limits": {"limit_basis": "unknown",
                            "limit_source": "measured"}}
         publishers._repair_feed_limits([deal])

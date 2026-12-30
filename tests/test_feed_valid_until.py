@@ -49,7 +49,7 @@ def _persisted(**over):
         "social_post": "DeepSeek promo: up to 99% off API usage paid "
                        "with credits until Dec 2, 2026. "
                        "See https://router.bynara.id/pricing",
-        "status": "active", "added_at": now - 3 * DAY, "expired_at": None,
+        "status": "active", "reason": None, "added_at": now - 3 * DAY, "expired_at": None,
         "category": "llm_api", "context_length": 0,
         "supports_tools": None, "supports_vision": None, "source": "llm",
         "billing": {}, "tiers": [], "limits": {},

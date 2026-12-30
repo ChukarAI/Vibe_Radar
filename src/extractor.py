@@ -68,6 +68,14 @@ def load_state() -> dict:
         {x for x in state["credit_offers_announced"] if isinstance(x, str)})[-200:]
     if not isinstance(state.get("providers_state"), dict):
         state["providers_state"] = {}
+    # Internal keyless probe state (model_health/model_metadata per
+    # config-seeded endpoint). It used to round-trip through the
+    # published catalog, leaking undocumented internal maps to every
+    # consumer (live audit 2026-12-30: Pollinations); main hydrates
+    # endpoints from here and harvests them back after probing.
+    # Free-form dict; main owns the inner shape.
+    if not isinstance(state.get("keyless_state"), dict):
+        state["keyless_state"] = {}
     return state
 
 

@@ -37,6 +37,28 @@ log = logging.getLogger(__name__)
 FEED_HISTORY_LIMIT = 300
 X_POST_LIMIT = 280
 
+# Internal keyless probe state (probe counters/latency window and
+# provider-stated metadata). It accumulates in state/seen.json
+# (keyless_state, hydrated/harvested by main) and must never publish:
+# live 2026-12-30 the Pollinations endpoint carried both maps in
+# docs/catalog.json, undocumented, beside the model copies that
+# already state the same evidence.
+_KEYLESS_INTERNAL_FIELDS = ("model_health", "model_metadata")
+
+# Closed expiry-reason enum for feed deals. Every deal carries the
+# reason key: null while active, one of these once expired (live
+# 2026-12-30: all 6 active deals lacked the key entirely while all 9
+# expired deals carried it, so a consumer could not read the field
+# uniformly).
+_FEED_REASONS = ("probe_dead", "repeated_failures", "endpoint_down",
+                 "promo_ended", "superseded", "stale_45d", "expired")
+
+
+def _public_keyless_endpoint(endpoint: dict) -> dict:
+    """Endpoint copy without the internal probe-state maps."""
+    return {k: v for k, v in endpoint.items()
+            if k not in _KEYLESS_INTERNAL_FIELDS}
+
 
 def load_affiliates() -> dict:
     try:
@@ -249,6 +271,18 @@ def _repair_feed_fields(deals: list[dict]) -> None:
                               and deal.get("openrouter_id") else "")
         if "social_post" not in deal:
             deal["social_post"] = ""
+        # reason is present on every deal: null while active (a
+        # stale expiry reason on a reactivated record is a lie),
+        # the expiry reason once expired. Persisted active records
+        # written before _deal_record carried the key heal to null;
+        # an expired record with no usable reason gets the generic
+        # "expired" the expired-entry builder already falls back to,
+        # never an invented specific cause.
+        if deal.get("status") == "expired":
+            if deal.get("reason") not in _FEED_REASONS:
+                deal["reason"] = "expired"
+        else:
+            deal["reason"] = None
 
 
 def _claims_grant(deal: dict) -> bool:
@@ -342,6 +376,21 @@ def audit_feed(deals: list[dict],
             if field not in deal:
                 problems.append(
                     f"feed {deal.get('key')}: missing {field}")
+        # reason present on every deal, null while active, a known
+        # expiry reason once expired (live 2026-12-30: 6/6 active
+        # deals lacked the key, 9/9 expired carried it).
+        if "reason" not in deal:
+            problems.append(
+                f"feed {deal.get('key')}: missing reason")
+        elif deal.get("status") == "expired":
+            if deal.get("reason") not in _FEED_REASONS:
+                problems.append(
+                    f"feed {deal.get('key')}: expired with bad "
+                    f"reason={deal.get('reason')!r}")
+        elif deal.get("reason") is not None:
+            problems.append(
+                f"feed {deal.get('key')}: active with "
+                f"reason={deal.get('reason')!r}")
         # A stated promo end date that has passed must not publish as
         # active (live 2026-12-22: "99% off until Dec 2, 2026" still
         # active on Dec 22 at full price). A routable model still live
@@ -549,6 +598,9 @@ def _deal_record(deal: dict, affiliates: dict) -> dict:
         "social_post": social,
         "source": deal.get("source", ""),
         "status": "active",
+        # Present on every deal; null until it expires (see
+        # _FEED_REASONS).
+        "reason": None,
         # A synthesized deal (credit offer) carries its first-seen
         # time; anything else is announced now.
         "added_at": (deal["added_at"]
@@ -1642,6 +1694,15 @@ def audit_catalog(out: dict) -> list[str]:
     for endpoint in out.get("keyless_endpoints", []):
         check_base_url(f"keyless/{endpoint.get('name')}",
                        endpoint.get("base_url"))
+        # Internal probe state never publishes (live 2026-12-30:
+        # Pollinations carried model_health/model_metadata in the
+        # published catalog; the evidence belongs on the model
+        # copies, the accumulation in state/seen.json).
+        for field in _KEYLESS_INTERNAL_FIELDS:
+            if field in endpoint:
+                problems.append(
+                    f"keyless/{endpoint.get('name')}: internal "
+                    f"{field} published")
         # Endpoint status/stamp is contract: a down tombstone (0
         # working models, latest probe dead) once published with a
         # fresh last_verified and no status, indistinguishable from a
@@ -2145,7 +2206,7 @@ def write_catalog(catalog: dict, affiliates: dict) -> None:
                 **_probe_stats(entry),
                 **quality_for(canonical_model_id(mid)),
             })
-        keyless.append({**endpoint,
+        keyless.append({**_public_keyless_endpoint(endpoint),
                         "base_url": public_base_url(
                             endpoint.get("base_url")),
                         **({"provider_id": endpoint_pid}
@@ -2536,7 +2597,8 @@ def update_feed(new_deals: list[dict], expired_entries: list[dict],
             else:
                 record["added_at"] = now
             existing.update(record)
-            existing.pop("reason", None)
+            # Reactivated/refreshing deal: reason key stays, null.
+            existing["reason"] = None
         else:
             deals.append(record)
             by_key[record["key"]] = record
@@ -2617,7 +2679,7 @@ def update_feed(new_deals: list[dict], expired_entries: list[dict],
                     and deal.get("reason") == "stale_45d"):
                 deal["status"] = "active"
                 deal["expired_at"] = None
-                deal.pop("reason", None)
+                deal["reason"] = None
             continue
         if (deal.get("status") == "active"
                 and now - int(deal.get("added_at") or now) > 45 * 86400):
@@ -3124,7 +3186,12 @@ def build_router_feed(catalog: dict, affiliates: dict) -> dict:
         "sections": {"free": free, "free_unverified": free_unverified,
                      "offers": offers},
         "legacy_openrouter_models": catalog.get("provider_models", []),
-        "keyless_endpoints": catalog.get("keyless_endpoints", []),
+        # Same public shape as the catalog: internal probe-state
+        # maps stay in state/seen.json, not in any feed.
+        "keyless_endpoints": [
+            _public_keyless_endpoint(e)
+            for e in catalog.get("keyless_endpoints", [])
+            if isinstance(e, dict)],
         "infra_catalog": infra_catalog(),
     }
 

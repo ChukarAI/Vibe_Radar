@@ -135,7 +135,10 @@ Top level: `generated_at`, `updated_at`, `provider_models[]`,
   probe, or `null` when none is on record — a reachable model list alone
   never refreshes it). An endpoint whose models all died stays as an
   empty `down` tombstone and is re-probed every sweep, so recovery is
-  automatic.
+  automatic. Internal probe-accumulation state (`model_health` /
+  `model_metadata`) is never published here or in the Router feed; it
+  lives in `state/seen.json` (`keyless_state`), and the evidence it
+  accumulates publishes on the model copies themselves.
 - **`providers_catalog[]`** — every tracked provider: `provider_id`, `name`,
   `base_url` (a template for the consumer's own account: a `{account}`
   segment, e.g. Cloudflare Workers AI, is replaced with the consumer's
@@ -288,7 +291,10 @@ Model entries (in `provider_models`, `providers_catalog[].models`, and
 ### `docs/feed.json`
 
 `{ updated_at, deals[], sponsored[] }`. Deals keep `status`
-(`active` / `expired`), `expired_at`, and expiry `reason` for the portal history.
+(`active` / `expired`), `expired_at`, and `reason` for the portal history:
+the key is present on every deal, `null` while active and one of
+`probe_dead` / `repeated_failures` / `endpoint_down` / `promo_ended` /
+`superseded` / `stale_45d` / `expired` once expired.
 A routable deal whose model is still live in `provider_models` never
 expires on age: its expiry is probe-driven. The 45-day stale rule
 (`reason: stale_45d`) applies only to non-routable promo deals and to
@@ -351,7 +357,10 @@ plainly verified.
 
 Post-ID dedup (30-day retention), entity cooldowns (7 days),
 transient-failure strike counters, baseline/keyless lifecycle markers,
-and one-time-credit announcement dedupe signatures.
+one-time-credit announcement dedupe signatures, and internal keyless
+probe state (`keyless_state`: per-endpoint `model_health` counters /
+latency window and `model_metadata` stated flags, hydrated before
+probing and harvested back after; never published).
 
 ## Safety notes
 

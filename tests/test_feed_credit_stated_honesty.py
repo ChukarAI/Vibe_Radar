@@ -82,7 +82,7 @@ class TestCreditDealStatedHonesty(unittest.TestCase):
         synthesized = publishers.credit_offer_deals(
             copy.deepcopy(BYTEPLUS_LIKE))[0]
         persisted = {
-            "key": "byteplus:credits", "status": "active",
+            "key": "byteplus:credits", "status": "active", "reason": None,
             "category": "llm_api", "source": "catalog_credit_offer",
             "social_post": "s",
             "routable": False, "openrouter_id": "",
@@ -101,7 +101,7 @@ class TestCreditDealStatedHonesty(unittest.TestCase):
             active_credit_deals={"byteplus:credits": synthesized}), [])
 
     def test_audit_rejects_non_bool_tools_and_bad_context(self):
-        deal = {"key": "x:y", "status": "active", "routable": False,
+        deal = {"key": "x:y", "status": "active", "reason": None, "routable": False,
                 "category": "llm_api", "source": "llm",
                 "social_post": "s",
                 "openrouter_id": "", "supports_tools": "yes", "supports_vision": None,

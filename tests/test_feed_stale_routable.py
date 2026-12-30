@@ -81,7 +81,8 @@ class TestFeedStaleRoutable(unittest.TestCase):
         deal = out["google:gemma-4-31b-it"]
         self.assertEqual(deal["status"], "active")
         self.assertIsNone(deal["expired_at"])
-        self.assertNotIn("reason", deal)
+        # reason key present on every deal, null while active.
+        self.assertIsNone(deal["reason"])
 
     def test_probe_expired_live_deal_not_resurrected(self):
         # Only the stale rule is repaired; a probe-driven expiry for a
