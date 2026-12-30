@@ -301,6 +301,7 @@
     "hn:51110779": 1798584900,
     "hn:51111307": 1798584901,
     "hn:51112966": 1798596185,
+    "hn:51114328": 1798606265,
     "rss:cloudflare:https://blog.cloudflare.com/1111-withdrawal-from-belgium/": 1797646388,
     "rss:cloudflare:https://blog.cloudflare.com/ai-discovery/": 1797649568,
     "rss:cloudflare:https://blog.cloudflare.com/autonomous-waf/": 1797979961,
@@ -625,7 +626,8 @@
     "tg:kenari_updates:195": 1798369163,
     "tg:kenari_updates:196": 1798476715,
     "tg:kenari_updates:197": 1798509052,
-    "tg:kenari_updates:198": 1798574043
+    "tg:kenari_updates:198": 1798574043,
+    "tg:kenari_updates:199": 1798606264
   },
   "providers_state": {
     "aihubmix": {
@@ -694,9 +696,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1798603451,
+      "last_promo_at": 1798606267,
       "pending": [],
-      "promo_cursor": 65,
+      "promo_cursor": 69,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -725,17 +727,20 @@
       "strikes": {}
     },
     "cerebras": {
-      "auth_holds": {},
+      "auth_holds": {
+        "qwen-3.8-27b": 1
+      },
       "baseline_done": true,
       "canary_cursor": 0,
       "dead": {
         "gpt-oss-120b": 1798574047,
-        "inkling-2-small": 1798584906,
-        "qwen-3.8-27b": 1798433421
+        "inkling-2-small": 1798584906
       },
       "last_canary_at": 0,
       "last_promo_at": 0,
-      "pending": [],
+      "pending": [
+        "qwen-3.8-27b"
+      ],
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {}
@@ -765,17 +770,20 @@
       "strikes": {}
     },
     "dahl": {
-      "auth_holds": {},
+      "auth_holds": {
+        "zai-org/GLM-5.3-Flash": 1
+      },
       "baseline_done": true,
       "canary_cursor": 0,
       "dead": {
         "MiniMaxAI/MiniMax-M2.7": 1798574047,
-        "deepseek-ai/DeepSeek-V4-Flash-0731": 1798584906,
-        "zai-org/GLM-5.3-Flash": 1798433421
+        "deepseek-ai/DeepSeek-V4-Flash-0731": 1798584906
       },
       "last_canary_at": 0,
       "last_promo_at": 0,
-      "pending": [],
+      "pending": [
+        "zai-org/GLM-5.3-Flash"
+      ],
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {}
@@ -976,9 +984,8 @@
         "bigcode/starcoder2-15b": 1798521345,
         "google/gemma-3-12b-it": 1798521345,
         "google/gemma-3-4b-it": 1798521345,
-        "nvidia/ai-synthetic-video-detector": 1798433421,
-        "nvidia/cosmos-reason2-8b": 1798521345,
-        "nvidia/nemotron-3-ultra-550b-a55b": 1798433421
+        "nvidia/ai-synthetic-video-detector": 1798606267,
+        "nvidia/cosmos-reason2-8b": 1798521345
       },
       "last_canary_at": 0,
       "last_promo_at": 0,
@@ -1001,10 +1008,6 @@
         "nvidia/ising-calibration-1.5-31b": [
           4,
           1798542042
-        ],
-        "nvidia/nemotron-3-ultra-550b-a55b": [
-          1,
-          1797872003
         ],
         "nvidia/nemotron-3.5-bolt-e4b": [
           4,
