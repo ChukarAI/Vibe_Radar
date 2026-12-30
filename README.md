@@ -8,7 +8,7 @@ consumed by Vibe Router), a static web portal, and Telegram/X deal cards. A
 separate `infra_catalog[]` section tracks researched free server/container
 options for agent workloads.
 
-License: **Apache-2.0** · Pipeline: GitHub Actions (`0 */3 * * *`) · Portal: GitHub Pages (zero dependencies)
+License: **Apache-2.0** · Pipeline: GitHub Actions (`0 */3 * * *`) · Portal: [chukarai.github.io/Vibe_Radar](https://chukarai.github.io/Vibe_Radar/) (GitHub Pages, zero dependencies)
 
 ## Architecture
 
