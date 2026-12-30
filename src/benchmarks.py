@@ -32,6 +32,8 @@ benchmarks aggregated per cell cannot be normalized honestly.
 """
 import math
 
+from .model_identity import CANONICAL_ALIASES
+
 QUALITY_SOURCE = "lmarena:text_style_control/overall@2026-12-28"
 CODING_SOURCE = "lmarena:text_style_control/coding@2026-12-28"
 WEBDEV_SOURCE = "lmarena:webdev/overall@2026-12-28"
@@ -301,13 +303,28 @@ def _tier(rating: float) -> str:
     return "strong" if rating >= 1450 else "standard" if rating >= 1350 else "weak"
 
 
+def _fold_key(key: str) -> str:
+    folded = key.replace(".", "-").replace(":", "-")
+    return CANONICAL_ALIASES.get(folded, folded)
+
+
 def _folded(table: dict) -> dict:
     """Snapshot tables keep the spellings they were generated with
-    (glm-4.7-flash, gpt-oss:20b); canonical_id folds dot/colon to dash,
-    so lookups fold the keys the same way. Alias keys for the other
-    spelling carry identical values, so folding never collides."""
-    return {k.replace(".", "-").replace(":", "-"): v
-            for k, v in table.items()}
+    (glm-4.7-flash, gpt-oss:20b, coding-glm-5.3); canonical_id folds
+    dot/colon to dash and provider-spelling aliases to one key, so
+    lookups fold the keys the same way. Alias keys for the other
+    spelling carry identical values, so folding never collides with
+    a different value — if a regenerated snapshot ever does, fail
+    loudly instead of publishing one spelling's rating for another."""
+    out = {}
+    for key, value in table.items():
+        folded = _fold_key(key)
+        if folded in out and out[folded] != value:
+            raise ValueError(
+                f"benchmark fold collision: {key!r} -> {folded!r} "
+                f"({out[folded]} != {value})")
+        out[folded] = value
+    return out
 
 
 _RATINGS = _folded(LMARENA_RATINGS)
@@ -319,7 +336,7 @@ _WEBDEV = _folded(LMARENA_WEBDEV_RATINGS)
 def quality_for(canonical_id: str) -> dict:
     """{tier, quality_score, quality_source, coding_rating, coding_source,
     webdev_rating, webdev_source} with honest nulls per field."""
-    canonical_id = canonical_id.replace(".", "-").replace(":", "-")
+    canonical_id = _fold_key(canonical_id)
     rating = _RATINGS.get(canonical_id)
     if rating is not None:
         tier, score, source = _tier(rating), _elo_score(rating), QUALITY_SOURCE

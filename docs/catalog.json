@@ -292,7 +292,7 @@
         "limit_source": "docs",
         "limit_note": null
       },
-      "canonical_id": "nemotron-3-ultra-550b-a55b",
+      "canonical_id": "nemotron-3-ultra",
       "is_alias": false,
       "canonical_siblings": [],
       "free": true,
@@ -1370,7 +1370,7 @@
       "models": [
         {
           "id": "gemma4:31b",
-          "canonical_id": "gemma4-31b",
+          "canonical_id": "gemma-4-31b-it",
           "is_alias": false,
           "canonical_siblings": [],
           "free": true,
@@ -5703,7 +5703,7 @@
         },
         {
           "id": "nvidia/nemotron-3.5-lightning-30b-a3b",
-          "canonical_id": "nemotron-3-5-lightning-30b-a3b",
+          "canonical_id": "nemotron-3-5-lightning",
           "is_alias": false,
           "canonical_siblings": [],
           "context_length": 0,
@@ -5773,7 +5773,7 @@
         },
         {
           "id": "nvidia/nemotron-3.5-super-vl-120b-a12b",
-          "canonical_id": "nemotron-3-5-super-vl-120b-a12b",
+          "canonical_id": "nemotron-3-5-super-vl",
           "is_alias": false,
           "canonical_siblings": [],
           "context_length": 0,
@@ -6593,7 +6593,7 @@
         },
         {
           "id": "gemma4:31b",
-          "canonical_id": "gemma4-31b",
+          "canonical_id": "gemma-4-31b-it",
           "is_alias": false,
           "canonical_siblings": [],
           "context_length": 0,
@@ -8266,7 +8266,7 @@
         },
         {
           "id": "nvidia/nemotron-3-ultra-550b-a55b:free",
-          "canonical_id": "nemotron-3-ultra-550b-a55b",
+          "canonical_id": "nemotron-3-ultra",
           "is_alias": false,
           "canonical_siblings": [],
           "context_length": 1000000,
@@ -9885,7 +9885,7 @@
         },
         {
           "id": "coding-glm-5.2-free",
-          "canonical_id": "coding-glm-5-2",
+          "canonical_id": "glm-5-2",
           "is_alias": false,
           "canonical_siblings": [],
           "context_length": 1000000,
@@ -9950,7 +9950,7 @@
         },
         {
           "id": "coding-glm-5.3-flash-free",
-          "canonical_id": "coding-glm-5-3-flash",
+          "canonical_id": "glm-5-3-flash",
           "is_alias": false,
           "canonical_siblings": [],
           "context_length": 1000000,
@@ -10015,9 +10015,11 @@
         },
         {
           "id": "coding-glm-5.3-free",
-          "canonical_id": "coding-glm-5-3",
+          "canonical_id": "glm-5-3",
           "is_alias": false,
-          "canonical_siblings": [],
+          "canonical_siblings": [
+            "glm-5.3-free"
+          ],
           "context_length": 1048576,
           "supports_tools": true,
           "supports_vision": false,
@@ -10080,7 +10082,7 @@
         },
         {
           "id": "coding-glm-5.4-free",
-          "canonical_id": "coding-glm-5-4",
+          "canonical_id": "glm-5-4",
           "is_alias": false,
           "canonical_siblings": [],
           "context_length": 1048576,
@@ -10405,7 +10407,7 @@
         },
         {
           "id": "coding-minimax-m3-free",
-          "canonical_id": "coding-minimax-m3",
+          "canonical_id": "minimax-m3",
           "is_alias": false,
           "canonical_siblings": [],
           "context_length": 1000000,
@@ -10927,7 +10929,9 @@
           "id": "glm-5.3-free",
           "canonical_id": "glm-5-3",
           "is_alias": false,
-          "canonical_siblings": [],
+          "canonical_siblings": [
+            "coding-glm-5.3-free"
+          ],
           "context_length": 0,
           "supports_tools": null,
           "supports_vision": false,
@@ -11445,7 +11449,7 @@
         },
         {
           "id": "nemotron-3-ultra-550b-a55b-free",
-          "canonical_id": "nemotron-3-ultra-550b-a55b",
+          "canonical_id": "nemotron-3-ultra",
           "is_alias": false,
           "canonical_siblings": [],
           "context_length": 1048576,
@@ -11835,7 +11839,7 @@
         },
         {
           "id": "xiaomi-mimo-v2.6-flash-free",
-          "canonical_id": "xiaomi-mimo-v2-6-flash",
+          "canonical_id": "mimo-v2-6-flash",
           "is_alias": false,
           "canonical_siblings": [],
           "context_length": 1048576,
@@ -11900,7 +11904,7 @@
         },
         {
           "id": "xiaomi-mimo-v2.6-pro-free",
-          "canonical_id": "xiaomi-mimo-v2-6-pro",
+          "canonical_id": "mimo-v2-6-pro",
           "is_alias": false,
           "canonical_siblings": [],
           "context_length": 1048576,
@@ -14262,7 +14266,7 @@
       "models": [
         {
           "id": "gemma4:31b",
-          "canonical_id": "gemma4-31b",
+          "canonical_id": "gemma-4-31b-it",
           "is_alias": false,
           "canonical_siblings": [],
           "context_length": 256000,
@@ -14971,7 +14975,7 @@
         },
         {
           "id": "nvidia/nemotron-3.5-lightning-30b-a3b",
-          "canonical_id": "nemotron-3-5-lightning-30b-a3b",
+          "canonical_id": "nemotron-3-5-lightning",
           "is_alias": false,
           "canonical_siblings": [],
           "context_length": 1048576,
