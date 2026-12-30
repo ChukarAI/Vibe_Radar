@@ -27,9 +27,17 @@ function error(status, code) {
   return json(status, { error: code });
 }
 
+function hasSecret(value) {
+  return typeof value === "string" && value.length > 0;
+}
+
 function timingSafeEqual(a, b) {
-  const ea = new TextEncoder().encode(String(a));
-  const eb = new TextEncoder().encode(String(b));
+  // Fail closed on unset/empty secrets: String(undefined) is the literal
+  // "undefined", so coercing here would let "Bearer undefined" authenticate
+  // against a Worker whose INGEST_TOKEN secret was never set.
+  if (!hasSecret(a) || !hasSecret(b)) return false;
+  const ea = new TextEncoder().encode(a);
+  const eb = new TextEncoder().encode(b);
   if (ea.length !== eb.length) return false;
   let diff = 0;
   for (let i = 0; i < ea.length; i++) diff |= ea[i] ^ eb[i];
@@ -110,6 +118,9 @@ async function handleRegister(request, env) {
   }
   const installId = body && typeof body.install_id === "string" ? body.install_id : "";
   if (!installId || installId.length > 128) return error(400, "invalid_install_id");
+  // Unset/empty bootstrap key must reject cleanly, never reach the HMAC
+  // (an empty key throws; a coerced one would be attacker-known).
+  if (!hasSecret(env.CLIENT_BOOTSTRAP_KEY)) return error(401, "bad_signature");
   const expected = await hmacHex(
     env.CLIENT_BOOTSTRAP_KEY,
     `POST\n/v1/client/register\n${ts}\n${installId}`,
@@ -146,6 +157,7 @@ async function handleFeed(request, env) {
     return error(401, "unauthorized");
   }
   if (client.revoked) return error(403, "revoked");
+  if (!hasSecret(client.client_secret)) return error(401, "unauthorized");
   const ts = request.headers.get("x-vibe-timestamp");
   const nowSecs = Math.floor(Date.now() / 1000);
   if (!validTimestamp(ts, nowSecs)) return error(401, "bad_timestamp");

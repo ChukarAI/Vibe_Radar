@@ -4,7 +4,7 @@
 import { describe, it, beforeEach } from "node:test";
 import assert from "node:assert/strict";
 import { createHmac } from "node:crypto";
-import { handleRequest } from "./src/index.js";
+import { handleRequest, timingSafeEqual } from "./src/index.js";
 
 const ENV = {
   INGEST_TOKEN: "ingest-secret",
@@ -103,6 +103,63 @@ describe("ingest", () => {
     assert.equal(etag.length, 64);
     assert.equal(await env.RADAR_KV.get("router_feed:etag"), etag);
     assert.equal(JSON.parse(await env.RADAR_KV.get("router_feed:latest")).schema_version, 2);
+  });
+});
+
+describe("unset secrets fail closed", () => {
+  it("timingSafeEqual never coerces null/undefined/empty into a match", () => {
+    assert.equal(timingSafeEqual("undefined", undefined), false);
+    assert.equal(timingSafeEqual(null, "null"), false);
+    assert.equal(timingSafeEqual("", ""), false);
+    assert.equal(timingSafeEqual("secret", "secret"), true);
+    assert.equal(timingSafeEqual("secret", "secreu"), false);
+  });
+
+  it("ingest rejects Bearer undefined when INGEST_TOKEN is unset or empty", async () => {
+    for (const secret of [undefined, ""]) {
+      const env = makeEnv();
+      env.INGEST_TOKEN = secret;
+      const res = await call(env, "PUT", "/v1/internal/router-feed", {
+        headers: { authorization: "Bearer undefined" },
+        body: FEED,
+      });
+      assert.equal(res.status, 401);
+      assert.equal(await env.RADAR_KV.get("router_feed:latest"), null);
+    }
+  });
+
+  it("revoke rejects Bearer undefined when INGEST_TOKEN is unset", async () => {
+    const env = makeEnv();
+    env.INGEST_TOKEN = undefined;
+    const res = await call(env, "POST", "/v1/admin/revoke", {
+      headers: { authorization: "Bearer undefined" },
+      body: { client_token: "0".repeat(64) },
+    });
+    assert.equal(res.status, 401); // not 404: auth must not pass
+  });
+
+  it("register rejects cleanly when CLIENT_BOOTSTRAP_KEY is unset or empty", async () => {
+    for (const secret of [undefined, ""]) {
+      const env = makeEnv();
+      env.CLIENT_BOOTSTRAP_KEY = secret;
+      const ts = String(Math.floor(Date.now() / 1000));
+      const sig = hmac("undefined", `POST\n/v1/client/register\n${ts}\ninstall-x`);
+      const res = await call(env, "POST", "/v1/client/register", {
+        headers: { "x-vibe-timestamp": ts, "x-vibe-bootstrap-sig": sig },
+        body: { install_id: "install-x" },
+      });
+      assert.equal(res.status, 401);
+      assert.equal(env.RADAR_KV.store.size, 0);
+    }
+  });
+
+  it("feed rejects a client record with no client_secret", async () => {
+    const env = makeEnv();
+    const token = "a".repeat(64);
+    await env.RADAR_KV.put(`client:${token}`,
+      JSON.stringify({ install_id: "i", revoked: false }));
+    const res = await fetchFeed(env, token, "undefined");
+    assert.equal(res.status, 401);
   });
 });
 
