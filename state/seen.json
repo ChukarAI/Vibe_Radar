@@ -25,6 +25,50 @@
     "LLM7",
     "Pollinations Text"
   ],
+  "keyless_state": {
+    "Pollinations Text": {
+      "model_health": {
+        "openai-fast": {
+          "http_status": 200,
+          "last_ok_at": 1798617585,
+          "last_probe_at": 1798617585,
+          "last_probe_outcome": "ok",
+          "latency_measured_at": 1798617585,
+          "latency_ms": 384,
+          "latency_samples": [
+            298,
+            282,
+            252,
+            188,
+            265,
+            185,
+            211,
+            231,
+            235,
+            240,
+            234,
+            245,
+            284,
+            349,
+            672,
+            293,
+            277,
+            284,
+            239,
+            384
+          ],
+          "probe_ok": 81,
+          "probe_total": 81
+        }
+      },
+      "model_metadata": {
+        "openai-fast": {
+          "supports_tools": true,
+          "supports_vision": false
+        }
+      }
+    }
+  },
   "posts": {
     "hn:50933107": 1797656102,
     "hn:50934456": 1797656104,
@@ -302,6 +346,8 @@
     "hn:51111307": 1798584901,
     "hn:51112966": 1798596185,
     "hn:51114328": 1798606265,
+    "hn:51115574": 1798617573,
+    "hn:51115819": 1798617574,
     "rss:cloudflare:https://blog.cloudflare.com/1111-withdrawal-from-belgium/": 1797646388,
     "rss:cloudflare:https://blog.cloudflare.com/ai-discovery/": 1797649568,
     "rss:cloudflare:https://blog.cloudflare.com/autonomous-waf/": 1797979961,
@@ -696,9 +742,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1798606267,
+      "last_promo_at": 1798617585,
       "pending": [],
-      "promo_cursor": 69,
+      "promo_cursor": 73,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -728,7 +774,7 @@
     },
     "cerebras": {
       "auth_holds": {
-        "qwen-3.8-27b": 1
+        "qwen-3.8-27b": 2
       },
       "baseline_done": true,
       "canary_cursor": 0,
@@ -771,7 +817,7 @@
     },
     "dahl": {
       "auth_holds": {
-        "zai-org/GLM-5.3-Flash": 1
+        "zai-org/GLM-5.3-Flash": 2
       },
       "baseline_done": true,
       "canary_cursor": 0,
@@ -1118,7 +1164,12 @@
       "pending": [],
       "promo_cursor": 0,
       "snapshot_taken": true,
-      "strikes": {}
+      "strikes": {
+        "mimo-v2.5:free": [
+          1,
+          1798617585
+        ]
+      }
     },
     "tokenra": {
       "auth_holds": {},

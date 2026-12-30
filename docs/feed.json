@@ -1,5 +1,5 @@
 {
-  "updated_at": 1798606304,
+  "updated_at": 1798617649,
   "deals": [
     {
       "key": "nvidia:nemotron-3-ultra-550b-a55b",
@@ -47,7 +47,8 @@
       "social_post": "FREE on OpenRouter: nvidia/nemotron-3-ultra-550b-a55b:free - 1,000,000 context, tool calling supported. https://openrouter.ai/nvidia/nemotron-3-ultra-550b-a55b:free",
       "source": "openrouter",
       "valid_until": null,
-      "supports_vision": false
+      "supports_vision": false,
+      "reason": null
     },
     {
       "key": "google:gemma-4-26b-a4b-it",
@@ -95,7 +96,8 @@
       "social_post": "FREE on OpenRouter: google/gemma-4-26b-a4b-it:free - 262,144 context, tool calling supported. https://openrouter.ai/google/gemma-4-26b-a4b-it:free",
       "source": "openrouter",
       "valid_until": null,
-      "supports_vision": true
+      "supports_vision": true,
+      "reason": null
     },
     {
       "key": "prime-intellect:intellect-4",
@@ -241,7 +243,8 @@
         "limit_source": "docs",
         "limit_note": null
       },
-      "supports_vision": true
+      "supports_vision": true,
+      "reason": null
     },
     {
       "key": "apmix:hy4.1-flash",
@@ -452,7 +455,8 @@
         "limit_source": "docs",
         "limit_note": "one-time 5M free weighted tokens per new account, no expiry, no card; this model counts 0.1x per token (~50M tokens); no recurring free tier"
       },
-      "supports_vision": null
+      "supports_vision": null,
+      "reason": null
     },
     {
       "key": "byteplus:credits",
@@ -508,7 +512,8 @@
         "limit_source": "docs",
         "limit_note": "one-time free inference quota per model for new users; model service must be activated in the console before calling; no recurring free tier"
       },
-      "supports_vision": null
+      "supports_vision": null,
+      "reason": null
     },
     {
       "key": "~z-ai:glm-latest",
@@ -605,7 +610,8 @@
         "limit_note": "Maximum usage 150M tokens per user, limited to first 1,000 users"
       },
       "valid_until": null,
-      "supports_vision": null
+      "supports_vision": null,
+      "reason": null
     },
     {
       "key": "z-ai:glm-5.3",
