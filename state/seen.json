@@ -17,7 +17,8 @@
     "nvidia:nemotron-3-ultra-550b-a55b": 1798574173,
     "particle-ai:particle-1": 1798206499,
     "prime-intellect:intellect-4": 1798347606,
-    "z-ai:glm-5.3": 1798664383
+    "z-ai:glm-5.3": 1798664383,
+    "~z-ai:glm-latest": 1798681981
   },
   "keyless_seeded": [
     "Kilo Gateway",
@@ -29,13 +30,12 @@
       "model_health": {
         "openai-fast": {
           "http_status": 200,
-          "last_ok_at": 1798680662,
-          "last_probe_at": 1798680662,
+          "last_ok_at": 1798681928,
+          "last_probe_at": 1798681928,
           "last_probe_outcome": "ok",
-          "latency_measured_at": 1798680662,
-          "latency_ms": 263,
+          "latency_measured_at": 1798681928,
+          "latency_ms": 193,
           "latency_samples": [
-            235,
             240,
             234,
             245,
@@ -54,10 +54,11 @@
             246,
             266,
             275,
-            263
+            263,
+            193
           ],
-          "probe_ok": 89,
-          "probe_total": 89
+          "probe_ok": 90,
+          "probe_total": 90
         }
       },
       "model_metadata": {
@@ -765,9 +766,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1798680662,
+      "last_promo_at": 1798681928,
       "pending": [],
-      "promo_cursor": 25,
+      "promo_cursor": 29,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -1251,10 +1252,6 @@
       }
     }
   },
-  "strike_at": {
-    "particle-ai/particle-1:free": 1798680660
-  },
-  "strikes": {
-    "particle-ai/particle-1:free": 1
-  }
+  "strike_at": {},
+  "strikes": {}
 }
