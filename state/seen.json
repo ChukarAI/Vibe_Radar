@@ -30,13 +30,12 @@
       "model_health": {
         "openai-fast": {
           "http_status": 200,
-          "last_ok_at": 1798703252,
-          "last_probe_at": 1798703252,
+          "last_ok_at": 1798711154,
+          "last_probe_at": 1798711154,
           "last_probe_outcome": "ok",
-          "latency_measured_at": 1798703252,
-          "latency_ms": 290,
+          "latency_measured_at": 1798711154,
+          "latency_ms": 209,
           "latency_samples": [
-            234,
             245,
             284,
             349,
@@ -55,10 +54,11 @@
             275,
             263,
             193,
-            290
+            290,
+            209
           ],
-          "probe_ok": 91,
-          "probe_total": 91
+          "probe_ok": 92,
+          "probe_total": 92
         }
       },
       "model_metadata": {
@@ -374,6 +374,8 @@
     "hn:51128500": 1798703251,
     "hn:51129021": 1798703251,
     "hn:51129752": 1798703251,
+    "hn:51130006": 1798711143,
+    "hn:51130642": 1798711144,
     "rss:cloudflare:https://blog.cloudflare.com/1111-withdrawal-from-belgium/": 1797646388,
     "rss:cloudflare:https://blog.cloudflare.com/ai-discovery/": 1797649568,
     "rss:cloudflare:https://blog.cloudflare.com/autonomous-waf/": 1797979961,
@@ -598,6 +600,7 @@
     "tg:apmix_ai:143": 1798574043,
     "tg:apmix_ai:144": 1798628140,
     "tg:apmix_ai:145": 1798660759,
+    "tg:apmix_ai:146": 1798711143,
     "tg:bynara_ai:214": 1797656102,
     "tg:bynara_ai:215": 1797656104,
     "tg:bynara_ai:216": 1797656102,
@@ -775,9 +778,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1798703252,
+      "last_promo_at": 1798711154,
       "pending": [],
-      "promo_cursor": 33,
+      "promo_cursor": 37,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -920,10 +923,6 @@
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {
-        "glm-4-6v-flash:free": [
-          3,
-          1798098884
-        ],
         "glm-4-7-flash:free": [
           3,
           1798433421
@@ -1149,6 +1148,10 @@
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {
+        "google/gemma-4-31b-it": [
+          1,
+          1798711154
+        ],
         "nvidia/nemotron-3-ultra-550b-a55b": [
           4,
           1798358046
@@ -1242,19 +1245,13 @@
       "dead": {},
       "last_canary_at": 0,
       "last_promo_at": 0,
-      "pending": [
-        "glm-4.7-flash"
-      ],
+      "pending": [],
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {
         "glm-4.6v-flash": [
           4,
           1798542042
-        ],
-        "glm-4.7-flash": [
-          1,
-          1798703252
         ]
       }
     }
