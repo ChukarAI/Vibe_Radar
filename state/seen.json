@@ -32,13 +32,12 @@
       "model_health": {
         "openai-fast": {
           "http_status": 200,
-          "last_ok_at": 1798724787,
-          "last_probe_at": 1798724787,
+          "last_ok_at": 1798735503,
+          "last_probe_at": 1798735503,
           "last_probe_outcome": "ok",
-          "latency_measured_at": 1798724787,
-          "latency_ms": 251,
+          "latency_measured_at": 1798735503,
+          "latency_ms": 256,
           "latency_samples": [
-            284,
             349,
             672,
             293,
@@ -57,10 +56,11 @@
             193,
             290,
             209,
-            251
+            251,
+            256
           ],
-          "probe_ok": 93,
-          "probe_total": 93
+          "probe_ok": 94,
+          "probe_total": 94
         }
       },
       "model_metadata": {
@@ -381,6 +381,7 @@
     "hn:51131073": 1798724784,
     "hn:51132086": 1798724784,
     "hn:51132327": 1798724784,
+    "hn:51135083": 1798735500,
     "rss:cloudflare:https://blog.cloudflare.com/1111-withdrawal-from-belgium/": 1797646388,
     "rss:cloudflare:https://blog.cloudflare.com/ai-discovery/": 1797649568,
     "rss:cloudflare:https://blog.cloudflare.com/autonomous-waf/": 1797979961,
@@ -788,9 +789,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1798724787,
+      "last_promo_at": 1798735503,
       "pending": [],
-      "promo_cursor": 41,
+      "promo_cursor": 45,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -998,11 +999,14 @@
         "kling-v4-flash": 1798670789,
         "minimax-h3": 1798664323,
         "minimax-h3-hyper": 1798628142,
+        "seedance-2.6": 1798735503,
         "veo-3.1": 1798584906
       },
       "last_canary_at": 0,
       "last_promo_at": 0,
-      "pending": [],
+      "pending": [
+        "seedance-2.6-flash"
+      ],
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {
@@ -1039,8 +1043,8 @@
           1798120152
         ],
         "seedance-2.6-flash": [
-          3,
-          1798120152
+          4,
+          1798735503
         ],
         "veo-3.1": [
           2,
@@ -1154,13 +1158,15 @@
       "dead": {},
       "last_canary_at": 0,
       "last_promo_at": 0,
-      "pending": [],
+      "pending": [
+        "google/gemma-4-31b-it"
+      ],
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {
         "google/gemma-4-31b-it": [
-          2,
-          1798724787
+          1,
+          1798735503
         ],
         "nvidia/nemotron-3-ultra-550b-a55b": [
           4,
@@ -1262,10 +1268,6 @@
       }
     }
   },
-  "strike_at": {
-    "google/gemma-4-31b-it:free": 1798724785
-  },
-  "strikes": {
-    "google/gemma-4-31b-it:free": 1
-  }
+  "strike_at": {},
+  "strikes": {}
 }
