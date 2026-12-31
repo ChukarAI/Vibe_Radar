@@ -36,6 +36,11 @@ class PortalZeroModelProviders(unittest.TestCase):
                           "no empty-reason note for probe outcome " + outcome)
         self.assertIn("No free models listed right now", APP_JS)
         self.assertIn("No free models discovered right now", APP_JS)
+        # Stale zero-model providers (atria/tokenrouter shape) badge
+        # STALE and explain the 7-day horizon, never CATALOG LISTED.
+        self.assertIn('"STALE"', APP_JS)
+        self.assertIn("no successful catalog check or probe for over 7 days",
+                      APP_JS)
 
     def test_no_models_no_outcome_is_not_live_verified(self):
         live_branch = APP_JS.split('"LIVE VERIFIED"')[0].rsplit("if (", 1)[-1]
@@ -50,12 +55,17 @@ class PortalZeroModelProviders(unittest.TestCase):
         self.assertTrue(empty, "catalog has zero-model providers to render")
         outcomes = {p.get("last_probe_outcome") for p in empty}
         # Every live empty shape must have a note/badge path above:
-        # a named outcome, catalog_listed, or live_probed with none.
+        # a named outcome, catalog_listed, live_probed with none, or
+        # stale (atria stale-cleared 2026-12-30 with no probe outcome;
+        # the portal badges STALE with its own empty note). CI ignores
+        # docs/**, so a sweep commit can land a new empty shape
+        # without running this guard -- it must enumerate every
+        # verification_status the catalog can publish.
         for provider in empty:
             self.assertTrue(
                 provider.get("last_probe_outcome")
                 or provider["verification_status"] in (
-                    "catalog_listed", "live_probed"),
+                    "catalog_listed", "live_probed", "stale"),
                 provider["provider_id"])
         self.assertTrue(outcomes)
 
