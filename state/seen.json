@@ -31,13 +31,12 @@
       "model_health": {
         "openai-fast": {
           "http_status": 200,
-          "last_ok_at": 1798821955,
-          "last_probe_at": 1798821955,
+          "last_ok_at": 1798830843,
+          "last_probe_at": 1798830843,
           "last_probe_outcome": "ok",
-          "latency_measured_at": 1798821955,
-          "latency_ms": 246,
+          "latency_measured_at": 1798830843,
+          "latency_ms": 189,
           "latency_samples": [
-            202,
             201,
             298,
             246,
@@ -56,10 +55,11 @@
             249,
             271,
             189,
-            246
+            246,
+            189
           ],
-          "probe_ok": 102,
-          "probe_total": 102
+          "probe_ok": 103,
+          "probe_total": 103
         }
       },
       "model_metadata": {
@@ -400,10 +400,13 @@
     "hn:51145064": 1798799356,
     "hn:51145721": 1798811098,
     "hn:51146851": 1798821953,
+    "hn:51147000": 1798830841,
     "hn:51147044": 1798821953,
     "hn:51147606": 1798821953,
     "hn:51148084": 1798821953,
     "hn:51148198": 1798821953,
+    "hn:51149686": 1798830841,
+    "hn:51149719": 1798830841,
     "rss:cloudflare:https://blog.cloudflare.com/1111-withdrawal-from-belgium/": 1797646388,
     "rss:cloudflare:https://blog.cloudflare.com/ai-discovery/": 1797649568,
     "rss:cloudflare:https://blog.cloudflare.com/autonomous-waf/": 1797979961,
@@ -633,6 +636,7 @@
     "tg:apmix_ai:147": 1798724784,
     "tg:apmix_ai:148": 1798724785,
     "tg:apmix_ai:149": 1798778802,
+    "tg:apmix_ai:150": 1798830841,
     "tg:bynara_ai:214": 1797656102,
     "tg:bynara_ai:215": 1797656104,
     "tg:bynara_ai:216": 1797656102,
@@ -817,9 +821,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1798821955,
+      "last_promo_at": 1798830843,
       "pending": [],
-      "promo_cursor": 77,
+      "promo_cursor": 1,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -848,20 +852,17 @@
       "strikes": {}
     },
     "cerebras": {
-      "auth_holds": {
-        "qwen-3.8-27b": 2
-      },
+      "auth_holds": {},
       "baseline_done": true,
       "canary_cursor": 0,
       "dead": {
         "gpt-oss-120b": 1798778811,
-        "inkling-2-small": 1798799366
+        "inkling-2-small": 1798799366,
+        "qwen-3.8-27b": 1798830843
       },
       "last_canary_at": 0,
       "last_promo_at": 0,
-      "pending": [
-        "qwen-3.8-27b"
-      ],
+      "pending": [],
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {}
@@ -891,20 +892,17 @@
       "strikes": {}
     },
     "dahl": {
-      "auth_holds": {
-        "zai-org/GLM-5.3-Flash": 2
-      },
+      "auth_holds": {},
       "baseline_done": true,
       "canary_cursor": 0,
       "dead": {
         "MiniMaxAI/MiniMax-M2.7": 1798778811,
-        "deepseek-ai/DeepSeek-V4-Flash-0731": 1798799366
+        "deepseek-ai/DeepSeek-V4-Flash-0731": 1798799366,
+        "zai-org/GLM-5.3-Flash": 1798830843
       },
       "last_canary_at": 0,
       "last_promo_at": 0,
-      "pending": [
-        "zai-org/GLM-5.3-Flash"
-      ],
+      "pending": [],
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {}
@@ -1022,7 +1020,7 @@
       "baseline_done": true,
       "canary_cursor": 0,
       "dead": {
-        "gemini-omni-flash-1.2": 1798649476,
+        "gemini-omni-flash-1.2": 1798830843,
         "gpt-6-luna-free": 1798703252,
         "grok-imagine-video": 1798757051,
         "kling-v4": 1798660762,
@@ -1278,27 +1276,21 @@
       "dead": {},
       "last_canary_at": 0,
       "last_promo_at": 0,
-      "pending": [
-        "glm-4.7-flash"
-      ],
+      "pending": [],
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {
         "glm-4.6v-flash": [
           4,
           1798542042
-        ],
-        "glm-4.7-flash": [
-          1,
-          1798821955
         ]
       }
     }
   },
   "strike_at": {
-    "google/gemma-4-31b-it:free": 1798821954
+    "google/gemma-4-31b-it:free": 1798830842
   },
   "strikes": {
-    "google/gemma-4-31b-it:free": 1
+    "google/gemma-4-31b-it:free": 2
   }
 }
