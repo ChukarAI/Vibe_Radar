@@ -30,13 +30,12 @@
       "model_health": {
         "openai-fast": {
           "http_status": 200,
-          "last_ok_at": 1798790002,
-          "last_probe_at": 1798790002,
+          "last_ok_at": 1798799366,
+          "last_probe_at": 1798799366,
           "last_probe_outcome": "ok",
-          "latency_measured_at": 1798790002,
-          "latency_ms": 249,
+          "latency_measured_at": 1798799366,
+          "latency_ms": 271,
           "latency_samples": [
-            239,
             384,
             222,
             202,
@@ -55,10 +54,11 @@
             165,
             220,
             233,
-            249
+            249,
+            271
           ],
-          "probe_ok": 99,
-          "probe_total": 99
+          "probe_ok": 100,
+          "probe_total": 100
         }
       },
       "model_metadata": {
@@ -394,6 +394,9 @@
     "hn:51143602": 1798790000,
     "hn:51143616": 1798790000,
     "hn:51143765": 1798790000,
+    "hn:51144117": 1798799356,
+    "hn:51144570": 1798799356,
+    "hn:51145064": 1798799356,
     "rss:cloudflare:https://blog.cloudflare.com/1111-withdrawal-from-belgium/": 1797646388,
     "rss:cloudflare:https://blog.cloudflare.com/ai-discovery/": 1797649568,
     "rss:cloudflare:https://blog.cloudflare.com/autonomous-waf/": 1797979961,
@@ -809,9 +812,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1798790002,
+      "last_promo_at": 1798799366,
       "pending": [],
-      "promo_cursor": 65,
+      "promo_cursor": 69,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -840,20 +843,17 @@
       "strikes": {}
     },
     "cerebras": {
-      "auth_holds": {
-        "inkling-2-small": 2
-      },
+      "auth_holds": {},
       "baseline_done": true,
       "canary_cursor": 0,
       "dead": {
         "gpt-oss-120b": 1798778811,
+        "inkling-2-small": 1798799366,
         "qwen-3.8-27b": 1798628142
       },
       "last_canary_at": 0,
       "last_promo_at": 0,
-      "pending": [
-        "inkling-2-small"
-      ],
+      "pending": [],
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {}
@@ -883,20 +883,17 @@
       "strikes": {}
     },
     "dahl": {
-      "auth_holds": {
-        "deepseek-ai/DeepSeek-V4-Flash-0731": 2
-      },
+      "auth_holds": {},
       "baseline_done": true,
       "canary_cursor": 0,
       "dead": {
         "MiniMaxAI/MiniMax-M2.7": 1798778811,
+        "deepseek-ai/DeepSeek-V4-Flash-0731": 1798799366,
         "zai-org/GLM-5.3-Flash": 1798628142
       },
       "last_canary_at": 0,
       "last_promo_at": 0,
-      "pending": [
-        "deepseek-ai/DeepSeek-V4-Flash-0731"
-      ],
+      "pending": [],
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {}
@@ -1011,12 +1008,7 @@
       "pending": [],
       "promo_cursor": 0,
       "snapshot_taken": true,
-      "strikes": {
-        "gpt-oss:20b": [
-          1,
-          1798790002
-        ]
-      }
+      "strikes": {}
     },
     "nararouter": {
       "auth_holds": {},
@@ -1287,6 +1279,10 @@
         "glm-4.6v-flash": [
           4,
           1798542042
+        ],
+        "glm-4.7-flash": [
+          1,
+          1798799366
         ]
       }
     }
