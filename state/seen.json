@@ -30,11 +30,11 @@
       "model_health": {
         "openai-fast": {
           "http_status": 200,
-          "last_ok_at": 1798767871,
-          "last_probe_at": 1798767871,
+          "last_ok_at": 1798767959,
+          "last_probe_at": 1798767959,
           "last_probe_outcome": "ok",
-          "latency_measured_at": 1798767871,
-          "latency_ms": 221,
+          "latency_measured_at": 1798767959,
+          "latency_ms": 220,
           "latency_samples": [
             277,
             284,
@@ -55,7 +55,7 @@
             256,
             227,
             165,
-            221
+            220
           ],
           "probe_ok": 97,
           "probe_total": 97
@@ -388,7 +388,7 @@
     "hn:51137387": 1798744486,
     "hn:51138238": 1798757044,
     "hn:51138294": 1798757044,
-    "hn:51139868": 1798767869,
+    "hn:51139868": 1798767957,
     "rss:cloudflare:https://blog.cloudflare.com/1111-withdrawal-from-belgium/": 1797646388,
     "rss:cloudflare:https://blog.cloudflare.com/ai-discovery/": 1797649568,
     "rss:cloudflare:https://blog.cloudflare.com/autonomous-waf/": 1797979961,
@@ -780,7 +780,7 @@
       "strikes": {
         "deepseek-v4.1-flash-1214-free": [
           1,
-          1798767871
+          1798767959
         ]
       }
     },
@@ -802,7 +802,7 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1798767871,
+      "last_promo_at": 1798767959,
       "pending": [],
       "promo_cursor": 57,
       "snapshot_taken": false,
@@ -1011,7 +1011,7 @@
       "baseline_done": true,
       "canary_cursor": 0,
       "dead": {
-        "deepseek-v4.1-flash-1017-free": 1798767871,
+        "deepseek-v4.1-flash-1017-free": 1798767959,
         "gemini-omni-flash-1.2": 1798649476,
         "gpt-6-luna-free": 1798703252,
         "grok-imagine-video": 1798757051,
@@ -1019,12 +1019,13 @@
         "kling-v4-flash": 1798670789,
         "minimax-h3": 1798664323,
         "minimax-h3-hyper": 1798628142,
-        "seedance-2.6": 1798735503,
-        "veo-3.1": 1798767871
+        "seedance-2.6": 1798735503
       },
       "last_canary_at": 0,
       "last_promo_at": 0,
-      "pending": [],
+      "pending": [
+        "veo-3.1"
+      ],
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {
@@ -1065,8 +1066,8 @@
           1798735503
         ],
         "veo-3.1": [
-          2,
-          1798044638
+          3,
+          1798767959
         ]
       }
     },
@@ -1147,15 +1148,12 @@
     },
     "orcarouter": {
       "auth_holds": {},
-      "baseline_done": false,
+      "baseline_done": true,
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
       "last_promo_at": 0,
-      "pending": [
-        "deepseek/deepseek-v4.1-flash-1214-free",
-        "z-ai/glm-5.3-flash-free"
-      ],
+      "pending": [],
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {
