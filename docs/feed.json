@@ -1,5 +1,5 @@
 {
-  "updated_at": 1798757132,
+  "updated_at": 1798767930,
   "deals": [
     {
       "key": "apmix:deepseek-v4.1-flash-1214-free",
@@ -257,9 +257,9 @@
       "direct_url": "https://openrouter.ai/google/gemma-4-26b-a4b-it:free",
       "has_affiliate": false,
       "summary": "Google: Gemma 4 26B A4B  (free) is now free on OpenRouter (262,144 ctx, tools: yes).",
-      "status": "active",
+      "status": "expired",
       "added_at": 1798553660,
-      "expired_at": null,
+      "expired_at": 1798767870,
       "billing": {
         "offer_type": "free_tier",
         "requires_card": false,
@@ -293,7 +293,7 @@
       "source": "openrouter",
       "valid_until": null,
       "supports_vision": true,
-      "reason": null
+      "reason": "repeated_failures"
     },
     {
       "key": "prime-intellect:intellect-4",

@@ -30,13 +30,12 @@
       "model_health": {
         "openai-fast": {
           "http_status": 200,
-          "last_ok_at": 1798757051,
-          "last_probe_at": 1798757051,
+          "last_ok_at": 1798767871,
+          "last_probe_at": 1798767871,
           "last_probe_outcome": "ok",
-          "latency_measured_at": 1798757051,
-          "latency_ms": 165,
+          "latency_measured_at": 1798767871,
+          "latency_ms": 221,
           "latency_samples": [
-            293,
             277,
             284,
             239,
@@ -55,10 +54,11 @@
             251,
             256,
             227,
-            165
+            165,
+            221
           ],
-          "probe_ok": 96,
-          "probe_total": 96
+          "probe_ok": 97,
+          "probe_total": 97
         }
       },
       "model_metadata": {
@@ -388,6 +388,7 @@
     "hn:51137387": 1798744486,
     "hn:51138238": 1798757044,
     "hn:51138294": 1798757044,
+    "hn:51139868": 1798767869,
     "rss:cloudflare:https://blog.cloudflare.com/1111-withdrawal-from-belgium/": 1797646388,
     "rss:cloudflare:https://blog.cloudflare.com/ai-discovery/": 1797649568,
     "rss:cloudflare:https://blog.cloudflare.com/autonomous-waf/": 1797979961,
@@ -776,7 +777,12 @@
       "pending": [],
       "promo_cursor": 0,
       "snapshot_taken": true,
-      "strikes": {}
+      "strikes": {
+        "deepseek-v4.1-flash-1214-free": [
+          1,
+          1798767871
+        ]
+      }
     },
     "atria": {
       "auth_holds": {},
@@ -796,9 +802,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1798757051,
+      "last_promo_at": 1798767871,
       "pending": [],
-      "promo_cursor": 53,
+      "promo_cursor": 57,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -828,18 +834,18 @@
     },
     "cerebras": {
       "auth_holds": {
-        "gpt-oss-120b": 1
+        "gpt-oss-120b": 2
       },
       "baseline_done": true,
       "canary_cursor": 0,
       "dead": {
-        "inkling-2-small": 1798584906,
         "qwen-3.8-27b": 1798628142
       },
       "last_canary_at": 0,
       "last_promo_at": 0,
       "pending": [
-        "gpt-oss-120b"
+        "gpt-oss-120b",
+        "inkling-2-small"
       ],
       "promo_cursor": 0,
       "snapshot_taken": true,
@@ -871,18 +877,18 @@
     },
     "dahl": {
       "auth_holds": {
-        "MiniMaxAI/MiniMax-M2.7": 1
+        "MiniMaxAI/MiniMax-M2.7": 2
       },
       "baseline_done": true,
       "canary_cursor": 0,
       "dead": {
-        "deepseek-ai/DeepSeek-V4-Flash-0731": 1798584906,
         "zai-org/GLM-5.3-Flash": 1798628142
       },
       "last_canary_at": 0,
       "last_promo_at": 0,
       "pending": [
-        "MiniMaxAI/MiniMax-M2.7"
+        "MiniMaxAI/MiniMax-M2.7",
+        "deepseek-ai/DeepSeek-V4-Flash-0731"
       ],
       "promo_cursor": 0,
       "snapshot_taken": true,
@@ -1005,6 +1011,7 @@
       "baseline_done": true,
       "canary_cursor": 0,
       "dead": {
+        "deepseek-v4.1-flash-1017-free": 1798767871,
         "gemini-omni-flash-1.2": 1798649476,
         "gpt-6-luna-free": 1798703252,
         "grok-imagine-video": 1798757051,
@@ -1013,7 +1020,7 @@
         "minimax-h3": 1798664323,
         "minimax-h3-hyper": 1798628142,
         "seedance-2.6": 1798735503,
-        "veo-3.1": 1798584906
+        "veo-3.1": 1798767871
       },
       "last_canary_at": 0,
       "last_promo_at": 0,
@@ -1112,10 +1119,6 @@
           4,
           1798347562
         ],
-        "nvidia/nemotron-3.5-super-vl-120b-a12b": [
-          1,
-          1798757051
-        ],
         "stepfun-ai/step-5-preview": [
           4,
           1798260593
@@ -1211,7 +1214,7 @@
     },
     "tokenharbor": {
       "auth_holds": {
-        "mimo-v2.6-flash:free": 1
+        "mimo-v2.6-flash:free": 2
       },
       "baseline_done": true,
       "canary_cursor": 0,
@@ -1279,10 +1282,6 @@
       }
     }
   },
-  "strike_at": {
-    "google/gemma-4-26b-a4b-it:free": 1798757044
-  },
-  "strikes": {
-    "google/gemma-4-26b-a4b-it:free": 2
-  }
+  "strike_at": {},
+  "strikes": {}
 }
