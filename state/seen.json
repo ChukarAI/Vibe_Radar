@@ -31,13 +31,12 @@
       "model_health": {
         "openai-fast": {
           "http_status": 200,
-          "last_ok_at": 1798830843,
-          "last_probe_at": 1798830843,
+          "last_ok_at": 1798843654,
+          "last_probe_at": 1798843654,
           "last_probe_outcome": "ok",
-          "latency_measured_at": 1798830843,
-          "latency_ms": 189,
+          "latency_measured_at": 1798843654,
+          "latency_ms": 257,
           "latency_samples": [
-            201,
             298,
             246,
             266,
@@ -56,10 +55,11 @@
             271,
             189,
             246,
-            189
+            189,
+            257
           ],
-          "probe_ok": 103,
-          "probe_total": 103
+          "probe_ok": 104,
+          "probe_total": 104
         }
       },
       "model_metadata": {
@@ -407,6 +407,10 @@
     "hn:51148198": 1798821953,
     "hn:51149686": 1798830841,
     "hn:51149719": 1798830841,
+    "hn:51151388": 1798843643,
+    "hn:51151486": 1798843643,
+    "hn:51152026": 1798843643,
+    "hn:51152371": 1798843643,
     "rss:cloudflare:https://blog.cloudflare.com/1111-withdrawal-from-belgium/": 1797646388,
     "rss:cloudflare:https://blog.cloudflare.com/ai-discovery/": 1797649568,
     "rss:cloudflare:https://blog.cloudflare.com/autonomous-waf/": 1797979961,
@@ -821,9 +825,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1798830843,
+      "last_promo_at": 1798843654,
       "pending": [],
-      "promo_cursor": 1,
+      "promo_cursor": 5,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -884,7 +888,7 @@
       "baseline_done": false,
       "canary_cursor": 0,
       "dead": {},
-      "last_canary_at": 1798744488,
+      "last_canary_at": 1798843654,
       "last_promo_at": 0,
       "pending": [],
       "promo_cursor": 0,
@@ -934,9 +938,9 @@
     "gemini": {
       "auth_holds": {},
       "baseline_done": false,
-      "canary_cursor": 2,
+      "canary_cursor": 3,
       "dead": {},
-      "last_canary_at": 1798744488,
+      "last_canary_at": 1798843654,
       "last_promo_at": 0,
       "pending": [],
       "promo_cursor": 0,
@@ -980,15 +984,19 @@
       "auth_holds": {},
       "baseline_done": true,
       "canary_cursor": 0,
-      "dead": {
-        "nvidia/nemotron-3.5-super-vl:free": 1798670789
-      },
+      "dead": {},
       "last_canary_at": 0,
       "last_promo_at": 0,
-      "pending": [],
+      "pending": [
+        "nvidia/nemotron-3.5-super-vl:free"
+      ],
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {
+        "nvidia/nemotron-3.5-super-vl:free": [
+          1,
+          1798843654
+        ],
         "prime-intellect/intellect-4:free": [
           4,
           1798542042
@@ -1023,15 +1031,16 @@
         "gemini-omni-flash-1.2": 1798830843,
         "gpt-6-luna-free": 1798703252,
         "grok-imagine-video": 1798757051,
-        "kling-v4": 1798660762,
-        "kling-v4-flash": 1798670789,
-        "minimax-h3": 1798664323,
+        "kling-v4": 1798843654,
         "minimax-h3-hyper": 1798811098,
         "seedance-2.6": 1798735503
       },
       "last_canary_at": 0,
       "last_promo_at": 0,
-      "pending": [],
+      "pending": [
+        "kling-v4-flash",
+        "minimax-h3"
+      ],
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {
@@ -1040,16 +1049,16 @@
           1798038889
         ],
         "kling-v4-flash": [
-          2,
-          1798487476
+          3,
+          1798843654
         ],
         "magi-2": [
           4,
           1798744488
         ],
         "minimax-h3": [
-          2,
-          1798660762
+          3,
+          1798843654
         ],
         "muse-video-2": [
           4,
@@ -1159,22 +1168,10 @@
       "dead": {},
       "last_canary_at": 0,
       "last_promo_at": 0,
-      "pending": [
-        "deepseek/deepseek-v4.1-flash-1214-free",
-        "z-ai/glm-5.3-flash-free"
-      ],
+      "pending": [],
       "promo_cursor": 0,
       "snapshot_taken": true,
-      "strikes": {
-        "deepseek/deepseek-v4.1-flash-1214-free": [
-          2,
-          1797656105
-        ],
-        "z-ai/glm-5.3-flash-free": [
-          2,
-          1797656105
-        ]
-      }
+      "strikes": {}
     },
     "requesty": {
       "auth_holds": {},
@@ -1280,6 +1277,10 @@
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {
+        "glm-4.5-flash": [
+          1,
+          1798843654
+        ],
         "glm-4.6v-flash": [
           4,
           1798542042
@@ -1287,10 +1288,6 @@
       }
     }
   },
-  "strike_at": {
-    "google/gemma-4-31b-it:free": 1798830842
-  },
-  "strikes": {
-    "google/gemma-4-31b-it:free": 2
-  }
+  "strike_at": {},
+  "strikes": {}
 }

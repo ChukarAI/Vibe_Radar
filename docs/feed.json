@@ -1,5 +1,5 @@
 {
-  "updated_at": 1798830895,
+  "updated_at": 1798843759,
   "deals": [
     {
       "key": "bazaarlink:credits",
@@ -257,9 +257,9 @@
       "direct_url": "https://openrouter.ai/google/gemma-4-31b-it:free",
       "has_affiliate": false,
       "summary": "Google: Gemma 4 31B (free) is now free on OpenRouter (262,144 ctx, tools: yes).",
-      "status": "active",
+      "status": "expired",
       "added_at": 1798628185,
-      "expired_at": null,
+      "expired_at": 1798843643,
       "billing": {
         "offer_type": "free_tier",
         "requires_card": false,
@@ -293,7 +293,7 @@
       "source": "openrouter",
       "valid_until": null,
       "supports_vision": true,
-      "reason": null
+      "reason": "repeated_failures"
     },
     {
       "key": "nvidia:nemotron-3-ultra-550b-a55b",
