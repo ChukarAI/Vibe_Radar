@@ -31,13 +31,12 @@
       "model_health": {
         "openai-fast": {
           "http_status": 200,
-          "last_ok_at": 1798843654,
-          "last_probe_at": 1798843654,
+          "last_ok_at": 1798854351,
+          "last_probe_at": 1798854351,
           "last_probe_outcome": "ok",
-          "latency_measured_at": 1798843654,
-          "latency_ms": 257,
+          "latency_measured_at": 1798854351,
+          "latency_ms": 239,
           "latency_samples": [
-            298,
             246,
             266,
             275,
@@ -56,10 +55,11 @@
             189,
             246,
             189,
-            257
+            257,
+            239
           ],
-          "probe_ok": 104,
-          "probe_total": 104
+          "probe_ok": 105,
+          "probe_total": 105
         }
       },
       "model_metadata": {
@@ -411,6 +411,8 @@
     "hn:51151486": 1798843643,
     "hn:51152026": 1798843643,
     "hn:51152371": 1798843643,
+    "hn:51153304": 1798854349,
+    "hn:51154295": 1798854349,
     "rss:cloudflare:https://blog.cloudflare.com/1111-withdrawal-from-belgium/": 1797646388,
     "rss:cloudflare:https://blog.cloudflare.com/ai-discovery/": 1797649568,
     "rss:cloudflare:https://blog.cloudflare.com/autonomous-waf/": 1797979961,
@@ -825,9 +827,9 @@
       "canary_cursor": 0,
       "dead": {},
       "last_canary_at": 0,
-      "last_promo_at": 1798843654,
+      "last_promo_at": 1798854351,
       "pending": [],
-      "promo_cursor": 5,
+      "promo_cursor": 9,
       "snapshot_taken": false,
       "strikes": {}
     },
@@ -994,8 +996,8 @@
       "snapshot_taken": true,
       "strikes": {
         "nvidia/nemotron-3.5-super-vl:free": [
-          1,
-          1798843654
+          2,
+          1798854351
         ],
         "prime-intellect/intellect-4:free": [
           4,
@@ -1037,10 +1039,7 @@
       },
       "last_canary_at": 0,
       "last_promo_at": 0,
-      "pending": [
-        "kling-v4-flash",
-        "minimax-h3"
-      ],
+      "pending": [],
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {
@@ -1277,10 +1276,6 @@
       "promo_cursor": 0,
       "snapshot_taken": true,
       "strikes": {
-        "glm-4.5-flash": [
-          1,
-          1798843654
-        ],
         "glm-4.6v-flash": [
           4,
           1798542042
